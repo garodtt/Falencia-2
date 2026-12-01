@@ -4,6 +4,10 @@ Protótipo jogável do Falência: Goblins em modo roguelike: escolha um rei, mon
 
 **Jogar:** https://garodtt.github.io/Falencia-2/
 
-É um arquivo só (`index.html`), sem build. O progresso fica salvo no navegador de quem joga.
+| Arquivo | O que é |
+| --- | --- |
+| [`index.html`](index.html) | O jogo, num arquivo só, sem build |
+| [`REGRAS.md`](REGRAS.md) | As regras do roguelike em rascunho, com todas as tabelas |
+| [`PROTOTIPO.md`](PROTOTIPO.md) | Tudo o que o protótipo implementa, com números, listas e improvisos |
 
-Regras ainda em rascunho; números e efeitos vão mudar.
+O progresso fica salvo no navegador de quem joga. Regras ainda em rascunho; números e efeitos vão mudar.
