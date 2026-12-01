@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Falência Roguelike</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: taverna de goblins, brincalhona mas legível; protótipo honesto.
+   IDEA: uma mesa de jogo de taverna — feltro escuro, cartas de pergaminho, moedas de ouro.
+   PICTURE: a própria mesa: monstro dormindo no centro, rival em cima, sua mão embaixo.
+   COLOUR and TYPE: feltro musgo profundo, pergaminho, ouro como destaque; Pirata One nos títulos, Alegreya Sans no texto.
+   LAYOUT: barra fina de status, uma tela por vez, mesa em três faixas que empilham no celular. */
+:root{color-scheme:light dark;
+--bg:light-dark(#e9dcbc,#16120d);--felt:light-dark(#2f4a2a,#1f3320);--felt2:light-dark(#3a5a33,#284228);
+--ink:light-dark(#2a1c12,#f1e6cc);--mut:light-dark(#6b5640,#b9a785);--paper:#f6ead0;--pink:#2a1c12;
+--gold:#d9a21b;--gold2:#a8760a;--line:light-dark(#c9b48a,#3a3024);--panel:light-dark(#f6ecd4,#221b14);
+--c0:#c0392b;--c1:#3f8f3a;--c2:#2e6bb0;--c3:#d4a017;
+--r0:#4f9a45;--r1:#2f73c8;--r2:#8a4fd0;--r3:#d23a2c;--r4:#f08a1c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Pirata One",serif;font-weight:400;line-height:1.05;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,64px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:10px max(4vw,14px);background:var(--felt);color:#f1e6cc;position:sticky;top:0;z-index:5}
+.top b{font-family:"Pirata One";font-size:22px;font-weight:400;margin-right:auto}
+.pill{display:inline-flex;gap:6px;align-items:center;font-weight:700;white-space:nowrap}
+.coin{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe28a,var(--gold) 55%,var(--gold2));box-shadow:0 0 0 1px #7a5506 inset;display:inline-block}
+.coin.run{background:radial-gradient(circle at 35% 35%,#e9e9e9,#a9a9a9 55%,#6d6d6d)}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,14px)}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--gold2);background:var(--gold);color:#2a1c12;cursor:pointer}
+button.sec{background:transparent;color:var(--ink);border-color:var(--line)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,.card:focus-visible{outline:3px solid var(--c2);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.mut{color:var(--mut)}.small{font-size:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.kings{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.king{text-align:left;background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:14px;min-height:0}
+.king[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 35%,transparent)}
+.king .crest{width:34px;height:34px;border-radius:8px;display:inline-block;vertical-align:middle;margin-right:8px}
+/* mesa */
+.table{background:radial-gradient(ellipse at 50% 40%,var(--felt2),var(--felt));border-radius:20px;padding:clamp(12px,2vw,22px);color:#f1e6cc;box-shadow:inset 0 0 0 6px #5b3d22,inset 0 0 0 9px #3b2614}
+.band3{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center}
+.zone{min-height:150px}
+.hand{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:6px 0}
+.card{--cc:var(--c0);width:78px;height:112px;border-radius:9px;background:var(--paper);color:#2a1c12;position:relative;box-shadow:0 2px 0 #0004,0 6px 14px #0003;border:2px solid var(--rc,#bfae8a);cursor:pointer;flex:none;overflow:hidden;transition:transform .15s}
+.card .band{position:absolute;inset:0 0 auto 0;height:18px;background:var(--cc)}
+.card .num{position:absolute;top:20px;left:0;right:0;text-align:center;font:400 40px/1 "Pirata One"}
+.card .tr{position:absolute;bottom:4px;left:3px;right:3px;display:flex;flex-wrap:wrap;gap:2px;justify-content:center}
+.card .tr i{font-style:normal;font-size:9.5px;font-weight:800;background:#2a1c1214;border-radius:4px;padding:0 3px}
+.card .tr i.cr{background:var(--gold);}
+.card .gem{position:absolute;top:3px;right:4px;width:11px;height:11px;transform:rotate(45deg);background:var(--rc);border:1px solid #fff8}
+.card .fx{position:absolute;top:2px;left:4px;font-size:10px;font-weight:800;color:#fff;white-space:nowrap}
+.card .mods{position:absolute;top:62px;left:0;right:0;text-align:center;font-size:9.5px;font-weight:800;color:var(--gold2)}
+.card.sel{transform:translateY(-12px);box-shadow:0 0 0 3px var(--gold),0 10px 18px #0005}
+.card.back{background:repeating-linear-gradient(45deg,#5b3d22 0 6px,#4a3019 6px 12px);border-color:#2b1a0c;cursor:default}
+.card.sm{width:60px;height:86px}.card.sm .num{font-size:30px;top:18px}.card.sm .mods{top:50px}
+.card.dim{opacity:.45}
+.mon{width:128px;height:176px;border-radius:14px;background:linear-gradient(160deg,#4a2f1a,#2b1a0c);border:3px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;color:#f1e6cc;box-shadow:0 10px 30px #0006}
+.mon .v{font:400 64px/1 "Pirata One"}
+.mon.sleep .v{font-size:40px;opacity:.8}
+.dots{display:flex;gap:5px;justify-content:center;margin-top:6px}.dots span{width:14px;height:14px;border-radius:50%;border:2px solid #fff6}
+.chaos{background:#3b1d47;border:2px solid #b78be0;border-radius:12px;padding:8px 10px;max-width:260px;font-size:14px}
+.chaos b{display:block;font-family:"Pirata One";font-weight:400;font-size:20px;color:#e6cdfa}
+.stat{font-size:14px;line-height:1.35}
+.log{background:#0003;border-radius:10px;padding:8px 12px;font-size:14px;min-height:44px;margin:10px 0}
+.items{display:flex;flex-wrap:wrap;gap:6px}
+.it{min-height:40px;padding:4px 10px;font-size:14px;border-radius:999px}
+.it.d{background:#c9d8f2;border-color:#2e6bb0}.it.a{background:#ffe3a0}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.calc .box{background:#0003;border-color:#fff2;color:#f1e6cc;padding:10px}
+.big{font:400 34px/1 "Pirata One"}
+.modal{position:fixed;inset:0;background:#000a;display:grid;place-items:center;z-index:20;padding:16px}
+.modal .box{max-width:640px;width:100%;max-height:88vh;overflow:auto}
+.res{font:400 28px/1.1 "Pirata One"}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:6px;padding:1px 6px;color:#fff}
+table{border-collapse:collapse;width:100%}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+.node{text-align:left;background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:18px;min-height:120px}
+.node b{font-family:"Pirata One";font-weight:400;font-size:28px;display:block}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.band3{grid-template-columns:minmax(0,1fr)}.mon{margin:auto}.card{width:64px;height:94px}.card .num{font-size:32px}.card .mods{top:52px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<div id="app"><div class="wrap"><h1>Falência Roguelike</h1><p>Carregando a mesa…</p></div></div>
+<script>
+{
+// ---------- dados ----------
+const COR=['Vermelho','Verde','Azul','Amarelo'];
+const CH=1,BA=2,OC=4,CN=8,MA=16,VE=32;
+const TRN={1:'Chapéu',2:'Cicatriz',4:'Monóculo',8:'Fedorento',16:'Maluco',32:'Pereba'};
+const TRA={1:'Chp',2:'Cic',4:'Mon',8:'Fed',16:'Mal',32:'Per'};
+const TB=[0,CN|MA,OC|MA,CH|OC,OC|CN,CH|MA,BA|VE,CH|BA,CN|VE,BA|CN,CH|VE];
+const TR=v=>TB[v<=10?v:21-v];
+const KINGS=[
+ {nome:'Rei Quebra-Crânio',cor:0,tr:BA,heirs:[1,5],hab:'Atordoar',txt:'A cada 3 rodadas o rival fica atordoado: joga no máximo 2 goblins e não usa itens.'},
+ {nome:'Rainha Musgo-Podre',cor:1,tr:MA,heirs:[11,15],hab:'Brotar',txt:'No início da rodada, se você tiver menos cartas na mão que o rival, 1 carta do seu cemitério volta.'},
+ {nome:'Rei Olho-de-Vidro',cor:2,tr:OC,heirs:[6,10],hab:'Lente de Vidro',txt:'Margem ±1 sempre; ±2 quando o monstro é Azul.'},
+ {nome:'Rainha Dente-de-Ouro',cor:3,tr:VE,heirs:[16,20],hab:'Mercadora',txt:'+2 moedas por partida vencida e 20% de desconto na loja do caminho.'}];
+const RAR=['Básica','Escassa','Rara','Épica','Lendária'];
+const SLOTS=[0,1,2,2,3];
+const FX={
+ anular:{n:'Anular',r:3,t:'Se o rival jogar goblin com o mesmo número, os dois valem 0.'},
+ gemeo:{n:'Gêmeo',r:3,t:'Vale o número impresso ou o número +10/−10 (o melhor é escolhido sozinho).'},
+ ajust:{n:'Ajustável',r:3,t:'Vale até 2 a mais ou a menos (o melhor é escolhido sozinho).'},
+ mira:{n:'Mira',r:3,t:'Margem ±2 própria com qualquer monstro.'},
+ bando:{n:'Bando',r:3,t:'+1 para cada outro goblin da mesma cor jogado junto.'},
+ solit:{n:'Solitário',r:3,t:'Jogado sozinho, vale o dobro.'},
+ ladino:{n:'Ladino',r:3,t:'Ao cravar, rouba também 1 item do rival.'},
+ teimoso:{n:'Teimoso',r:3,t:'Se perder, volta para a mão.'},
+ coringa:{n:'Coringa',r:4,t:'Vale qualquer número de 1 a 20 (o melhor é escolhido sozinho).'},
+ camaleao:{n:'Camaleão',r:4,t:'Tem as 6 características.'},
+ miraP:{n:'Mira Perfeita',r:4,t:'Margem ±4 própria com qualquer monstro.'},
+ praga:{n:'Praga',r:4,t:'A distância do rival até o monstro conta em dobro.'},
+ arco:{n:'Arco-íris',r:4,t:'Conta como as 4 cores para margem.'},
+ imortal:{n:'Imortal',r:4,t:'Não pode ser roubado nem eliminado.'}};
+const FX3=Object.keys(FX).filter(k=>FX[k].r===3),FX4=Object.keys(FX).filter(k=>FX[k].r===4);
+const MODS={porrete:{n:'Porrete',t:'+2 fixo',p:20},pe:{n:'Pé de Cabra',t:'−2 fixo',p:20},escudo:{n:'Escudo',t:'não pode ser roubado nem eliminado',p:35},amuleto:{n:'Amuleto',t:'se perder, volta para a mão',p:30}};
+const ITEMS={
+ luneta:{n:'Luneta',w:'D',t:'Espia o valor do monstro.',p:4},
+ tambor:{n:'Tambor de Guerra',w:'D',t:'Pode jogar até 4 goblins nesta rodada.',p:4},
+ bandeira:{n:'Bandeira',w:'D',t:'Escolha uma cor: o monstro também é dela para você.',p:4},
+ pa:{n:'Pá de Coveiro',w:'D',t:'Pega 1 carta à sua escolha do seu cemitério.',p:5},
+ porrete:{n:'Porrete',w:'A',t:'+2 na sua soma.',p:4},
+ pe:{n:'Pé de Cabra',w:'A',t:'−2 na sua soma.',p:4},
+ ajuste:{n:'Ajuste Fino',w:'A',t:'De −3 a +3 na sua soma.',p:6},
+ escudo:{n:'Escudo de Panela',w:'A',t:'Nesta rodada ninguém rouba nem elimina cartas suas.',p:5,temp:1},
+ amuleto:{n:'Amuleto',w:'A',t:'Se perder nesta rodada, as cartas jogadas voltam para a mão.',p:5,temp:1},
+ grito:{n:'Grito de Guerra',w:'A',t:'O monstro vale +2 ou −2.',p:4,temp:1}};
+const IK=Object.keys(ITEMS);
+const CHAOS={
+ gigante:{n:'Monstro Gigante',t:'O monstro vale +10.'},
+ anao:{n:'Monstro Anão',t:'O monstro vale −6 (mínimo 1).'},
+ mutante:{n:'Monstro Mutante',t:'Na revelação, o monstro vale +5 ou −5 (sorteio).'},
+ zona:{n:'Zona Proibida',t:'Somas de 20 a 30 perdem automaticamente.'},
+ inverso:{n:'Mundo Invertido',t:'Vence quem ficar mais longe do monstro. Ninguém crava.'},
+ menor:{n:'Corrida dos Pequenos',t:'Vence a menor soma. Jogue pelo menos 2 goblins. Ninguém crava.'},
+ maior:{n:'Corrida dos Grandes',t:'Vence a maior soma. Ninguém crava.'},
+ ima:{n:'Ímã',t:'Somas de 20 a 30 contam 5 mais longe do monstro.'},
+ minmax:{n:'Mínimo Máximo',t:'Os goblins valem 21 − o número impresso.'},
+ iguais:{n:'Somas Iguais se Anulam',t:'Somas iguais: ninguém vence.'},
+ caca:{n:'Caça ao Líder',t:'Quem começou a rodada com mais cartas só vence se cravar.'},
+ feira:{n:'Feira dos Goblins',t:'No fim da rodada, os dois compram 1 item.'},
+ banquete:{n:'Banquete',t:'As cartas que o perdedor descartaria vão para a mão do vencedor.'}};
+const CK=Object.keys(CHAOS);
+const CURSE={11:CH,16:BA,22:OC,27:CN,33:MA,37:VE};
+const RIVALS=[
+ {n:'Ratos do Esgoto',lo:1,hi:10,pow:'Ladrões: ao cravar, roubam também 1 item seu.',k:'ratos'},
+ {n:'Ogros da Ponte',lo:11,hi:20,pow:'Brutos: só têm goblins altos.',k:'ogros'},
+ {n:'Bruxa do Pântano',lo:1,hi:20,pow:'Feitiço: o monstro muda ±3 na revelação.',k:'bruxa'},
+ {n:'Coveiro Torto',lo:1,hi:20,pow:'Brotar: quando tem menos cartas, recupera 1 do cemitério.',k:'coveiro'},
+ {n:'Bandoleiros',lo:4,hi:17,pow:'Fúria: ao vencer por aproximação, eliminam 2 cartas.',k:'bando'},
+ {n:'Goblins Comuns',lo:1,hi:20,pow:'Sem poderes.',k:'comum'}];
+const BOSS5={n:'Javali Coroado',lo:3,hi:20,pow:'Chefe: margem ±1 sempre e mão maior.',k:'javali',boss:1};
+const BOSS10={n:'O Cobrador',lo:1,hi:20,pow:'Chefe complexo: toda rodada que você não vence, perde 1 moeda da run; espia o monstro metade das vezes.',k:'cobrador',boss:2};
+const PACKS={normal:{n:'Normal',p:15,o:[60,25,10,4,1]},comum:{n:'Comum',p:25,o:[45,30,17,6,2]},raro:{n:'Raro',p:45,o:[25,35,27,10,3]},epico:{n:'Épico',p:80,o:[10,25,35,22,8]},rei:{n:'De rei',p:30,o:[40,30,20,8,2]}};
+const UPS={mochila:{n:'Mochila maior',t:'+1 slot de item',max:2,p:[40,80]},mao:{n:'Mão maior',t:'+1 carta na mão inicial',max:2,p:[50,100]},descarte:{n:'Descarte extra',t:'+1 descarte por partida',max:1,p:[60]},baralho:{n:'Baralho maior',t:'+2 no limite do baralho',max:3,p:[30,60,90]}};
+const LV=[[1,5,15,30,50],[1,3,8,15,25]];
+// ---------- util ----------
+const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+let UID=1;const uid=()=>'u'+Date.now().toString(36)+(UID++);
+const K='falencia-roguelike-v1';
+function fresh(){return{ouro:0,reis:[],rei:null,col:[],inv:{},up:{mochila:0,mao:0,descarte:0,baralho:0},deck:[],best:0,runs:0}}
+let M;try{M=JSON.parse(localStorage.getItem(K))||fresh()}catch(e){M=fresh()}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(M))}catch(e){}};
+const keyOf=g=>[g.v,g.c,g.r,g.fx||''].join('-');
+function mkCard(v,c,r=0,fx=null){const g={id:uid(),v,c,r,fx,xt:0,slots:SLOTS[r],mods:[],cop:1,lv:1,om:0};if(fx==='gemeo')g.v2=v>10?v-10:v+10;return g}
+function rollRar(o){let x=rnd(100);for(let i=0;i<5;i++){if(x<o[i])return i;x-=o[i]}return 0}
+function rollCard(o,cor){const r=rollRar(o),c=cor??rnd(4),v=1+rnd(20);const g=mkCard(v,c,r,r===3?pick(FX3):r===4?pick(FX4):null);if(r>=2)g.xt=extraTrait(g);return g}
+function extraTrait(g){const opts=[1,2,4,8,16,32].filter(t=>!(traits(g)&t));return opts.length?pick(opts):0}
+const crown=g=>{const k=KINGS[g.c];return g.v>=k.heirs[0]&&g.v<=k.heirs[1]?k.tr:0};
+const traits=g=>g.fx==='camaleao'?63:(TR(g.v)|crown(g)|(g.xt||0));
+function addToCol(g){const ex=M.col.find(x=>keyOf(x)===keyOf(g));if(!ex){M.col.push(g);return{novo:true,g}}
+ ex.cop++;const th=LV[ex.r>=2?1:0];let up=false;while(ex.lv<5&&ex.cop>=th[ex.lv]){ex.lv++;up=true;
+  if(ex.lv===2)ex.xt|=extraTrait(ex);if(ex.lv===3)ex.slots++;if(ex.lv===4)ex.om=1;if(ex.lv===5)ex.slots++}
+ return{novo:false,g:ex,up}}
+const deckLimit=()=>20+2*M.up.baralho;
+// ---------- estado ----------
+let S={scr:M.rei==null?'inicio':'inicio',modal:null,sel:[],kingPick:M.rei??0};
+let R=null; // run
+const IS=n=>ITEMS[n];
+function newMonsters(){const out=[];for(let v=10;v<=40;v++){const t1=(v-10)%4,ts=[t1];if(v%3===1)ts.push((t1+1+(v%2))%4);out.push({v,ts,curse:CURSE[v]||0})}return shuf(out)}
+function rivalFor(n){if(n%10===0)return BOSS10;if(n%5===0)return BOSS5;return pick(RIVALS)}
+function buildRival(n){const t=rivalFor(n);const size=Math.min(12,8+Math.floor(n/3))+(t.boss?2:0);
+ const cards=[];for(let i=0;i<size;i++){const r=Math.random()<Math.min(.5,.04*n)?Math.min(4,1+rnd(t.boss?4:3)):0;const g=mkCard(t.lo+rnd(t.hi-t.lo+1),rnd(4),r,r===3?pick(FX3):r===4?pick(FX4):null);if(r>=2)g.xt=extraTrait(g);cards.push(g)}
+ const items=[];for(let i=0;i<Math.min(3,Math.floor(n/3)+(t.boss?1:0));i++)items.push(pick(['porrete','pe','ajuste','escudo']));
+ return{...t,hand:cards,grave:[],items,start:size}}
+// ---------- run ----------
+function startRun(){const deck=M.deck.map(id=>M.col.find(g=>g.id===id)).filter(Boolean);
+ if(deck.length<10){toast('Monte um baralho com pelo menos 10 cartas na Coleção.');return}
+ M.runs++;save();
+ R={n:1,wins:0,bosses:0,coins:0,items:['porrete'],deck:deck.map(g=>({...g,uid:uid(),own:1})),log:[],mons:newMonsters()};
+ S.scr='aposta';prepMatch();render()}
+function prepMatch(){R.rv=buildRival(R.n);R.reward=4+R.n+(R.rv.boss?6*R.rv.boss:0);R.maxBet=2+Math.floor(R.n/2)+(R.rv.boss?3:0);R.bet={v:0,c:{}}}
+const CONDS={c3:'Vencer perdendo no máximo 3 cartas',c2:'Cravar pelo menos 2 vezes',c8:'Vencer em até 8 rodadas',cd:'Vencer sem usar descarte'};
+function combo(){const cnt=[0,0,0,0];R.deck.forEach(g=>cnt[g.c]++);return cnt}
+function startMatch(){const hsize=10+M.up.mao;const d=shuf(R.deck);R.hand=d.slice(0,hsize);R.pile=d.slice(hsize);R.grave=[];
+ const cnt=combo();R.disc=2+M.up.descarte+(cnt.some(x=>x>=14)?1:0);R.discUsed=0;R.round=0;R.exacts=0;R.lost=0;R.chaos=null;R.next=null;R.ownStart=R.deck.length;
+ R.log=[`Partida ${R.n}: ${R.rv.n}. ${R.rv.pow}`];S.scr='mesa';newRound()}
+function newRound(){R.round++;R.chaos=R.next;R.next=null;
+ if(!R.mons.length)R.mons=newMonsters();R.mon=R.mons.pop();
+ R.ph='dormindo';S.sel=[];R.use={peek:false,tambor:false,band:null,delta:0,escudo:false,amuleto:false,grito:0};R.rvUse={delta:0,escudo:false,peek:false};R.rvPlay=[];R.play=[];R.out=null;
+ R.stun=M.rei===0&&R.round%3===0;
+ R.cnt={me:R.hand.length,rv:R.rv.hand.length};
+ if(M.rei===1&&R.hand.length<R.rv.hand.length&&R.grave.length){const g=R.grave.splice(rnd(R.grave.length),1)[0];R.hand.push(g);R.log.unshift(`Brotar: ${g.v} ${COR[g.c]} voltou do cemitério.`)}
+ if(R.rv.k==='coveiro'&&R.rv.hand.length<R.hand.length&&R.rv.grave.length){R.rv.hand.push(R.rv.grave.splice(rnd(R.rv.grave.length),1)[0]);R.log.unshift('O Coveiro recuperou 1 carta do cemitério.')}
+ if(R.rv.k==='cobrador'&&Math.random()<.5)R.rvUse.peek=true;
+ if(R.stun)R.log.unshift('Atordoar: o rival está atordoado nesta rodada.');
+ render()}
+function maxPlay(){return R.use.tambor?4:3}
+function minPlay(){return R.chaos==='menor'?Math.min(2,R.hand.length):1}
+// ---------- cálculo ----------
+function baseTarget(){let t=R.mon.v;if(R.chaos==='gigante')t+=10;if(R.chaos==='anao')t=Math.max(1,t-6);return t}
+function target(){let t=baseTarget()+(R.mutAdj||0)+(R.bruxa||0)+R.use.grito;return Math.max(1,t)}
+function options(g,ctx,anul){if(anul.has(g))return[0];if(ctx.curse&&(traits(g)&ctx.curse))return[0];
+ let b=ctx.minmax?21-g.v:g.v;let o=[b];if(g.fx==='gemeo')o=[b,ctx.minmax?21-g.v2:g.v2];if(g.fx==='ajust')o=[b-2,b-1,b,b+1,b+2];if(g.fx==='coringa')o=Array.from({length:20},(_,i)=>i+1);
+ const m=g.mods.reduce((s,x)=>s+(x==='porrete'?2:x==='pe'?-2:0),0);return o.map(x=>x+m)}
+function evalSide(cards,other,ctx,delta,side){
+ const anul=new Set();cards.forEach(g=>{if(g.fx==='anular')other.forEach(h=>{if(h.v===g.v){anul.add(g)}})});other.forEach(h=>{if(h.fx==='anular')cards.forEach(g=>{if(g.v===h.v)anul.add(g)})});
+ const opts=cards.map(g=>options(g,ctx,anul));
+ let best=null;const T=ctx.T;
+ const margin=marginOf(cards,ctx,side);
+ const score=s=>{if(ctx.chaos==='maior')return -s;if(ctx.chaos==='menor')return s;const raw=Math.abs(s-T);if(ctx.chaos==='inverso')return -raw;let d=Math.max(0,raw-margin);if(ctx.chaos==='zona'&&s>=20&&s<=30)d+=1000;if(ctx.chaos==='ima'&&s>=20&&s<=30)d+=5;return d};
+ let combos=[[]];for(const o of opts){const nx=[];for(const c of combos)for(const x of o){nx.push(c.concat(x));if(nx.length>4000)break}combos=nx}
+ for(const vals of combos){let s=0;vals.forEach((v,i)=>{let x=v;const g=cards[i];if(g.fx==='solit'&&cards.length===1)x*=2;if(g.fx==='bando')x+=cards.filter(h=>h!==g&&h.c===g.c).length;s+=x});s+=delta;const sc=score(s);if(!best||sc<best.sc)best={sc,s,vals}}
+ if(!best)best={s:delta,vals:[]};
+ const raw=Math.abs(best.s-T);let dist=Math.max(0,raw-margin);if(ctx.chaos==='ima'&&best.s>=20&&best.s<=30)dist+=5;
+ return{sum:best.s,raw,margin,dist,vals:best.vals,anul}}
+function marginOf(cards,ctx,side){let m=0;const ts=ctx.ts;
+ const own=side==='me';
+ if(cards.some(g=>ts.includes(g.c)||g.fx==='arco'))m=1;
+ if(own&&R.use.band!=null&&ts.includes(R.use.band))m=Math.max(m,1);
+ if(own&&M.rei===2)m=Math.max(m,ts.includes(2)?2:1);
+ if(!own&&R.rv.k==='javali')m=Math.max(m,1);
+ cards.forEach(g=>{if(g.fx==='mira')m=Math.max(m,2);if(g.fx==='miraP')m=Math.max(m,4);if(g.om)m=Math.max(m,1)});
+ if(own){const cnt=combo();ts.forEach(t=>{if(cnt[t]>=20)m=Math.max(m,2);else if(cnt[t]>=8)m=Math.max(m,1)})}
+ if(ctx.curse&&own&&(KINGS[M.rei].tr&ctx.curse)&&M.rei===2)m=cards.some(g=>ts.includes(g.c))?1:0;
+ return m}
+function ctxNow(){return{T:target(),ts:R.mon.ts,curse:R.mon.curse,chaos:R.chaos,minmax:R.chaos==='minmax'}}
+function evalBoth(){const ctx=ctxNow();const me=evalSide(R.play,R.rvPlay,ctx,R.use.delta,'me');const rv=evalSide(R.rvPlay,R.play,ctx,R.rvUse.delta,'rv');
+ if(R.play.some(g=>g.fx==='praga'))rv.dist*=2;if(R.rvPlay.some(g=>g.fx==='praga'))me.dist*=2;return{me,rv,ctx}}
+// ---------- IA do rival ----------
+function rivalChoose(){const h=R.rv.hand;const maxN=Math.min(R.stun?2:3,h.length),minN=Math.min(R.chaos==='menor'?2:1,h.length);
+ let guess=R.rvUse.peek?baseTarget():baseTarget()-R.mon.v+22+rnd(9)-4;
+ if(R.chaos==='mutante')guess+=0;
+ const ctx={T:guess,ts:R.rvUse.peek?R.mon.ts:[],curse:R.rvUse.peek?R.mon.curse:0,chaos:R.chaos,minmax:R.chaos==='minmax'};
+ let best=null;const idx=h.map((_,i)=>i);const subs=[];
+ const rec=(st,cur)=>{if(cur.length>=minN)subs.push(cur);if(cur.length===maxN)return;for(let i=st;i<idx.length;i++)rec(i+1,cur.concat(i))};rec(0,[]);
+ for(const s of subs){const cards=s.map(i=>h[i]);const e=evalSide(cards,[],ctx,0,'rv');let sc=(R.chaos==='maior'?-e.sum:R.chaos==='menor'?e.sum:R.chaos==='inverso'?-e.raw:e.dist)+Math.random()*3+cards.length*.6+(R.chaos==='zona'&&e.sum>=20&&e.sum<=30?50:0);if(!best||sc<best.sc)best={sc,s}}
+ const chosen=best.s.sort((a,b)=>b-a).map(i=>h.splice(i,1)[0]);R.rvPlay=chosen}
+function rivalItems(){if(R.stun||!R.rv.items.length)return;const base=evalBoth();let bestK=null,bestD=base.rv.dist,bestDelta=0;
+ R.rv.items.forEach((k,i)=>{const ds=k==='porrete'?[2]:k==='pe'?[-2]:k==='ajuste'?[-3,-2,-1,1,2,3]:[];ds.forEach(d=>{R.rvUse.delta=d;const e=evalBoth();if(e.rv.dist<bestD-0.5&&!(R.chaos==='maior'||R.chaos==='menor'||R.chaos==='inverso')){bestD=e.rv.dist;bestK=i;bestDelta=d}});R.rvUse.delta=0});
+ if(bestK!=null){const k=R.rv.items.splice(bestK,1)[0];R.rvUse.delta=bestDelta;R.log.unshift(`${R.rv.n} usou ${ITEMS[k].n} (${bestDelta>0?'+':''}${bestDelta}).`)}
+ else if(R.rv.items.includes('escudo')&&Math.random()<.35){R.rv.items.splice(R.rv.items.indexOf('escudo'),1);R.rvUse.escudo=true;R.log.unshift(`${R.rv.n} usou Escudo de Panela.`)}}
+// ---------- ações ----------
+const A={};
+A.king=v=>{S.kingPick=+v;render()};
+A.chooseKing=()=>{const k=S.kingPick;M.rei=k;if(!M.reis.includes(k)){M.reis.push(k);for(let v=1;v<=20;v++){const g=mkCard(v,k,0);M.col.push(g)}}
+ if(!M.deck.length||!M.deck.every(id=>M.col.find(g=>g.id===id)))autoDeck();save();render()};
+function autoDeck(){const own=M.col.filter(g=>g.c===KINGS[M.rei].cor).sort((a,b)=>b.r-a.r);const rest=M.col.filter(g=>g.c!==KINGS[M.rei].cor).sort((a,b)=>b.r-a.r);M.deck=own.concat(rest).slice(0,deckLimit()).map(g=>g.id)}
+A.go=v=>{S.scr=v;render()};
+A.start=()=>startRun();
+A.betAmt=v=>{R.bet.v=Math.max(0,Math.min(R.maxBet,R.coins,R.bet.v+ +v));render()};
+A.betCond=v=>{R.bet.c[v]=!R.bet.c[v];render()};
+A.fight=()=>{R.coins-=R.bet.v;startMatch()};
+A.sel=v=>{if(R.ph!=='dormindo')return;const i=S.sel.indexOf(v);if(i>=0)S.sel.splice(i,1);else S.sel.push(v);render()};
+A.discard=()=>{const n=S.sel.length;if(!n||n>2||R.discUsed>=R.disc||R.pile.length<n)return;
+ S.sel.forEach(id=>{const i=R.hand.findIndex(g=>g.uid===id);R.grave.push(R.hand.splice(i,1)[0])});
+ for(let i=0;i<n;i++)R.hand.push(R.pile.shift());R.discUsed++;R.log.unshift(`Você descartou ${n} carta(s) e comprou ${n} do monte.`);S.sel=[];render()};
+A.item=v=>{const k=R.items[+v];const it=ITEMS[k];if(!it)return;
+ if(it.w==='D'&&R.ph!=='dormindo')return;if(it.w==='A'&&R.ph!=='acordado')return;
+ const consume=()=>{R.items.splice(+v,1);R.log.unshift(`Você usou ${it.n}.`)};
+ if(k==='luneta'){R.use.peek=true;consume()}
+ else if(k==='tambor'){R.use.tambor=true;consume()}
+ else if(k==='bandeira'){S.modal={t:'Bandeira: escolha a cor',body:COR.map((c,i)=>`<button data-a="band" data-v="${i}" style="background:var(--c${i});color:#fff">${c}</button>`).join(' '),after:()=>consume()};S.modalAfter=consume}
+ else if(k==='pa'){if(!R.grave.length){toast('Seu cemitério está vazio.');return}S.modal={t:'Pá de Coveiro: escolha uma carta',body:`<div class="hand">${R.grave.map(g=>cardH(g,{a:'paPick',v:g.uid})).join('')}</div>`};S.modalAfter=consume}
+ else if(k==='porrete'){R.use.delta+=2;consume()}
+ else if(k==='pe'){R.use.delta-=2;consume()}
+ else if(k==='ajuste'){S.modal={t:'Ajuste Fino',body:[-3,-2,-1,1,2,3].map(d=>`<button data-a="ajuste" data-v="${d}">${d>0?'+':''}${d}</button>`).join(' ')};S.modalAfter=consume}
+ else if(k==='grito'){S.modal={t:'Grito de Guerra',body:`<button data-a="grito" data-v="2">Monstro +2</button> <button data-a="grito" data-v="-2">Monstro −2</button>`};S.modalAfter=consume}
+ else if(k==='escudo'){R.use.escudo=true;consume()}
+ else if(k==='amuleto'){R.use.amuleto=true;consume()}
+ render()};
+const doneModal=()=>{const f=S.modalAfter;S.modal=null;S.modalAfter=null;if(f)f();render()};
+A.band=v=>{R.use.band=+v;doneModal()};
+A.paPick=v=>{const i=R.grave.findIndex(g=>g.uid===v);R.hand.push(R.grave.splice(i,1)[0]);doneModal()};
+A.ajuste=v=>{R.use.delta+= +v;doneModal()};
+A.grito=v=>{R.use.grito+= +v;doneModal()};
+A.close=()=>{S.modal=null;S.modalAfter=null;render()};
+A.play=()=>{const n=S.sel.length;if(n<minPlay()||n>maxPlay())return;
+ R.play=S.sel.map(id=>{const i=R.hand.findIndex(g=>g.uid===id);return R.hand.splice(i,1)[0]});S.sel=[];
+ rivalChoose();R.mutAdj=R.chaos==='mutante'?(Math.random()<.5?5:-5):0;R.bruxa=R.rv.k==='bruxa'?pick([-3,3]):0;
+ if(R.mutAdj)R.log.unshift(`Mutante: o monstro vale ${R.mutAdj>0?'+':''}${R.mutAdj}.`);
+ if(R.bruxa)R.log.unshift(`Feitiço da Bruxa: o monstro vale ${R.bruxa>0?'+':''}${R.bruxa}.`);
+ if(R.mon.curse)R.log.unshift(`Passiva do monstro: goblins com ${TRN[R.mon.curse]} valem 0.`);
+ R.ph='acordado';rivalItems();render()};
+A.resolve=()=>{const {me,rv,ctx}=evalBoth();let win=null;let exact=false;let txt='';
+ const race=['maior','menor','inverso'].includes(R.chaos);
+ if(R.chaos==='maior'){win=me.sum>rv.sum?'me':rv.sum>me.sum?'rv':'tie'}
+ else if(R.chaos==='menor'){win=me.sum<rv.sum?'me':rv.sum<me.sum?'rv':'tie'}
+ else if(R.chaos==='inverso'){win=me.raw>rv.raw?'me':rv.raw>me.raw?'rv':'tie'}
+ else{let md=me.dist,rd=rv.dist;if(R.chaos==='zona'){if(me.sum>=20&&me.sum<=30)md=1e9;if(rv.sum>=20&&rv.sum<=30)rd=1e9}
+  if(R.chaos==='iguais'&&me.sum===rv.sum){md=rd=1e9}
+  if(md>=1e9&&rd>=1e9)win='none';else win=md<rd?'me':rd<md?'rv':'tie';
+  if(R.chaos==='caca'&&win!=='tie'&&win!=='none'){const lead=R.cnt.me>R.cnt.rv?'me':R.cnt.rv>R.cnt.me?'rv':null;const wd=win==='me'?md:rd;if(lead===win&&wd>0){win=win==='me'?'rv':'me';txt+='Caça ao Líder: o líder não pode vencer sem cravar. '}}
+  exact=(win==='me'&&md===0)||(win==='rv'&&rd===0)}
+ if(win==='tie'&&!race&&me.dist===0)exact=true;
+ apply(win,exact,txt,me,rv)};
+function take(fromHand,n,blind){const pool=fromHand.filter(g=>g.fx!=='imortal'&&!g.mods.includes('escudo'));const out=[];for(let i=0;i<n&&pool.length;i++){const g=pool.splice(rnd(pool.length),1)[0];fromHand.splice(fromHand.indexOf(g),1);out.push(g)}return out}
+function apply(win,exact,txt,me,rv){
+ const giveItem=(who,why)=>{const cap=3+(who==='me'?M.up.mochila:0);const arr=who==='me'?R.items:R.rv.items;if(arr.length<cap){const k=pick(IK);arr.push(k);if(who==='me')R.log.unshift(`Você ganhou ${ITEMS[k].n}${why?' ('+why+')':''}.`)}};
+ const loseCards=(who)=>{const played=who==='me'?R.play:R.rvPlay;const hand=who==='me'?R.hand:R.rv.hand;const grave=who==='me'?R.grave:R.rv.grave;
+  const keep=played.filter(g=>g.fx==='teimoso'||g.mods.includes('amuleto')||(who==='me'&&R.use.amuleto));const gone=played.filter(g=>!keep.includes(g));
+  hand.push(...keep);
+  if(R.chaos==='banquete'){const wh=who==='me'?R.rv.hand:R.hand;wh.push(...gone)}else grave.push(...gone);
+  if(who==='me')R.lost+=gone.length;
+  if(played.length>=3&&who==='me')giveItem('me','Pressa não Compensa')};
+ const winBack=who=>{(who==='me'?R.hand:R.rv.hand).push(...(who==='me'?R.play:R.rvPlay))};
+ if(win==='me'){winBack('me');loseCards('rv');
+  if(exact){R.exacts++;const st=R.rvUse.escudo?[]:take(R.rv.hand,2);R.hand.push(...st);txt+=`Você CRAVOU e roubou ${st.length} carta(s).`;if(R.play.some(g=>g.fx==='ladino')&&R.rv.items.length){R.items.push(R.rv.items.pop());txt+=' Ladino roubou 1 item.'}}
+  else{const el=R.rvUse.escudo?[]:take(R.rv.hand,1);R.rv.grave.push(...el);txt+=`Você chegou mais perto e eliminou ${el.length} carta(s).`}
+  giveItem('me','vitória da rodada')}
+ else if(win==='rv'){winBack('rv');loseCards('me');
+  if(exact){const st=R.use.escudo?[]:take(R.hand,2);R.rv.hand.push(...st);R.lost+=st.length;txt+=`O rival CRAVOU e roubou ${st.length} carta(s) suas.`;if(R.rv.k==='ratos'&&R.items.length){R.items.splice(rnd(R.items.length),1);txt+=' Os ratos levaram 1 item.'}}
+  else{const el=R.use.escudo?[]:take(R.hand,R.rv.k==='bando'?2:1);R.grave.push(...el);R.lost+=el.length;txt+=`O rival chegou mais perto e eliminou ${el.length} carta(s) suas.`}
+  if(R.rv.items.length<3&&Math.random()<.5)R.rv.items.push(pick(['porrete','pe','ajuste','escudo']))}
+ else{winBack('me');winBack('rv');txt+=win==='none'?'Ninguém venceu a rodada.':'Empate: ninguém perde cartas.'}
+ if(win!=='me'&&R.rv.k==='cobrador'&&R.coins>0){R.coins--;txt+=' O Cobrador levou 1 moeda.'}
+ if(R.chaos==='feira'){giveItem('me','Feira');giveItem('rv')}
+ R.out={win,exact,txt,me,rv,T:target()};R.ph='fim';
+ R.next=pick(CK);R.log.unshift(txt);render()}
+A.next=()=>{if(!R.rv.hand.length&&R.hand.length)return endMatch(true);if(!R.hand.length)return endMatch(false);if(!R.rv.hand.length)return endMatch(true);newRound()};
+function endMatch(won){
+ if(!won){S.scr='fim';const gain=R.coins+3*R.wins+10*R.bosses;M.ouro+=gain;M.best=Math.max(M.best,R.wins);save();R.gain=gain;render();return}
+ R.wins++;let msg=[];let pay=R.reward+(M.rei===3?2:0);
+ if(R.bet.v){const nC=Object.values(R.bet.c).filter(Boolean).length;const ok=(!R.bet.c.c3||R.lost<=3)&&(!R.bet.c.c2||R.exacts>=2)&&(!R.bet.c.c8||R.round<=8)&&(!R.bet.c.cd||R.discUsed===0);
+  if(ok){pay+=R.bet.v*2+R.bet.v+nC;msg.push(`Aposta ganha: +${R.bet.v*2+nC} além da aposta devolvida.`)}else{pay-=nC;msg.push(`Aposta perdida: −${R.bet.v+nC}.`)}}
+ R.coins=Math.max(0,R.coins+pay);msg.unshift(`Recompensa: +${pay} moedas da run.`);
+ // baralho da run: suas cartas voltam; roubadas do rival ficam até o limite
+ const mine=R.deck;const stolen=[...R.hand,...R.pile,...R.grave].filter(g=>!g.own);
+ const room=deckLimit()-mine.length;const keep=stolen.slice(0,Math.max(0,room));R.deck=mine.concat(keep.map(g=>({...g,own:1,tmp:1})));
+ if(keep.length)msg.push(`${keep.length} goblin(s) roubado(s) entraram no seu baralho até o fim da run.`);
+ R.items=R.items.filter(k=>!ITEMS[k].temp);
+ R.endMsg=msg;
+ if(R.rv.boss){R.bosses++;S.pack=openPack(R.rv.boss===2?'raro':'normal');S.packFrom='chefe'}
+ R.n++;S.scr='vitoria';render()}
+function openPack(type,cor){const p=PACKS[type];const cards=[];for(let i=0;i<5;i++){if(type!=='rei'&&Math.random()<.2){const m=pick(Object.keys(MODS));cards.push({mod:m,id:uid()})}else cards.push(rollCard(p.o,cor))}return{type,cards,chosen:[]}}
+A.packPick=v=>{const P=S.pack;const i=P.chosen.indexOf(v);if(i>=0)P.chosen.splice(i,1);else if(P.chosen.length<2)P.chosen.push(v);render()};
+A.packTake=()=>{const P=S.pack;const res=[];P.cards.filter(c=>P.chosen.includes(c.id)).forEach(c=>{if(c.mod){M.inv[c.mod]=(M.inv[c.mod]||0)+1;res.push(`Modificador ${MODS[c.mod].n}`)}else{const r=addToCol(c);res.push(r.novo?`Nova carta: ${c.v} ${COR[c.c]} (${RAR[c.r]})`:`Cópia de ${c.v} ${COR[c.c]}: ${r.g.cop} cópias${r.up?', subiu para Nv'+r.g.lv:''}`)}});
+ save();S.pack=null;toast(res.join(' · '));render()};
+A.trail=()=>{S.scr='trilha';const nodes=['loja','evento','descanso'];R.nodes=R.n%5===0?['chefe']:shuf(nodes).slice(0,2);render()};
+A.node=v=>{if(v==='loja'){R.shop=mkShop();S.scr='lojaRun'}else if(v==='evento'){R.ev=doEvent();S.scr='evento'}else if(v==='descanso'){S.scr='descanso'}else{toBet()}render()};
+function toBet(){prepMatch();S.scr='aposta';render()}
+A.toBet=()=>toBet();
+function mkShop(){const disc=M.rei===3?.8:1;const its=shuf(IK).slice(0,3).map(k=>({k,p:Math.ceil(ITEMS[k].p*disc)}));const gs=[0,1].map(()=>{const g=rollCard([55,30,12,3,0]);return{g,p:Math.ceil((5+g.r*4)*disc)}});return{its,gs,rem:Math.ceil(4*disc)}}
+A.buyIt=v=>{const s=R.shop.its[+v];const cap=3+M.up.mochila;if(!s||R.coins<s.p)return;if(R.items.length>=cap){toast('Mochila cheia.');return}R.coins-=s.p;R.items.push(s.k);R.shop.its.splice(+v,1);render()};
+A.buyG=v=>{const s=R.shop.gs[+v];if(!s||R.coins<s.p)return;if(R.deck.length>=deckLimit()){toast('Baralho no limite.');return}R.coins-=s.p;R.deck.push({...s.g,uid:uid(),own:1,tmp:1});R.shop.gs.splice(+v,1);render()};
+A.remove=v=>{if(R.coins<R.shop.rem||R.deck.length<=10)return;const i=R.deck.findIndex(g=>g.uid===v);if(i<0)return;R.coins-=R.shop.rem;R.deck.splice(i,1);R.shop.rem+=2;render()};
+function doEvent(){const e=rnd(5);if(e===0){R.coins+=5;return'Taverna dos Afogados: você ganhou 5 moedas numa queda de braço.'}
+ if(e===1){const g=rollCard([70,25,5,0,0]);if(R.deck.length<deckLimit()){R.deck.push({...g,uid:uid(),own:1,tmp:1});return`Um goblin perdido se juntou ao bando: ${g.v} ${COR[g.c]}.`}R.coins+=3;return'Um goblin queria entrar, mas o baralho está cheio. Ele deixou 3 moedas.'}
+ if(e===2){if(R.deck.length>10){const g=R.deck.splice(rnd(R.deck.length),1)[0];return`Ladrões na estrada! Você perdeu o ${g.v} ${COR[g.c]} até o fim da run.`}return'Ladrões na estrada, mas você correu mais rápido.'}
+ if(e===3){if(R.items.length<3+M.up.mochila){const k=pick(IK);R.items.push(k);return`Baú abandonado: ${ITEMS[k].n}.`}R.coins+=3;return'Baú abandonado com 3 moedas.'}
+ if(R.coins>=4){if(Math.random()<.5){R.coins+=4;return'Dados viciados: você apostou 4 e dobrou.'}R.coins-=4;return'Dados viciados: você apostou 4 e perdeu.'}return'Um goblin oferece dados, mas você não tem 4 moedas.'}
+A.rest=v=>{if(v==='item'&&R.items.length<3+M.up.mochila)R.items.push(pick(IK));if(v==='coins')R.coins+=3;toBet()};
+A.home=()=>{R=null;S.scr='inicio';render()};
+A.quit=()=>{S.modal={t:'Desistir da run?',body:'<p>Você leva as moedas como se tivesse perdido.</p><button data-a="quitYes">Desistir</button> <button class="sec" data-a="close">Voltar</button>'};render()};
+A.quitYes=()=>{S.modal=null;endMatch(false)};
+// loja do início e coleção
+A.buyKing=v=>{if(M.ouro<60||M.reis.includes(+v))return;M.ouro-=60;M.reis.push(+v);for(let i=1;i<=20;i++)M.col.push(mkCard(i,+v,0));save();render()};
+A.useKing=v=>{if(!M.reis.includes(+v))return;M.rei=+v;save();render()};
+A.buyPack=v=>{const [type,cor]=v.split(':');const p=PACKS[type];if(M.ouro<p.p)return;M.ouro-=p.p;S.pack=openPack(type,cor!=null&&cor!==''?+cor:undefined);S.packFrom='loja';save();render()};
+A.buyMod=v=>{if(M.ouro<MODS[v].p)return;M.ouro-=MODS[v].p;M.inv[v]=(M.inv[v]||0)+1;save();render()};
+A.buyUp=v=>{const u=UPS[v],l=M.up[v];if(l>=u.max||M.ouro<u.p[l])return;M.ouro-=u.p[l];M.up[v]++;save();render()};
+A.toggleDeck=v=>{const i=M.deck.indexOf(v);if(i>=0)M.deck.splice(i,1);else if(M.deck.length<deckLimit())M.deck.push(v);else toast('Baralho no limite.');save();render()};
+A.autoDeck=()=>{autoDeck();save();render()};
+A.cardInfo=v=>{const g=M.col.find(x=>x.id===v);if(!g)return;const free=g.slots-g.mods.length;
+ const inv=Object.keys(M.inv).filter(k=>M.inv[k]>0);
+ S.modal={t:`${g.v} ${COR[g.c]} · ${RAR[g.r]} · Nv${g.lv}`,body:`<div class="row" style="align-items:flex-start">${cardH(g,{})}<div class="small" style="flex:1">
+ <p>Características: ${[1,2,4,8,16,32].filter(t=>traits(g)&t).map(t=>TRN[t]).join(', ')}${g.fx?`<br><b>${FX[g.fx].n}:</b> ${FX[g.fx].t}`:''}${g.om?'<br>Margem própria ±1 (Nv4).':''}</p>
+ <p>Cópias: ${g.cop}/${g.lv<5?LV[g.r>=2?1:0][g.lv]:'máx.'} para o próximo nível.</p>
+ <p>Slots: ${g.slots} (${free} livre${free===1?'':'s'}). ${g.mods.map((m,i)=>`<button class="sec it" data-a="unmod" data-v="${g.id}:${i}">Tirar ${MODS[m].n}</button>`).join(' ')}</p>
+ ${free>0&&inv.length?`<p>Colocar modificador: ${inv.map(k=>`<button class="it a" data-a="mod" data-v="${g.id}:${k}">${MODS[k].n} (${M.inv[k]})</button>`).join(' ')}</p>`:free>0?'<p class="mut">Compre modificadores na loja para usar os slots.</p>':''}
+ </div></div><p><button class="sec" data-a="close">Fechar</button></p>`};render()};
+A.mod=v=>{const [id,k]=v.split(':');const g=M.col.find(x=>x.id===id);if(!g||g.mods.length>=g.slots||!M.inv[k])return;M.inv[k]--;g.mods.push(k);save();A.cardInfo(id)};
+A.unmod=v=>{const [id,i]=v.split(':');const g=M.col.find(x=>x.id===id);const k=g.mods.splice(+i,1)[0];M.inv[k]=(M.inv[k]||0)+1;save();A.cardInfo(id)};
+A.reset=()=>{S.modal={t:'Apagar progresso?',body:'<p>Some o ouro, a coleção, os reis e as melhorias.</p><button data-a="resetYes">Apagar tudo</button> <button class="sec" data-a="close">Voltar</button>'};render()};
+A.resetYes=()=>{M=fresh();save();S={scr:'inicio',modal:null,sel:[],kingPick:0};R=null;render()};
+A.rules=()=>{S.modal={t:'Como jogar (protótipo)',body:`<ol class="small">
+<li>Cada rodada um monstro de 10 a 40 aparece dormindo. Escolha de 1 a 3 goblins tentando chegar o mais perto do valor dele, para cima ou para baixo.</li>
+<li>Antes de jogar você pode descartar até 2 cartas selecionadas (2 descartes por partida), trocando pelo monte.</li>
+<li>Depois da revelação, use itens ☀ e veja a conta ao vivo. Margem ±1 quando um goblin seu é da cor do monstro.</li>
+<li>Cravou (distância 0): rouba 2 cartas. Chegou mais perto: elimina 1. Perdeu: suas cartas jogadas vão para o cemitério.</li>
+<li>Mão vazia = falência. Vencer a partida devolve tudo; perder encerra a run.</li>
+<li>Entre partidas: trilha com loja, evento ou descanso. Chefe a cada 5 partidas, que dá pacote.</li></ol><button class="sec" data-a="close">Fechar</button>`};render()};
+let toastT;function toast(m){S.toast=m;render();clearTimeout(toastT);toastT=setTimeout(()=>{S.toast=null;render()},3500)}
+// ---------- render ----------
+function cardH(g,o={}){if(g.mod)return`<div class="card ${o.cls||''}" style="--cc:#6b4a2a;--rc:var(--gold)" ${o.a?`data-a="${o.a}" data-v="${o.v}" tabindex="0" role="button"`:''}><div class="band"></div><div class="num" style="font-size:16px;top:34px;padding:0 4px">${MODS[g.mod].n}</div><div class="tr"><i>${MODS[g.mod].t}</i></div></div>`;
+ const tr=[1,2,4,8,16,32].filter(t=>traits(g)&t).map(t=>`<i class="${crown(g)===t?'cr':''}">${TRA[t]}</i>`).join('');
+ return`<div class="card ${o.sm?'sm':''} ${o.cls||''}" style="--cc:var(--c${g.c});--rc:var(--r${g.r})" ${o.a?`data-a="${o.a}" data-v="${o.v}" tabindex="0" role="button"`:''} aria-label="${g.v} ${COR[g.c]}"><div class="band"></div>${g.fx?`<span class="fx">${FX[g.fx].n}</span>`:''}${g.r?'<span class="gem"></span>':''}<div class="num">${g.v}${g.fx==='gemeo'?`<span style="font-size:14px">/${g.v2}</span>`:''}</div>${g.mods&&g.mods.length?`<div class="mods">${g.mods.map(m=>MODS[m].n).join(' · ')}</div>`:''}<div class="tr">${tr}</div></div>`}
+const back=(n,sm)=>Array.from({length:n},()=>`<div class="card back ${sm?'sm':''}"></div>`).join('');
+function monH(){const m=R.mon;const awake=R.ph!=='dormindo';const peek=R.use.peek;
+ const dots=`<div class="dots">${m.ts.map(t=>`<span style="background:var(--c${t})" title="${COR[t]}"></span>`).join('')}</div>`;
+ if(!awake&&!peek)return`<div class="mon sleep"><div class="small">Monstro dormindo</div><div class="v">?</div>${dots}</div>`;
+ const adj=awake?target()-m.v:0;
+ return`<div class="mon"><div class="small">${awake?'Monstro acordado':'Luneta'}</div><div class="v">${m.v}</div>${adj?`<div class="small">alvo ${target()}</div>`:''}${dots}${m.curse?`<div class="small">Passiva: ${TRN[m.curse]} vale 0</div>`:''}</div>`}
+function top(){const k=M.rei!=null?KINGS[M.rei]:null;return`<div class="top"><b>Falência Roguelike</b>
+ <span class="pill"><span class="coin"></span>${M.ouro} ouro</span>
+ ${R?`<span class="pill"><span class="coin run"></span>${R.coins} moedas da run</span><span class="pill">Partida ${R.n} · ${R.wins} vitórias</span>`:''}
+ ${k?`<span class="pill" style="color:#fff">${k.nome}</span>`:''}
+ <button class="sec it" style="color:#f1e6cc;border-color:#fff4" data-a="rules">Regras</button></div>`}
+function scrInicio(){const k=S.kingPick;
+ if(M.rei==null)return`<div class="wrap"><div class="hero"><div><h1>Falência Roguelike</h1><p>Escolha o seu rei ou rainha para começar. Os outros podem ser comprados depois na loja.</p><p class="small mut">Protótipo improvisado das regras em rascunho: números e efeitos ainda vão mudar.</p></div><div class="kings">${KINGS.map((x,i)=>`<button class="king" aria-pressed="${i===k}" data-a="king" data-v="${i}"><span class="crest" style="background:var(--c${x.cor})"></span><b>${x.nome}</b><br><span class="small">Território ${COR[x.cor]} · <b>${x.hab}</b>: ${x.txt}</span></button>`).join('')}</div></div><p style="margin-top:18px"><button data-a="chooseKing">Começar com ${KINGS[k].nome}</button></p></div>`;
+ const deckN=M.deck.length;
+ return`<div class="wrap"><div class="hero"><div><h1>A mesa espera</h1><p><b>${KINGS[M.rei].nome}</b> — ${KINGS[M.rei].hab}: ${KINGS[M.rei].txt}</p>
+ <p>Baralho: ${deckN}/${deckLimit()} cartas · Melhor run: ${M.best} vitórias · Runs: ${M.runs}</p>
+ <div class="row"><button data-a="start">Começar run</button><button class="sec" data-a="go" data-v="loja">Loja do início</button><button class="sec" data-a="go" data-v="colecao">Coleção e baralho</button></div>
+ <p class="small mut" style="margin-top:14px">Ao fim da run, a moeda da run vira ouro: moedas que sobraram + 3 por vitória + 10 por chefe (regra improvisada).</p></div>
+ <div class="table"><div class="hand">${M.deck.slice(0,7).map(id=>{const g=M.col.find(x=>x.id===id);return g?cardH(g,{}):''}).join('')}</div><p class="small" style="text-align:center">Uma amostra do seu baralho</p></div></div>
+ <p style="margin-top:28px"><button class="sec it" data-a="reset">Apagar progresso</button></p></div>`}
+function scrLoja(){return`<div class="wrap"><div class="row" style="justify-content:space-between"><h2>Loja do início</h2><button class="sec" data-a="go" data-v="inicio">Voltar</button></div>
+ <h3>Reis e rainhas</h3><div class="kings">${KINGS.map((x,i)=>`<div class="king"><span class="crest" style="background:var(--c${x.cor})"></span><b>${x.nome}</b><p class="small">${x.hab}: ${x.txt}</p>${M.reis.includes(i)?(M.rei===i?'<span class="tag" style="background:var(--c1)">Jogando</span>':`<button class="sec it" data-a="useKing" data-v="${i}">Jogar com ele</button>`):`<button class="it" data-a="buyKing" data-v="${i}" ${M.ouro<60?'disabled':''}>Comprar · 60 ouro</button>`}</div>`).join('')}</div>
+ <h3 style="margin-top:22px">Pacotes (5 cartas, escolha 2)</h3><div class="grid">${['normal','comum','raro','epico'].map(t=>`<div class="box"><b>${PACKS[t].n}</b><p class="small">${RAR.map((r,i)=>`${r} ${PACKS[t].o[i]}%`).join(' · ')}</p><button class="it" data-a="buyPack" data-v="${t}:" ${M.ouro<PACKS[t].p?'disabled':''}>${PACKS[t].p} ouro</button></div>`).join('')}
+ ${M.reis.map(i=>`<div class="box"><b>Pacote de rei: ${COR[KINGS[i].cor]}</b><p class="small">Só goblins ${COR[KINGS[i].cor]}s.</p><button class="it" data-a="buyPack" data-v="rei:${KINGS[i].cor}" ${M.ouro<30?'disabled':''}>30 ouro</button></div>`).join('')}</div>
+ <h3 style="margin-top:22px">Modificadores (vão nos slots das cartas)</h3><div class="grid">${Object.keys(MODS).map(k=>`<div class="box"><b>${MODS[k].n}</b><p class="small">${MODS[k].t}. Você tem ${M.inv[k]||0}.</p><button class="it" data-a="buyMod" data-v="${k}" ${M.ouro<MODS[k].p?'disabled':''}>${MODS[k].p} ouro</button></div>`).join('')}</div>
+ <h3 style="margin-top:22px">Melhorias gerais</h3><div class="grid">${Object.keys(UPS).map(k=>{const u=UPS[k],l=M.up[k];return`<div class="box"><b>${u.n}</b> <span class="mut small">Nv${l}/${u.max}</span><p class="small">${u.t}</p>${l>=u.max?'<span class="tag" style="background:var(--c1)">Máximo</span>':`<button class="it" data-a="buyUp" data-v="${k}" ${M.ouro<u.p[l]?'disabled':''}>${u.p[l]} ouro</button>`}</div>`}).join('')}</div></div>`}
+function scrCol(){const inDeck=new Set(M.deck);const cnt=[0,0,0,0];M.deck.forEach(id=>{const g=M.col.find(x=>x.id===id);if(g)cnt[g.c]++});
+ const sorted=M.col.slice().sort((a,b)=>a.c-b.c||a.v-b.v);
+ return`<div class="wrap"><div class="row" style="justify-content:space-between"><h2>Coleção e baralho</h2><div class="row"><button class="sec" data-a="autoDeck">Montar automático</button><button class="sec" data-a="go" data-v="inicio">Voltar</button></div></div>
+ <p>No baralho: <b>${M.deck.length}/${deckLimit()}</b> · Por cor: ${COR.map((c,i)=>`<span style="color:var(--c${i});font-weight:800">${c} ${cnt[i]}</span>`).join(' · ')}. Combos: 8 da mesma cor dão margem ±1 com monstros dessa cor; 14 dão +1 descarte; 20 dão margem ±2.</p>
+ <p class="small mut">Clique numa carta para ver detalhes, cópias e slots. Use o botão abaixo de cada carta para colocar ou tirar do baralho.</p>
+ <div class="hand" style="justify-content:flex-start">${sorted.map(g=>`<div style="text-align:center">${cardH(g,{a:'cardInfo',v:g.id,cls:inDeck.has(g.id)?'':'dim'})}<button class="sec it" style="margin-top:4px;min-height:32px;padding:2px 8px" data-a="toggleDeck" data-v="${g.id}">${inDeck.has(g.id)?'Tirar':'Pôr'}</button></div>`).join('')}</div></div>`}
+function scrAposta(){const rv=R.rv;const nC=Object.values(R.bet.c).filter(Boolean).length;
+ return`<div class="wrap"><h2>Partida ${R.n}: ${rv.n}${rv.boss?` <span class="tag" style="background:var(--r3)">${rv.boss===2?'Chefe complexo':'Chefe'}</span>`:''}</h2><p>${rv.pow} · ${rv.hand.length} cartas na mão · ${rv.items.length} itens</p>
+ <div class="box"><h3>Aposta (opcional)</h3><p>Recompensa da partida: <b>${R.reward}</b> moedas. Aposta máxima: <b>${R.maxBet}</b>. Você tem ${R.coins} moedas da run.</p>
+ <div class="row"><button class="sec" data-a="betAmt" data-v="-1">−</button><span class="big">${R.bet.v}</span><button class="sec" data-a="betAmt" data-v="1">+</button></div>
+ <p class="small">Condições (cada uma soma +1 no ganho e +1 na perda):</p>${Object.keys(CONDS).map(k=>`<label class="row small" style="gap:8px;margin:4px 0"><input type="checkbox" ${R.bet.c[k]?'checked':''} data-a="betCond" data-v="${k}" style="width:20px;height:20px"> ${CONDS[k]}</label>`).join('')}
+ ${R.bet.v?`<p>Se vencer e cumprir: <b>+${R.bet.v*2+nC}</b> além da aposta de volta. Se não cumprir: <b>−${R.bet.v+nC}</b>.</p>`:'<p class="mut small">Sem aposta.</p>'}</div>
+ <p style="margin-top:16px"><button data-a="fight">Entrar na partida</button> <button class="sec" data-a="quit">Desistir da run</button></p></div>`}
+function scrMesa(){const rv=R.rv;const awake=R.ph!=='dormindo';const cap=3+M.up.mochila;
+ let calc='';if(R.ph!=='dormindo'){const {me,rv:r}=R.out||evalBoth();calc=`<div class="calc"><div class="box"><div class="small">Sua soma</div><div class="big">${me.sum}</div><div class="small">distância ${me.dist}${me.margin?` (margem ±${me.margin})`:''}</div></div><div class="box"><div class="small">Soma do rival</div><div class="big">${r.sum}</div><div class="small">distância ${r.dist}${r.margin?` (margem ±${r.margin})`:''}</div></div></div>`}
+ const n=S.sel.length;const canPlay=R.ph==='dormindo'&&n>=minPlay()&&n<=maxPlay();const canDisc=R.ph==='dormindo'&&n>0&&n<=2&&R.discUsed<R.disc&&R.pile.length>=n;
+ const res=R.out?`<div class="res">${R.out.win==='me'?(R.out.exact?'Cravou!':'Rodada sua'):R.out.win==='rv'?(R.out.exact?'O rival cravou':'Rodada do rival'):'Ninguém leva'}</div>`:'';
+ return`<div class="wrap"><div class="table">
+ <div class="row" style="justify-content:space-between"><div><h3 style="margin:0">${rv.n}</h3><div class="stat">${rv.pow}<br>Mão ${rv.hand.length} · Cemitério ${rv.grave.length} · Itens ${rv.items.length}${R.stun?' · <b>atordoado</b>':''}</div></div><div class="hand">${back(Math.min(rv.hand.length,12),true)}</div></div>
+ <div class="band3" style="margin:12px 0"><div class="zone"><div class="small">Jogada do rival</div><div class="hand" style="justify-content:flex-start">${awake?R.rvPlay.map(g=>cardH(g,{sm:1})).join(''):back(R.rvPlay.length||0,true)}${!awake?'<span class="small">escolhe em segredo…</span>':''}</div></div>
+ <div style="text-align:center">${monH()}<div class="small" style="margin-top:6px">Rodada ${R.round}</div></div>
+ <div class="zone">${R.chaos?`<div class="chaos"><b>${CHAOS[R.chaos].n}</b>${CHAOS[R.chaos].t}</div>`:'<div class="chaos"><b>Sem Caos</b>Primeira rodada.</div>'}${R.next?`<div class="chaos" style="margin-top:8px;opacity:.85"><b>Próximo: ${CHAOS[R.next].n}</b>${CHAOS[R.next].t}</div>`:''}</div></div>
+ <div class="small">Sua jogada</div><div class="hand">${R.play.map(g=>cardH(g,{sm:1})).join('')||'<span class="small">selecione goblins na mão</span>'}</div>
+ ${calc}${res}<div class="log">${R.log.slice(0,3).join('<br>')}</div>
+ <div class="row" style="justify-content:space-between"><div class="stat">Monte ${R.pile.length} · Cemitério ${R.grave.length} · Descartes ${R.disc-R.discUsed}/${R.disc}</div>
+ <div class="row">${R.ph==='dormindo'?`<button class="sec" data-a="discard" ${canDisc?'':'disabled'}>Descartar ${n||''}</button><button data-a="play" ${canPlay?'':'disabled'}>Jogar ${n||''} goblin${n===1?'':'s'}</button>`:R.ph==='acordado'?`<button data-a="resolve">Resolver rodada</button>`:`<button data-a="next">${!R.hand.length||!R.rv.hand.length?'Ver resultado da partida':'Próxima rodada'}</button>`}</div></div>
+ <div class="hand">${R.hand.map(g=>cardH(g,{a:'sel',v:g.uid,cls:S.sel.includes(g.uid)?'sel':''})).join('')}</div>
+ <div class="row" style="justify-content:space-between"><div class="items"><span class="small">Mochila ${R.items.length}/${cap}:</span>${R.items.map((k,i)=>{const it=ITEMS[k];const ok=(it.w==='D'&&R.ph==='dormindo')||(it.w==='A'&&R.ph==='acordado');return`<button class="it ${it.w==='D'?'d':'a'}" data-a="item" data-v="${i}" ${ok?'':'disabled'} title="${it.t}">${it.w==='D'?'☾':'☀'} ${it.n}</button>`}).join('')||'<span class="small">vazia</span>'}</div><span class="small">Jogue ${minPlay()} a ${maxPlay()} goblins</span></div>
+ </div><p><button class="sec it" data-a="quit">Desistir da run</button></p></div>`}
+function scrVitoria(){return`<div class="wrap"><h2>Vitória na partida ${R.n-1}!</h2><div class="box">${R.endMsg.map(m=>`<p>${m}</p>`).join('')}<p>Seu baralho da run: ${R.deck.length}/${deckLimit()} cartas. Moedas da run: ${R.coins}.</p></div>
+ ${S.pack?packH():`<p style="margin-top:16px"><button data-a="trail">Seguir pela trilha</button></p>`}</div>`}
+function packH(){const P=S.pack;return`<div class="box" style="margin-top:16px"><h3>Pacote ${PACKS[P.type].n}${S.packFrom==='chefe'?' do chefe':''}: escolha 2</h3><div class="hand">${P.cards.map(c=>`<div style="text-align:center">${cardH(c,{a:'packPick',v:c.id,cls:P.chosen.includes(c.id)?'sel':''})}<div class="small">${c.mod?'Modificador':RAR[c.r]+(c.fx?' · '+FX[c.fx].n:'')}</div></div>`).join('')}</div><button data-a="packTake" ${P.chosen.length===2?'':'disabled'}>Guardar na coleção</button></div>`}
+function scrTrilha(){const L={loja:['Loja do caminho','Itens, goblins e remoção de cartas com moedas da run.'],evento:['Evento','Algo acontece na estrada: pode ser bom ou ruim.'],descanso:['Acampamento','Escolha: 1 item ou 3 moedas.'],chefe:['Caminho do chefe','O chefe espera na próxima partida.']};
+ return`<div class="wrap"><h2>A trilha se divide</h2><p>Escolha o caminho até a partida ${R.n}${R.n%5===0?' (chefe!)':''}.</p><div class="grid">${R.nodes.map(k=>`<button class="node" data-a="node" data-v="${k}"><b>${L[k][0]}</b>${L[k][1]}</button>`).join('')}</div></div>`}
+function scrLojaRun(){const s=R.shop;return`<div class="wrap"><h2>Loja do caminho</h2><p>Moedas da run: <b>${R.coins}</b> · Mochila ${R.items.length}/${3+M.up.mochila} · Baralho ${R.deck.length}/${deckLimit()}</p>
+ <div class="grid">${s.its.map((x,i)=>`<div class="box"><b>${ITEMS[x.k].n}</b> <span class="mut small">${ITEMS[x.k].w==='D'?'☾ dormindo':'☀ acordado'}</span><p class="small">${ITEMS[x.k].t}</p><button class="it" data-a="buyIt" data-v="${i}" ${R.coins<x.p?'disabled':''}>${x.p} moedas</button></div>`).join('')}
+ ${s.gs.map((x,i)=>`<div class="box row" style="align-items:flex-start">${cardH(x.g,{sm:1})}<div><b>Goblin ${RAR[x.g.r]}</b><p class="small">Só nesta run.${x.g.fx?' '+FX[x.g.fx].t:''}</p><button class="it" data-a="buyG" data-v="${i}" ${R.coins<x.p?'disabled':''}>${x.p} moedas</button></div></div>`).join('')}</div>
+ <h3 style="margin-top:18px">Remover uma carta do baralho da run · ${s.rem} moedas</h3><div class="hand" style="justify-content:flex-start">${R.deck.map(g=>cardH(g,{sm:1,a:'remove',v:g.uid})).join('')}</div>
+ <p><button data-a="toBet">Seguir para a partida</button></p></div>`}
+function scrEvento(){return`<div class="wrap"><h2>Evento na estrada</h2><div class="box"><p>${R.ev}</p></div><p><button data-a="toBet">Seguir para a partida</button></p></div>`}
+function scrDescanso(){return`<div class="wrap"><h2>Acampamento</h2><div class="grid"><button class="node" data-a="rest" data-v="item"><b>Revirar a mochila</b>Ganhe 1 item aleatório.</button><button class="node" data-a="rest" data-v="coins"><b>Contar moedas</b>Ganhe 3 moedas da run.</button></div></div>`}
+function scrFim(){return`<div class="wrap"><h2>Falência!</h2><div class="box"><p>A run acabou na partida ${R.n} com ${R.wins} vitória(s) e ${R.bosses} chefe(s).</p><p>Você ganhou <b>${R.gain} ouro</b> para a loja do início.</p></div><p><button data-a="home">Voltar ao início</button></p></div>`}
+function render(){const app=document.getElementById('app');let h=top();
+ const f={inicio:scrInicio,loja:scrLoja,colecao:scrCol,aposta:scrAposta,mesa:scrMesa,vitoria:scrVitoria,trilha:scrTrilha,lojaRun:scrLojaRun,evento:scrEvento,descanso:scrDescanso,fim:scrFim}[S.scr]||scrInicio;
+ h+=f();if(S.pack&&S.scr!=='vitoria')h+=`<div class="modal"><div class="wrap" style="max-width:720px">${packH()}</div></div>`;
+ if(S.modal)h+=`<div class="modal"><div class="box"><h3>${S.modal.t}</h3>${S.modal.body}${S.modalAfter?'<p><button class="sec" data-a="close">Cancelar</button></p>':''}</div></div>`;
+ if(S.toast)h+=`<div style="position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#2a1c12;color:#f1e6cc;padding:10px 16px;border-radius:10px;z-index:30;max-width:92vw">${S.toast}</div>`;
+ app.innerHTML=h}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(f){if(b.tagName==='INPUT')e.preventDefault();f(b.dataset.v)}});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.card[data-a]')){e.preventDefault();e.target.click()}});
+window.__T={A,get R(){return R},get S(){return S},get M(){return M}};
+render();
+}
+</script>
+</body>
+</html>
