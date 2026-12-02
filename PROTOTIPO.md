@@ -95,7 +95,7 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 - **Alvo:** monstro, +10 Gigante, −6 Anão (mín. 1), ±5 Mutante, ±3 Bruxa, ±2 Grito.
 - **Margem** (vale a maior): ±1 se algum goblin é da cor do monstro (Arco-íris conta todas); ±1 pela Bandeira; Lente de Vidro ±1 (±2 com monstro Azul); Faro ±1, Mira ±2, Mira Perfeita ±4; combo de 8 da cor do monstro ±1, de 20 ±2; Javali ±1.
 - **Distância:** |soma − alvo| − margem (mín. 0); Ímã +5 se a soma for 20–30; Praga dobra a distância do outro lado.
-- **Vencedor:** menor distância. Corridas: maior/menor soma. Mundo Invertido: maior distância sem margem. Zona Proibida: soma 20–30 perde. Somas iguais (com o Caos): ninguém vence. Caça ao Líder: quem começou com mais cartas só vence cravando.
+- **Vencedor:** menor distância. Corridas: maior/menor soma. Mundo Invertido: maior distância sem margem. Zona Proibida: soma 20–30 perde. Somas iguais (com o Caos): ninguém vence. Caça ao Líder: quem começou com mais cartas só vence se ficar a até 2 do monstro.
 
 ## Reis
 
@@ -106,9 +106,21 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 | Rei Olho-de-Vidro | Azul | **Lente de Vidro:** margem ±1 sempre; ±2 com monstro Azul |
 | Rainha Dente-de-Ouro | Amarelo | **Mercadora:** +2 moedas por partida vencida, 20% de desconto na loja do caminho e Gorjeta: depois da revelação, paga 2 moedas da run para mudar a soma em ±1 (1× por rodada) |
 
+## Mudanças da versão 6
+
+- Ouro no fim da run: moedas + 6 por vitória + 20 por chefe (era 3 e 10). Todos os nós das árvores custam 60% do preço antigo.
+- Árvore do território refeita com efeitos que valem toda partida: Saque, Sangue Quente (agora para goblins Vermelhos), Pele Grossa, Recrutas 1/2/3; Fotossíntese, Musgo Macio; Clarão (ver o monstro 1–3× por partida), Território Frio (cravar); Baú do Reino, Moeda da Sorte.
+- A run começa com 2 itens (Porrete + 1 comum). Nas partidas 1 a 3 o rival tem 6 cartas.
+- Quando o rival espia o monstro, a mesa mostra um aviso vermelho.
+- Caça ao Líder: o líder vence se ficar a até 2 do monstro (antes, só cravando).
+- Juros de Ouro e Juros Compostos dão no máximo +5 moedas por partida.
+- Dente-de-Ouro: Propina faz a cravada com Gorjeta roubar +1 carta; Magnata faz toda rodada vencida com Gorjeta eliminar +1.
+- Mira Fina agora dá margem ±2 (antes ±1, igual à habilidade base do Olho-de-Vidro).
+- A Hidra espia em 1 de cada 3 rodadas.
+
 ## Árvores de habilidade
 
-Compradas com ouro na loja do início, em formato de árvore: cada coluna é um ramo, um nó só abre quando o de cima foi comprado, e o nível **Final** tem duas opções exclusivas (comprar uma bloqueia a outra). Valem quando você joga com o rei dono da árvore. Habilidades de uso limitado aparecem como botões na sua área da mesa, na fase ☾.
+Compradas com ouro na loja do início (preços já com o desconto de 40% da versão 6), em formato de árvore: cada coluna é um ramo, um nó só abre quando o de cima foi comprado, e o nível **Final** tem duas opções exclusivas (comprar uma bloqueia a outra). Valem quando você joga com o rei dono da árvore. Habilidades de uso limitado aparecem como botões na sua área da mesa, na fase ☾.
 
 ### Árvore do rei
 
@@ -116,66 +128,66 @@ Compradas com ouro na loja do início, em formato de árvore: cada coluna é um 
 
 | Nível | Habilidade | Tipo | Efeito | Requer | Ouro |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Fúria | Passiva | Ao vencer por aproximação, elimina 2 cartas em vez de 1. | — | 50 |
-| 1 | Crânio Duro | 1× por partida | Na primeira vez que seria eliminado na partida, perde 1 carta a menos. | — | 50 |
-| 1 | Pancada Dupla | Passiva | Atordoar acontece a cada 2 rodadas, em vez de 3. | — | 70 |
-| 2 | Fúria Sangrenta | Passiva | Ao cravar, também elimina 1 carta do rival. | Fúria | 90 |
-| 2 | Crânio de Ferro | 3× por partida | Crânio Duro funciona 3 vezes por partida. | Crânio Duro | 90 |
-| 2 | Zumbido | Passiva | Na rodada de atordoar, o rival também perde 1 carta aleatória da mão. | Pancada Dupla | 100 |
-| Final (1 de 2) | Carnificina | Final | Toda rodada que você vence elimina +1 carta do rival. | Fúria Sangrenta ou Crânio de Ferro ou Zumbido | 180 |
-| Final (1 de 2) | Terror | Final | O rival começa cada partida com 2 cartas a menos. | Fúria Sangrenta ou Crânio de Ferro ou Zumbido | 180 |
+| 1 | Fúria | Passiva | Ao vencer por aproximação, elimina 2 cartas em vez de 1. | — | 30 |
+| 1 | Crânio Duro | 1× por partida | Na primeira vez que seria eliminado na partida, perde 1 carta a menos. | — | 30 |
+| 1 | Pancada Dupla | Passiva | Atordoar acontece a cada 2 rodadas, em vez de 3. | — | 40 |
+| 2 | Fúria Sangrenta | Passiva | Ao cravar, também elimina 1 carta do rival. | Fúria | 55 |
+| 2 | Crânio de Ferro | 3× por partida | Crânio Duro funciona 3 vezes por partida. | Crânio Duro | 55 |
+| 2 | Zumbido | Passiva | Na rodada de atordoar, o rival também perde 1 carta aleatória da mão. | Pancada Dupla | 60 |
+| Final (1 de 2) | Carnificina | Final | Toda rodada que você vence elimina +1 carta do rival. | Fúria Sangrenta ou Crânio de Ferro ou Zumbido | 110 |
+| Final (1 de 2) | Terror | Final | O rival começa cada partida com 2 cartas a menos. | Fúria Sangrenta ou Crânio de Ferro ou Zumbido | 110 |
 
 **Musgo-Podre**
 
 | Nível | Habilidade | Tipo | Efeito | Requer | Ouro |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Raízes | 1× por partida | Escolhe 1 carta do cemitério para voltar à mão. | — | 50 |
-| 1 | Compostagem | Passiva | Ao descartar, 1 das cartas vai para o fundo do monte em vez do cemitério. | — | 40 |
-| 1 | Esporos | 1× por partida | Pega 1 goblin do cemitério e já o deixa selecionado para jogar. | — | 60 |
-| 2 | Raízes Profundas | 2× por partida | Raízes pode ser usada 2 vezes por partida. | Raízes | 90 |
-| 2 | Adubo | Passiva | +1 descarte por partida. | Compostagem | 90 |
-| 2 | Floração | 2× por partida | Esporos pode ser usado 2 vezes por partida. | Esporos | 90 |
-| Final (1 de 2) | Ciclo Eterno | Final | No começo de cada rodada, se seu cemitério tem 4 ou mais cartas, 1 aleatória volta para a mão. | Raízes Profundas ou Adubo ou Floração | 180 |
-| Final (1 de 2) | Colheita | Final | Quando você vence por aproximação, a carta eliminada do rival vai para o fundo do seu monte. | Raízes Profundas ou Adubo ou Floração | 180 |
+| 1 | Raízes | 1× por partida | Escolhe 1 carta do cemitério para voltar à mão. | — | 30 |
+| 1 | Compostagem | Passiva | Ao descartar, 1 das cartas vai para o fundo do monte em vez do cemitério. | — | 25 |
+| 1 | Esporos | 1× por partida | Pega 1 goblin do cemitério e já o deixa selecionado para jogar. | — | 35 |
+| 2 | Raízes Profundas | 2× por partida | Raízes pode ser usada 2 vezes por partida. | Raízes | 55 |
+| 2 | Adubo | Passiva | +1 descarte por partida. | Compostagem | 55 |
+| 2 | Floração | 2× por partida | Esporos pode ser usado 2 vezes por partida. | Esporos | 55 |
+| Final (1 de 2) | Ciclo Eterno | Final | No começo de cada rodada, se seu cemitério tem 4 ou mais cartas, 1 aleatória volta para a mão. | Raízes Profundas ou Adubo ou Floração | 110 |
+| Final (1 de 2) | Colheita | Final | Quando você vence por aproximação, a carta eliminada do rival vai para o fundo do seu monte. | Raízes Profundas ou Adubo ou Floração | 110 |
 
 **Olho-de-Vidro**
 
 | Nível | Habilidade | Tipo | Efeito | Requer | Ouro |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Previsão | 1× por partida | Vê o valor do monstro antes de jogar. | — | 60 |
-| 1 | Olho Clínico | 1× por partida | Vê 1 goblin que o rival vai jogar, antes da revelação. | — | 50 |
-| 1 | Foco | Passiva | Cravar com margem ±2 ou maior também rouba 1 item do rival. | — | 40 |
-| 2 | Clarividência | 2× por partida | Previsão pode ser usada 2 vezes por partida. | Previsão | 100 |
-| 2 | Leitura | 2× por partida | Olho Clínico pode ser usado 2 vezes por partida. | Olho Clínico | 80 |
-| 2 | Lente Polida | Passiva | Cravar rouba 1 carta a mais. | Foco | 100 |
-| Final (1 de 2) | Onisciência | Final | Na 1ª rodada de cada partida e depois a cada 4 rodadas, você vê o monstro de graça. | Clarividência ou Leitura ou Lente Polida | 180 |
-| Final (1 de 2) | Mira Fina | Final | Você tem margem ±1 com qualquer monstro. | Clarividência ou Leitura ou Lente Polida | 180 |
+| 1 | Previsão | 1× por partida | Vê o valor do monstro antes de jogar. | — | 35 |
+| 1 | Olho Clínico | 1× por partida | Vê 1 goblin que o rival vai jogar, antes da revelação. | — | 30 |
+| 1 | Foco | Passiva | Cravar com margem ±2 ou maior também rouba 1 item do rival. | — | 25 |
+| 2 | Clarividência | 2× por partida | Previsão pode ser usada 2 vezes por partida. | Previsão | 60 |
+| 2 | Leitura | 2× por partida | Olho Clínico pode ser usado 2 vezes por partida. | Olho Clínico | 50 |
+| 2 | Lente Polida | Passiva | Cravar rouba 1 carta a mais. | Foco | 60 |
+| Final (1 de 2) | Onisciência | Final | Na 1ª rodada de cada partida e depois a cada 4 rodadas, você vê o monstro de graça. | Clarividência ou Leitura ou Lente Polida | 110 |
+| Final (1 de 2) | Mira Fina | Final | Você tem margem ±2 com qualquer monstro. | Clarividência ou Leitura ou Lente Polida | 110 |
 
 **Dente-de-Ouro**
 
 | Nível | Habilidade | Tipo | Efeito | Requer | Ouro |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Juros de Ouro | Passiva | +1 moeda por partida vencida para cada 5 moedas guardadas. | — | 50 |
-| 1 | Suborno | 1× por partida | Paga 3 moedas da run para cancelar o Caos da rodada. | — | 50 |
-| 1 | Bolsa sem Fundo | Trilha | Nv1: Bolsa +2 vagas · Nv2: +5 vagas · Nv3: itens sem limite. | — | 60 / 120 / 200 |
-| 2 | Juros Compostos | Passiva | Os juros passam a dar +1 moeda para cada 3 moedas guardadas. | Juros de Ouro | 100 |
-| 2 | Propina | Passiva | Gorjeta muda a soma em ±2. Suborno custa só 1 moeda e pode ser usado 2 vezes por partida. | Suborno | 90 |
-| 2 | Caixinha | Passiva | Gorjeta pode ser usada 2 vezes por rodada. | Bolsa sem Fundo | 80 |
-| Final (1 de 2) | Magnata | Final | Começa a run com 15 moedas, ganha +3 moedas por partida vencida e a Gorjeta custa 1 moeda. | Juros Compostos ou Propina ou Caixinha | 180 |
-| Final (1 de 2) | Rei Comprador | Final | Lojas do caminho têm 2 itens a mais e o primeiro é sempre raro. | Juros Compostos ou Propina ou Caixinha | 180 |
+| 1 | Juros de Ouro | Passiva | +1 moeda por partida vencida para cada 5 moedas guardadas (máx. +5). | — | 30 |
+| 1 | Suborno | 1× por partida | Paga 3 moedas da run para cancelar o Caos da rodada. | — | 30 |
+| 1 | Bolsa sem Fundo | Trilha | Nv1: Bolsa +2 vagas · Nv2: +5 vagas · Nv3: itens sem limite. | — | 35 / 70 / 120 |
+| 2 | Juros Compostos | Passiva | Os juros passam a dar +1 moeda para cada 3 moedas guardadas (máx. +5). | Juros de Ouro | 60 |
+| 2 | Propina | Passiva | Gorjeta muda a soma em ±2 e, se você cravar numa rodada com Gorjeta, rouba +1 carta. Suborno custa só 1 moeda e pode ser usado 2 vezes por partida. | Suborno | 55 |
+| 2 | Caixinha | Passiva | Gorjeta pode ser usada 2 vezes por rodada. | Bolsa sem Fundo | 50 |
+| Final (1 de 2) | Magnata | Final | Começa a run com 15 moedas, ganha +3 moedas por partida vencida, a Gorjeta custa 1 moeda e toda rodada vencida com Gorjeta elimina +1 carta. | Juros Compostos ou Propina ou Caixinha | 110 |
+| Final (1 de 2) | Rei Comprador | Final | Lojas do caminho têm 2 itens a mais e o primeiro é sempre raro. | Juros Compostos ou Propina ou Caixinha | 110 |
 
 ### Árvore do território
 
-Quatro trilhas de 3 níveis (30 / 60 / 100 ouro), subidas uma de cada vez. O Final (150 ouro, escolha 1 de 2) abre quando 2 trilhas do território estão no Nv2.
+Quatro trilhas de 3 níveis (20 / 35 / 60 ouro), subidas uma de cada vez. O Final (90 ouro, escolha 1 de 2) abre quando 2 trilhas do território estão no Nv2.
 
 **Vermelho**
 
 | Trilha | Nv1 | Nv2 | Nv3 |
 | --- | --- | --- | --- |
-| Sacrifício | Cada descarte troca até 3 goblins | Troca até 4 | Até 4, e 1 deles vai para o fundo do monte em vez do cemitério |
-| Sangue Quente | Goblins com Cicatriz +1 se você perdeu a rodada anterior | +1 sempre | +2 se você perdeu a anterior, senão +1 |
-| Cicatriz de Guerra | 1 goblin com Cicatriz que seria eliminado fica na mão | 2 por partida | 3 por partida |
-| Recrutas | 1 goblin Vermelho extra na mão (só na partida) | 2 goblins | 2 goblins Escassos |
+| Saque | Cravar rouba 1 carta a mais | E vencer por aproximação elimina 1 a mais | E toda rodada vencida dá +1 moeda da run |
+| Sangue Quente | Goblins Vermelhos +1 se você perdeu a rodada anterior | +1 sempre | +2 se você perdeu a anterior, senão +1 |
+| Pele Grossa | A 1ª carta que seria eliminada em cada partida fica na mão | 2 por partida | 3 por partida |
+| Recrutas | 1 goblin Vermelho extra na mão (só na partida) | 2 goblins | 3 goblins |
 | **Final:** Fúria do Reino | Vencer a rodada com um goblin Vermelho jogado elimina +1 carta do rival | | |
 | **Final:** Muralha | A primeira vez em cada partida que você perderia cartas por aproximação, não perde nenhuma | | |
 
@@ -183,8 +195,8 @@ Quatro trilhas de 3 níveis (30 / 60 / 100 ouro), subidas uma de cada vez. O Fin
 
 | Trilha | Nv1 | Nv2 | Nv3 |
 | --- | --- | --- | --- |
-| Loucura Contagiosa | Goblins com Maluco podem valer 21 − o número (1 rodada) | 2 rodadas | 3 rodadas |
-| Pântano | Cartas descartadas têm 25% de chance de voltar ao fundo do monte | 50% | 50%, e voltam no topo |
+| Fotossíntese | A cada 3 rodadas, compra 1 carta do monte | A cada 2 rodadas | Toda rodada |
+| Musgo Macio | Carta sua eliminada tem 25% de chance de ir para o fundo do monte em vez do cemitério | 50% | 75% |
 | Raízes Fundas | +1 goblin Verde no monte (só na partida) | +2 | +3 |
 | Brotos | Pega 1 carta do cemitério para a mão (1×) | 2× | 2×, e cada uso traz mais 1 carta aleatória |
 | **Final:** Pântano Vivo | +2 descartes por partida | | |
@@ -194,9 +206,9 @@ Quatro trilhas de 3 níveis (30 / 60 / 100 ouro), subidas uma de cada vez. O Fin
 
 | Trilha | Nv1 | Nv2 | Nv3 |
 | --- | --- | --- | --- |
-| Lupa | Monóculo Polido dá +2 por goblin | Também pode ser −1 por goblin | ±2 por goblin |
+| Clarão | Vê o monstro antes de jogar, 1× por partida | 2× por partida | 3× por partida |
 | Mapa Estelar | Olha as 3 cartas do topo do monte | E escolhe qual fica no topo | E troca 1 delas por 1 carta selecionada da mão |
-| Território Frio | Monstros Azuis dão margem ±1 | ±2 | ±2, e cravar rouba 1 carta extra |
+| Território Frio | Cravar rouba 1 carta a mais | E dá +2 moedas da run | Cravar rouba 2 cartas a mais e dá +2 moedas |
 | Estudo | Vê o menor e o maior número da mão do rival | Vê 3 cartas da mão dele | Vê a mão inteira na 1ª rodada |
 | **Final:** Maré Fria | Margem ±1 com monstros de qualquer cor | | |
 | **Final:** Constelação | Cravar rouba +1 carta e dá +3 moedas da run | | |
@@ -206,8 +218,8 @@ Quatro trilhas de 3 níveis (30 / 60 / 100 ouro), subidas uma de cada vez. O Fin
 | Trilha | Nv1 | Nv2 | Nv3 |
 | --- | --- | --- | --- |
 | Mercado Negro | 1 item comum grátis em cada loja do caminho | Item grátis com 50% de chance de ser raro | Item raro grátis |
-| Pomada Dourada | Pomada de Pereba dá até −3 | De −3 a +3 | De −4 a +4 |
-| Aposta Segura | 1 aposta perdida por run não tira moedas | 2 por run | 3 por run |
+| Baú do Reino | +1 item comum aleatório (só na partida) | +1 item, 30% de chance de ser raro | +2 itens, 30% de chance de raro |
+| Moeda da Sorte | +2 moedas da run | +4 moedas | +6 moedas |
 | Ouro de Tolo | +1 moeda por partida vencida | +2 | +3 |
 | **Final:** Cofre Real | +50% de ouro no fim da run | | |
 | **Final:** Contrabando | Itens 40% mais baratos nas lojas do caminho e Bolsa +2 vagas | | |
@@ -216,20 +228,20 @@ Quatro trilhas de 3 níveis (30 / 60 / 100 ouro), subidas uma de cada vez. O Fin
 
 | Nível | Melhoria | Efeito | Requer | Ouro |
 | --- | --- | --- | --- | --- |
-| 1 | Mochila maior | +10 vagas de goblin na Mochila (20 → 30 → 40 → 50) | — | 40 / 80 / 120 |
-| 1 | Bolsa maior | Vagas de item: 5 → 6 → 8 → 10 | — | 30 / 60 / 100 |
-| 1 | Carteira | Começa a run com +5 moedas por nível | — | 30 / 60 |
-| 1 | Galeria ampliada | +1 predefinição de Magias (começa com 1) | — | 20 / 40 / 60 |
-| 2 | Pacote em rival comum | Chance de pacote ao vencer rival comum: 0% → 5% → 10% → 15% | Mochila maior | 50 / 100 / 150 |
-| 2 | Bolsa de viagem | Começa a run com +1 item aleatório por nível | Bolsa maior | 40 / 80 |
-| 2 | Mão maior | +1 carta na mão inicial da partida | Carteira | 50 / 100 |
-| 2 | Segundo Fôlego | 1× por run: ao perder uma partida, ela recomeça do zero contra um rival novo | Galeria ampliada | 150 |
-| 3 | Sorte nos pacotes | +5% por nível de a carta subir uma raridade | Pacote em rival comum | 40 / 80 / 120 |
-| 3 | Freguês | Lojas do caminho 10% mais baratas por nível | Bolsa de viagem | 50 / 100 |
-| 3 | Descarte extra | +1 descarte por partida | Mão maior | 60 |
-| 3 | Tesouro | +10% de ouro no fim da run por nível | Segundo Fôlego | 60 / 120 |
-| Final (1 de 2) | Rei Mercador | Lojas do caminho têm +1 item e +25% de chance de item raro | Sorte nos pacotes ou Freguês ou Descarte extra ou Tesouro | 200 |
-| Final (1 de 2) | Rei Guerreiro | +1 carta na mão inicial e +1 descarte em toda partida | Sorte nos pacotes ou Freguês ou Descarte extra ou Tesouro | 200 |
+| 1 | Mochila maior | +10 vagas de goblin na Mochila (20 → 30 → 40 → 50) | — | 25 / 50 / 70 |
+| 1 | Bolsa maior | Vagas de item: 5 → 6 → 8 → 10 | — | 20 / 35 / 60 |
+| 1 | Carteira | Começa a run com +5 moedas por nível | — | 20 / 35 |
+| 1 | Galeria ampliada | +1 predefinição de Magias (começa com 1) | — | 10 / 25 / 35 |
+| 2 | Pacote em rival comum | Chance de pacote ao vencer rival comum: 0% → 5% → 10% → 15% | Mochila maior | 30 / 60 / 90 |
+| 2 | Bolsa de viagem | Começa a run com +1 item aleatório por nível | Bolsa maior | 25 / 50 |
+| 2 | Mão maior | +1 carta na mão inicial da partida | Carteira | 30 / 60 |
+| 2 | Segundo Fôlego | 1× por run: ao perder uma partida, ela recomeça do zero contra um rival novo | Galeria ampliada | 90 |
+| 3 | Sorte nos pacotes | +5% por nível de a carta subir uma raridade | Pacote em rival comum | 25 / 50 / 70 |
+| 3 | Freguês | Lojas do caminho 10% mais baratas por nível | Bolsa de viagem | 30 / 60 |
+| 3 | Descarte extra | +1 descarte por partida | Mão maior | 35 |
+| 3 | Tesouro | +10% de ouro no fim da run por nível | Segundo Fôlego | 35 / 70 |
+| Final (1 de 2) | Rei Mercador | Lojas do caminho têm +1 item e +25% de chance de item raro | Sorte nos pacotes ou Freguês ou Descarte extra ou Tesouro | 120 |
+| Final (1 de 2) | Rei Guerreiro | +1 carta na mão inicial e +1 descarte em toda partida | Sorte nos pacotes ou Freguês ou Descarte extra ou Tesouro | 120 |
 
 ## Rivais
 
@@ -275,7 +287,7 @@ O rival de cada partida é sorteado pela faixa: partidas 1–4 só nível 0; 5�
 | Chefe | Goblins | Poder |
 | --- | --- | --- |
 | O Cobrador | 1 a 20 | toda rodada que você não vence, perde 1 moeda da run; espia o monstro em 1 de cada 3 rodadas. |
-| A Hidra | 1 a 20 | vê o monstro nas rodadas ímpares, mas joga no máximo 2 goblins; 1 carta a mais. |
+| A Hidra | 1 a 20 | vê o monstro em 1 de cada 3 rodadas, mas joga no máximo 2 goblins; 1 carta a mais. |
 | Mago do Caos | 1 a 20 | o próximo Caos é sempre ruim e ele espia o monstro metade das vezes. |
 | Rei Lich | 1 a 20 | a cada 3 rodadas até 3 cartas do cemitério dele voltam; quando perde, metade das jogadas volta. |
 
@@ -317,7 +329,7 @@ O rival de cada partida é sorteado pela faixa: partidas 1–4 só nível 0; 5�
 
 ## Fim da run
 
-- Ouro ganho: moedas da run + 3 por vitória + 10 por chefe.
+- Ouro ganho: moedas da run + 6 por vitória + 20 por chefe.
 - As Magias voltam para a Galeria (as ganhas na run continuam lá).
 - Goblins ganhos em pacotes vão para a Mochila se houver vaga. Com a Mochila cheia, para cada um: sacrificar um goblin da Mochila (vira ouro) ou descartar o novo.
 - Goblins roubados do rival somem.
@@ -418,7 +430,7 @@ Não vende goblins, Magias nem pacotes. Vende reis novos (60 ouro cada) e as tr�
 ## Moedas
 
 - **Moeda da run:** partidas, apostas, eventos, Mercenário; gasta na loja do caminho e nos dados.
-- **Ouro:** fim da run (moedas que sobraram + 3 por vitória + 10 por chefe) e sacrifícios.
+- **Ouro:** fim da run (moedas que sobraram + 6 por vitória + 20 por chefe) e sacrifícios.
 
 ## Improvisos e diferenças das regras
 

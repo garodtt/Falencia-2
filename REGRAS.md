@@ -518,7 +518,7 @@ As 22 cartas de Caos do jogo original (50 no monte físico), com a sugestão par
 | Troca-Troca | Todos passam a mão inteira para a esquerda | 2 | Remover | Trocar a mão inteira com o rival decide a partida; ou adaptar para trocar 2 cartas |
 | Palpite Aberto | Cada um joga na ordem, vendo os palpites anteriores | 2 | Adaptar | Quem joga primeiro alterna a cada rodada |
 | Somas Iguais se Anulam | Somas iguais perdem todas | 3 | Mantém | Com 2 jogadores, ninguém vence a rodada |
-| Caça ao Líder | Quem tem mais cartas só vence se cravar | 2 | Mantém | |
+| Caça ao Líder | Quem tem mais cartas só vence se ficar a até 2 do monstro | 2 | Mantém | |
 | Duelo | O Chefe da Toca escolhe dois jogadores para disputar | 2 | Remover | Não faz sentido com 2 jogadores |
 | Pedágio | Cada um dá 1 carta da mão para o jogador da esquerda | 2 | Adaptar | Vira uma troca de 1 carta com o rival |
 | Banquete | As cartas dos perdedores vão para a mão dos vencedores | 2 | Mantém | |
