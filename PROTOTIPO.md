@@ -104,7 +104,7 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 | Rei Quebra-Crânio | Vermelho | **Atordoar:** nas rodadas 3, 6, 9… o rival joga no máximo 2 goblins e não usa itens |
 | Rainha Musgo-Podre | Verde | **Brotar:** se você tem menos cartas que o rival, 1 carta aleatória do seu cemitério volta |
 | Rei Olho-de-Vidro | Azul | **Lente de Vidro:** margem ±1 sempre; ±2 com monstro Azul |
-| Rainha Dente-de-Ouro | Amarelo | **Mercadora:** +2 moedas por partida vencida e 20% de desconto na loja do caminho |
+| Rainha Dente-de-Ouro | Amarelo | **Mercadora:** +2 moedas por partida vencida, 20% de desconto na loja do caminho e Gorjeta: depois da revelação, paga 2 moedas da run para mudar a soma em ±1 (1× por rodada) |
 
 ## Árvores de habilidade
 
@@ -159,10 +159,10 @@ Compradas com ouro na loja do início, em formato de árvore: cada coluna é um 
 | 1 | Suborno | 1× por partida | Paga 3 moedas da run para cancelar o Caos da rodada. | — | 50 |
 | 1 | Bolsa sem Fundo | Trilha | Nv1: Bolsa +2 vagas · Nv2: +5 vagas · Nv3: itens sem limite. | — | 60 / 120 / 200 |
 | 2 | Juros Compostos | Passiva | Os juros passam a dar +1 moeda para cada 3 moedas guardadas. | Juros de Ouro | 100 |
-| 2 | Propina | 2× por partida | Suborno custa só 1 moeda e pode ser usado 2 vezes por partida. | Suborno | 90 |
-| 2 | Pechincha | Passiva | Lojas do caminho 20% mais baratas. | Bolsa sem Fundo | 80 |
-| Final (1 de 2) | Magnata | Final | Começa a run com 15 moedas e ganha +3 moedas por partida vencida. | Juros Compostos ou Propina ou Pechincha | 180 |
-| Final (1 de 2) | Rei Comprador | Final | Lojas do caminho têm 2 itens a mais e o primeiro é sempre raro. | Juros Compostos ou Propina ou Pechincha | 180 |
+| 2 | Propina | Passiva | Gorjeta muda a soma em ±2. Suborno custa só 1 moeda e pode ser usado 2 vezes por partida. | Suborno | 90 |
+| 2 | Caixinha | Passiva | Gorjeta pode ser usada 2 vezes por rodada. | Bolsa sem Fundo | 80 |
+| Final (1 de 2) | Magnata | Final | Começa a run com 15 moedas, ganha +3 moedas por partida vencida e a Gorjeta custa 1 moeda. | Juros Compostos ou Propina ou Caixinha | 180 |
+| Final (1 de 2) | Rei Comprador | Final | Lojas do caminho têm 2 itens a mais e o primeiro é sempre raro. | Juros Compostos ou Propina ou Caixinha | 180 |
 
 ### Árvore do território
 

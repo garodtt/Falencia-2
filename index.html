@@ -216,7 +216,7 @@ const KINGS=[
  {nome:'Rei Quebra-Crânio',cor:0,tr:BA,heirs:[1,5],hab:'Atordoar',txt:'A cada 3 rodadas o rival fica atordoado: joga no máximo 2 goblins e não usa itens.'},
  {nome:'Rainha Musgo-Podre',cor:1,tr:MA,heirs:[11,15],hab:'Brotar',txt:'No início da rodada, se você tiver menos cartas na mão que o rival, 1 carta do seu cemitério volta.'},
  {nome:'Rei Olho-de-Vidro',cor:2,tr:OC,heirs:[6,10],hab:'Lente de Vidro',txt:'Margem ±1 sempre; ±2 quando o monstro é Azul.'},
- {nome:'Rainha Dente-de-Ouro',cor:3,tr:VE,heirs:[16,20],hab:'Mercadora',txt:'+2 moedas por partida vencida e 20% de desconto na loja do caminho.'}];
+ {nome:'Rainha Dente-de-Ouro',cor:3,tr:VE,heirs:[16,20],hab:'Mercadora',txt:'+2 moedas por partida vencida, 20% de desconto na loja do caminho e Gorjeta: depois da revelação, paga 2 moedas da run para mudar sua soma em ±1 (1× por rodada).'}];
 const RAR=['Básica','Escassa','Rara','Épica','Lendária'];
 const SLOTS=[0,1,2,3,5],XTR=[0,0,1,1,2],SACR=[2,5,10,20,40];
 // Magias: r = raridade, d = desafio que libera (se houver)
@@ -382,9 +382,9 @@ const KSK={
  do_subo:{k:3,n:'Suborno',tp:'1× por partida',t:'Paga 3 moedas da run para cancelar o Caos da rodada.',p:50,act:1,tier:1,col:1},
  do_bolsa:{k:3,n:'Bolsa sem Fundo',tp:'Trilha',t:'Nv1: Bolsa +2 vagas · Nv2: +5 vagas · Nv3: itens sem limite.',p:[60,120,200],max:3,tier:1,col:2},
  do_comp:{k:3,n:'Juros Compostos',tp:'Passiva',t:'Os juros passam a dar +1 moeda para cada 3 moedas guardadas.',p:100,tier:2,col:0,req:['do_juros']},
- do_prop:{k:3,n:'Propina',tp:'2× por partida',t:'Suborno custa só 1 moeda e pode ser usado 2 vezes por partida.',p:90,tier:2,col:1,req:['do_subo']},
- do_pech:{k:3,n:'Pechincha',tp:'Passiva',t:'Lojas do caminho 20% mais baratas.',p:80,tier:2,col:2,req:['do_bolsa']},
- do_magn:{k:3,n:'Magnata',tp:'Final',t:'Começa a run com 15 moedas e ganha +3 moedas por partida vencida.',p:180,tier:3,col:0,req:['do_comp','do_prop','do_pech'],ex:'do'},
+ do_prop:{k:3,n:'Propina',tp:'Passiva',t:'Gorjeta muda a soma em ±2. Suborno custa só 1 moeda e pode ser usado 2 vezes por partida.',p:90,tier:2,col:1,req:['do_subo']},
+ do_pech:{k:3,n:'Caixinha',tp:'Passiva',t:'Gorjeta pode ser usada 2 vezes por rodada.',p:80,tier:2,col:2,req:['do_bolsa']},
+ do_magn:{k:3,n:'Magnata',tp:'Final',t:'Começa a run com 15 moedas, ganha +3 moedas por partida vencida e a Gorjeta custa 1 moeda.',p:180,tier:3,col:0,req:['do_comp','do_prop','do_pech'],ex:'do'},
  do_mercd:{k:3,n:'Rei Comprador',tp:'Final',t:'Lojas do caminho têm 2 itens a mais e o primeiro é sempre raro.',p:180,tier:3,col:2,req:['do_comp','do_prop','do_pech'],ex:'do'}};
 const TSK={
  v_sacr:{c:0,n:'Sacrifício',tp:'Passiva',col:0,lv:['Cada descarte troca até 3 goblins','Troca até 4','Até 4, e 1 deles vai para o fundo do monte em vez do cemitério']},
@@ -421,7 +421,7 @@ const exBy=id=>{const n=NODE(id);if(!n.ex)return null;const all={...KSK,...TSK,.
 const canBuy=id=>lvOf(id)<maxOf(id)&&reqOk(id)&&!exBy(id)&&M.ouro>=priceOf(id);
 const ks=k=>KSK[k]&&KSK[k].k===M.rei?(M.ks[k]||0):0;
 const tl=k=>TSK[k]&&M.rei!=null&&TSK[k].c===KINGS[M.rei].cor?(M.ks[k]||0):0;
-const usesMax=k=>k==='g_brot'?[0,1,2,2][tl(k)]:k==='mp_raiz'?(ks('mp_prof')?2:1):k==='mp_espo'?(ks('mp_flor')?2:1):k==='ov_prev'?(ks('ov_clar')?2:1):k==='ov_clin'?(ks('ov_leit')?2:1):k==='do_subo'?(ks('do_prop')?2:1):1;
+const usesMax=k=>!(KSK[k]?ks(k):tl(k))?0:k==='g_brot'?[0,1,2,2][tl(k)]:k==='mp_raiz'?(ks('mp_prof')?2:1):k==='mp_espo'?(ks('mp_flor')?2:1):k==='ov_prev'?(ks('ov_clar')?2:1):k==='ov_clin'?(ks('ov_leit')?2:1):k==='do_subo'?(ks('do_prop')?2:1):1;
 const usesLeft=k=>R&&R.uses?usesMax(k)-(R.uses[k]||0):0;
 // ================= util =================
 const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
@@ -484,7 +484,7 @@ const pw=k=>!!(R&&R.rv&&R.rv.pows&&R.rv.pows.includes(k)&&!R.silenced);
 function newRound(){R.round++;R.chaos=R.next;R.next=null;
  if(!R.mons.length)R.mons=newMonsters();R.mon=R.mons.pop();
  R.ph='dormindo';S.sel=[];R.use={peek:false,tambor:false,band:null,delta:0,escudo:false,amuleto:false,grito:0,pancada:false};R.rvUse={delta:0,escudo:false,peek:false};R.rvPlay=[];R.play=[];R.out=null;
- R.stun=M.rei===0&&R.round%(ks('qc_dupla')?2:3)===0;R.rvPre=false;R.clin=null;R.clinS=[];
+ R.stun=M.rei===0&&R.round%(ks('qc_dupla')?2:3)===0;R.rvPre=false;R.clin=null;R.clinS=[];R.gorj=0;
  R.cnt={me:R.hand.length,rv:R.rv.hand.length};
  if(M.rei===1&&R.hand.length<R.rv.hand.length&&R.grave.length){const g=R.grave.splice(rnd(R.grave.length),1)[0];R.hand.push(g);R.log.unshift(`Brotar: ${g.v} ${COR[g.c]} voltou do cemitério.`)}
  if(pw('coveiro')&&R.rv.hand.length<R.hand.length&&R.rv.grave.length){R.rv.hand.push(R.rv.grave.splice(rnd(R.rv.grave.length),1)[0]);R.log.unshift('O Coveiro recuperou 1 carta do cemitério.')}
@@ -602,6 +602,8 @@ A.item=v=>{const k=R.items[+v];if(!k)return;const it=IT(k),b=ib(k),l=ilv(k);
  else if(b==='amuleto'){R.use.amuleto=true;consume()}
  else if(b==='fuga'){R.use.fuga=[1,2,99][l-1];consume()}
  render()};
+const gorjMax=()=>ks('do_pech')?2:1,gorjCost=()=>ks('do_magn')?1:2,gorjVal=()=>ks('do_prop')?2:1;
+A.gorjeta=v=>{if(!R||M.rei!==3||R.ph!=='acordado'||(R.gorj||0)>=gorjMax()||R.coins<gorjCost())return;R.coins-=gorjCost();R.gorj=(R.gorj||0)+1;const d=(+v>0?1:-1)*gorjVal();R.use.delta+=d;R.log.unshift(`Gorjeta: você pagou ${gorjCost()} moeda(s) e mudou sua soma em ${d>0?'+':''}${d}.`);render()};
 A.disf=v=>{R.use.disf=+v;doneModal()};
 A.prof=v=>{R.forceNext=v;R.log.unshift(`Profecia do Caos: o próximo Caos será ${CHAOS[v].n}.`);doneModal()};
 A.skill=v=>{if(R.ph!=='dormindo'||usesLeft(v)<=0)return;const use=()=>{R.uses[v]=(R.uses[v]||0)+1};const nm=(KSK[v]||TSK[v]).n;
@@ -738,7 +740,7 @@ A.node=v=>{if(v==='loja'){R.shop=mkShop();S.scr='lojaRun'}else if(v==='evento'){
 function toBet(){prepMatch();S.scr='aposta';render()}
 A.toBet=()=>toBet();
 const itemPrice=k=>Math.ceil(IT(k).p*(1+.5*(ilv(k)-1)));
-function mkShop(){const disc=(M.rei===3?.8:1)*(1-.1*(M.up.desconto||0))*(ks('do_pech')?.8:1)*(tl('y_contra')?.6:1);const rareP=Math.min(.75,.1+.02*R.n+(M.up.merc?.25:0));const its=[];const nI=4+(M.up.merc?1:0)+(ks('do_mercd')?2:0);
+function mkShop(){const disc=(M.rei===3?.8:1)*(1-.1*(M.up.desconto||0))*(tl('y_contra')?.6:1);const rareP=Math.min(.75,.1+.02*R.n+(M.up.merc?.25:0));const its=[];const nI=4+(M.up.merc?1:0)+(ks('do_mercd')?2:0);
  for(let i=0;i<nI;i++){const k=rollItem(i===0&&ks('do_mercd')?1:rareP);its.push({k,p:Math.max(1,Math.ceil(itemPrice(k)*disc))})}const ml=tl('y_merc');if(ml)its.unshift({k:rollItem(ml===1?0:ml===2?.5:1),p:0,free:1});return{its,rem:Math.ceil(4*Math.min(1,disc+.2))}}
 A.buyIt=v=>{const s=R.shop.its[+v];if(!s||R.coins<s.p)return;if(R.items.length>=bolsaCap()){toast('Bolsa cheia.');return}R.coins-=s.p;R.items.push(s.k);R.shop.its.splice(+v,1);render()};
 A.remove=v=>{if(R.coins<R.shop.rem||R.deck.filter(g=>!g.out).length<=10)return;const x=R.deck.find(g=>g.uid===v);if(!x)return;R.coins-=R.shop.rem;x.out=true;R.shop.rem+=2;render()};
@@ -870,7 +872,8 @@ function studyH(){const rv=R.rv;if(tl('a_estu')>=3&&R.round===1)return`<div clas
  const seen=rv.hand.filter(g=>R.studied.includes(g.uid));return`${R.study?`<span class="small mut">Estudo: ${R.study.min} a ${R.study.max}</span>`:''}${seen.length?`<div class="minis" style="--cw:34px">${seen.map(g=>cardH(g,{sm:1})).join('')}</div>`:''}<div class="minis">${back(Math.min(rv.hand.length-seen.length,12))}</div>`}
 function skillsH(){if(!R)return'';const k=KINGS[M.rei];const act=[...Object.keys(KSK).filter(x=>KSK[x].act&&ks(x)),...['a_mapa','g_brot'].filter(x=>tl(x))];
  const pas=[...Object.keys(KSK).filter(x=>!KSK[x].act&&ks(x)).map(x=>KSK[x].n+(KSK[x].max?' Nv'+ks(x):'')),...Object.keys(TSK).filter(x=>tl(x)&&!['a_mapa','g_brot'].includes(x)).map(x=>TSK[x].n+' Nv'+tl(x))];
- return`<span class="small"><b style="font:700 13px var(--ui)">${k.hab}</b>${pas.length?' · '+pas.join(' · '):''}</span>${act.length?`<div class="row" style="gap:6px">${act.map(x=>{const nm=(KSK[x]||TSK[x]).n;const left=usesLeft(x);return`<button class="chip d" data-a="skill" data-v="${x}" ${R.ph==='dormindo'&&left>0?'':'disabled'}>${ic('spark')}${nm} ${left}/${usesMax(x)}</button>`}).join('')}</div>`:''}`}
+ const gj=M.rei===3?`<div class="row" style="gap:6px">${[1,-1].map(sg=>`<button class="chip a" data-a="gorjeta" data-v="${sg}" ${R.ph==='acordado'&&(R.gorj||0)<gorjMax()&&R.coins>=gorjCost()?'':'disabled'}>${ic('sun')}Gorjeta ${sg>0?'+':'−'}${gorjVal()} · ${gorjCost()} moeda${gorjCost()>1?'s':''}</button>`).join('')}</div>`:'';
+ return gj+`<span class="small"><b style="font:700 13px var(--ui)">${k.hab}</b>${pas.length?' · '+pas.join(' · '):''}</span>${act.length?`<div class="row" style="gap:6px">${act.map(x=>{const nm=(KSK[x]||TSK[x]).n;const left=usesLeft(x);return`<button class="chip d" data-a="skill" data-v="${x}" ${R.ph==='dormindo'&&left>0?'':'disabled'}>${ic('spark')}${nm} ${left}/${usesMax(x)}</button>`}).join('')}</div>`:''}`}
 function scrCol(){const inDeck=new Set(M.deck);const deck=M.cards.filter(g=>inDeck.has(g.id)).sort((a,b)=>a.c-b.c||a.v-b.v);const moch=M.cards.filter(g=>!inDeck.has(g.id)).sort((a,b)=>b.r-a.r||a.v-b.v);
  const cnt=[0,0,0,0];deck.forEach(g=>cnt[g.c]++);const tab=S.colTab;
  const list=(arr,mode)=>`<div class="cards">${arr.map(g=>`<div style="display:grid;gap:6px;justify-items:center">${cardH(g,{a:mode==='f'?'fsel':'cardInfo',v:g.id,cls:mode==='f'&&S.fsel.includes(g.id)?'pick':''})}${mode==='f'?'':`<button class="sec it" style="min-height:30px;padding:2px 8px;font-size:12px" data-a="toggleDeck" data-v="${g.id}">${inDeck.has(g.id)?'→ Mochila':'→ Baralho'}</button>`}</div>`).join('')||'<p class="mut">Vazio.</p>'}</div>`;
@@ -950,7 +953,7 @@ function render(){const app=document.getElementById('app');let h=top();
 window.addEventListener('resize',()=>fan());
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(f){if(b.tagName==='INPUT')e.preventDefault();f(b.dataset.v)}});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.card[data-a]')){e.preventDefault();e.target.click()}});
-window.__T={evalBoth,target,baseTarget,A,MAG,IT,ib,ilv,bolsaCap,ITEMS,RIV,BOSSB,BOSSC,EXTRA,KSK,TSK,UPS,canBuy,priceOf,lvOf,maxOf,reqOk,exBy,KINGS,get R(){return R},get S(){return S},get M(){return M}};
+window.__T={evalBoth,target,baseTarget,A,MAG,IT,ib,ilv,bolsaCap,gorjMax,gorjCost,gorjVal,ITEMS,RIV,BOSSB,BOSSC,EXTRA,KSK,TSK,UPS,canBuy,priceOf,lvOf,maxOf,reqOk,exBy,KINGS,get R(){return R},get S(){return S},get M(){return M}};
 render();
 }
 </script>
