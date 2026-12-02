@@ -301,7 +301,7 @@ const extraTrait=g=>{const o=[1,2,4,8,16,32].filter(t=>!(traits(g)&t));return o.
 function mkCard(v,c,r=0){const g={id:uid(),v,c,r,xt:0};for(let i=0;i<XTR[r];i++)g.xt|=extraTrait(g);return g}
 const crown=g=>{const k=KINGS[g.c];return g.v>=k.heirs[0]&&g.v<=k.heirs[1]?k.tr:0};
 const hasM=(g,k)=>!!(g.mg&&g.mg.includes(k));
-const traits=g=>hasM(g,'camaleao')?63:(TR(g.v)|crown(g)|(g.xt||0));
+const traits=g=>hasM(g,'camaleao')?63:(TR(g.v)|(g.xt||0));
 const slotsOf=g=>SLOTS[g.r];
 const deckLimit=()=>20;
 const mochCap=()=>20+10*M.up.mochila;
@@ -361,7 +361,7 @@ function options(g,ctx,anul){if(anul.has(g))return[0];if(ctx.curse&&(traits(g)&c
 function marginOf(cards,ctx,side){let m=0;const ts=ctx.ts;const own=side==='me';
  if(cards.some(g=>ts.includes(g.c)||hasM(g,'arco')))m=1;
  if(own&&R.use.band!=null&&ts.includes(R.use.band))m=Math.max(m,1);
- if(own&&M.rei===2&&!(ctx.curse&OC))m=Math.max(m,ts.includes(2)?2:1);
+ if(own&&M.rei===2)m=Math.max(m,ts.includes(2)?2:1);
  if(!own&&pw('javali'))m=Math.max(m,1);
  cards.forEach(g=>{if(hasM(g,'faro'))m=Math.max(m,1);if(hasM(g,'mira'))m=Math.max(m,2);if(hasM(g,'miraP'))m=Math.max(m,4)});
  if(own){const cnt=combo();ts.forEach(t=>{if(cnt[t]>=20)m=Math.max(m,2);else if(cnt[t]>=8)m=Math.max(m,1)})}
@@ -554,7 +554,7 @@ A.fuseGo=v=>{const cs=S.fsel.map(id=>M.cards.find(g=>g.id===id)).filter(Boolean)
  S.fsel=[];S.modal=null;save();toast(`Fusão: ${g.v} ${COR[g.c]} ${RAR[g.r]}.`);render()};
 A.sacrifice=()=>{const cs=S.fsel.map(id=>M.cards.find(g=>g.id===id)).filter(Boolean);if(!cs.length)return;if(M.cards.length-cs.length<10){toast('Fique com pelo menos 10 goblins.');return}
  let gold=0;cs.forEach(c=>{gold+=SACR[c.r];M.cards.splice(M.cards.indexOf(c),1);M.deck=M.deck.filter(id=>id!==c.id);delete M.equip[c.id]});M.ouro+=gold;S.fsel=[];save();toast(`Sacrifício: +${gold} ouro.`);render()};
-A.cardInfo=v=>{const g=M.cards.find(x=>x.id===v);if(!g)return;S.modal={t:`${g.v} ${COR[g.c]} · ${RAR[g.r]}`,body:`<div class="row" style="align-items:flex-start">${cardH(g,{})}<div class="small" style="flex:1"><p>Características: ${[1,2,4,8,16,32].filter(t=>traits(g)&t).map(t=>TRN[t]+(crown(g)===t?' (herdada do rei)':'')).join(', ')}</p><p>Slots de Magia: ${slotsOf(g)}. Sacrifício vale ${SACR[g.r]} ouro.</p></div></div><p><button class="sec" data-a="close">Fechar</button></p>`};render()};
+A.cardInfo=v=>{const g=M.cards.find(x=>x.id===v);if(!g)return;S.modal={t:`${g.v} ${COR[g.c]} · ${RAR[g.r]}`,body:`<div class="row" style="align-items:flex-start">${cardH(g,{})}<div class="small" style="flex:1"><p>Características: ${[1,2,4,8,16,32].filter(t=>traits(g)&t).map(t=>TRN[t]).join(', ')}</p><p>Slots de Magia: ${slotsOf(g)}. Sacrifício vale ${SACR[g.r]} ouro.</p></div></div><p><button class="sec" data-a="close">Fechar</button></p>`};render()};
 // equipar antes da run
 function usedCount(k){let n=0;for(const id in M.equip)(M.equip[id]||[]).forEach(x=>{if(x===k)n++});return n}
 function cleanEquip(){for(const id in M.equip){if(!M.deck.includes(id)||!M.cards.find(g=>g.id===id))delete M.equip[id]}
@@ -592,7 +592,7 @@ function cardH(g,o={}){
  if(o.mag){const m=MAG[o.mag];return tcard('magic',`Magia · ${RAR[m.r]}`,'spark',m.n,m.t,o,`--rc:var(--r${m.r})`)}
  const tr=[1,2,4,8,16,32].filter(t=>traits(g)&t).map(t=>ic(TICO[t])).join('');const mg=g.mg||[];const ns=slotsOf(g);
  const title=`${g.v} ${COR[g.c]} · ${RAR[g.r]}${mg.length?' · Magias: '+mg.map(m=>MAG[m].n).join(', '):''}`;
- return`<div class="card gob c${g.c} r${g.r} ${o.sm?'sm':''} ${o.cls||''}" style="--rc:var(--r${g.r})" ${act(o)} title="${title}" aria-label="${title}">${crown(g)?`<span class="crown">${ic('crown')}</span>`:''}<span class="sv">${g.v}</span>${ns?`<span class="pips">${Array.from({length:ns},(_,i)=>`<i class="${i<mg.length?'on':''}"></i>`).join('')}</span>`:''}<span class="bv">${g.v}</span>${mg.length&&!o.sm?`<span class="mgt">${mg.map(m=>MAG[m].n).join(' · ')}</span>`:''}<span class="trs">${tr}</span></div>`}
+ return`<div class="card gob c${g.c} r${g.r} ${o.sm?'sm':''} ${o.cls||''}" style="--rc:var(--r${g.r})" ${act(o)} title="${title}" aria-label="${title}"><span class="sv">${g.v}</span>${ns?`<span class="pips">${Array.from({length:ns},(_,i)=>`<i class="${i<mg.length?'on':''}"></i>`).join('')}</span>`:''}<span class="bv">${g.v}</span>${mg.length&&!o.sm?`<span class="mgt">${mg.map(m=>MAG[m].n).join(' · ')}</span>`:''}<span class="trs">${tr}</span></div>`}
 const back=(n)=>Array.from({length:n},()=>`<div class="card back"><span>F</span></div>`).join('');
 function monH(){const m=R.mon;const awake=R.ph!=='dormindo';
  const dots=ts=>`<span class="mdots">${ts.map(t=>`<i class="c${t}b" title="${COR[t]}"></i>`).join('')}</span>`;

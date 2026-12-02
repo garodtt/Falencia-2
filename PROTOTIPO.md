@@ -11,7 +11,7 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 ## Técnico
 
 - Um arquivo só (`index.html`), HTML + CSS + JavaScript puro, sem build e sem dependências (só as fontes Bricolage Grotesque e Figtree do Google Fonts).
-- Visual copiado do jogo original (`garodtt/falencia`): tema escuro com as cores Radix (ardósia, âmbar de destaque, territórios vermelho/verde/índigo/âmbar), cartas de goblin na cor do território com ícones de característica em traço, monstro roxo com a lua no verso, Caos em rosa, mão em leque e a mesa em três faixas (rival, centro, sua área). Magias usam violeta; a raridade aparece como contorno colorido da carta.
+- Visual copiado do jogo original (`garodtt/falencia`): tema escuro com as cores Radix (ardósia, âmbar de destaque, territórios vermelho/verde/índigo/âmbar), cartas de goblin na cor do território com ícones de característica em traço (sem a coroa de característica herdada, que não existe no roguelike), monstro roxo com a lua no verso, Caos em rosa, mão em leque e a mesa em três faixas (rival, centro, sua área). Magias usam violeta; a raridade aparece como contorno colorido da carta.
 - O progresso (ouro, reis, goblins, baralho, Galeria, Magias equipadas, predefinições, melhorias, desafios, recorde) fica no `localStorage` do navegador, na chave `falencia-roguelike-v2`. A versão anterior usava outra chave, então o progresso antigo não aparece aqui.
 - A run em andamento **não** é salva: recarregar a página no meio de uma run perde a run.
 - Só tema escuro, como o original; a mesa empilha em telas até 960px.
@@ -99,12 +99,12 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 
 ## Reis
 
-| Rei | Cor | Herdada | Habilidade |
-| --- | --- | --- | --- |
-| Rei Quebra-Crânio | Vermelho | Cicatriz (1–5) | **Atordoar:** nas rodadas 3, 6, 9… o rival joga no máximo 2 goblins e não usa itens |
-| Rainha Musgo-Podre | Verde | Maluco (11–15) | **Brotar:** se você tem menos cartas que o rival, 1 carta aleatória do seu cemitério volta |
-| Rei Olho-de-Vidro | Azul | Monóculo (6–10) | **Lente de Vidro:** margem ±1 sempre; ±2 com monstro Azul |
-| Rainha Dente-de-Ouro | Amarelo | Pereba (16–20) | **Mercadora:** +2 moedas por partida vencida e 20% de desconto na loja do caminho |
+| Rei | Cor | Habilidade |
+| --- | --- | --- |
+| Rei Quebra-Crânio | Vermelho | **Atordoar:** nas rodadas 3, 6, 9… o rival joga no máximo 2 goblins e não usa itens |
+| Rainha Musgo-Podre | Verde | **Brotar:** se você tem menos cartas que o rival, 1 carta aleatória do seu cemitério volta |
+| Rei Olho-de-Vidro | Azul | **Lente de Vidro:** margem ±1 sempre; ±2 com monstro Azul |
+| Rainha Dente-de-Ouro | Amarelo | **Mercadora:** +2 moedas por partida vencida e 20% de desconto na loja do caminho |
 
 ## Rivais
 
@@ -175,7 +175,7 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 | Épica | Vermelha | 3 | +1 | 20 |
 | Lendária | Laranja | 5 | +2 | 40 |
 
-- Número de 1 a 20, cor, 2 características pela tabela do original e a herdada do rei da cor (dourada na carta).
+- Número de 1 a 20, cor e 2 características pela tabela do original (o goblin n e o 21 − n têm as mesmas). Não existe característica herdada do rei no roguelike.
 - Bolinhas no canto mostram os slots (cheias = com Magia).
 - Raridade não dá efeito: só slots e características.
 
