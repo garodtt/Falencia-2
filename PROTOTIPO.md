@@ -108,65 +108,180 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 
 ## Árvores de habilidade
 
-Compradas com ouro na loja do início. Valem quando você joga com o rei dono da árvore (cada rei tem o seu território). Habilidades de uso limitado aparecem como botões na sua área da mesa, na fase ☾, com os usos que sobram.
+Compradas com ouro na loja do início, em formato de árvore: cada coluna é um ramo, um nó só abre quando o de cima foi comprado, e o nível **Final** tem duas opções exclusivas (comprar uma bloqueia a outra). Valem quando você joga com o rei dono da árvore. Habilidades de uso limitado aparecem como botões na sua área da mesa, na fase ☾.
 
-### Árvore do rei (compra única, salvo indicação)
+### Árvore do rei
 
-| Rei | Habilidade | Tipo | Efeito | Ouro |
+**Quebra-Crânio**
+
+| Nível | Habilidade | Tipo | Efeito | Requer | Ouro |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Fúria | Passiva | Ao vencer por aproximação, elimina 2 cartas em vez de 1. | — | 50 |
+| 1 | Crânio Duro | 1× por partida | Na primeira vez que seria eliminado na partida, perde 1 carta a menos. | — | 50 |
+| 1 | Pancada Dupla | Passiva | Atordoar acontece a cada 2 rodadas, em vez de 3. | — | 70 |
+| 2 | Fúria Sangrenta | Passiva | Ao cravar, também elimina 1 carta do rival. | Fúria | 90 |
+| 2 | Crânio de Ferro | 3× por partida | Crânio Duro funciona 3 vezes por partida. | Crânio Duro | 90 |
+| 2 | Zumbido | Passiva | Na rodada de atordoar, o rival também perde 1 carta aleatória da mão. | Pancada Dupla | 100 |
+| Final (1 de 2) | Carnificina | Final | Toda rodada que você vence elimina +1 carta do rival. | Fúria Sangrenta ou Crânio de Ferro ou Zumbido | 180 |
+| Final (1 de 2) | Terror | Final | O rival começa cada partida com 2 cartas a menos. | Fúria Sangrenta ou Crânio de Ferro ou Zumbido | 180 |
+
+**Musgo-Podre**
+
+| Nível | Habilidade | Tipo | Efeito | Requer | Ouro |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Raízes | 1× por partida | Escolhe 1 carta do cemitério para voltar à mão. | — | 50 |
+| 1 | Compostagem | Passiva | Ao descartar, 1 das cartas vai para o fundo do monte em vez do cemitério. | — | 40 |
+| 1 | Esporos | 1× por partida | Pega 1 goblin do cemitério e já o deixa selecionado para jogar. | — | 60 |
+| 2 | Raízes Profundas | 2× por partida | Raízes pode ser usada 2 vezes por partida. | Raízes | 90 |
+| 2 | Adubo | Passiva | +1 descarte por partida. | Compostagem | 90 |
+| 2 | Floração | 2× por partida | Esporos pode ser usado 2 vezes por partida. | Esporos | 90 |
+| Final (1 de 2) | Ciclo Eterno | Final | No começo de cada rodada, se seu cemitério tem 4 ou mais cartas, 1 aleatória volta para a mão. | Raízes Profundas ou Adubo ou Floração | 180 |
+| Final (1 de 2) | Colheita | Final | Quando você vence por aproximação, a carta eliminada do rival vai para o fundo do seu monte. | Raízes Profundas ou Adubo ou Floração | 180 |
+
+**Olho-de-Vidro**
+
+| Nível | Habilidade | Tipo | Efeito | Requer | Ouro |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Previsão | 1× por partida | Vê o valor do monstro antes de jogar. | — | 60 |
+| 1 | Olho Clínico | 1× por partida | Vê 1 goblin que o rival vai jogar, antes da revelação. | — | 50 |
+| 1 | Foco | Passiva | Cravar com margem ±2 ou maior também rouba 1 item do rival. | — | 40 |
+| 2 | Clarividência | 2× por partida | Previsão pode ser usada 2 vezes por partida. | Previsão | 100 |
+| 2 | Leitura | 2× por partida | Olho Clínico pode ser usado 2 vezes por partida. | Olho Clínico | 80 |
+| 2 | Lente Polida | Passiva | Cravar rouba 1 carta a mais. | Foco | 100 |
+| Final (1 de 2) | Onisciência | Final | Na 1ª rodada de cada partida e depois a cada 4 rodadas, você vê o monstro de graça. | Clarividência ou Leitura ou Lente Polida | 180 |
+| Final (1 de 2) | Mira Fina | Final | Você tem margem ±1 com qualquer monstro. | Clarividência ou Leitura ou Lente Polida | 180 |
+
+**Dente-de-Ouro**
+
+| Nível | Habilidade | Tipo | Efeito | Requer | Ouro |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Juros de Ouro | Passiva | +1 moeda por partida vencida para cada 5 moedas guardadas. | — | 50 |
+| 1 | Suborno | 1× por partida | Paga 3 moedas da run para cancelar o Caos da rodada. | — | 50 |
+| 1 | Bolsa sem Fundo | Trilha | Nv1: Bolsa +2 vagas · Nv2: +5 vagas · Nv3: itens sem limite. | — | 60 / 120 / 200 |
+| 2 | Juros Compostos | Passiva | Os juros passam a dar +1 moeda para cada 3 moedas guardadas. | Juros de Ouro | 100 |
+| 2 | Propina | 2× por partida | Suborno custa só 1 moeda e pode ser usado 2 vezes por partida. | Suborno | 90 |
+| 2 | Pechincha | Passiva | Lojas do caminho 20% mais baratas. | Bolsa sem Fundo | 80 |
+| Final (1 de 2) | Magnata | Final | Começa a run com 15 moedas e ganha +3 moedas por partida vencida. | Juros Compostos ou Propina ou Pechincha | 180 |
+| Final (1 de 2) | Rei Comprador | Final | Lojas do caminho têm 2 itens a mais e o primeiro é sempre raro. | Juros Compostos ou Propina ou Pechincha | 180 |
+
+### Árvore do território
+
+Quatro trilhas de 3 níveis (30 / 60 / 100 ouro), subidas uma de cada vez. O Final (150 ouro, escolha 1 de 2) abre quando 2 trilhas do território estão no Nv2.
+
+**Vermelho**
+
+| Trilha | Nv1 | Nv2 | Nv3 |
+| --- | --- | --- | --- |
+| Sacrifício | Cada descarte troca até 3 goblins | Troca até 4 | Até 4, e 1 deles vai para o fundo do monte em vez do cemitério |
+| Sangue Quente | Goblins com Cicatriz +1 se você perdeu a rodada anterior | +1 sempre | +2 se você perdeu a anterior, senão +1 |
+| Cicatriz de Guerra | 1 goblin com Cicatriz que seria eliminado fica na mão | 2 por partida | 3 por partida |
+| Recrutas | 1 goblin Vermelho extra na mão (só na partida) | 2 goblins | 2 goblins Escassos |
+| **Final:** Fúria do Reino | Vencer a rodada com um goblin Vermelho jogado elimina +1 carta do rival | | |
+| **Final:** Muralha | A primeira vez em cada partida que você perderia cartas por aproximação, não perde nenhuma | | |
+
+**Verde**
+
+| Trilha | Nv1 | Nv2 | Nv3 |
+| --- | --- | --- | --- |
+| Loucura Contagiosa | Goblins com Maluco podem valer 21 − o número (1 rodada) | 2 rodadas | 3 rodadas |
+| Pântano | Cartas descartadas têm 25% de chance de voltar ao fundo do monte | 50% | 50%, e voltam no topo |
+| Raízes Fundas | +1 goblin Verde no monte (só na partida) | +2 | +3 |
+| Brotos | Pega 1 carta do cemitério para a mão (1×) | 2× | 2×, e cada uso traz mais 1 carta aleatória |
+| **Final:** Pântano Vivo | +2 descartes por partida | | |
+| **Final:** Selva | Começa cada partida com 3 goblins Verdes extras na mão (só na partida) | | |
+
+**Azul**
+
+| Trilha | Nv1 | Nv2 | Nv3 |
+| --- | --- | --- | --- |
+| Lupa | Monóculo Polido dá +2 por goblin | Também pode ser −1 por goblin | ±2 por goblin |
+| Mapa Estelar | Olha as 3 cartas do topo do monte | E escolhe qual fica no topo | E troca 1 delas por 1 carta selecionada da mão |
+| Território Frio | Monstros Azuis dão margem ±1 | ±2 | ±2, e cravar rouba 1 carta extra |
+| Estudo | Vê o menor e o maior número da mão do rival | Vê 3 cartas da mão dele | Vê a mão inteira na 1ª rodada |
+| **Final:** Maré Fria | Margem ±1 com monstros de qualquer cor | | |
+| **Final:** Constelação | Cravar rouba +1 carta e dá +3 moedas da run | | |
+
+**Amarelo**
+
+| Trilha | Nv1 | Nv2 | Nv3 |
+| --- | --- | --- | --- |
+| Mercado Negro | 1 item comum grátis em cada loja do caminho | Item grátis com 50% de chance de ser raro | Item raro grátis |
+| Pomada Dourada | Pomada de Pereba dá até −3 | De −3 a +3 | De −4 a +4 |
+| Aposta Segura | 1 aposta perdida por run não tira moedas | 2 por run | 3 por run |
+| Ouro de Tolo | +1 moeda por partida vencida | +2 | +3 |
+| **Final:** Cofre Real | +50% de ouro no fim da run | | |
+| **Final:** Contrabando | Itens 40% mais baratos nas lojas do caminho e Bolsa +2 vagas | | |
+
+### Árvore do Reino (melhorias gerais, valem para todos os reis)
+
+| Nível | Melhoria | Efeito | Requer | Ouro |
 | --- | --- | --- | --- | --- |
-| Quebra-Crânio | Fúria | Passiva | Ao vencer por aproximação, elimina 2 cartas | 50 |
-| Quebra-Crânio | Crânio Duro | 1× por partida | Na 1ª vez que seria eliminado, perde 1 carta a menos | 50 |
-| Quebra-Crânio | Pancada Dupla | Passiva | Atordoar a cada 2 rodadas | 70 |
-| Musgo-Podre | Raízes | 1× por partida | Escolhe 1 carta do cemitério para a mão | 50 |
-| Musgo-Podre | Compostagem | Passiva | Ao descartar, 1 carta vai para o fundo do monte | 40 |
-| Musgo-Podre | Esporos | 1× por partida | Pega 1 goblin do cemitério e já o seleciona para jogar | 60 |
-| Olho-de-Vidro | Previsão | 1× por partida | Vê o monstro antes de jogar | 60 |
-| Olho-de-Vidro | Olho Clínico | 1× por partida | O rival escolhe na hora e você vê 1 dos goblins dele | 50 |
-| Olho-de-Vidro | Foco | Passiva | Cravar com margem ±2 ou maior rouba 1 item | 40 |
-| Dente-de-Ouro | Juros de Ouro | Passiva | +1 moeda por partida vencida a cada 5 guardadas | 50 |
-| Dente-de-Ouro | Suborno | 1× por partida | Paga 3 moedas para cancelar o Caos da rodada | 50 |
-| Dente-de-Ouro | Bolsa sem Fundo | Trilha de 3 níveis | Bolsa +2 · +5 · sem limite | 60 / 120 / 200 |
-
-### Árvore do território (3 níveis: 30 / 60 / 100 ouro)
-
-| Território | Habilidade | Nv1 | Nv2 | Nv3 |
-| --- | --- | --- | --- | --- |
-| Vermelho | Sacrifício | Descarte troca até 3 | Até 4 | Até 4, e 1 vai para o fundo do monte |
-| Vermelho | Sangue Quente | Cicatriz +1 se perdeu a rodada anterior | +1 sempre | +2 se perdeu a anterior, senão +1 |
-| Vermelho | Cicatriz de Guerra | 1 goblin com Cicatriz que seria eliminado fica na mão | 2 por partida | 3 por partida |
-| Vermelho | Recrutas | 1 goblin Vermelho extra na mão (só na partida) | 2 | 2 Escassos |
-| Verde | Loucura Contagiosa | Goblins com Maluco podem valer 21 − número (1 rodada por partida) | 2 rodadas | 3 rodadas |
-| Verde | Pântano | Descartadas: 25% de voltar ao fundo do monte | 50% | 50%, no topo |
-| Verde | Raízes Fundas | +1 goblin Verde no monte (só na partida) | +2 | +3 |
-| Verde | Brotos | 1× pega 1 carta do cemitério | 2× | 2×, +1 carta aleatória por uso |
-| Azul | Lupa | Monóculo Polido dá +2 por goblin | Ou −1 por goblin | ±2 por goblin |
-| Azul | Mapa Estelar | 1× por partida vê as 3 do topo do monte | E põe uma no topo | E troca 1 delas pela carta selecionada da mão |
-| Azul | Território Frio | Monstro Azul: margem ±1 | ±2 | ±2 e cravar rouba +1 carta |
-| Azul | Estudo | Vê o menor e o maior número da mão do rival | Vê 3 cartas dele | Vê a mão inteira na 1ª rodada |
-| Amarelo | Mercado Negro | 1 item comum grátis por loja do caminho | 50% de ser raro | Raro |
-| Amarelo | Pomada Dourada | Pomada de Pereba até −3 | −3 a +3 | −4 a +4 |
-| Amarelo | Aposta Segura | 1 aposta perdida por run sem custo | 2 | 3 |
-| Amarelo | Ouro de Tolo | +1 moeda por partida vencida | +2 | +3 |
+| 1 | Mochila maior | +10 vagas de goblin na Mochila (20 → 30 → 40 → 50) | — | 40 / 80 / 120 |
+| 1 | Bolsa maior | Vagas de item: 5 → 6 → 8 → 10 | — | 30 / 60 / 100 |
+| 1 | Carteira | Começa a run com +5 moedas por nível | — | 30 / 60 |
+| 1 | Galeria ampliada | +1 predefinição de Magias (começa com 1) | — | 20 / 40 / 60 |
+| 2 | Pacote em rival comum | Chance de pacote ao vencer rival comum: 0% → 5% → 10% → 15% | Mochila maior | 50 / 100 / 150 |
+| 2 | Bolsa de viagem | Começa a run com +1 item aleatório por nível | Bolsa maior | 40 / 80 |
+| 2 | Mão maior | +1 carta na mão inicial da partida | Carteira | 50 / 100 |
+| 2 | Segundo Fôlego | 1× por run: ao perder uma partida, ela recomeça do zero contra um rival novo | Galeria ampliada | 150 |
+| 3 | Sorte nos pacotes | +5% por nível de a carta subir uma raridade | Pacote em rival comum | 40 / 80 / 120 |
+| 3 | Freguês | Lojas do caminho 10% mais baratas por nível | Bolsa de viagem | 50 / 100 |
+| 3 | Descarte extra | +1 descarte por partida | Mão maior | 60 |
+| 3 | Tesouro | +10% de ouro no fim da run por nível | Segundo Fôlego | 60 / 120 |
+| Final (1 de 2) | Rei Mercador | Lojas do caminho têm +1 item e +25% de chance de item raro | Sorte nos pacotes ou Freguês ou Descarte extra ou Tesouro | 200 |
+| Final (1 de 2) | Rei Guerreiro | +1 carta na mão inicial e +1 descarte em toda partida | Sorte nos pacotes ou Freguês ou Descarte extra ou Tesouro | 200 |
 
 ## Rivais
 
-| Rival | Goblins | Poder |
-| --- | --- | --- |
-| Ratos do Esgoto | 1 a 10 | Ao cravar, roubam também 1 item seu |
-| Ogros da Ponte | 11 a 20 | Só goblins altos |
-| Bruxa do Pântano | 1 a 20 | O monstro muda ±3 na revelação |
-| Coveiro Torto | 1 a 20 | Quando tem menos cartas, recupera 1 do cemitério |
-| Bandoleiros | 4 a 17 | Ao vencer por aproximação, eliminam 2 cartas |
-| Goblins Comuns | 1 a 20 | Sem poderes |
-| **Javali Coroado** (partidas 5, 15, 25…) | 3 a 20 | Margem ±1 sempre; +2 cartas |
-| **O Cobrador** (partidas 10, 20, 30…) | 1 a 20 | Toda rodada que você não vence, perde 1 moeda; espia o monstro 50% das vezes; +2 cartas |
+O rival de cada partida é sorteado pela faixa: partidas 1–4 só nível 0; 5–9 níveis 0–1; 11–19 níveis 1–2; 21+ níveis 2–3. A partir da partida 25, rivais comuns viram **Veteranos** e ganham um poder extra sorteado. Mão do rival: 8 + partida ÷ 3 (máx. 12, ou 14 depois da partida 20), +2 se chefe, ajustada pelo tamanho de cada rival.
 
-- Mão do rival: 8 + (partida ÷ 3), máx. 12, +2 se chefe.
-- Cartas raras: 4% por partida (máx. 50%) de cada carta ser Escassa ou melhor; chefes podem ter Lendárias.
-- **Magias do rival:** cada slot das cartas dele tem chance de 5% por partida (máx. 60%) de vir com uma Magia. Goblins roubados trazem as Magias junto.
-- Itens do rival: partida ÷ 3 (+1 chefe, máx. 3), entre Porrete, Pé de Cabra, Ajuste Fino e Escudo.
-- O item Mordaça desliga o poder do rival até o fim da partida.
-- IA: sem espiar, chuta um alvo de 18 a 26 e escolhe a combinação mais perto, com um pouco de sorte e preferência por jogar menos cartas.
+| Nível | Rival | Goblins | Poder |
+| --- | --- | --- | --- |
+| 0 | Goblins Comuns | 1 a 20 | Sem poderes. |
+| 0 | Ratos do Esgoto | 1 a 10 | Ladrões: ao cravar, roubam também 1 item seu. |
+| 0 | Ogros da Ponte | 11 a 20 | Brutos: só têm goblins altos. |
+| 0 | Pivetes | 1 a 8 | Miúdos: só têm goblins baixos. |
+| 0 | Lesmas do Brejo | 1 a 20 | Lentas: começam com 2 cartas a menos. |
+| 1 | Bruxa do Pântano | 1 a 20 | Feitiço: o monstro muda ±3 na revelação. |
+| 1 | Coveiro Torto | 1 a 20 | Brotar: quando tem menos cartas, recupera 1 do cemitério. |
+| 1 | Bandoleiros | 4 a 17 | Fúria: ao vencer por aproximação, eliminam 2 cartas. |
+| 1 | Escudeiros | 1 a 20 | Escudo: a 1ª eliminação que você faria em cada partida não os atinge. |
+| 1 | Mercadores | 1 a 20 | Comércio: começam com 2 itens a mais e usam até 2 por rodada. |
+| 1 | Xamãs | 1 a 20 | Transe: com Caos na mesa, os goblins deles valem +1. |
+| 1 | Trolls da Caverna | 5 a 18 | Faro: margem ±1 com qualquer monstro. |
+| 1 | Saqueadores | 1 a 20 | Saque: ao vencer por aproximação, roubam 1 carta em vez de eliminar. |
+| 2 | Necromantes | 1 a 20 | Morte-vida: quando perdem, metade das cartas jogadas volta para a mão deles. |
+| 2 | Assassinos | 3 a 18 | Lâmina: ao cravar, roubam 3 cartas. |
+| 2 | Guardiões de Pedra | 1 a 20 | Pedra: as cartas deles não podem ser roubadas; cravar elimina 2. |
+| 2 | Feiticeiras | 1 a 20 | Sina: o próximo Caos é sempre um dos piores para você. |
+| 2 | Gigantes da Colina | 14 a 20 | Colossos: goblins altos e margem ±1 sempre. |
+| 3 | Cavaleiros Sombrios | 4 a 20 | Ordem: ao cravar roubam 3; a 1ª eliminação de cada partida não os atinge. |
+| 3 | Horda Goblin | 1 a 20 | Multidão: 3 cartas a mais e eliminam 2 ao vencer por aproximação. |
+| 3 | Conselho das Bruxas | 1 a 20 | Coven: o monstro muda ±3 e o próximo Caos é sempre ruim. |
+| 3 | Vampiros | 1 a 20 | Sede: metade das cartas que perdem volta, e a aproximação rouba em vez de eliminar. |
+
+**Chefes (partidas 5, 15, 25…), em rodízio:**
+
+| Chefe | Goblins | Poder |
+| --- | --- | --- |
+| Javali Coroado | 3 a 20 | margem ±1 sempre e mão maior. |
+| Rainha das Aranhas | 1 a 20 | a teia deixa você jogar no máximo 2 goblins. |
+| Golem de Pedra | 6 a 20 | não perde cartas nas 3 primeiras rodadas de cada partida. |
+| Rei Rato | 1 a 14 | começa com 5 itens, usa 2 por rodada e rouba 1 item seu quando vence a rodada. |
+| Ogro Chefe | 12 a 20 | goblins altos e elimina 2 ao vencer por aproximação. |
+
+**Chefes complexos (partidas 10, 20, 30…), em rodízio:**
+
+| Chefe | Goblins | Poder |
+| --- | --- | --- |
+| O Cobrador | 1 a 20 | toda rodada que você não vence, perde 1 moeda da run; espia o monstro em 1 de cada 3 rodadas. |
+| A Hidra | 1 a 20 | vê o monstro nas rodadas ímpares, mas joga no máximo 2 goblins; 1 carta a mais. |
+| Mago do Caos | 1 a 20 | o próximo Caos é sempre ruim e ele espia o monstro metade das vezes. |
+| Rei Lich | 1 a 20 | a cada 3 rodadas até 3 cartas do cemitério dele voltam; quando perde, metade das jogadas volta. |
+
+- Poderes extras de Veterano: o monstro muda ±3; recupera cartas do cemitério; a 1ª eliminação não o atinge; +1 com Caos na mesa; margem ±1 sempre; rouba em vez de eliminar; metade das cartas perdidas volta.
+- Itens do rival: partida ÷ 3 (+1 chefe, máx. 3; Mercadores +2, Rei Rato +2), entre Porrete, Pé de Cabra, Ajuste Fino e Escudo.
+- O item Mordaça desliga todos os poderes do rival até o fim da partida.
 
 ## Apostas
 
@@ -245,33 +360,46 @@ Não implementadas da Galeria do documento: Duas Cores e Traço Extra (precisam 
 
 ## Itens
 
-Bolsa: 5 vagas (6 / 8 / 10 com "Bolsa maior").
+Bolsa: 5 vagas (6 / 8 / 10 com "Bolsa maior"). Itens com níveis aparecem como **II** e **III**: Nv2 é raro antes da partida 10; entre 10 e 19 metade sai Nv2 e 15% Nv3; depois da 20 quase todos são Nv2 ou Nv3. Cada nível acima do 1 custa +50% na loja. ☾ = monstro dormindo, ☀ = monstro acordado, ⚠ = reação (age sozinho), P = antes da partida.
 
-| Item | Quando | Efeito | Preço | Tipo |
-| --- | --- | --- | --- | --- |
-| Porrete | ☀ | +2 na soma | 3 | Comum |
-| Pé de Cabra | ☀ | −2 na soma | 3 | Comum |
-| Ajuste Fino | ☀ | −3 a +3 | 5 | Comum |
-| Escudo de Panela | ☀ | Protege a mão na rodada | 4 | Comum, some no fim da partida |
-| Amuleto | ☀ | Se perder, as jogadas voltam para a mão | 4 | Comum, some no fim da partida |
-| Grito de Guerra | ☀ | Monstro ±2 | 3 | Comum, some no fim da partida |
-| Bandeira | ☾ | O monstro também é da cor escolhida | 3 | Comum |
-| Monóculo Polido | ☀ | +1 por goblin de Monóculo jogado (Lupa muda) | 3 | Comum |
-| Pomada de Pereba | ☀ | Jogou goblin com Pereba: até −2 (Pomada Dourada muda) | 3 | Comum |
-| Pá de Coveiro | ☾ | Pega 1 carta do seu cemitério | 4 | Comum |
-| Luneta | ☾ | Espia o valor e a passiva do monstro | 9 | Raro |
-| Tambor de Guerra | ☾ | Até 4 goblins na rodada | 7 | Raro |
-| Saco Furado | ☾ | +2 descartes na partida | 7 | Raro |
-| Pancada | ☾ | O rival joga só 1 goblin na rodada | 8 | Raro |
-| Mordaça | ☾ | Tira o poder do rival até o fim da partida | 8 | Raro |
-| Reforços | Antes da partida | A próxima partida começa com 15 cartas na mão | 8 | Raro |
+| Item | Família | Quando | Nv1 | Nv2 | Nv3 | Preço | Tipo |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Porrete | Soma | ☀ | +2 na sua soma. | +3 na sua soma. | +4 na sua soma. | 3 | Comum |
+| Pé de Cabra | Soma | ☀ | −2 na sua soma. | −3 na sua soma. | −4 na sua soma. | 3 | Comum |
+| Ajuste Fino | Soma | ☀ | De −3 a +3 na sua soma. | De −4 a +4. | De −5 a +5. | 5 | Comum |
+| Chapéu Pontudo | Característica | ☀ | Jogou goblin de Chapéu: até +2. | Até +3. | Até +4. | 3 | Comum |
+| Monóculo Polido | Característica | ☀ | +1 por goblin de Monóculo jogado. | +2 por goblin. | ±2 por goblin. | 3 | Comum |
+| Nariz de Ferro | Característica | ☀ | Jogou goblin Fedorento: até +3. | Até +4. | Até +5. | 3 | Comum |
+| Pomada de Pereba | Característica | ☀ | Jogou goblin com Pereba: até −2. | Até −3. | De −3 a +3. | 3 | Comum |
+| Poção Maluca | Característica | ☀ | −1 por goblin Maluco jogado. | −2 por goblin. | ±2 por goblin. | 3 | Comum |
+| Machucado | Característica | ☀ | Jogou goblin com Cicatriz: até −3. | Até −4. | Até −5. | 3 | Comum |
+| Grito de Guerra | Monstro | ☀ | O monstro vale +2 ou −2. | ±3. | ±4. | 3 | Comum, some no fim da partida |
+| Isca de Monstro | Monstro | ☀ | Troca o monstro acordado pelo próximo do monte. | — | — | 5 | Comum |
+| Escudo de Panela | Proteção | ☀ | Nesta rodada ninguém rouba nem elimina cartas suas. | — | — | 4 | Comum, some no fim da partida |
+| Amuleto | Proteção | ☀ | Se perder nesta rodada, as cartas jogadas voltam para a mão. | — | — | 4 | Comum, some no fim da partida |
+| Fuga Fedorenta | Proteção | ☀ | Se perder, 1 goblin Fedorento jogado volta para a mão. | Voltam 2. | Voltam todos os Fedorentos jogados. | 3 | Comum |
+| Armadilha | Proteção | ⚠ | Reação: quando o rival rouba ou elimina cartas suas, ele perde 1 carta. | Ele perde 2. | Ele perde 2 e você recupera 1 carta perdida. | 6 | Comum |
+| NÃO! | Proteção | ⚠ | Reação: cancela o próximo item que o rival usar. | — | — | 6 | Raro |
+| Bandeira | Monstro | ☾ | Escolha uma cor: o monstro também é dela para você nesta rodada. | — | — | 3 | Comum |
+| Disfarce | Característica | ☾ | Seus goblins desta rodada ganham a característica escolhida. | — | — | 4 | Comum |
+| Pá de Coveiro | Cartas | ☾ | Pega 1 carta à sua escolha do seu cemitério. | — | — | 4 | Comum |
+| Ladrão de Túmulos | Cartas | ☾ | Puxa 1 carta aleatória do cemitério do rival. | Puxa 2. | Puxa 3. | 5 | Comum |
+| Mão Leve | Rival | ☾ | Rouba 1 item aleatório do rival. | — | — | 4 | Comum |
+| Saco de Moedas | Run | P | Antes da partida: +5 moedas da run. | +8 moedas. | +12 moedas. | 2 | Comum |
+| Luneta | Informação | ☾ | Espia o valor e a passiva do monstro. | E revela o próximo Caos. | E tem 50% de chance de não sumir. | 9 | Raro |
+| Profecia do Caos | Informação | ☾ | Escolhe o Caos da próxima rodada. | — | — | 7 | Raro |
+| Tambor de Guerra | Cartas | ☾ | Pode jogar até 4 goblins nesta rodada. | Até 5 goblins. | Até 5, e 50% de chance de não sumir. | 7 | Raro |
+| Saco Furado | Cartas | ☾ | +2 descartes nesta partida. | +3 descartes. | +4 descartes. | 7 | Raro |
+| Pancada | Rival | ☾ | Nesta rodada o rival joga só 1 goblin. | — | — | 8 | Raro |
+| Mordaça | Rival | ☾ | Tira o poder do rival até o fim da partida. | — | — | 8 | Raro |
+| Reforços | Run | P | Antes da partida: começa com 15 cartas na mão (se tiver). | 17 cartas. | 20 cartas. | 8 | Raro |
 
-- **Frequência:** ao vencer rodada, 10% de chance de o item ser raro; acampamento 15%; baú 25%; loja do caminho 10% + 2% por partida (máx. 60%).
-- Preços com 20% de desconto para a Dente-de-Ouro.
+- **Frequência de raros:** vitória de rodada 10%; acampamento 15%; baú 25%; loja do caminho 10% + 2% por partida (máx. 75%).
+- Descontos de loja somam: Dente-de-Ouro 20%, Freguês 10%/20%, Pechincha 20%, Contrabando 40%.
 
 ## Caos
 
-13 Caos, sorteados com a mesma chance: Monstro Gigante, Monstro Anão, Monstro Mutante, Zona Proibida, Mundo Invertido, Corrida dos Pequenos, Corrida dos Grandes, Ímã, Mínimo Máximo, Somas Iguais se Anulam, Caça ao Líder, Feira dos Goblins e Banquete (efeitos em [Cálculo](#cálculo-do-resultado) e [Resultado da rodada](#resultado-da-rodada)).
+13 Caos, sorteados com a mesma chance (Feiticeiras, Conselho das Bruxas e Mago do Caos forçam um dos piores: Caça ao Líder, Ímã, Zona Proibida, Somas Iguais ou Mundo Invertido; a Profecia do Caos deixa você escolher): Monstro Gigante, Monstro Anão, Monstro Mutante, Zona Proibida, Mundo Invertido, Corrida dos Pequenos, Corrida dos Grandes, Ímã, Mínimo Máximo, Somas Iguais se Anulam, Caça ao Líder, Feira dos Goblins e Banquete (efeitos em [Cálculo](#cálculo-do-resultado) e [Resultado da rodada](#resultado-da-rodada)).
 
 ## Monstros
 
@@ -279,18 +407,7 @@ Os 31 do original (10 a 40), com o rodízio de cores e o segundo território. Pa
 
 ## Loja do início
 
-Não vende goblins, Magias nem pacotes.
-
-| Melhoria | Níveis | Preços (ouro) |
-| --- | --- | --- |
-| Rei novo | — | 60 cada |
-| Mochila maior | 20 → 30 → 40 → 50 vagas | 40 / 80 / 120 |
-| Bolsa maior | 5 → 6 → 8 → 10 itens | 30 / 60 / 100 |
-| Pacote em rival comum | 0% → 5% → 10% → 15% | 50 / 100 / 150 |
-| Sorte nos pacotes | +5% por nível | 40 / 80 / 120 |
-| Galeria ampliada | 1 → 2 → 3 → 4 predefinições | 20 / 40 / 60 |
-| Mão maior | +1 carta por nível (máx. 2) | 50 / 100 |
-| Descarte extra | +1 descarte | 60 |
+Não vende goblins, Magias nem pacotes. Vende reis novos (60 ouro cada) e as três árvores: a do rei atual, a do território dele e a Árvore do Reino (ver [Árvores de habilidade](#árvores-de-habilidade)).
 
 ## Mochila, fusão e sacrifício
 
