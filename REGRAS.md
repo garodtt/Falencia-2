@@ -2,9 +2,29 @@
 
 Regras do modo roguelike do Falência: Goblins, montadas em conversa. Tudo aqui é rascunho: números, nomes e efeitos ainda vão mudar. O que está marcado como **Em aberto** ainda não foi decidido.
 
-Sumário: [Visão geral](#visão-geral) · [Baralho](#baralho-mão-monte-e-descarte) · [Cores e modificadores](#cores-combos-e-modificadores) · [Partida](#partida) · [Rivais](#rivais-e-chefes) · [Trilha](#a-trilha-da-run) · [Moedas e apostas](#moedas-e-apostas) · [Reis](#reis-territórios-e-maestria) · [Loja do início](#loja-do-início-desbloqueios-e-conquistas) · [Cartas e pacotes](#cartas-pacotes-e-evolução) · [Raridades](#raridades) · [Efeitos dos goblins](#efeitos-dos-goblins) · [Evolução](#evolução-das-cartas) · [Melhorias gerais](#melhorias-gerais) · [Habilidades do rei](#habilidades-do-rei) · [Habilidades do território](#habilidades-do-território) · [Itens](#itens) · [Caos](#caos)
+Sumário: [Definições](#definições) · [Visão geral](#visão-geral) · [Baralho](#baralho-mão-monte-e-descarte) · [Cores, Magias e itens](#cores-combos-magias-e-itens) · [Partida](#partida) · [Rivais](#rivais-e-chefes) · [Trilha](#a-trilha-da-run) · [Moedas e apostas](#moedas-e-apostas) · [Reis](#reis-territórios-e-maestria) · [Loja do início](#loja-do-início-desbloqueios-e-conquistas) · [Cartas, Magias e pacotes](#cartas-magias-e-pacotes) · [Raridades](#raridades) · [Galeria de Magias](#galeria-de-magias) · [Fusão e sacrifício](#fusão-e-sacrifício) · [Melhorias gerais](#melhorias-gerais) · [Habilidades do rei](#habilidades-do-rei) · [Habilidades do território](#habilidades-do-território) · [Itens](#itens) · [Caos](#caos)
 
 ---
+
+## Definições
+
+Os nomes abaixo valem para todo o documento.
+
+| Termo | O que é |
+| --- | --- |
+| Baralho | Os goblins que você leva para a run. Até 20; o limite sobe com habilidade de rei ou território |
+| Mão | As cartas que você tem na partida. Começa com 10 sorteadas do baralho |
+| Monte | O resto do baralho na partida (10 cartas), usado para descartar e comprar |
+| Cemitério | Onde vão as cartas perdidas, eliminadas e descartadas durante a partida |
+| Mochila | Depósito de goblins que não cabem no baralho. Começa com 20 vagas e cresce com melhoria geral |
+| Galeria | Coleção de todas as Magias que você já conseguiu. Você pode ter mais de uma da mesma |
+| Magia | Efeito colocado no slot de um goblin. Funciona sempre que aquele goblin é jogado, durante a run inteira |
+| Slot | Espaço de Magia numa carta. A quantidade depende da raridade |
+| Bolsa | Onde ficam os itens durante a run. Começa com 5 vagas e chega a 10 com melhoria geral |
+| Item | Algo usado num momento e que some. Afeta a rodada, a partida ou a run, nunca um goblin específico |
+| Pacote | Recompensa com 3 opções, das quais você escolhe 1. Só cai durante a run |
+| Moeda da run | Ganha e gasta durante a run; zera quando a run acaba |
+| Ouro | Moeda da loja do início. Vem do fim da run e de cartas sacrificadas |
 
 ## Visão geral
 
@@ -22,7 +42,7 @@ O baralho começa com 20 goblins: 10 na mão e 10 no monte.
 
 | Regra | Valor inicial | Pode mudar com |
 | --- | --- | --- |
-| Tamanho máximo do baralho | 20 goblins | Melhorias |
+| Tamanho máximo do baralho | 20 goblins | Habilidade de rei ou território |
 | Cartas na mão no início da partida | 10, sorteadas | Item que permite escolher; melhorias |
 | Cartas no monte | O resto do baralho (10) | Cartas ganhas ou perdidas na run |
 | Descartes por partida | 2 | Monstros, itens, melhorias |
@@ -34,13 +54,13 @@ O baralho começa com 20 goblins: 10 na mão e 10 no monte.
 
 **Em aberto:** em que momento da rodada o descarte acontece (antes de escolher os goblins, ou a qualquer hora na fase do Monstro Dormindo).
 
-## Cores, combos e modificadores
+## Cores, combos, Magias e itens
 
 O baralho é separado do rei e do território: jogando com o rei Vermelho, você pode ter goblins de qualquer cor.
 
 - **Combo de cor:** quanto mais goblins da mesma cor no baralho, maior o bônus. Um baralho todo de uma cor é o combo máximo.
-- **Pacotes de rei:** o pacote de um rei traz só goblins da cor dele (pacote do rei Vermelho = só goblins Vermelhos), para montar a estratégia em cima de uma cor.
-- **Modificadores:** cartas Escassas ou melhores têm slots. Você coloca um item num slot e a carta fica mais forte. Cartas Básicas não têm slot, e o nível da carta dá mais slots.
+- **Magias:** tudo o que muda como um goblin funciona (margem maior, virar coringa, fazer o rival ter −2, não poder ser roubado...) é Magia, presa no slot da carta.
+- **Itens:** o que afeta o rival, o ritmo do jogo ou a sua run (espiar o monstro, mão maior, mais descartes, tirar a habilidade do rival, impedir uma jogada) continua sendo item, guardado na Bolsa.
 
 | Combo (sugestão) | Goblins da mesma cor | Bônus |
 | --- | --- | --- |
@@ -48,28 +68,39 @@ O baralho é separado do rei e do território: jogando com o rei Vermelho, você
 | Clã | 14 | +1 descarte por partida |
 | Reino puro | 20 (baralho todo) | Margem ±2 com monstros daquela cor, e a habilidade do território daquela cor fica ativa |
 
-| Item no slot (exemplo) | O que a carta ganha |
-| --- | --- |
-| Porrete | Sempre vale +2 |
-| Escudo de Panela | Não pode ser roubada nem eliminada |
-| Disfarce | Ganha 1 característica fixa |
-| Bandeira | Conta também como uma segunda cor |
-| Amuleto | Se perder a rodada, volta para a mão |
+### Item ou Magia
 
-**Em aberto:**
-- O item colocado no slot é gasto ou fica na carta para sempre? Dá pra tirar e trocar?
-- As habilidades do território valem com goblins de qualquer cor, ou só com os da cor do território?
-- O pacote de rei só pode ser comprado depois de desbloquear aquele rei?
+Regra: **Magia** fica presa a um goblin e funciona sempre que ele é jogado, a run inteira. **Item** é usado num momento e some; afeta a rodada, a partida ou a run, nunca um goblin específico. Comparação por enquanto:
+
+| Efeito | Como Item | Como Magia |
+| --- | --- | --- |
+| Porrete / Pé de Cabra / Ajuste Fino | +2, −2 ou ±3 na soma desta rodada | "Este goblin sempre vale +2" (ou −2) |
+| Escudo de Panela | Ninguém rouba nem elimina cartas suas nesta rodada | "Este goblin não pode ser roubado nem eliminado" |
+| Chapéu Pontudo, Nariz de Ferro e outros de característica | Bônus na soma se você jogou goblin com a característica nesta rodada | — |
+| Disfarce | Seus goblins desta rodada ganham a característica escolhida | "Este goblin tem também a característica X" |
+| Bandeira | O monstro também é da cor escolhida nesta rodada | "Este goblin conta também como a cor Y" |
+| Luneta, Tambor de Guerra | Espiar o monstro; jogar até 4 goblins nesta rodada | — |
+| Mão maior, descarte extra | Por uma partida ou pela run | — |
+| Tirar a habilidade do rival, impedir uma jogada | Nesta rodada ou partida | — |
+
+### Bolsa de itens
+
+- A Bolsa começa com **5 vagas** e chega a **10** com uma melhoria geral comprada na loja do início.
+- Itens comuns aparecem com frequência (ao vencer rodadas, em eventos e na loja do caminho). Itens raros e fortes, que facilitam muito a vitória (como a Luneta), aparecem pouco; na loja do caminho, eles ficam mais frequentes conforme a run avança.
+- **Itens sem limite** são uma trilha da árvore do rei Amarelo (Dente-de-Ouro), comprada na loja do início.
+
+**Em aberto:** as habilidades do território valem com goblins de qualquer cor, ou só com os da cor do território?
 
 ## Partida
 
 Você perde a partida quando a mão esvazia, mesmo que ainda haja cartas no monte.
 
 - **Cemitério:** recebe as cartas jogadas que perderam, as eliminadas e as descartadas. Ao vencer a partida, todas voltam para o seu baralho.
-- **Cartas roubadas do rival:** entram no seu baralho e ficam até o fim da run, se couberem no limite. Somem quando a run acaba.
+- **Cartas roubadas do rival:** entram no seu baralho e ficam até o fim da run. Somem quando a run acaba.
 - **Cartas perdidas na run:** alguns rivais e eventos tiram goblins seus durante a run. Eles voltam quando a run acaba.
-- **Itens:** são descartados ao usar. Alguns continuam na mochila de uma partida para a outra e outros somem no fim da partida; isso é definido em cada item.
-- **Slots de habilidade:** vêm da árvore do rei e do território. Cada habilidade é passiva (sempre), ou de uso 1 vez por rodada, ou 1 vez por partida.
+- **Itens:** ficam na Bolsa e são gastos ao usar. Alguns continuam de uma partida para a outra e outros somem no fim da partida; isso é definido em cada item.
+- **Magias:** ficam nos goblins a run inteira e voltam para a Galeria quando a run acaba.
+- **Habilidades do rei e do território:** cada uma é passiva (sempre), ou de uso 1 vez por rodada, ou 1 vez por partida.
 - **Monstros e Caos:** continuam como no original.
 
 **Em aberto:** quais Caos e regras de virada fazem sentido em partidas 1 contra 1.
@@ -153,28 +184,67 @@ A evolução acontece em três camadas:
 
 ## Loja do início, desbloqueios e conquistas
 
-No primeiro jogo, você escolhe 1 dos 4 reis. Os outros 3 são comprados na loja do início com moeda total.
+No primeiro jogo, você escolhe 1 dos 4 reis. Os outros 3 são comprados na loja do início com ouro.
 
-Na loja do início dá pra comprar:
+A loja do início **não vende goblins, Magias nem pacotes**: eles só são ganhos jogando. Ela vende:
+
 - Reis novos
-- Pacotes de cartas: normal, comum, raro e épico (quanto melhor o pacote, maior a chance de carta boa), e pacotes de rei
-- Melhorias dos goblins do seu baralho
-- Itens para levar para a run
-- Melhorias do território e melhorias gerais (ex.: mochila maior, mais cartas na mão)
-- Habilidades fixas das árvores do rei e do território
+- Habilidades da árvore do rei e da árvore do território
+- Melhorias gerais (ex.: mais vagas na Mochila, Bolsa maior, chance de pacote em rivais comuns)
 
-No futuro, reis novos e alguns itens serão liberados por missões e conquistas, e só depois entram à venda na loja.
+Na loja do início também dá para **sacrificar** goblins da Mochila em troca de ouro, e **fundir** goblins (veja Cartas, Magias e pacotes).
 
-## Cartas, pacotes e evolução
+No futuro, reis novos serão liberados por missões e conquistas, e só depois entram à venda na loja. Algumas Magias também são liberadas só por desafios.
 
-Derrotar um chefe dá chance de ganhar um pacote de 5 cartas, e você escolhe 2. Pacotes também são vendidos na loja do início.
+## Cartas, Magias e pacotes
 
-- **Raridades:** são 5, cada uma com uma cor: Básica (verde), Escassa (azul), Rara (roxa), Épica (vermelha) e Lendária (laranja). O que torna uma carta rara é o efeito: margem altíssima, todas as características ou coringa.
-- **O que vem nos pacotes:** goblins, itens e habilidades. Itens também evoluem, então cópias de itens servem para melhorá-los.
-- **Cópias e evolução:** cada carta aparece na coleção com o desenho original e um contador de cópias (ex.: 1/50). Ao completar o contador, a carta evolui e ganha uma habilidade ou muda a margem. Quanto mais rara a carta, menos cópias ela precisa.
-- **Montar o baralho:** antes de cada run, você monta o seu baralho a partir da coleção, até o limite de 20 cartas.
+Goblins e Magias só são ganhos jogando, nos pacotes que caem durante a run. Cartas não sobem mais de nível por cópias: você pode ter várias cartas iguais (cinco goblins 1, por exemplo).
 
-**Em aberto:** o que cada nível de evolução dá (proposta em [Evolução das cartas](#evolução-das-cartas)).
+- **Raridade:** são 5, cada uma com uma cor: Básica (verde), Escassa (azul), Rara (roxa), Épica (vermelha) e Lendária (laranja). A raridade não dá efeito próprio: só aumenta os slots de Magia (até 5 na Lendária) e as características extras.
+- **Galeria de Magias:** coleção de todas as Magias, com muita variedade, para tentar descobrir todas. Você pode ter mais de uma da mesma. Algumas só são liberadas por desafios; depois de liberadas, também podem aparecer em pacotes.
+
+### Novo jogo
+
+1. Você escolhe o primeiro rei.
+2. Abre **4 pacotes de 5 cartas**: são os 20 goblins iniciais, todos Básicos, com os números de 1 a 20 (um de cada) e cores variadas, para conhecer os 4 territórios.
+3. Esses 20 goblins vão para a Mochila e formam o primeiro baralho. A Galeria de Magias começa vazia.
+
+### Começar a run
+
+1. Você escolhe o baralho de até 20 goblins, montado antes com cartas da Mochila.
+2. Coloca Magias da Galeria nos goblins, à vontade, respeitando os slots de cada carta. Dá para salvar **predefinições de Magias** e carregar depois.
+3. A run começa, e cada partida sorteia a mão entre os goblins do baralho.
+
+### Pacotes
+
+- Todo pacote traz **3 opções e você escolhe 1**. Ele pode ser só de goblins, só de Magias ou misto (sorteado).
+- **Chefe:** 100% de chance de pacote.
+- **Rival comum:** 0% de chance; uma melhoria geral da loja libera e aumenta essa chance.
+- A qualidade sobe devagar com o número da partida: no começo da run, carta boa é raríssima.
+
+Pacotes são a única fonte de Magias e de goblins novos. A loja do caminho vende só itens. Goblins roubados do rival valem só até o fim da run.
+
+### Durante a run
+
+- **Goblin ganho:** não é obrigatório pegar. Se pegar, troca por um goblin do baralho: o que sai vai para a Mochila e fica fora até o fim da run. O goblin ganho é seu de verdade e fica depois da run.
+- **Magia ganha:** você equipa num slot livre, ou substitui uma Magia equipada (a que sai volta para a Galeria).
+- **Goblin roubado do rival:** fica no seu baralho até o fim da run e some depois.
+
+### Fim da run
+
+- As Magias saem dos goblins e voltam para a Galeria.
+- Os goblins do baralho continuam seus. Os goblins novos ganhos na run vão para a Mochila, se houver vaga.
+- Com a Mochila cheia, para ficar com uma carta nova você **sacrifica** ou **funde** cartas, ou **descarta** a carta nova.
+
+### Mochila, fusão e sacrifício
+
+- **Mochila:** 20 vagas no começo, ampliadas com melhoria geral.
+- **Fusão:** junta 2 ou mais goblins **da mesma raridade** num só, com o número igual à média, arredondada para cima. Ex.: 7 + 8 + 6 = 7; 2 + 5 = 4. Você escolhe o território (cor) da carta fundida.
+- **Subir de raridade (sugestão):** fundir 5 goblins da mesma raridade gera um goblin da raridade seguinte, com o número igual à média.
+- **Sacrifício:** transforma um goblin em ouro, na loja do início ou no fim da run. Valor sugerido: Básica 2, Escassa 5, Rara 10, Épica 20, Lendária 40.
+- Cópias iguais de uma Magia podem ser equipadas em vários goblins do mesmo baralho.
+
+**Em aberto:** quantas cartas são necessárias para subir de raridade (sugestão: 5).
 
 ---
 
@@ -182,108 +252,146 @@ Derrotar um chefe dá chance de ganhar um pacote de 5 cartas, e você escolhe 2.
 
 ## Raridades
 
-São 5 raridades. Quanto mais rara a carta, mais slots de modificador ela tem, e só Épicas e Lendárias têm efeito próprio.
+São 5 raridades. A raridade não dá efeito próprio: ela só define quantas Magias a carta aceita e quantas características ela tem. Os efeitos ficam todos na Galeria de Magias.
 
-| Raridade | Cor | Slots | O que a carta tem |
+| Raridade | Cor | Slots de Magia | Características |
 | --- | --- | --- | --- |
-| Básica | Verde | 0 | Goblin padrão: número, cor e 2 características, sem nada a mais |
-| Escassa | Azul | 1 | Goblin padrão com 1 slot |
-| Rara | Roxa | 2 | +1 característica e 2 slots |
-| Épica | Vermelha | 2 | +1 característica, 2 slots e 1 efeito épico |
-| Lendária | Laranja | 3 | 3 slots e 1 efeito lendário (coringa, todas as características, margem altíssima...) |
+| Básica | Verde | 0 | 2 (padrão) |
+| Escassa | Azul | 1 | 2 |
+| Rara | Roxa | 2 | 3 |
+| Épica | Vermelha | 3 | 3 |
+| Lendária | Laranja | 5 | 4 |
 
-O nível da carta também dá slots extras. Os números de slots são sugestão.
+Os números de slots e características são sugestão; o máximo de 5 slots na Lendária está decidido.
 
-### Chance por pacote (sugestão)
+### Pacotes (só durante a run)
 
-Todo pacote traz 5 cartas e você escolhe 2. Os pacotes de raridade podem trazer goblins de qualquer cor, itens e habilidades; o pacote de rei traz só goblins da cor daquele rei.
+Todo pacote traz 3 opções e você escolhe 1. O tipo é sorteado: só goblins, só Magias ou misto. Chefes dão pacote sempre; rivais comuns, só com a melhoria geral comprada na loja.
 
-| Pacote | Conteúdo | Básica | Escassa | Rara | Épica | Lendária |
-| --- | --- | --- | --- | --- | --- | --- |
-| Normal | Qualquer cor, itens, habilidades | 60% | 25% | 10% | 4% | 1% |
-| Comum | Qualquer cor, itens, habilidades | 45% | 30% | 17% | 6% | 2% |
-| Raro | Qualquer cor, itens, habilidades | 25% | 35% | 27% | 10% | 3% |
-| Épico | Qualquer cor, itens, habilidades | 10% | 25% | 35% | 22% | 8% |
-| De rei (por cor) | Só goblins da cor do rei | 40% | 30% | 20% | 8% | 2% |
+| Fase da run (sugestão) | Básica | Escassa | Rara | Épica | Lendária |
+| --- | --- | --- | --- | --- | --- |
+| Partidas 1 a 9 | 70% | 22% | 7% | 1% | 0% |
+| Partidas 10 a 19 | 50% | 30% | 15% | 4% | 1% |
+| Partidas 20 a 29 | 35% | 32% | 22% | 9% | 2% |
+| Partida 30 em diante | 20% | 30% | 30% | 15% | 5% |
+| Chefe complexo (bônus) | Sobe uma linha na tabela | | | | |
 
-**Em aberto:** se o pacote garante pelo menos 1 carta da raridade dele (o Raro garante 1 Rara, por exemplo).
+**Em aberto:** se a raridade das Magias segue a mesma tabela, e se o chefe garante pelo menos 1 opção Rara ou melhor.
 
-## Efeitos dos goblins
+## Galeria de Magias
 
-Tudo o que uma carta de goblin pode ter além do número e da cor. Nomes e números são sugestão.
+Todas as Magias que podem ir nos slots dos goblins. Uma Magia funciona sempre que o goblin dela é jogado, a run inteira. Você coleciona cópias na Galeria e pode equipar cópias iguais em vários goblins do mesmo baralho. Magias só vêm de pacotes e desafios; as marcadas como Desafio só aparecem em pacotes depois de liberadas. Nomes, raridades e desafios são sugestão.
 
-| Propriedade | Raridade mínima | Definição |
-| --- | --- | --- |
-| Padrão | Básica | Número de 1 a 20, uma cor e 2 características. Sem slots nem efeito |
-| Slot | Escassa | Espaço para prender um item como modificador |
-| Característica extra | Rara | Uma 3ª característica impressa na carta |
+### Valor
 
-### Efeitos épicos
-
-| Efeito | Quando ativa | Definição | Exemplo |
+| Magia | Efeito no goblin | Raridade | Como libera |
 | --- | --- | --- | --- |
-| Anular | Na revelação | Se o rival jogou um goblin com o mesmo número, os dois valem 0 | Seu 12 Anular contra o 12 do rival: os dois somam 0 |
-| Gêmeo | Na revelação | Tem dois valores impressos; você escolhe um | Vale 6 ou 16 |
-| Ajustável | Na revelação | Pode valer até 2 a mais ou a menos | 9 Ajustável vale de 7 a 11 |
-| Mira | Sempre | Margem ±2 própria, com qualquer monstro | |
-| Bando | Na revelação | +1 para cada outro goblin da mesma cor jogado junto | |
-| Solitário | Na revelação | Jogado sozinho, vale o dobro | 15 Solitário sozinho vale 30 |
-| Ladino | Ao cravar | Rouba também 1 item do rival | |
-| Teimoso | Ao perder | Volta para a mão em vez de ir para o cemitério | |
-| Espião | 1× por partida | Revela 1 carta aleatória da mão do rival | |
-| Peso Morto | Na revelação | A soma do rival ganha +3 ou −3, você escolhe | |
+| Força | Vale +2 | Básica | Pacote |
+| Leveza | Vale −2 | Básica | Pacote |
+| Ajustável | Vale até 2 a mais ou a menos, você escolhe na revelação | Rara | Pacote |
+| Gêmeo | Ganha um segundo valor (número ±10), você escolhe na revelação | Épica | Pacote |
+| Espelho | Vale 21 − o número dele, se você quiser | Épica | Pacote |
+| Coringa | Vale qualquer número de 1 a 20, você escolhe | Lendária | Desafio: cravar 3 rodadas seguidas |
+| Solitário | Jogado sozinho, vale o dobro | Rara | Pacote |
+| Bando | +1 para cada outro goblin da mesma cor jogado junto | Rara | Pacote |
 
-### Efeitos lendários
+### Margem e cor
 
-| Efeito | Quando ativa | Definição | Exemplo |
+| Magia | Efeito no goblin | Raridade | Como libera |
 | --- | --- | --- | --- |
-| Coringa | Na revelação | Vale qualquer número de 1 a 20, escolhido por você | |
-| Camaleão | Sempre | Tem as 6 características | Ativa qualquer item de característica |
-| Mira Perfeita | Sempre | Margem ±4 própria, com qualquer monstro | |
-| Praga | Na revelação | A distância do rival até o monstro conta em dobro (multiplicador no inimigo) | Rival a 3 do monstro passa a contar 6 |
-| Arco-íris | Sempre | Conta como as 4 cores: dá margem com qualquer monstro e conta em qualquer combo | |
-| Ressurreição | Ao vencer a rodada | 1 carta do seu cemitério, à sua escolha, volta para a mão | |
-| Ceifador | Ao cravar | Rouba 2 cartas a mais | |
-| Imortal | Sempre | Não pode ser roubado nem eliminado; só vai para o cemitério se perder jogado | |
+| Faro | Margem ±1 com qualquer monstro | Escassa | Pacote |
+| Mira | Margem ±2 com qualquer monstro | Épica | Pacote |
+| Mira Perfeita | Margem ±4 com qualquer monstro | Lendária | Desafio: vencer uma partida cravando todas as rodadas |
+| Duas Cores | Conta também como uma segunda cor, escolhida ao equipar | Escassa | Pacote |
+| Arco-íris | Conta como as 4 cores para margem e combos | Lendária | Desafio: vencer uma run com baralho de uma cor só |
+| Traço Extra | Ganha 1 característica, escolhida ao equipar | Escassa | Pacote |
+| Camaleão | Tem as 6 características | Lendária | Pacote |
 
-**Em aberto:** se uma carta pode ter mais de um efeito, e quais efeitos são fortes demais para o 1 contra 1.
+### Proteção
 
-## Evolução das cartas
-
-Cada carta da coleção mostra o desenho original e um contador de cópias (ex.: 12/15). Ao completar o contador, a carta sobe de nível. Os números são sugestão para balancear.
-
-### Goblins
-
-| Nível | Cópias: Básica e Escassa | Cópias: Rara, Épica e Lendária | O que o goblin ganha |
+| Magia | Efeito no goblin | Raridade | Como libera |
 | --- | --- | --- | --- |
-| Nv1 | 1 | 1 | A carta base, com os slots da raridade |
-| Nv2 | 5 | 3 | +1 característica, à sua escolha |
-| Nv3 | 15 | 8 | +1 slot (uma Básica ganha o seu primeiro slot aqui) |
-| Nv4 | 30 | 15 | Margem própria ±1, ou o efeito épico/lendário fica mais forte |
-| Nv5 | 50 | 25 | +1 slot e versão dourada da carta |
+| Casca Grossa | Não pode ser eliminado | Escassa | Pacote |
+| Bolso Fundo | Não pode ser roubado | Escassa | Pacote |
+| Teimoso | Se perder, volta para a mão em vez do cemitério | Épica | Pacote |
+| Imortal | Não pode ser roubado nem eliminado; só sai se perder jogado | Lendária | Desafio: vencer 10 partidas sem perder nenhuma carta para o rival |
+| Guarda-costas | Enquanto estiver na mão, a 1ª eliminação da partida contra você é ignorada | Rara | Pacote |
 
-### Itens
+### Contra o rival
 
-| Nível | Cópias | O que o item ganha | Exemplo: Porrete |
+| Magia | Efeito no goblin | Raridade | Como libera |
 | --- | --- | --- | --- |
-| Nv1 | 1 | O item base | +2 na soma |
-| Nv2 | 5 | Efeito mais forte | +3 na soma |
-| Nv3 | 15 | Fica na mochila entre as partidas | +3 na soma e não some no fim da partida |
-| Nv4 | 30 | Pode ser usado 2 vezes por partida | +3 na soma, 2 usos |
+| Peso Morto | A soma do rival ganha −2 quando este goblin é jogado | Rara | Pacote |
+| Anular | Se o rival jogou goblin com o mesmo número, os dois valem 0 | Épica | Pacote |
+| Praga | A distância do rival até o monstro conta em dobro | Lendária | Desafio: derrotar o chefe complexo |
+| Ladino | Ao cravar com este goblin, rouba também 1 item do rival | Rara | Pacote |
+| Ceifador | Ao cravar com este goblin, rouba 2 cartas a mais | Lendária | Pacote |
+| Espinho | Se este goblin for roubado, quem roubou perde 1 carta | Rara | Pacote |
 
-**Em aberto:** se habilidades também evoluem com cópias, ou só com moeda na loja do início.
+### Recuperação
+
+| Magia | Efeito no goblin | Raridade | Como libera |
+| --- | --- | --- | --- |
+| Ressurreição | Ao vencer a rodada com ele, 1 carta do cemitério volta para a mão | Épica | Pacote |
+| Raíz | Se for descartado, volta para o fundo do monte | Escassa | Pacote |
+| Sortudo | Ao vencer a rodada com ele, 25% de chance de ganhar 1 item | Rara | Pacote |
+| Mercenário | Ao vencer a partida com ele no baralho, +2 moedas da run | Escassa | Pacote |
+
+**Em aberto:** quais desafios liberam quais Magias.
+
+## Fusão e sacrifício
+
+Cartas não sobem mais de nível por cópias. Para abrir espaço na Mochila ou melhorar cartas, você funde ou sacrifica goblins, na loja do início ou no fim da run.
+
+### Fusão
+
+- Só cartas **da mesma raridade**.
+- 2 ou mais cartas viram uma, com o número igual à **média arredondada para cima**.
+- Você escolhe o território (cor) da carta fundida.
+
+| Cartas fundidas | Resultado |
+| --- | --- |
+| 2 + 5 | 4 |
+| 7 + 8 + 6 | 7 |
+| 1 + 20 | 11 |
+| 3 + 3 + 4 + 18 | 7 |
+
+Subir de raridade (sugestão):
+
+| Cartas fundidas da mesma raridade | Resultado |
+| --- | --- |
+| 2 a 4 | Mesma raridade, número na média |
+| 5 | Raridade seguinte, número na média |
+| 5 Lendárias | Lendária com 1 característica a mais (não existe raridade acima) |
+
+### Sacrifício
+
+O goblin some e vira ouro.
+
+| Raridade | Ouro (sugestão) |
+| --- | --- |
+| Básica | 2 |
+| Escassa | 5 |
+| Rara | 10 |
+| Épica | 20 |
+| Lendária | 40 |
+
+**Em aberto:** se Magias também podem ser fundidas ou sacrificadas.
 
 ## Melhorias gerais
 
-Melhorias que valem para todos os reis e territórios. "Loja" = comprada na loja do início e permanente; "Run" = aparece no caminho e vale só naquela run. Níveis e custos são sugestão.
+Melhorias que valem para todos os reis e territórios. "Loja" = comprada na loja do início e permanente; "Run" = aparece no caminho e vale só naquela run. O tamanho do baralho não está aqui: ele cresce só por habilidade de rei ou território. Níveis e custos são sugestão.
 
 | Melhoria | Nv1 | Nv2 | Nv3 | Onde | Custo |
 | --- | --- | --- | --- | --- | --- |
-| Mochila maior | +1 slot de item | +2 slots | — | Loja | |
+| Mochila maior | 30 vagas de goblin (começa com 20) | 40 vagas | 50 vagas | Loja | |
+| Bolsa maior | 6 itens (começa com 5) | 8 itens | 10 itens (máximo) | Loja | |
+| Pacote em rival comum | 5% de chance | 10% | 15% | Loja | |
+| Sorte nos pacotes | +5% de chance de Rara ou melhor | +10% | +15% | Loja | |
+| Galeria ampliada | +1 predefinição de Magias salva | +2 | +3 | Loja | |
 | Mão maior | 11 cartas na mão | 12 cartas | — | Loja | |
 | Descarte extra | +1 descarte por partida | +2 | — | Loja (Nv1), Run (Nv2) | |
 | Descarte largo | Cada descarte troca até 3 | Até 4 | — | Run | |
-| Baralho maior | Limite 22 | Limite 24 | Limite 26 | Loja | |
 | Bolsa inicial | Começa a run com 3 moedas | 6 moedas | 10 moedas | Loja | |
 | Item inicial | 1 item Básico | 1 item Escasso | 2 itens | Loja | |
 | Mão escolhida | Escolhe 2 das 10 iniciais | Escolhe 4 | Escolhe 6 | Loja | |
@@ -298,7 +406,6 @@ Melhorias que valem para todos os reis e territórios. "Loja" = comprada na loja
 | Cemitério generoso | Ao vencer, +1 carta aleatória do rival | +2 cartas | — | Run | |
 | Recrutador | Rouba 1 carta extra ao cravar | — | — | Run, rara | |
 | Maestria rápida | +25% de experiência de maestria | +50% | — | Loja | |
-| Sorte nos pacotes | +5% de chance de Rara ou melhor | +10% | +15% | Loja | |
 | Mapa revelado | Vê 2 nós à frente na trilha | 4 nós | Trilha inteira até o chefe | Loja | |
 | Item durável | Itens Básicos: 20% de não sumir | 35% | 50% | Run | |
 | Carteira resistente | Guarda +10% da moeda da run ao morrer | +20% | — | Loja | |
@@ -306,7 +413,7 @@ Melhorias que valem para todos os reis e territórios. "Loja" = comprada na loja
 
 ## Habilidades do rei
 
-As habilidades do rei são passivas ou de uso limitado. A habilidade base vem com o rei; as outras são compradas na loja do início. Tudo é sugestão, para decidir na tabela.
+As habilidades do rei são passivas ou de uso limitado. A habilidade base vem com o rei; as outras são compradas na loja do início. Tudo é sugestão, para decidir na tabela. Habilidades que aumentam o limite de 20 goblins do baralho também ficam nas árvores do rei e do território.
 
 | Rei | Habilidade | Tipo | Efeito | Origem |
 | --- | --- | --- | --- | --- |
@@ -325,7 +432,7 @@ As habilidades do rei são passivas ou de uso limitado. A habilidade base vem co
 | Dente-de-Ouro | Mercadora | Passiva | Sempre que compra um item, compra 2 e fica com o melhor | Base |
 | Dente-de-Ouro | Juros de Ouro | Passiva | +1 moeda da run por partida vencida para cada 5 guardadas | Loja |
 | Dente-de-Ouro | Suborno | 1× por partida | Paga moedas da run para cancelar o Caos da rodada | Loja |
-| Dente-de-Ouro | Cofre de Itens | Passiva | +1 slot de item na mochila | Loja |
+| Dente-de-Ouro | Bolsa sem Fundo (trilha) | Passiva | Trilha de 3 níveis: Bolsa +2 vagas, depois +5, depois itens sem limite | Loja |
 
 **Em aberto:** quantos pontos ou moedas custa cada habilidade.
 
