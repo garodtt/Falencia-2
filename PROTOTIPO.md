@@ -106,6 +106,48 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 | Rei Olho-de-Vidro | Azul | **Lente de Vidro:** margem ±1 sempre; ±2 com monstro Azul |
 | Rainha Dente-de-Ouro | Amarelo | **Mercadora:** +2 moedas por partida vencida e 20% de desconto na loja do caminho |
 
+## Árvores de habilidade
+
+Compradas com ouro na loja do início. Valem quando você joga com o rei dono da árvore (cada rei tem o seu território). Habilidades de uso limitado aparecem como botões na sua área da mesa, na fase ☾, com os usos que sobram.
+
+### Árvore do rei (compra única, salvo indicação)
+
+| Rei | Habilidade | Tipo | Efeito | Ouro |
+| --- | --- | --- | --- | --- |
+| Quebra-Crânio | Fúria | Passiva | Ao vencer por aproximação, elimina 2 cartas | 50 |
+| Quebra-Crânio | Crânio Duro | 1× por partida | Na 1ª vez que seria eliminado, perde 1 carta a menos | 50 |
+| Quebra-Crânio | Pancada Dupla | Passiva | Atordoar a cada 2 rodadas | 70 |
+| Musgo-Podre | Raízes | 1× por partida | Escolhe 1 carta do cemitério para a mão | 50 |
+| Musgo-Podre | Compostagem | Passiva | Ao descartar, 1 carta vai para o fundo do monte | 40 |
+| Musgo-Podre | Esporos | 1× por partida | Pega 1 goblin do cemitério e já o seleciona para jogar | 60 |
+| Olho-de-Vidro | Previsão | 1× por partida | Vê o monstro antes de jogar | 60 |
+| Olho-de-Vidro | Olho Clínico | 1× por partida | O rival escolhe na hora e você vê 1 dos goblins dele | 50 |
+| Olho-de-Vidro | Foco | Passiva | Cravar com margem ±2 ou maior rouba 1 item | 40 |
+| Dente-de-Ouro | Juros de Ouro | Passiva | +1 moeda por partida vencida a cada 5 guardadas | 50 |
+| Dente-de-Ouro | Suborno | 1× por partida | Paga 3 moedas para cancelar o Caos da rodada | 50 |
+| Dente-de-Ouro | Bolsa sem Fundo | Trilha de 3 níveis | Bolsa +2 · +5 · sem limite | 60 / 120 / 200 |
+
+### Árvore do território (3 níveis: 30 / 60 / 100 ouro)
+
+| Território | Habilidade | Nv1 | Nv2 | Nv3 |
+| --- | --- | --- | --- | --- |
+| Vermelho | Sacrifício | Descarte troca até 3 | Até 4 | Até 4, e 1 vai para o fundo do monte |
+| Vermelho | Sangue Quente | Cicatriz +1 se perdeu a rodada anterior | +1 sempre | +2 se perdeu a anterior, senão +1 |
+| Vermelho | Cicatriz de Guerra | 1 goblin com Cicatriz que seria eliminado fica na mão | 2 por partida | 3 por partida |
+| Vermelho | Recrutas | 1 goblin Vermelho extra na mão (só na partida) | 2 | 2 Escassos |
+| Verde | Loucura Contagiosa | Goblins com Maluco podem valer 21 − número (1 rodada por partida) | 2 rodadas | 3 rodadas |
+| Verde | Pântano | Descartadas: 25% de voltar ao fundo do monte | 50% | 50%, no topo |
+| Verde | Raízes Fundas | +1 goblin Verde no monte (só na partida) | +2 | +3 |
+| Verde | Brotos | 1× pega 1 carta do cemitério | 2× | 2×, +1 carta aleatória por uso |
+| Azul | Lupa | Monóculo Polido dá +2 por goblin | Ou −1 por goblin | ±2 por goblin |
+| Azul | Mapa Estelar | 1× por partida vê as 3 do topo do monte | E põe uma no topo | E troca 1 delas pela carta selecionada da mão |
+| Azul | Território Frio | Monstro Azul: margem ±1 | ±2 | ±2 e cravar rouba +1 carta |
+| Azul | Estudo | Vê o menor e o maior número da mão do rival | Vê 3 cartas dele | Vê a mão inteira na 1ª rodada |
+| Amarelo | Mercado Negro | 1 item comum grátis por loja do caminho | 50% de ser raro | Raro |
+| Amarelo | Pomada Dourada | Pomada de Pereba até −3 | −3 a +3 | −4 a +4 |
+| Amarelo | Aposta Segura | 1 aposta perdida por run sem custo | 2 | 3 |
+| Amarelo | Ouro de Tolo | +1 moeda por partida vencida | +2 | +3 |
+
 ## Rivais
 
 | Rival | Goblins | Poder |
@@ -214,6 +256,8 @@ Bolsa: 5 vagas (6 / 8 / 10 com "Bolsa maior").
 | Amuleto | ☀ | Se perder, as jogadas voltam para a mão | 4 | Comum, some no fim da partida |
 | Grito de Guerra | ☀ | Monstro ±2 | 3 | Comum, some no fim da partida |
 | Bandeira | ☾ | O monstro também é da cor escolhida | 3 | Comum |
+| Monóculo Polido | ☀ | +1 por goblin de Monóculo jogado (Lupa muda) | 3 | Comum |
+| Pomada de Pereba | ☀ | Jogou goblin com Pereba: até −2 (Pomada Dourada muda) | 3 | Comum |
 | Pá de Coveiro | ☾ | Pega 1 carta do seu cemitério | 4 | Comum |
 | Luneta | ☾ | Espia o valor e a passiva do monstro | 9 | Raro |
 | Tambor de Guerra | ☾ | Até 4 goblins na rodada | 7 | Raro |
@@ -263,7 +307,7 @@ Não vende goblins, Magias nem pacotes.
 
 - Conversão de moeda da run em ouro é provisória.
 - Reis têm só a habilidade base. Mercadora virou "+2 moedas e 20% de desconto". Atordoar = "joga no máximo 2 goblins e não usa itens".
-- A trilha "itens sem limite" do rei Amarelo não existe ainda (não há árvores).
+- Cicatriz de Guerra Nv3 dá 3 usos (no documento: volta e ganha +2). Brotos Nv3 traz 1 carta aleatória a mais (no documento: pega 2 de uma vez). Esporos devolve a carta para a mão já selecionada.
 - Valores variáveis (Gêmeo, Espelho, Ajustável, Coringa) são escolhidos sozinhos.
 - Magia ganha na run pode ser só guardada na Galeria, sem equipar.
 - Os goblins iniciais não garantem cada cor; as cores são sorteadas.
@@ -272,7 +316,7 @@ Não vende goblins, Magias nem pacotes.
 
 ## O que ainda não está no protótipo
 
-- Árvores de habilidade do rei e do território, maestria e habilidades que aumentam o limite do baralho.
+- Maestria e habilidades que aumentam o limite do baralho.
 - Melhorias do rei dentro da run.
 - Rivais intermediários e partidas contra 2 rivais.
 - Missões e conquistas para liberar reis.
