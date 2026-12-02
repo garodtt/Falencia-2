@@ -10,10 +10,11 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 
 ## Técnico
 
-- Um arquivo só (`index.html`), HTML + CSS + JavaScript puro, sem build e sem dependências (só as fontes Pirata One e Alegreya Sans do Google Fonts).
+- Um arquivo só (`index.html`), HTML + CSS + JavaScript puro, sem build e sem dependências (só as fontes Bricolage Grotesque e Figtree do Google Fonts).
+- Visual copiado do jogo original (`garodtt/falencia`): tema escuro com as cores Radix (ardósia, âmbar de destaque, territórios vermelho/verde/índigo/âmbar), cartas de goblin na cor do território com ícones de característica em traço, monstro roxo com a lua no verso, Caos em rosa, mão em leque e a mesa em três faixas (rival, centro, sua área). Magias usam violeta; a raridade aparece como contorno colorido da carta.
 - O progresso (ouro, reis, goblins, baralho, Galeria, Magias equipadas, predefinições, melhorias, desafios, recorde) fica no `localStorage` do navegador, na chave `falencia-roguelike-v2`. A versão anterior usava outra chave, então o progresso antigo não aparece aqui.
 - A run em andamento **não** é salva: recarregar a página no meio de uma run perde a run.
-- Tema claro e escuro automáticos; layout empilha em telas até 760px.
+- Só tema escuro, como o original; a mesa empilha em telas até 960px.
 
 ## Telas
 
