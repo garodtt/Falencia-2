@@ -102,9 +102,18 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 | Rei | Cor | Habilidade |
 | --- | --- | --- |
 | Rei Quebra-Crânio | Vermelho | **Atordoar:** nas rodadas 3, 6, 9… o rival joga no máximo 2 goblins e não usa itens |
-| Rainha Musgo-Podre | Verde | **Brotar:** se você tem menos cartas que o rival, 1 carta aleatória do seu cemitério volta |
+| Rainha Musgo-Podre | Verde | **Brotar:** a cada 2 rodadas, se você tem menos cartas que o rival, 1 carta aleatória do seu cemitério volta |
 | Rei Olho-de-Vidro | Azul | **Lente de Vidro:** margem ±1 sempre; ±2 com monstro Azul |
 | Rainha Dente-de-Ouro | Amarelo | **Mercadora:** +2 moedas por partida vencida, 20% de desconto na loja do caminho e Gorjeta: depois da revelação, paga 2 moedas da run para mudar a soma em ±1 (1× por rodada) |
+
+## Mudanças da versão 8
+
+- **Mira Fina:** margem ±2 com monstros Azuis e Verdes, ±1 nos outros (antes ±2 sempre).
+- **Território Amarelo:** Moeda da Sorte deixa a 1ª Gorjeta grátis a cada 2 rodadas / toda rodada / toda rodada e com ±1 a mais.
+- **Brotar (Musgo-Podre):** só a cada 2 rodadas, para as partidas ficarem mais curtas.
+- **Colheita:** a carta colhida vai para a mão, não para o fundo do monte.
+- **Lama Grudenta:** somas de 20 a 30 contam 3 mais longe (eram 5).
+- **Rival que espia:** joga 1 goblin a menos naquela rodada.
 
 ## Mudanças da versão 7
 
@@ -160,7 +169,7 @@ Compradas com ouro na loja do início (preços já com o desconto de 40% da vers
 | 2 | Adubo | Passiva | +1 descarte por partida. | Compostagem | 55 |
 | 2 | Floração | 2× por partida | Esporos pode ser usado 2 vezes por partida. | Esporos | 55 |
 | Final (1 de 2) | Ciclo Eterno | Final | A cada 2 rodadas, se seu cemitério tem 5 ou mais cartas, 1 aleatória volta para a mão. | Raízes Profundas ou Adubo ou Floração | 110 |
-| Final (1 de 2) | Colheita | Final | Quando você vence por aproximação, a carta eliminada do rival vai para o fundo do seu monte. | Raízes Profundas ou Adubo ou Floração | 110 |
+| Final (1 de 2) | Colheita | Final | Quando você vence por aproximação, a carta eliminada do rival vai para a sua mão. | Raízes Profundas ou Adubo ou Floração | 110 |
 
 **Olho-de-Vidro**
 
@@ -173,7 +182,7 @@ Compradas com ouro na loja do início (preços já com o desconto de 40% da vers
 | 2 | Leitura | 2× por partida | Olho Clínico pode ser usado 2 vezes por partida. | Olho Clínico | 50 |
 | 2 | Lente Polida | Passiva | Cravar rouba 1 carta a mais. | Foco | 60 |
 | Final (1 de 2) | Onisciência | Final | Na 1ª rodada de cada partida e depois a cada 4 rodadas, você vê o monstro de graça. | Clarividência ou Leitura ou Lente Polida | 110 |
-| Final (1 de 2) | Mira Fina | Final | Você tem margem ±2 com qualquer monstro. | Clarividência ou Leitura ou Lente Polida | 110 |
+| Final (1 de 2) | Mira Fina | Final | Margem ±2 também com monstros Verdes (além dos Azuis). | Clarividência ou Leitura ou Lente Polida | 110 |
 
 **Dente-de-Ouro**
 
@@ -231,7 +240,7 @@ Quatro trilhas de 3 níveis (20 / 35 / 60 ouro), subidas uma de cada vez. O Fina
 | --- | --- | --- | --- |
 | Mercado Negro | 1 item comum grátis em cada loja do caminho | Item grátis com 50% de chance de ser raro | Item raro grátis |
 | Baú do Reino | +1 item de soma (Porrete, Pé de Cabra, Ajuste ou Grito) só na partida | +1 item, 30% de chance de ser raro | +2 itens, 30% de chance de raro |
-| Moeda da Sorte | A 1ª Gorjeta da rodada é grátis a cada 3 rodadas | A cada 2 rodadas | Em toda rodada |
+| Moeda da Sorte | A 1ª Gorjeta da rodada é grátis a cada 2 rodadas | Em toda rodada | Em toda rodada, e a Gorjeta grátis muda ±1 a mais |
 | Ouro de Tolo | +1 moeda por partida vencida | +2 | +3 |
 | **Final:** Cofre Real | +50% de ouro no fim da run | | |
 | **Final:** Contrabando | Itens 40% mais baratos nas lojas do caminho e Bolsa +2 vagas | | |
@@ -430,7 +439,7 @@ Bolsa: 5 vagas (6 / 8 / 10 com "Bolsa maior"). Itens com níveis aparecem como *
 | Esconde-Esconde | Disputa | Leve | Partida 1 | Vence a menor soma. Jogue pelo menos 2 goblins. Ninguém crava. |
 | Fuga do Covil | Disputa | Pesado | Partida 15 | Vence quem ficar mais longe do monstro. Ninguém crava. |
 | Areia Movediça | Disputa | Pesado | Partida 15 | Somas de 20 a 30 afundam e perdem. |
-| Lama Grudenta | Disputa | Pesado | Partida 15 | Somas de 20 a 30 contam 5 mais longe do monstro. |
+| Lama Grudenta | Disputa | Pesado | Partida 15 | Somas de 20 a 30 contam 3 mais longe do monstro. |
 | Duelo de Espelhos | Disputa | Pesado | Partida 15 | Somas iguais: ninguém vence. |
 | Caça ao Líder | Disputa | Pesado | Partida 15 | Quem começou a rodada com mais cartas não tem margem e perde os empates. |
 | Mercado Ambulante | Espólio | Leve | Partida 1 | No fim da rodada, os dois ganham 1 item. |

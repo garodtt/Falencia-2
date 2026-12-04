@@ -509,7 +509,7 @@ Bolsa: 5 vagas (6 / 8 / 10 com "Bolsa maior"). Itens com níveis aparecem como *
 | Esconde-Esconde | Disputa | Leve | Partida 1 | Vence a menor soma. Jogue pelo menos 2 goblins. Ninguém crava. |
 | Fuga do Covil | Disputa | Pesado | Partida 15 | Vence quem ficar mais longe do monstro. Ninguém crava. |
 | Areia Movediça | Disputa | Pesado | Partida 15 | Somas de 20 a 30 afundam e perdem. |
-| Lama Grudenta | Disputa | Pesado | Partida 15 | Somas de 20 a 30 contam 5 mais longe do monstro. |
+| Lama Grudenta | Disputa | Pesado | Partida 15 | Somas de 20 a 30 contam 3 mais longe do monstro. |
 | Duelo de Espelhos | Disputa | Pesado | Partida 15 | Somas iguais: ninguém vence. |
 | Caça ao Líder | Disputa | Pesado | Partida 15 | Quem começou a rodada com mais cartas não tem margem e perde os empates. |
 | Mercado Ambulante | Espólio | Leve | Partida 1 | No fim da rodada, os dois ganham 1 item. |
