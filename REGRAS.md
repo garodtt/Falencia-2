@@ -463,69 +463,72 @@ As habilidades do território mexem no baralho e combinam com a característica 
 
 ## Itens
 
-Os 29 itens do jogo original (62 cartas no monte físico). Raridade e "Entre partidas" ainda serão decididos.
+Bolsa: 5 vagas (6 / 8 / 10 com "Bolsa maior"). Itens com níveis aparecem como **II** e **III**: Nv2 é raro antes da partida 10; entre 10 e 19 metade sai Nv2 e 15% Nv3; depois da 20 quase todos são Nv2 ou Nv3. Cada nível acima do 1 custa +50% na loja. ☾ = monstro dormindo, ☀ = monstro acordado, ⚠ = reação (age sozinho), P = antes da partida.
 
-| Item | Quando | Efeito no original | Cópias | Observação no roguelike |
-| --- | --- | --- | --- | --- |
-| Luneta | Dormindo | Espia o valor do monstro | 2 | |
-| Sacrifício | Dormindo | Manda 1 goblin seu para o cemitério e pega, às cegas, 1 carta da mão do rival | 2 | |
-| Coroa Trocada | Dormindo | Troca seu rei ou rainha com o de outro jogador | 2 | Adaptar: usa a habilidade do chefe ou rival nesta partida |
-| Pá de Coveiro | Dormindo | Puxa 1 carta à sua escolha do seu cemitério | 2 | |
-| Cicatrizes Compartilhadas | Dormindo | Troca 1 goblin com Cicatriz da mão por 1 com Cicatriz de qualquer cemitério | 2 | Cemitério seu ou do rival |
-| Ladrão de Túmulos | Dormindo | Puxa 1 carta às cegas do cemitério de outro jogador | 2 | Cemitério do rival |
-| Mão Leve | Dormindo | Rouba, às cegas, 1 item de um oponente | 2 | Só funciona contra rivais com itens |
-| Isca de Monstro | Acordado | Troca o monstro acordado pelo próximo do monte | 2 | |
-| Bandeira | Dormindo | Para você, o monstro também é do território escolhido nesta rodada | 2 | |
-| Disfarce | Dormindo | Todos os goblins que você jogar têm a característica escolhida | 2 | |
-| Tambor de Guerra | Dormindo | Pode jogar até 4 goblins nesta rodada | 2 | |
-| Saco de Moedas | Dormindo | Compra 2 itens agora | 2 | Adaptar: dá moedas da run em vez de itens? |
-| Porrete | Acordado | +2 na soma | 3 | |
-| Pé de Cabra | Acordado | −2 na soma | 3 | |
-| Ajuste Fino | Acordado | De −3 a +3 na soma | 2 | |
-| Escudo de Panela | Acordado | Ninguém rouba nem elimina cartas suas nesta rodada | 2 | |
-| Amuleto | Acordado | Se perder a rodada, não descarta nada | 2 | |
-| Chapéu Pontudo | Acordado | Jogou goblin de Chapéu: até +2 na soma | 2 | |
-| Monóculo Polido | Acordado | +1 na soma por goblin de Monóculo jogado | 2 | |
-| Nariz de Ferro | Acordado | Jogou goblin Fedorento: até +3 na soma | 2 | |
-| Pomada de Pereba | Acordado | Jogou goblin com Pereba: até −2 na soma | 2 | |
-| Poção Maluca | Acordado | −1 na soma por goblin Maluco jogado | 2 | |
-| Machucado | Acordado | Jogou goblin com Cicatriz: até −3 na soma | 2 | |
-| Fuga Fedorenta | Acordado | Se perder, 1 goblin Fedorento jogado volta para a mão | 2 | |
-| NÃO! | Reação | Cancela um item de Monstro Acordado ou uma Armadilha | 4 | |
-| Armadilha | Reação | Quando roubam ou eliminam uma carta sua, quem atacou perde 1 carta | 2 | |
-| Grito de Guerra | Acordado | O monstro vale +2 ou −2 para todos | 2 | |
-| Mapa do Tesouro | Dormindo | Escolhe 1 carta do monte de itens | 2 | |
-| Profecia do Caos | Dormindo | Escolhe o Caos da próxima rodada | 2 | |
-
-**Em aberto:** itens novos só do roguelike, e o preço de cada item na loja.
+| Item | Família | Quando | Nv1 | Nv2 | Nv3 | Preço | Tipo |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Porrete | Soma | ☀ | +2 na sua soma. | +3 na sua soma. | +4 na sua soma. | 3 | Comum |
+| Pé de Cabra | Soma | ☀ | −2 na sua soma. | −3 na sua soma. | −4 na sua soma. | 3 | Comum |
+| Ajuste Fino | Soma | ☀ | De −3 a +3 na sua soma. | De −4 a +4. | De −5 a +5. | 5 | Comum |
+| Chapéu Pontudo | Característica | ☀ | Jogou goblin de Chapéu: até +2. | Até +3. | Até +4. | 3 | Comum |
+| Monóculo Polido | Característica | ☀ | +1 por goblin de Monóculo jogado. | +2 por goblin. | ±2 por goblin. | 3 | Comum |
+| Nariz de Ferro | Característica | ☀ | Jogou goblin Fedorento: até +3. | Até +4. | Até +5. | 3 | Comum |
+| Pomada de Pereba | Característica | ☀ | Jogou goblin com Pereba: até −2. | Até −3. | De −3 a +3. | 3 | Comum |
+| Poção Maluca | Característica | ☀ | −1 por goblin Maluco jogado. | −2 por goblin. | ±2 por goblin. | 3 | Comum |
+| Machucado | Característica | ☀ | Jogou goblin com Cicatriz: até −3. | Até −4. | Até −5. | 3 | Comum |
+| Grito de Guerra | Monstro | ☀ | O monstro vale +2 ou −2. | ±3. | ±4. | 3 | Comum, some no fim da partida |
+| Isca de Monstro | Monstro | ☀ | Troca o monstro acordado pelo próximo do monte. | — | — | 5 | Comum |
+| Escudo de Panela | Proteção | ☀ | Nesta rodada ninguém rouba nem elimina cartas suas. | — | — | 4 | Comum, some no fim da partida |
+| Amuleto | Proteção | ☀ | Se perder nesta rodada, as cartas jogadas voltam para a mão. | — | — | 4 | Comum, some no fim da partida |
+| Fuga Fedorenta | Proteção | ☀ | Se perder, 1 goblin Fedorento jogado volta para a mão. | Voltam 2. | Voltam todos os Fedorentos jogados. | 3 | Comum |
+| Armadilha | Proteção | ⚠ | Reação: quando o rival rouba ou elimina cartas suas, ele perde 1 carta. | Ele perde 2. | Ele perde 2 e você recupera 1 carta perdida. | 6 | Comum |
+| Sino de Alarme | Informação | ⚠ | Reação: quando o rival espiar o monstro, você vê também. | — | — | 4 | Comum |
+| Selo Real | Caos | ☾ | Cancela o Caos desta rodada. | — | — | 5 | Comum |
+| Rasteira | Proteção | ⚠ | Reação: derruba o próximo item que o rival tentar usar. | — | — | 6 | Raro |
+| Bandeira | Monstro | ☾ | Escolha uma cor: o monstro também é dela para você nesta rodada. | — | — | 3 | Comum |
+| Disfarce | Característica | ☾ | Seus goblins desta rodada ganham a característica escolhida. | — | — | 4 | Comum |
+| Pá de Coveiro | Cartas | ☾ | Pega 1 carta à sua escolha do seu cemitério. | — | — | 4 | Comum |
+| Ladrão de Túmulos | Cartas | ☾ | Puxa 1 carta aleatória do cemitério do rival. | Puxa 2. | Puxa 3. | 5 | Comum |
+| Mão Leve | Rival | ☾ | Rouba 1 item aleatório do rival. | — | — | 4 | Comum |
+| Saco de Moedas | Run | P | Antes da partida: +5 moedas da run. | +8 moedas. | +12 moedas. | 2 | Comum |
+| Luneta | Informação | ☾ | Espia o valor e a passiva do monstro. | E revela o próximo Caos. | E tem 50% de chance de não sumir. | 9 | Raro |
+| Bola de Cristal | Informação | ☾ | Escolhe o Caos da próxima rodada. | — | — | 7 | Raro |
+| Tambor de Guerra | Cartas | ☾ | Pode jogar até 4 goblins nesta rodada. | Até 5 goblins. | Até 5, e 50% de chance de não sumir. | 7 | Raro |
+| Saco Furado | Cartas | ☾ | +2 descartes nesta partida. | +3 descartes. | +4 descartes. | 7 | Raro |
+| Pancada | Rival | ☾ | Nesta rodada o rival joga só 1 goblin. | — | — | 8 | Raro |
+| Mordaça | Rival | ☾ | Tira o poder do rival até o fim da partida. | — | — | 8 | Raro |
+| Reforços | Run | P | Antes da partida: começa com 15 cartas na mão (se tiver). | 17 cartas. | 20 cartas. | 8 | Raro |
 
 ## Caos
 
-As 22 cartas de Caos do jogo original (50 no monte físico), com a sugestão para o 1 contra 1.
+25 Caos em 4 famílias (Monstro, Disputa, Goblins e Espólio), pensados para a caçada ao monstro. A partir da 2ª rodada de cada partida, sai 1 Caos por rodada. Quanto mais longe na run, mais pesados ficam os Caos possíveis: Leves desde a partida 1, Médios a partir da partida 5 e Pesados a partir da 15. Feiticeiras, Conselho das Bruxas e Mago do Caos sempre puxam um Pesado. Suborno e o item Selo Real cancelam o Caos da rodada; a Bola de Cristal escolhe o próximo.
 
-| Caos | Efeito no original | Cópias | Em 1 contra 1 | Observação |
+| Caos | Família | Peso | Aparece a partir de | Efeito |
 | --- | --- | --- | --- | --- |
-| Zona Proibida | Somas de 20 a 30 perdem automaticamente | 2 | Mantém | |
-| Monstros Opostos | 2 monstros; vale o mais perto da sua soma; cravar rouba 1 e compra 1 item | 3 | Mantém | |
-| Mundo Invertido | Vence quem ficar mais longe; ninguém crava | 2 | Mantém | |
-| Corrida dos Pequenos | Vence a menor soma; todos jogam pelo menos 2 goblins | 2 | Mantém | |
-| Corrida dos Grandes | Vence a maior soma | 2 | Mantém | |
-| Monstro Gigante | O monstro vale +10 | 2 | Mantém | |
-| Monstro Anão | O monstro vale −6 (mínimo 1) | 2 | Mantém | |
-| Às Cegas | O jogador à direita troca, às cegas, 1 goblin seu jogado por 1 carta da sua mão | 3 | Adaptar | Quem troca é o rival |
-| Roleta | Cada um puxa às cegas 1 carta do jogador à direita e soma ao palpite | 2 | Adaptar | Puxa da mão do rival |
-| Monstro Mutante | Carta do topo dos monstros: par +5, ímpar −5 | 3 | Mantém | |
-| Troca-Troca | Todos passam a mão inteira para a esquerda | 2 | Remover | Trocar a mão inteira com o rival decide a partida; ou adaptar para trocar 2 cartas |
-| Palpite Aberto | Cada um joga na ordem, vendo os palpites anteriores | 2 | Adaptar | Quem joga primeiro alterna a cada rodada |
-| Somas Iguais se Anulam | Somas iguais perdem todas | 3 | Mantém | Com 2 jogadores, ninguém vence a rodada |
-| Caça ao Líder | Quem tem mais cartas só vence se ficar a até 2 do monstro | 2 | Mantém | |
-| Duelo | O Chefe da Toca escolhe dois jogadores para disputar | 2 | Remover | Não faz sentido com 2 jogadores |
-| Pedágio | Cada um dá 1 carta da mão para o jogador da esquerda | 2 | Adaptar | Vira uma troca de 1 carta com o rival |
-| Banquete | As cartas dos perdedores vão para a mão dos vencedores | 2 | Mantém | |
-| Ímã | Somas de 20 a 30 contam como 5 mais longe | 3 | Mantém | |
-| Soma do Vizinho | Sua soma ganha metade da soma do jogador à esquerda | 2 | Adaptar | Metade da soma do rival |
-| Mínimo Máximo | Os valores se invertem: 1 vale 20 … 20 vale 1 | 3 | Mantém | |
-| Feira dos Goblins | No fim da rodada, todos compram 1 item | 2 | Mantém | O rival também compra |
-| Necromante | Todos jogam só com o cemitério nesta rodada | 2 | Mantém | |
+| Queda de Braço | Disputa | Leve | Partida 1 | Vence a maior soma. Ninguém crava. |
+| Esconde-Esconde | Disputa | Leve | Partida 1 | Vence a menor soma. Jogue pelo menos 2 goblins. Ninguém crava. |
+| Fuga do Covil | Disputa | Pesado | Partida 15 | Vence quem ficar mais longe do monstro. Ninguém crava. |
+| Areia Movediça | Disputa | Pesado | Partida 15 | Somas de 20 a 30 afundam e perdem. |
+| Lama Grudenta | Disputa | Pesado | Partida 15 | Somas de 20 a 30 contam 5 mais longe do monstro. |
+| Duelo de Espelhos | Disputa | Pesado | Partida 15 | Somas iguais: ninguém vence. |
+| Caça ao Líder | Disputa | Pesado | Partida 15 | Quem começou a rodada com mais cartas não tem margem e perde os empates. |
+| Mercado Ambulante | Espólio | Leve | Partida 1 | No fim da rodada, os dois ganham 1 item. |
+| Tesouro no Covil | Espólio | Leve | Partida 1 | Se você vencer a rodada, ganha 3 moedas da run. |
+| Trégua | Espólio | Leve | Partida 1 | Ninguém rouba nem elimina cartas da mão; só as cartas jogadas pelo perdedor vão para o cemitério. |
+| Banquete dos Vencedores | Espólio | Médio | Partida 5 | As cartas que o perdedor jogou vão para a mão do vencedor. |
+| Cobrador de Impostos | Espólio | Médio | Partida 5 | Quem perde a rodada paga 2 moedas da run (se você vencer, recebe 2). |
+| Noite de Saque | Espólio | Médio | Partida 5 | Vencer por aproximação rouba 1 carta em vez de eliminar. |
+| Peste Goblin | Espólio | Pesado | Partida 15 | Quem perder a rodada perde 1 carta a mais da mão. |
+| Festa do Território | Goblins | Leve | Partida 1 | Goblins da cor sorteada valem +3 nesta rodada. |
+| Horda | Goblins | Leve | Partida 1 | Cada lado pode jogar até 4 goblins. |
+| Mundo de Cabeça para Baixo | Goblins | Médio | Partida 5 | Os goblins valem 21 − o número impresso. |
+| Tropa Unida | Goblins | Médio | Partida 5 | Cada goblin vale +2 se outro da mesma cor for jogado junto. |
+| Duelo Solitário | Goblins | Médio | Partida 5 | Cada lado joga só 1 goblin. |
+| Monstro Sonolento | Monstro | Leve | Partida 1 | O monstro vale −6 (mínimo 1). |
+| Monstro Enfurecido | Monstro | Leve | Partida 1 | O monstro vale +10. |
+| Lua Cheia | Monstro | Leve | Partida 1 | A lua ilumina o covil: você vê o valor do monstro antes de jogar. |
+| Monstro Inquieto | Monstro | Médio | Partida 5 | Na revelação, o monstro muda +5 ou −5 (sorteio). |
+| Monstro Faminto | Monstro | Médio | Partida 5 | O monstro vale +1 para cada goblin jogado na mesa, dos dois lados. |
+| Névoa do Pântano | Monstro | Médio | Partida 5 | Ninguém pode espiar o monstro nesta rodada. |
 
-**Em aberto:** Caos novos só do roguelike, e Caos exclusivos de chefes.
+O jogo físico original tinha 22 Caos pensados para mesa com vários jogadores; no roguelike eles foram trocados por esta tabela, feita para o duelo contra um rival.

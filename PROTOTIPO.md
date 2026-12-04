@@ -106,6 +106,18 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 | Rei Olho-de-Vidro | Azul | **Lente de Vidro:** margem ±1 sempre; ±2 com monstro Azul |
 | Rainha Dente-de-Ouro | Amarelo | **Mercadora:** +2 moedas por partida vencida, 20% de desconto na loja do caminho e Gorjeta: depois da revelação, paga 2 moedas da run para mudar a soma em ±1 (1× por rodada) |
 
+## Mudanças da versão 7
+
+- **Caos refeito para o tema:** 25 Caos em 4 famílias (Monstro, Disputa, Goblins, Espólio), com peso Leve, Médio ou Pesado conforme o avanço da run. 12 Caos são novos (Lua Cheia, Névoa do Pântano, Monstro Faminto, Festa do Território, Tropa Unida, Duelo Solitário, Horda, Tesouro no Covil, Cobrador de Impostos, Noite de Saque, Trégua, Peste Goblin) e os 13 antigos ganharam nomes da caçada.
+- **Caça ao Líder:** quem começou com mais cartas não tem margem e perde os empates.
+- **Itens novos:** Sino de Alarme (reação: se o rival espiar, você vê também) e Selo Real (cancela o Caos da rodada). NÃO! virou Rasteira e Profecia do Caos virou Bola de Cristal.
+- **Rival que espia:** além do aviso, dá para pagar 2 moedas da run e espiar também.
+- **Mago do Caos e Cobrador:** o Mago espia em 1 de cada 3 rodadas e o Cobrador em 1 de cada 4.
+- **Javali Coroado:** na partida 5, sem a mão maior de chefe.
+- **Musgo-Podre:** Fotossíntese a cada 4/3/2 rodadas e só com menos cartas que o rival; Musgo Macio 20/35/50%; Ciclo Eterno a cada 2 rodadas, com 5+ cartas no cemitério.
+- **Quebra-Crânio:** Carnificina também faz a cravada roubar +1.
+- **Dente-de-Ouro:** até 30 moedas que sobram valem o dobro em ouro; Moeda da Sorte agora deixa a 1ª Gorjeta da rodada grátis (a cada 3/2/1 rodadas); Baú do Reino dá itens de soma.
+
 ## Mudanças da versão 6
 
 - Ouro no fim da run: moedas + 6 por vitória + 20 por chefe (era 3 e 10). Todos os nós das árvores custam 60% do preço antigo.
@@ -134,7 +146,7 @@ Compradas com ouro na loja do início (preços já com o desconto de 40% da vers
 | 2 | Fúria Sangrenta | Passiva | Ao cravar, também elimina 1 carta do rival. | Fúria | 55 |
 | 2 | Crânio de Ferro | 3× por partida | Crânio Duro funciona 3 vezes por partida. | Crânio Duro | 55 |
 | 2 | Zumbido | Passiva | Na rodada de atordoar, o rival também perde 1 carta aleatória da mão. | Pancada Dupla | 60 |
-| Final (1 de 2) | Carnificina | Final | Toda rodada que você vence elimina +1 carta do rival. | Fúria Sangrenta ou Crânio de Ferro ou Zumbido | 110 |
+| Final (1 de 2) | Carnificina | Final | Toda rodada que você vence elimina +1 carta do rival, e cravar rouba +1. | Fúria Sangrenta ou Crânio de Ferro ou Zumbido | 110 |
 | Final (1 de 2) | Terror | Final | O rival começa cada partida com 2 cartas a menos. | Fúria Sangrenta ou Crânio de Ferro ou Zumbido | 110 |
 
 **Musgo-Podre**
@@ -147,7 +159,7 @@ Compradas com ouro na loja do início (preços já com o desconto de 40% da vers
 | 2 | Raízes Profundas | 2× por partida | Raízes pode ser usada 2 vezes por partida. | Raízes | 55 |
 | 2 | Adubo | Passiva | +1 descarte por partida. | Compostagem | 55 |
 | 2 | Floração | 2× por partida | Esporos pode ser usado 2 vezes por partida. | Esporos | 55 |
-| Final (1 de 2) | Ciclo Eterno | Final | No começo de cada rodada, se seu cemitério tem 4 ou mais cartas, 1 aleatória volta para a mão. | Raízes Profundas ou Adubo ou Floração | 110 |
+| Final (1 de 2) | Ciclo Eterno | Final | A cada 2 rodadas, se seu cemitério tem 5 ou mais cartas, 1 aleatória volta para a mão. | Raízes Profundas ou Adubo ou Floração | 110 |
 | Final (1 de 2) | Colheita | Final | Quando você vence por aproximação, a carta eliminada do rival vai para o fundo do seu monte. | Raízes Profundas ou Adubo ou Floração | 110 |
 
 **Olho-de-Vidro**
@@ -195,8 +207,8 @@ Quatro trilhas de 3 níveis (20 / 35 / 60 ouro), subidas uma de cada vez. O Fina
 
 | Trilha | Nv1 | Nv2 | Nv3 |
 | --- | --- | --- | --- |
-| Fotossíntese | A cada 3 rodadas, compra 1 carta do monte | A cada 2 rodadas | Toda rodada |
-| Musgo Macio | Carta sua eliminada tem 25% de chance de ir para o fundo do monte em vez do cemitério | 50% | 75% |
+| Fotossíntese | A cada 4 rodadas, se tiver menos cartas que o rival, compra 1 do monte | A cada 3 rodadas | A cada 2 rodadas |
+| Musgo Macio | Carta sua eliminada tem 20% de chance de ir para o fundo do monte em vez do cemitério | 35% | 50% |
 | Raízes Fundas | +1 goblin Verde no monte (só na partida) | +2 | +3 |
 | Brotos | Pega 1 carta do cemitério para a mão (1×) | 2× | 2×, e cada uso traz mais 1 carta aleatória |
 | **Final:** Pântano Vivo | +2 descartes por partida | | |
@@ -218,8 +230,8 @@ Quatro trilhas de 3 níveis (20 / 35 / 60 ouro), subidas uma de cada vez. O Fina
 | Trilha | Nv1 | Nv2 | Nv3 |
 | --- | --- | --- | --- |
 | Mercado Negro | 1 item comum grátis em cada loja do caminho | Item grátis com 50% de chance de ser raro | Item raro grátis |
-| Baú do Reino | +1 item comum aleatório (só na partida) | +1 item, 30% de chance de ser raro | +2 itens, 30% de chance de raro |
-| Moeda da Sorte | +2 moedas da run | +4 moedas | +6 moedas |
+| Baú do Reino | +1 item de soma (Porrete, Pé de Cabra, Ajuste ou Grito) só na partida | +1 item, 30% de chance de ser raro | +2 itens, 30% de chance de raro |
+| Moeda da Sorte | A 1ª Gorjeta da rodada é grátis a cada 3 rodadas | A cada 2 rodadas | Em toda rodada |
 | Ouro de Tolo | +1 moeda por partida vencida | +2 | +3 |
 | **Final:** Cofre Real | +50% de ouro no fim da run | | |
 | **Final:** Contrabando | Itens 40% mais baratos nas lojas do caminho e Bolsa +2 vagas | | |
@@ -276,7 +288,7 @@ O rival de cada partida é sorteado pela faixa: partidas 1–4 só nível 0; 5�
 
 | Chefe | Goblins | Poder |
 | --- | --- | --- |
-| Javali Coroado | 3 a 20 | margem ±1 sempre e mão maior. |
+| Javali Coroado | 3 a 20 | margem ±1 sempre e mão maior (na partida 5, mão normal). |
 | Rainha das Aranhas | 1 a 20 | a teia deixa você jogar no máximo 2 goblins. |
 | Golem de Pedra | 6 a 20 | não perde cartas nas 3 primeiras rodadas de cada partida. |
 | Rei Rato | 1 a 14 | começa com 5 itens, usa 2 por rodada e rouba 1 item seu quando vence a rodada. |
@@ -286,7 +298,7 @@ O rival de cada partida é sorteado pela faixa: partidas 1–4 só nível 0; 5�
 
 | Chefe | Goblins | Poder |
 | --- | --- | --- |
-| O Cobrador | 1 a 20 | toda rodada que você não vence, perde 1 moeda da run; espia o monstro em 1 de cada 3 rodadas. |
+| O Cobrador | 1 a 20 | toda rodada que você não vence, perde 1 moeda da run; espia o monstro em 1 de cada 4 rodadas. |
 | A Hidra | 1 a 20 | vê o monstro em 1 de cada 3 rodadas, mas joga no máximo 2 goblins; 1 carta a mais. |
 | Mago do Caos | 1 a 20 | o próximo Caos é sempre ruim e ele espia o monstro metade das vezes. |
 | Rei Lich | 1 a 20 | a cada 3 rodadas até 3 cartas do cemitério dele voltam; quando perde, metade das jogadas volta. |
@@ -391,7 +403,9 @@ Bolsa: 5 vagas (6 / 8 / 10 com "Bolsa maior"). Itens com níveis aparecem como *
 | Amuleto | Proteção | ☀ | Se perder nesta rodada, as cartas jogadas voltam para a mão. | — | — | 4 | Comum, some no fim da partida |
 | Fuga Fedorenta | Proteção | ☀ | Se perder, 1 goblin Fedorento jogado volta para a mão. | Voltam 2. | Voltam todos os Fedorentos jogados. | 3 | Comum |
 | Armadilha | Proteção | ⚠ | Reação: quando o rival rouba ou elimina cartas suas, ele perde 1 carta. | Ele perde 2. | Ele perde 2 e você recupera 1 carta perdida. | 6 | Comum |
-| NÃO! | Proteção | ⚠ | Reação: cancela o próximo item que o rival usar. | — | — | 6 | Raro |
+| Sino de Alarme | Informação | ⚠ | Reação: quando o rival espiar o monstro, você vê também. | — | — | 4 | Comum |
+| Selo Real | Caos | ☾ | Cancela o Caos desta rodada. | — | — | 5 | Comum |
+| Rasteira | Proteção | ⚠ | Reação: derruba o próximo item que o rival tentar usar. | — | — | 6 | Raro |
 | Bandeira | Monstro | ☾ | Escolha uma cor: o monstro também é dela para você nesta rodada. | — | — | 3 | Comum |
 | Disfarce | Característica | ☾ | Seus goblins desta rodada ganham a característica escolhida. | — | — | 4 | Comum |
 | Pá de Coveiro | Cartas | ☾ | Pega 1 carta à sua escolha do seu cemitério. | — | — | 4 | Comum |
@@ -399,19 +413,44 @@ Bolsa: 5 vagas (6 / 8 / 10 com "Bolsa maior"). Itens com níveis aparecem como *
 | Mão Leve | Rival | ☾ | Rouba 1 item aleatório do rival. | — | — | 4 | Comum |
 | Saco de Moedas | Run | P | Antes da partida: +5 moedas da run. | +8 moedas. | +12 moedas. | 2 | Comum |
 | Luneta | Informação | ☾ | Espia o valor e a passiva do monstro. | E revela o próximo Caos. | E tem 50% de chance de não sumir. | 9 | Raro |
-| Profecia do Caos | Informação | ☾ | Escolhe o Caos da próxima rodada. | — | — | 7 | Raro |
+| Bola de Cristal | Informação | ☾ | Escolhe o Caos da próxima rodada. | — | — | 7 | Raro |
 | Tambor de Guerra | Cartas | ☾ | Pode jogar até 4 goblins nesta rodada. | Até 5 goblins. | Até 5, e 50% de chance de não sumir. | 7 | Raro |
 | Saco Furado | Cartas | ☾ | +2 descartes nesta partida. | +3 descartes. | +4 descartes. | 7 | Raro |
 | Pancada | Rival | ☾ | Nesta rodada o rival joga só 1 goblin. | — | — | 8 | Raro |
 | Mordaça | Rival | ☾ | Tira o poder do rival até o fim da partida. | — | — | 8 | Raro |
 | Reforços | Run | P | Antes da partida: começa com 15 cartas na mão (se tiver). | 17 cartas. | 20 cartas. | 8 | Raro |
 
-- **Frequência de raros:** vitória de rodada 10%; acampamento 15%; baú 25%; loja do caminho 10% + 2% por partida (máx. 75%).
-- Descontos de loja somam: Dente-de-Ouro 20%, Freguês 10%/20%, Pechincha 20%, Contrabando 40%.
-
 ## Caos
 
-13 Caos, sorteados com a mesma chance (Feiticeiras, Conselho das Bruxas e Mago do Caos forçam um dos piores: Caça ao Líder, Ímã, Zona Proibida, Somas Iguais ou Mundo Invertido; a Profecia do Caos deixa você escolher): Monstro Gigante, Monstro Anão, Monstro Mutante, Zona Proibida, Mundo Invertido, Corrida dos Pequenos, Corrida dos Grandes, Ímã, Mínimo Máximo, Somas Iguais se Anulam, Caça ao Líder, Feira dos Goblins e Banquete (efeitos em [Cálculo](#cálculo-do-resultado) e [Resultado da rodada](#resultado-da-rodada)).
+25 Caos em 4 famílias (Monstro, Disputa, Goblins e Espólio), pensados para a caçada ao monstro. A partir da 2ª rodada de cada partida, sai 1 Caos por rodada. Quanto mais longe na run, mais pesados ficam os Caos possíveis: Leves desde a partida 1, Médios a partir da partida 5 e Pesados a partir da 15. Feiticeiras, Conselho das Bruxas e Mago do Caos sempre puxam um Pesado. Suborno e o item Selo Real cancelam o Caos da rodada; a Bola de Cristal escolhe o próximo.
+
+| Caos | Família | Peso | Aparece a partir de | Efeito |
+| --- | --- | --- | --- | --- |
+| Queda de Braço | Disputa | Leve | Partida 1 | Vence a maior soma. Ninguém crava. |
+| Esconde-Esconde | Disputa | Leve | Partida 1 | Vence a menor soma. Jogue pelo menos 2 goblins. Ninguém crava. |
+| Fuga do Covil | Disputa | Pesado | Partida 15 | Vence quem ficar mais longe do monstro. Ninguém crava. |
+| Areia Movediça | Disputa | Pesado | Partida 15 | Somas de 20 a 30 afundam e perdem. |
+| Lama Grudenta | Disputa | Pesado | Partida 15 | Somas de 20 a 30 contam 5 mais longe do monstro. |
+| Duelo de Espelhos | Disputa | Pesado | Partida 15 | Somas iguais: ninguém vence. |
+| Caça ao Líder | Disputa | Pesado | Partida 15 | Quem começou a rodada com mais cartas não tem margem e perde os empates. |
+| Mercado Ambulante | Espólio | Leve | Partida 1 | No fim da rodada, os dois ganham 1 item. |
+| Tesouro no Covil | Espólio | Leve | Partida 1 | Se você vencer a rodada, ganha 3 moedas da run. |
+| Trégua | Espólio | Leve | Partida 1 | Ninguém rouba nem elimina cartas da mão; só as cartas jogadas pelo perdedor vão para o cemitério. |
+| Banquete dos Vencedores | Espólio | Médio | Partida 5 | As cartas que o perdedor jogou vão para a mão do vencedor. |
+| Cobrador de Impostos | Espólio | Médio | Partida 5 | Quem perde a rodada paga 2 moedas da run (se você vencer, recebe 2). |
+| Noite de Saque | Espólio | Médio | Partida 5 | Vencer por aproximação rouba 1 carta em vez de eliminar. |
+| Peste Goblin | Espólio | Pesado | Partida 15 | Quem perder a rodada perde 1 carta a mais da mão. |
+| Festa do Território | Goblins | Leve | Partida 1 | Goblins da cor sorteada valem +3 nesta rodada. |
+| Horda | Goblins | Leve | Partida 1 | Cada lado pode jogar até 4 goblins. |
+| Mundo de Cabeça para Baixo | Goblins | Médio | Partida 5 | Os goblins valem 21 − o número impresso. |
+| Tropa Unida | Goblins | Médio | Partida 5 | Cada goblin vale +2 se outro da mesma cor for jogado junto. |
+| Duelo Solitário | Goblins | Médio | Partida 5 | Cada lado joga só 1 goblin. |
+| Monstro Sonolento | Monstro | Leve | Partida 1 | O monstro vale −6 (mínimo 1). |
+| Monstro Enfurecido | Monstro | Leve | Partida 1 | O monstro vale +10. |
+| Lua Cheia | Monstro | Leve | Partida 1 | A lua ilumina o covil: você vê o valor do monstro antes de jogar. |
+| Monstro Inquieto | Monstro | Médio | Partida 5 | Na revelação, o monstro muda +5 ou −5 (sorteio). |
+| Monstro Faminto | Monstro | Médio | Partida 5 | O monstro vale +1 para cada goblin jogado na mesa, dos dois lados. |
+| Névoa do Pântano | Monstro | Médio | Partida 5 | Ninguém pode espiar o monstro nesta rodada. |
 
 ## Monstros
 
