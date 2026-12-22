@@ -106,6 +106,12 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 | Rei Olho-de-Vidro | Azul | **Lente de Vidro:** margem ±1 sempre; ±2 com monstro Azul |
 | Rainha Dente-de-Ouro | Amarelo | **Mercadora:** +2 moedas por partida vencida, 20% de desconto na loja do caminho e Gorjeta: depois da revelação, paga 2 moedas da run para mudar a soma em ±1 (1× por rodada) |
 
+## Mudanças da versão 9
+
+- **Começo da run mais acolhedor:** nas partidas 1 a 3 só saem 6 Caos Leves que não punem (Lua Cheia, Tesouro no Covil, Mercado Ambulante, Festa do Território, Horda, Trégua). Até a partida 5, todos os Leves; Médios a partir da 6.
+- **Território Amarelo:** Ouro de Tolo virou Balança Dourada (Gorjeta ±2 · rodada vencida com Gorjeta elimina +1 · cravar com Gorjeta rouba +1; nada disso soma com Propina ou Magnata), para a árvore valer mesmo sozinha.
+- **Musgo-Podre mais rápido de jogar:** Raízes Profundas e Floração deixam de dar um 2º uso e passam a tirar 1 carta do rival a cada uso; Brotos Nv3 e Ciclo Eterno também tiram 1 carta do rival; Musgo Macio 15/25/35%.
+
 ## Mudanças da versão 8
 
 - **Mira Fina:** margem ±2 com monstros Azuis e Verdes, ±1 nos outros (antes ±2 sempre).
@@ -165,10 +171,10 @@ Compradas com ouro na loja do início (preços já com o desconto de 40% da vers
 | 1 | Raízes | 1× por partida | Escolhe 1 carta do cemitério para voltar à mão. | — | 30 |
 | 1 | Compostagem | Passiva | Ao descartar, 1 das cartas vai para o fundo do monte em vez do cemitério. | — | 25 |
 | 1 | Esporos | 1× por partida | Pega 1 goblin do cemitério e já o deixa selecionado para jogar. | — | 35 |
-| 2 | Raízes Profundas | 2× por partida | Raízes pode ser usada 2 vezes por partida. | Raízes | 55 |
+| 2 | Raízes Profundas | Passiva | Quando você usa Raízes, o rival também perde 1 carta da mão. | Raízes | 55 |
 | 2 | Adubo | Passiva | +1 descarte por partida. | Compostagem | 55 |
-| 2 | Floração | 2× por partida | Esporos pode ser usado 2 vezes por partida. | Esporos | 55 |
-| Final (1 de 2) | Ciclo Eterno | Final | A cada 2 rodadas, se seu cemitério tem 5 ou mais cartas, 1 aleatória volta para a mão. | Raízes Profundas ou Adubo ou Floração | 110 |
+| 2 | Floração | Passiva | Quando você usa Esporos, o rival também perde 1 carta da mão. | Esporos | 55 |
+| Final (1 de 2) | Ciclo Eterno | Final | A cada 2 rodadas, se seu cemitério tem 5 ou mais cartas, 1 aleatória volta para a mão e o rival perde 1 carta. | Raízes Profundas ou Adubo ou Floração | 110 |
 | Final (1 de 2) | Colheita | Final | Quando você vence por aproximação, a carta eliminada do rival vai para a sua mão. | Raízes Profundas ou Adubo ou Floração | 110 |
 
 **Olho-de-Vidro**
@@ -217,9 +223,9 @@ Quatro trilhas de 3 níveis (20 / 35 / 60 ouro), subidas uma de cada vez. O Fina
 | Trilha | Nv1 | Nv2 | Nv3 |
 | --- | --- | --- | --- |
 | Fotossíntese | A cada 4 rodadas, se tiver menos cartas que o rival, compra 1 do monte | A cada 3 rodadas | A cada 2 rodadas |
-| Musgo Macio | Carta sua eliminada tem 20% de chance de ir para o fundo do monte em vez do cemitério | 35% | 50% |
+| Musgo Macio | Carta sua eliminada tem 15% de chance de ir para o fundo do monte em vez do cemitério | 25% | 35% |
 | Raízes Fundas | +1 goblin Verde no monte (só na partida) | +2 | +3 |
-| Brotos | Pega 1 carta do cemitério para a mão (1×) | 2× | 2×, e cada uso traz mais 1 carta aleatória |
+| Brotos | Pega 1 carta do cemitério para a mão (1×) | 2× | 2×, e cada uso também elimina 1 carta do rival |
 | **Final:** Pântano Vivo | +2 descartes por partida | | |
 | **Final:** Selva | Começa cada partida com 3 goblins Verdes extras na mão (só na partida) | | |
 
@@ -241,7 +247,7 @@ Quatro trilhas de 3 níveis (20 / 35 / 60 ouro), subidas uma de cada vez. O Fina
 | Mercado Negro | 1 item comum grátis em cada loja do caminho | Item grátis com 50% de chance de ser raro | Item raro grátis |
 | Baú do Reino | +1 item de soma (Porrete, Pé de Cabra, Ajuste ou Grito) só na partida | +1 item, 30% de chance de ser raro | +2 itens, 30% de chance de raro |
 | Moeda da Sorte | A 1ª Gorjeta da rodada é grátis a cada 2 rodadas | Em toda rodada | Em toda rodada, e a Gorjeta grátis muda ±1 a mais |
-| Ouro de Tolo | +1 moeda por partida vencida | +2 | +3 |
+| Balança Dourada | A Gorjeta muda a soma em ±2 (não soma com Propina) | E toda rodada vencida com Gorjeta elimina +1 carta do rival | E cravar numa rodada com Gorjeta rouba +1 carta |
 | **Final:** Cofre Real | +50% de ouro no fim da run | | |
 | **Final:** Contrabando | Itens 40% mais baratos nas lojas do caminho e Bolsa +2 vagas | | |
 
@@ -431,7 +437,7 @@ Bolsa: 5 vagas (6 / 8 / 10 com "Bolsa maior"). Itens com níveis aparecem como *
 
 ## Caos
 
-25 Caos em 4 famílias (Monstro, Disputa, Goblins e Espólio), pensados para a caçada ao monstro. A partir da 2ª rodada de cada partida, sai 1 Caos por rodada. Quanto mais longe na run, mais pesados ficam os Caos possíveis: Leves desde a partida 1, Médios a partir da partida 5 e Pesados a partir da 15. Feiticeiras, Conselho das Bruxas e Mago do Caos sempre puxam um Pesado. Suborno e o item Selo Real cancelam o Caos da rodada; a Bola de Cristal escolhe o próximo.
+25 Caos em 4 famílias (Monstro, Disputa, Goblins e Espólio), pensados para a caçada ao monstro. A partir da 2ª rodada de cada partida, sai 1 Caos por rodada. Quanto mais longe na run, mais pesados ficam os Caos possíveis: Nas partidas 1 a 3 só saem 6 Leves que não punem (Lua Cheia, Tesouro no Covil, Mercado Ambulante, Festa do Território, Horda e Trégua); até a partida 5, todos os Leves; Médios a partir da partida 6 e Pesados a partir da 15. Feiticeiras, Conselho das Bruxas e Mago do Caos sempre puxam um Pesado. Suborno e o item Selo Real cancelam o Caos da rodada; a Bola de Cristal escolhe o próximo.
 
 | Caos | Família | Peso | Aparece a partir de | Efeito |
 | --- | --- | --- | --- | --- |
@@ -484,7 +490,7 @@ Não vende goblins, Magias nem pacotes. Vende reis novos (60 ouro cada) e as tr�
 
 - Conversão de moeda da run em ouro é provisória.
 - Reis têm só a habilidade base. Mercadora virou "+2 moedas e 20% de desconto". Atordoar = "joga no máximo 2 goblins e não usa itens".
-- Cicatriz de Guerra Nv3 dá 3 usos (no documento: volta e ganha +2). Brotos Nv3 traz 1 carta aleatória a mais (no documento: pega 2 de uma vez). Esporos devolve a carta para a mão já selecionada.
+- Cicatriz de Guerra Nv3 dá 3 usos (no documento: volta e ganha +2). Brotos Nv3 também elimina 1 carta do rival (no documento: pega 2 de uma vez). Esporos devolve a carta para a mão já selecionada.
 - Valores variáveis (Gêmeo, Espelho, Ajustável, Coringa) são escolhidos sozinhos.
 - Magia ganha na run pode ser só guardada na Galeria, sem equipar.
 - Os goblins iniciais não garantem cada cor; as cores são sorteadas.

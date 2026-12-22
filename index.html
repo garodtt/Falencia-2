@@ -380,10 +380,10 @@ const KSK={
  mp_raiz:{k:1,n:'Raízes',tp:'1× por partida',t:'Escolhe 1 carta do cemitério para voltar à mão.',p:50,act:1,tier:1,col:0},
  mp_comp:{k:1,n:'Compostagem',tp:'Passiva',t:'Ao descartar, 1 das cartas vai para o fundo do monte em vez do cemitério.',p:40,tier:1,col:1},
  mp_espo:{k:1,n:'Esporos',tp:'1× por partida',t:'Pega 1 goblin do cemitério e já o deixa selecionado para jogar.',p:60,act:1,tier:1,col:2},
- mp_prof:{k:1,n:'Raízes Profundas',tp:'2× por partida',t:'Raízes pode ser usada 2 vezes por partida.',p:90,tier:2,col:0,req:['mp_raiz']},
+ mp_prof:{k:1,n:'Raízes Profundas',tp:'Passiva',t:'Quando você usa Raízes, o rival também perde 1 carta da mão.',p:90,tier:2,col:0,req:['mp_raiz']},
  mp_adubo:{k:1,n:'Adubo',tp:'Passiva',t:'+1 descarte por partida.',p:90,tier:2,col:1,req:['mp_comp']},
- mp_flor:{k:1,n:'Floração',tp:'2× por partida',t:'Esporos pode ser usado 2 vezes por partida.',p:90,tier:2,col:2,req:['mp_espo']},
- mp_ciclo:{k:1,n:'Ciclo Eterno',tp:'Final',t:'A cada 2 rodadas, se seu cemitério tem 5 ou mais cartas, 1 aleatória volta para a mão.',p:180,tier:3,col:0,req:['mp_prof','mp_adubo','mp_flor'],ex:'mp'},
+ mp_flor:{k:1,n:'Floração',tp:'Passiva',t:'Quando você usa Esporos, o rival também perde 1 carta da mão.',p:90,tier:2,col:2,req:['mp_espo']},
+ mp_ciclo:{k:1,n:'Ciclo Eterno',tp:'Final',t:'A cada 2 rodadas, se seu cemitério tem 5 ou mais cartas, 1 aleatória volta para a mão e o rival perde 1 carta.',p:180,tier:3,col:0,req:['mp_prof','mp_adubo','mp_flor'],ex:'mp'},
  mp_colh:{k:1,n:'Colheita',tp:'Final',t:'Quando você vence por aproximação, a carta eliminada do rival vai para a sua mão.',p:180,tier:3,col:2,req:['mp_prof','mp_adubo','mp_flor'],ex:'mp'},
  ov_prev:{k:2,n:'Previsão',tp:'1× por partida',t:'Vê o valor do monstro antes de jogar.',p:60,act:1,tier:1,col:0},
  ov_clin:{k:2,n:'Olho Clínico',tp:'1× por partida',t:'Vê 1 goblin que o rival vai jogar, antes da revelação.',p:50,act:1,tier:1,col:1},
@@ -409,9 +409,9 @@ const TSK={
  v_furia:{c:0,n:'Fúria do Reino',tp:'Final',col:1,cap:1,ex:'tv',p:150,lv:['Vencer a rodada com um goblin Vermelho jogado elimina +1 carta do rival']},
  v_mura:{c:0,n:'Muralha',tp:'Final',col:2,cap:1,ex:'tv',p:150,lv:['A primeira vez em cada partida que você perderia cartas por aproximação, não perde nenhuma']},
  g_louc:{c:1,n:'Fotossíntese',tp:'Passiva',col:0,lv:['A cada 4 rodadas, se tiver menos cartas que o rival, compra 1 do monte','A cada 3 rodadas','A cada 2 rodadas']},
- g_pant:{c:1,n:'Musgo Macio',tp:'Passiva',col:1,lv:['Carta sua eliminada tem 20% de chance de ir para o fundo do monte em vez do cemitério','35%','50%']},
+ g_pant:{c:1,n:'Musgo Macio',tp:'Passiva',col:1,lv:['Carta sua eliminada tem 15% de chance de ir para o fundo do monte em vez do cemitério','25%','35%']},
  g_raiz:{c:1,n:'Raízes Fundas',tp:'Início da partida',col:2,lv:['+1 goblin Verde no monte (só na partida)','+2','+3']},
- g_brot:{c:1,n:'Brotos',tp:'Por partida',col:3,lv:['Pega 1 carta do cemitério para a mão (1×)','2×','2×, e cada uso traz mais 1 carta aleatória']},
+ g_brot:{c:1,n:'Brotos',tp:'Por partida',col:3,lv:['Pega 1 carta do cemitério para a mão (1×)','2×','2×, e cada uso também elimina 1 carta do rival']},
  g_pvivo:{c:1,n:'Pântano Vivo',tp:'Final',col:1,cap:1,ex:'tg',p:150,lv:['+2 descartes por partida']},
  g_selva:{c:1,n:'Selva',tp:'Final',col:2,cap:1,ex:'tg',p:150,lv:['Começa cada partida com 3 goblins Verdes extras na mão (só na partida)']},
  a_lupa:{c:2,n:'Clarão',tp:'Por partida',col:0,lv:['Vê o monstro antes de jogar, 1× por partida','2× por partida','3× por partida']},
@@ -423,7 +423,7 @@ const TSK={
  y_merc:{c:3,n:'Mercado Negro',tp:'Por loja',col:0,lv:['1 item comum grátis em cada loja do caminho','Item grátis com 50% de chance de ser raro','Item raro grátis']},
  y_pom:{c:3,n:'Baú do Reino',tp:'Início da partida',col:1,lv:['+1 item de soma (Porrete, Pé de Cabra, Ajuste ou Grito) só na partida','+1 item, 30% de chance de ser raro','+2 itens, 30% de chance de raro']},
  y_apos:{c:3,n:'Moeda da Sorte',tp:'Passiva',col:2,lv:['A 1ª Gorjeta da rodada é grátis a cada 2 rodadas','Em toda rodada','Em toda rodada, e a Gorjeta grátis muda ±1 a mais']},
- y_ouro:{c:3,n:'Ouro de Tolo',tp:'Passiva',col:3,lv:['+1 moeda por partida vencida','+2','+3']},
+ y_ouro:{c:3,n:'Balança Dourada',tp:'Passiva',col:3,lv:['A Gorjeta muda a soma em ±2 (não soma com Propina)','E toda rodada vencida com Gorjeta elimina +1 carta (não soma com Magnata)','E cravar numa rodada com Gorjeta rouba +1 carta (não soma com Propina)']},
  y_cofre:{c:3,n:'Cofre Real',tp:'Final',col:1,cap:1,ex:'ty',p:150,lv:['+50% de ouro no fim da run']},
  y_contra:{c:3,n:'Contrabando',tp:'Final',col:2,cap:1,ex:'ty',p:150,lv:['Itens 40% mais baratos nas lojas do caminho e Bolsa +2 vagas']}};
 const TP=[30,60,100];
@@ -437,7 +437,7 @@ const exBy=id=>{const n=NODE(id);if(!n.ex)return null;const all={...KSK,...TSK,.
 const canBuy=id=>lvOf(id)<maxOf(id)&&reqOk(id)&&!exBy(id)&&M.ouro>=priceOf(id);
 const ks=k=>KSK[k]&&KSK[k].k===M.rei?(M.ks[k]||0):0;
 const tl=k=>TSK[k]&&M.rei!=null&&TSK[k].c===KINGS[M.rei].cor?(M.ks[k]||0):0;
-const usesMax=k=>!(KSK[k]?ks(k):tl(k))?0:k==='a_lupa'?tl(k):k==='g_brot'?[0,1,2,2][tl(k)]:k==='mp_raiz'?(ks('mp_prof')?2:1):k==='mp_espo'?(ks('mp_flor')?2:1):k==='ov_prev'?(ks('ov_clar')?2:1):k==='ov_clin'?(ks('ov_leit')?2:1):k==='do_subo'?(ks('do_prop')?2:1):1;
+const usesMax=k=>!(KSK[k]?ks(k):tl(k))?0:k==='a_lupa'?tl(k):k==='g_brot'?[0,1,2,2][tl(k)]:k==='ov_prev'?(ks('ov_clar')?2:1):k==='ov_clin'?(ks('ov_leit')?2:1):k==='do_subo'?(ks('do_prop')?2:1):1;
 const usesLeft=k=>R&&R.uses?usesMax(k)-(R.uses[k]||0):0;
 // ================= util =================
 const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
@@ -464,7 +464,8 @@ function bumpRar(r){return r<4&&Math.random()<.05*M.up.sorte?r+1:r}
 const magAvail=k=>(M.unl[k]||!MAG[k].d);
 function rollMagia(r){let pool=MK.filter(k=>MAG[k].r===r&&magAvail(k));let rr=r;while(!pool.length&&rr>0){rr--;pool=MK.filter(k=>MAG[k].r===rr&&magAvail(k))}return pick(pool)}
 function rollItem(rareP){const k=Math.random()<rareP?pick(IKR):pick(IKC);if(!ITEMS[k].lv)return k;const n=R?R.n:1,x=Math.random();const l=n<10?(x<.15?2:1):n<20?(x<.5?2:x<.65?3:1):(x<.45?3:2);return l>1?k+':'+l:k}
-function nextChaos(){if(R&&(pw('feiticeiras')||pw('magocaos')))return pick(BADCH);const n=R?R.n:1;const mx=n<=4?1:n<=14?2:3;return pick(CK.filter(k=>CHAOS[k].tier<=mx))}
+function nextChaos(){if(R&&(pw('feiticeiras')||pw('magocaos')))return pick(BADCH);const n=R?R.n:1;if(n<=3)return pick(GENTLE);const mx=n<=5?1:n<=14?2:3;return pick(CK.filter(k=>CHAOS[k].tier<=mx))}
+const GENTLE=['lua','tesouro','feira','festa','horda','tregua'];
 // ================= estado =================
 let S={scr:'inicio',modal:null,sel:[],kingPick:0,colTab:'baralho',fsel:[]};
 let R=null;
@@ -515,7 +516,7 @@ function newRound(){R.round++;R.chaos=R.next;R.next=null;
  if(pw('hidra')&&R.round%3===1)R.rvUse.peek=true;
  if(pw('lichrei')&&R.round%3===0&&R.rv.grave.length){let c=0;while(c<3&&R.rv.grave.length){R.rv.hand.push(R.rv.grave.splice(rnd(R.rv.grave.length),1)[0]);c++}R.log.unshift(`Rei Lich: ${c} carta(s) voltaram do cemitério dele.`)}
  if(R.stun&&ks('qc_zumb')&&R.rv.hand.length>1){R.rv.grave.push(R.rv.hand.splice(rnd(R.rv.hand.length),1)[0]);R.log.unshift('Zumbido: o rival atordoado perdeu 1 carta.')}
- if(ks('mp_ciclo')&&R.round%2===0&&R.grave.length>=5){const g=R.grave.splice(rnd(R.grave.length),1)[0];R.hand.push(g);R.log.unshift(`Ciclo Eterno: ${g.v} ${COR[g.c]} voltou do cemitério.`)}
+ if(ks('mp_ciclo')&&R.round%2===0&&R.grave.length>=5){const g=R.grave.splice(rnd(R.grave.length),1)[0];R.hand.push(g);let lost='';if(R.rv.hand.length>1){R.rv.grave.push(R.rv.hand.splice(rnd(R.rv.hand.length),1)[0]);lost=' O rival perdeu 1 carta.'}R.log.unshift(`Ciclo Eterno: ${g.v} ${COR[g.c]} voltou do cemitério.${lost}`)}
  if(ks('ov_onis')&&R.round%4===1&&R.chaos!=='nevoa'){R.use.peek=true;R.log.unshift('Onisciência: você vê o monstro desta rodada.')}
  R.cnt={me:R.hand.length,rv:R.rv.hand.length};
  if(R.stun)R.log.unshift('Atordoar: o rival está atordoado nesta rodada.');
@@ -627,7 +628,7 @@ A.item=v=>{const k=R.items[+v];if(!k)return;const it=IT(k),b=ib(k),l=ilv(k);
  else if(b==='amuleto'){R.use.amuleto=true;consume()}
  else if(b==='fuga'){R.use.fuga=[1,2,99][l-1];consume()}
  render()};
-const gorjMax=()=>ks('do_pech')?2:1,gorjCost=()=>R&&R.gorjFree&&!(R.gorj>0)?0:ks('do_magn')?1:2,gorjVal=()=>(ks('do_prop')?2:1)+(R&&R.gorjFree&&!(R.gorj>0)&&tl('y_apos')>=3?1:0);
+const gorjMax=()=>ks('do_pech')?2:1,gorjCost=()=>R&&R.gorjFree&&!(R.gorj>0)?0:ks('do_magn')?1:2,gorjVal=()=>((ks('do_prop')||tl('y_ouro'))?2:1)+(R&&R.gorjFree&&!(R.gorj>0)&&tl('y_apos')>=3?1:0);
 A.gorjeta=v=>{if(!R||M.rei!==3||R.ph!=='acordado'||(R.gorj||0)>=gorjMax()||R.coins<gorjCost())return;R.coins-=gorjCost();R.gorj=(R.gorj||0)+1;const d=(+v>0?1:-1)*gorjVal();R.use.delta+=d;R.log.unshift(`Gorjeta: você pagou ${gorjCost()} moeda(s) e mudou sua soma em ${d>0?'+':''}${d}.`);render()};
 A.spyPeek=()=>{if(!R||R.ph!=='dormindo'||!R.rvUse.peek||R.use.peek||R.coins<2||R.chaos==='nevoa')return;R.coins-=2;R.use.peek=true;R.log.unshift('Você pagou 2 moedas e espiou o monstro também.');render()};
 A.disf=v=>{R.use.disf=+v;doneModal()};
@@ -642,8 +643,9 @@ A.skill=v=>{if(R.ph!=='dormindo'||usesLeft(v)<=0)return;const use=()=>{R.uses[v]
  else if(v==='a_mapa'){use();showMapa()}
  render()};
 A.skillPick=v=>{const [k,u]=v.split(':');const i=R.grave.findIndex(g=>g.uid===u);if(i<0)return;const g=R.grave.splice(i,1)[0];R.hand.push(g);R.uses[k]=(R.uses[k]||0)+1;
+ if(((k==='mp_raiz'&&ks('mp_prof'))||(k==='mp_espo'&&ks('mp_flor')))&&R.rv.hand.length>1){R.rv.grave.push(R.rv.hand.splice(rnd(R.rv.hand.length),1)[0]);R.log.unshift(`${KSK[k==='mp_raiz'?'mp_prof':'mp_flor'].n}: o rival perdeu 1 carta.`)}
  if(k==='mp_espo'&&S.sel.length<maxPlay())S.sel.push(g.uid);
- if(k==='g_brot'&&tl('g_brot')>=3&&R.grave.length)R.hand.push(R.grave.splice(rnd(R.grave.length),1)[0]);
+ if(k==='g_brot'&&tl('g_brot')>=3&&R.rv.hand.length>1){R.rv.grave.push(R.rv.hand.splice(rnd(R.rv.hand.length),1)[0]);R.log.unshift('Brotos: as raízes tiraram 1 carta do rival.')}
  R.log.unshift(`${(KSK[k]||TSK[k]).n}: ${g.v} ${COR[g.c]} voltou para a mão.`);S.modal=null;S.modalAfter=null;render()};
 function showMapa(){const l=tl('a_mapa');const top3=R.pile.slice(0,3);const sel=S.sel.length===1?R.hand.find(g=>g.uid===S.sel[0]):null;
  S.modal={t:'Mapa Estelar: topo do seu monte',body:`${top3.length?`<div class="hand">${top3.map((g,i)=>`<div style="display:grid;gap:6px;justify-items:center">${cardH(g,{})}${l>=2&&i>0?`<button class="sec it" data-a="mapaTop" data-v="${i}">Pôr no topo</button>`:''}${l>=3&&sel?`<button class="magb it" data-a="mapaSwap" data-v="${i}">Trocar pelo ${sel.v}</button>`:''}</div>`).join('')}</div>`:'<p class="mut">O monte está vazio.</p>'}${l>=3&&!sel?'<p class="small mut">Para trocar uma carta, selecione 1 carta da mão antes de usar.</p>':''}<p><button class="sec" data-a="close">Fechar</button></p>`}}
@@ -702,11 +704,11 @@ function apply(win,exact,txt){
  const steal=(thief,n)=>{const victim=thief==='me'?'rv':'me';const st=take(victim,n,'steal');(thief==='me'?R.hand:R.rv.hand).push(...st);
   st.forEach(g=>{if(hasM(g,'espinho')){const l=take(thief,1,'elim');(thief==='me'?R.grave:R.rv.grave).push(...l);if(thief==='me')R.lost+=l.length;R.log.unshift('Espinho: quem roubou perdeu 1 carta.')}});return st};
  const golem=pw('golem')&&R.round<=3;const redPlayed=R.play.some(g=>g.c===0);
- const bonusEl=()=>(ks('qc_carn')?1:0)+(tl('v_furia')&&redPlayed?1:0)+(R.gorj&&ks('do_magn')?1:0);
+ const bonusEl=()=>(ks('qc_carn')?1:0)+(tl('v_furia')&&redPlayed?1:0)+(R.gorj&&(ks('do_magn')||tl('y_ouro')>=2)?1:0);
  if(R.chaos==='tregua'&&(win==='me'||win==='rv')){R.streak=0;winBack(win);loseCards(win==='me'?'rv':'me');txt+=win==='me'?'Trégua: você venceu a rodada, sem roubar nem eliminar.':'Trégua: o rival venceu a rodada, sem roubar nem eliminar.';if(win==='me')giveItem('me','vitória da rodada')}
  else if(win==='me'){winBack('me');loseCards('rv');winnerExtras('me');
   if(golem){txt+='O Golem de Pedra não perde cartas nas 3 primeiras rodadas. ';if(exact){R.exacts++;R.streak++}}
-  else if(exact){R.exacts++;R.streak++;const n=2+(R.play.some(g=>hasM(g,'ceifador'))?2:0)+[0,1,1,2][tl('a_frio')]+(tl('v_sacr')?1:0)+(R.gorj&&ks('do_prop')?1:0)+(ks('ov_lente')?1:0)+(tl('a_const')?1:0)+(ks('qc_carn')?1:0);
+  else if(exact){R.exacts++;R.streak++;const n=2+(R.play.some(g=>hasM(g,'ceifador'))?2:0)+[0,1,1,2][tl('a_frio')]+(tl('v_sacr')?1:0)+(R.gorj&&(ks('do_prop')||tl('y_ouro')>=3)?1:0)+(ks('ov_lente')?1:0)+(tl('a_const')?1:0)+(ks('qc_carn')?1:0);
    if(pw('guardioes')){const el=R.rvUse.escudo?[]:take('rv',2,'elim');R.rv.grave.push(...el);txt+=`Você CRAVOU, mas os Guardiões de Pedra não podem ser roubados: ${el.length} carta(s) eliminada(s).`}
    else{const st=R.rvUse.escudo?[]:steal('me',n);txt+=`Você CRAVOU e roubou ${st.length} carta(s).`}
    const ex=(ks('qc_sang')?1:0)+bonusEl();if(ex&&!R.rvUse.escudo){const el=take('rv',ex,'elim');R.rv.grave.push(...el);if(el.length)txt+=` +${el.length} eliminada(s).`}
@@ -719,7 +721,7 @@ function apply(win,exact,txt){
   if(exact){const n=(pw('assassinos')?3:2)+(R.rvPlay.some(g=>hasM(g,'ceifador'))?2:0);const st=R.use.escudo?[]:steal('rv',n);lostN+=st.length;R.lost+=st.length;R.lostRival+=st.length;txt+=`O rival CRAVOU e roubou ${st.length} carta(s) suas.`;if(pw('ratos')&&R.items.length){R.items.splice(rnd(R.items.length),1);txt+=' Os ratos levaram 1 item.'}}
   else if(tl('v_mura')&&!R.uses.v_mura){R.uses.v_mura=1;txt+='O rival chegou mais perto, mas a Muralha segurou: você não perdeu cartas da mão.'}
   else if((pw('saqueadores')||R.chaos==='saque')&&!R.use.escudo){const st=steal('rv',1);lostN+=st.length;R.lost+=st.length;R.lostRival+=st.length;txt+=`O rival chegou mais perto e saqueou ${st.length} carta(s) suas.`}
-  else{const el=R.use.escudo?[]:take('me',pw('bando')?2:1,'elim');const mm=[0,.2,.35,.5][tl('g_pant')];el.forEach(g=>{if(Math.random()<mm){R.pile.push(g);R.log.unshift(`Musgo Macio: o ${g.v} ${COR[g.c]} foi para o fundo do monte.`)}else R.grave.push(g)});lostN+=el.length;R.lost+=el.length;R.lostRival+=el.length;txt+=`O rival chegou mais perto e eliminou ${el.length} carta(s) suas.`}
+  else{const el=R.use.escudo?[]:take('me',pw('bando')?2:1,'elim');const mm=[0,.15,.25,.35][tl('g_pant')];el.forEach(g=>{if(Math.random()<mm){R.pile.push(g);R.log.unshift(`Musgo Macio: o ${g.v} ${COR[g.c]} foi para o fundo do monte.`)}else R.grave.push(g)});lostN+=el.length;R.lost+=el.length;R.lostRival+=el.length;txt+=`O rival chegou mais perto e eliminou ${el.length} carta(s) suas.`}
   if(pw('reirato')&&R.items.length){const x=R.items.splice(rnd(R.items.length),1)[0];txt+=` O Rei Rato levou ${IT(x).n}.`}
   const ai=R.items.findIndex(x=>ib(x)==='armadilha');if(ai>=0&&lostN>0){const al=ilv(R.items[ai]);R.items.splice(ai,1);const el=take('rv',al>=2?2:1,'elim');R.rv.grave.push(...el);txt+=` Armadilha: o rival perdeu ${el.length} carta(s).`;if(al>=3&&R.grave.length){R.hand.push(R.grave.pop());txt+=' Você recuperou 1 carta.'}}
   if(R.rv.items.length<3&&Math.random()<.5)R.rv.items.push(pick(['porrete','pe','ajuste','escudo']))}
@@ -735,7 +737,7 @@ A.next=()=>{if(!R.hand.length)return endMatch(false);if(!R.rv.hand.length)return
 function endMatch(won){
  if(!won&&M.up.folego&&!R.folegoUsed){R.folegoUsed=1;R.rv=buildRival(R.n);startMatch();R.log.unshift('Segundo Fôlego: a partida recomeçou contra um rival novo.');toast('Segundo Fôlego! A partida recomeçou.');return}
  if(!won){finishRun();return}
- R.wins++;const msg=[];let pay=R.reward+(M.rei===3?2:0)+2*R.deck.filter(g=>!g.out&&hasM(g,'merc')).length+tl('y_ouro')+Math.min(5,ks('do_comp')?Math.floor(R.coins/3):ks('do_juros')?Math.floor(R.coins/5):0)+(ks('do_magn')?3:0);
+ R.wins++;const msg=[];let pay=R.reward+(M.rei===3?2:0)+2*R.deck.filter(g=>!g.out&&hasM(g,'merc')).length+Math.min(5,ks('do_comp')?Math.floor(R.coins/3):ks('do_juros')?Math.floor(R.coins/5):0)+(ks('do_magn')?3:0);
  if(R.bet.v){const nC=Object.values(R.bet.c).filter(Boolean).length;const ok=(!R.bet.c.c3||R.lost<=3)&&(!R.bet.c.c2||R.exacts>=2)&&(!R.bet.c.c8||R.round<=8)&&(!R.bet.c.cd||R.discUsed===0);
   if(ok){pay+=R.bet.v*2+R.bet.v+nC;msg.push(`Aposta ganha: +${R.bet.v*2+nC} além da aposta devolvida.`)}else{pay-=nC;msg.push(`Aposta perdida: −${R.bet.v+nC}.`)}}
  R.coins=Math.max(0,R.coins+pay);msg.unshift(`Recompensa: +${pay} moedas da run.`);

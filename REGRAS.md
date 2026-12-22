@@ -457,7 +457,7 @@ As habilidades do território mexem no baralho e combinam com a característica 
 | Amarelo | Mercado Negro | Por loja | 1 item Básico grátis em cada loja do caminho | 1 item Escasso | 1 item Raro |
 | Amarelo | Pomada Dourada | Passiva | Pomada de Pereba dá até −3, em vez de −2 | Também +3 | ±4 |
 | Amarelo | Aposta Segura | 1× por run | Uma aposta perdida não tira moedas | 2× por run | 3× por run |
-| Amarelo | Ouro de Tolo | Passiva | +1 moeda da run por partida vencida | +2 | +3 |
+| Amarelo | Balança Dourada | Passiva | Gorjeta ±2 (não soma com Propina) | E rodada vencida com Gorjeta elimina +1 | E cravar com Gorjeta rouba +1 |
 
 **Em aberto:** se o território também tem uma habilidade base que vem de graça com o rei.
 
@@ -501,7 +501,7 @@ Bolsa: 5 vagas (6 / 8 / 10 com "Bolsa maior"). Itens com níveis aparecem como *
 
 ## Caos
 
-25 Caos em 4 famílias (Monstro, Disputa, Goblins e Espólio), pensados para a caçada ao monstro. A partir da 2ª rodada de cada partida, sai 1 Caos por rodada. Quanto mais longe na run, mais pesados ficam os Caos possíveis: Leves desde a partida 1, Médios a partir da partida 5 e Pesados a partir da 15. Feiticeiras, Conselho das Bruxas e Mago do Caos sempre puxam um Pesado. Suborno e o item Selo Real cancelam o Caos da rodada; a Bola de Cristal escolhe o próximo.
+25 Caos em 4 famílias (Monstro, Disputa, Goblins e Espólio), pensados para a caçada ao monstro. A partir da 2ª rodada de cada partida, sai 1 Caos por rodada. Quanto mais longe na run, mais pesados ficam os Caos possíveis: Nas partidas 1 a 3 só saem 6 Leves que não punem (Lua Cheia, Tesouro no Covil, Mercado Ambulante, Festa do Território, Horda e Trégua); até a partida 5, todos os Leves; Médios a partir da partida 6 e Pesados a partir da 15. Feiticeiras, Conselho das Bruxas e Mago do Caos sempre puxam um Pesado. Suborno e o item Selo Real cancelam o Caos da rodada; a Bola de Cristal escolhe o próximo.
 
 | Caos | Família | Peso | Aparece a partir de | Efeito |
 | --- | --- | --- | --- | --- |
