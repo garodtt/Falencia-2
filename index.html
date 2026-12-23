@@ -1251,7 +1251,7 @@ function itemCard(k,o={}){const it=IT(k);const w=it.w==='D'?'d':it.w==='A'?'a':'
 function chaosCard(k,o={}){return tcard('chaos','Caos · '+CHAOS[k].f,'bolt',CHAOS[k].n,chT(k),o)}
 function cardH(g,o={}){
  if(o.mag){const m=MAG[o.mag];return tcard('magic',`Magia · ${RAR[m.r]}`,'spark',m.n,m.t,o,`--rc:var(--r${m.r})`)}
- const tr=[1,2,4,8,16,32].filter(t=>traits(g)&t).map(t=>ic(TICO[t])).join('');const mg=g.mg||[];const ns=slotsOf(g);
+ const tr=[1,2,4,8,16,32].filter(t=>traits(g)&t).map(t=>ic(TICO[t])).join('');const mg=g.mg||(g.id&&M.equip&&M.equip[g.id])||[];const ns=slotsOf(g);
  const title=`${g.v} ${COR[g.c]} · ${RAR[g.r]}${mg.length?' · Magias: '+mg.map(m=>MAG[m].n).join(', '):''}`;
  const trn=[1,2,4,8,16,32].filter(t=>traits(g)&t);const esc=x=>String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
  const tip=`<b>${g.v} · ${COR[g.c]} · ${RAR[g.r]}</b><div class="tt">${trn.map(t=>`<span>${ic(TICO[t])}${TRN[t]}</span>`).join('')||'<span>sem características</span>'}</div><small>Se o monstro amaldiçoar uma característica (ex.: “Chapéu = 0”), quem a tem vale 0 nessa rodada.</small>${ns?`<div class="ts">${Array.from({length:ns},(_,i)=>mg[i]?`<span class="on">◆ <b>${MAG[mg[i]].n}</b>: ${MAG[mg[i]].t}</span>`:'<span>◇ slot de Magia vazio</span>').join('')}</div>`:'<small>Sem slot de Magia (só Escassa ou melhor tem).</small>'}`;
