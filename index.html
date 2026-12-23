@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Falência Roguelike</title>
+<meta name="claude:search" content="Protótipo jogável de um roguelike de cartas com goblins: escolha um rei, abra pacotes, monte o baralho e dispute partidas contra rivais tentando chegar mais perto do valor de um monstro. Visual de taverna, com mesa de feltro verde, cartas de pergaminho e mapa de trilha, no estilo de Balatro e Slay the Spire.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a mesa do Falência original, sem enfeite: escura, limpa, legível, com cor só onde ela significa algo.
    IDEA: a mesa digital do jogo de cartas (rival em cima, monstro no centro, sua mão em leque embaixo).
@@ -235,6 +236,142 @@ input[type=checkbox]{accent-color:var(--accent)}
 .trailmap{position:relative;background:radial-gradient(120% 90% at 30% 20%,#2a2419,#16130e);border:1px solid #4a3f2c;border-radius:18px;overflow-x:auto;padding:8px}
 .trailmap svg{display:block;min-width:660px;width:100%;height:auto}
 .trailmap .tnode{cursor:pointer}.trailmap .tnode:hover circle{stroke:#ffc53d;stroke-width:4}
+/* ===== v11: visual de taverna (mesa de feltro, madeira, latão, pergaminho) ===== */
+:root{--g1:#140f0b;--g2:#1f1812;--g3:#2a2119;--g4:#33281e;--g5:#3d3024;--g6:#4a3b2c;--g7:#5c4a37;--g8:#7f6a52;--g10:#a8957a;--g11:#cbb99c;--g12:#f6ecd8;
+--accent:#f2b544;--on-accent:#2a1806;--red:#d9453b;--green:#2f9a5f;--blue:#3b6fd6;--yellow:#f2c230;--on-yellow:#2a1806;
+--c0:#d9453b;--c1:#2f9a5f;--c2:#3b6fd6;--c3:#f2c230;--paper:#f4e8cc;--paper2:#e6d4ac;--ink:#2a1d12;--felt:#1f4a36;--felt2:#11291e;
+--disp:'Lilita One','Arial Black',system-ui,sans-serif;--ui:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif}
+body{background:radial-gradient(1400px 700px at 50% -15%,#3b2615,transparent 65%),#140f0b;font:600 15px/1.45 var(--ui);min-height:100vh}
+h1,h2,h3{font-family:var(--disp);font-weight:400;letter-spacing:.2px}
+h1{font-size:clamp(38px,6vw,58px)}h2{font-size:clamp(26px,3.4vw,34px)}h3{font-size:19px;font-weight:400}
+.note{font:800 12px var(--ui);letter-spacing:.02em;text-transform:none;color:var(--g10)}
+button{font:400 16px var(--disp);letter-spacing:.3px;border-radius:12px;background:linear-gradient(#ffd47e,#eaa63c);color:var(--on-accent);box-shadow:0 3px 0 #a0661f,0 6px 14px rgba(0,0,0,.35);text-shadow:0 1px 0 rgba(255,255,255,.35)}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #a0661f}
+button.sec{background:linear-gradient(#3a2d21,#2a2018);color:var(--g12);box-shadow:inset 0 0 0 1px var(--g7),0 3px 0 #0d0906;text-shadow:none}
+button.sec:hover:not(:disabled){background:linear-gradient(#45362a,#30251c)}
+button.red{background:linear-gradient(#ec6a5f,#c4382f);color:#fff;box-shadow:0 3px 0 #7d1f19}
+button.magb{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mag) 50%,transparent),0 3px 0 #0d0906}
+.it{font:800 13px var(--ui);min-height:34px;box-shadow:inset 0 0 0 1px var(--g7)}
+.chip{font:800 13px var(--ui);box-shadow:none;text-shadow:none}
+.box{background:linear-gradient(#241c15,#1b1510);border:1px solid var(--g6);box-shadow:inset 0 1px 0 rgba(255,230,190,.06),0 8px 20px rgba(0,0,0,.3);border-radius:16px}
+.top{background:linear-gradient(#21180f,#170f09);border-bottom:2px solid #3a2a1a;box-shadow:0 4px 14px rgba(0,0,0,.35);gap:8px 12px;padding-block:8px}
+.top .brand{font:400 22px var(--disp);color:var(--accent);text-shadow:0 2px 0 #5a3a12}
+.res-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 6px;border-radius:999px;background:#0e0a07;box-shadow:inset 0 0 0 1px var(--g6);font:400 17px var(--disp);color:var(--g12);white-space:nowrap}
+.res-pill small{font:800 12px var(--ui);color:var(--g10)}
+.coin{width:20px;height:20px;background:radial-gradient(circle at 35% 30%,#ffe9a8,#f2b544 45%,#a8701f);box-shadow:inset 0 0 0 2px rgba(120,70,10,.5)}
+.coin.run{background:radial-gradient(circle at 35% 30%,#ffd2b0,#d8814a 45%,#8a4a22)}
+.prog{display:grid;gap:3px;min-width:140px}.prog b{font:400 15px var(--disp)}.prog small{font:800 11px var(--ui);color:var(--g10)}
+.prog .bar{height:6px;border-radius:9px;background:#0e0a07;box-shadow:inset 0 0 0 1px var(--g6);overflow:hidden}.prog .bar i{display:block;height:100%;background:linear-gradient(90deg,#c98a2c,#ffd47e)}
+.crestm{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:400 17px var(--disp);background:color-mix(in srgb,var(--kc) 30%,#120d09);border:2px solid var(--kc);color:var(--kc)}
+.steps span{background:var(--g3);color:var(--g11);font-weight:800}.steps span.on{background:var(--accent);color:var(--on-accent)}
+/* cartas de goblin: pergaminho com a cor do território no rosto */
+.gob{display:block;padding:0;background:linear-gradient(170deg,var(--paper),var(--paper2));border:0;color:var(--tc);--tc:var(--c0);box-shadow:inset 0 0 0 1px rgba(80,50,20,.35),0 4px 10px rgba(0,0,0,.4)}
+.gob.c0{--tc:var(--c0);background:linear-gradient(170deg,var(--paper),var(--paper2))}.gob.c1{--tc:var(--c1);background:linear-gradient(170deg,var(--paper),var(--paper2))}.gob.c2{--tc:var(--c2);background:linear-gradient(170deg,var(--paper),var(--paper2))}.gob.c3{--tc:#d9a514;background:linear-gradient(170deg,var(--paper),var(--paper2));color:var(--tc)}
+.gob .face{position:absolute;left:9%;right:9%;top:17%;bottom:22%;border-radius:calc(var(--cw)*.09);background:radial-gradient(120% 90% at 50% 20%,color-mix(in srgb,var(--tc) 75%,#fff),var(--tc) 55%,color-mix(in srgb,var(--tc) 70%,#000));display:grid;place-items:center;box-shadow:inset 0 -2px 0 rgba(0,0,0,.2)}
+.gob .bv{font:400 calc(var(--cw)*.5)/1 var(--disp);color:#fff;letter-spacing:0;text-shadow:0 2px 0 rgba(0,0,0,.35),0 0 1px rgba(0,0,0,.5)}
+.gob.c3 .bv{color:var(--ink);text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.gob .sv{position:absolute;left:9%;top:4%;font:400 calc(var(--cw)*.17)/1 var(--disp);opacity:1;color:var(--tc)}
+.gob .trs{position:absolute;left:0;right:0;bottom:5%;display:flex;justify-content:center;gap:calc(var(--cw)*.05);color:var(--ink);opacity:.8}
+.gob .trs .ic{width:calc(var(--cw)*.16);height:calc(var(--cw)*.16)}
+.gob.r1,.gob.r2,.gob.r3,.gob.r4{box-shadow:0 0 0 2px var(--rc),0 0 12px color-mix(in srgb,var(--rc) 45%,transparent),0 4px 10px rgba(0,0,0,.4)}
+.gob .mgt{bottom:23%;background:rgba(30,18,40,.8)}
+.card .slots{top:3%;right:7%}.card .slots b{border-color:rgba(60,40,20,.6);background:rgba(60,40,20,.12);color:var(--ink)}.card .slots b.on{background:var(--mag);border-color:var(--mag);color:#fff}
+.minis .gob .trs,.minis .gob .sv{display:none}.minis .gob .face{inset:8%}
+.card.back{background:repeating-linear-gradient(45deg,#5a1f1a 0 6px,#4a1914 6px 12px);border:2px solid #c9974a;box-shadow:inset 0 0 0 3px #2a0d0a,0 3px 8px rgba(0,0,0,.4)}
+.card.back span{width:calc(var(--cw)*.5);height:calc(var(--cw)*.5);border-radius:50%;display:grid;place-items:center;background:#2a0d0a;border:2px solid #c9974a;color:#f2c770;font:400 calc(var(--cw)*.28)/1 var(--disp)}
+.minis .card.back span{display:none}
+.mon{border:2px solid #c9a6ff;box-shadow:inset 0 0 0 3px #1a1030,0 0 30px rgba(155,123,255,.35),0 8px 20px rgba(0,0,0,.5);background:radial-gradient(100% 80% at 50% 25%,#5b3fa8,#24164a)}
+.mon .mv{font:400 calc(var(--cw)*.52)/1 var(--disp);text-shadow:0 3px 0 rgba(0,0,0,.4)}
+.mon.sleep{border-color:#7a64b8;background:radial-gradient(100% 80% at 50% 25%,#34285c,#17112c)}
+.card.sel,#hand .card.sel{outline:3px solid var(--accent);outline-offset:2px;box-shadow:0 0 22px rgba(242,181,68,.6)}
+.tcard{background:linear-gradient(170deg,var(--paper),var(--paper2));color:var(--ink);border:0;box-shadow:inset 0 0 0 1px rgba(80,50,20,.35),0 4px 10px rgba(0,0,0,.4)}
+.tcard b{font:400 calc(var(--cw)*.13)/1.05 var(--disp)}.tcard i{color:#7a5a2a}
+.tcard.item.d i{color:#5b3fa8}.tcard.item.a i{color:#b35a12}.tcard.item.p i{color:#8a6414}
+.tcard.chaos{background:linear-gradient(170deg,#4a1a3a,#2a0f22);color:#fbe3f1;box-shadow:inset 0 0 0 2px #d6409f}
+.tcard.magic{background:linear-gradient(170deg,#3a2a6a,#1d1538);color:#efe9ff}
+/* telas */
+.wrap{max-width:1280px}
+.logo{font:400 clamp(52px,9vw,96px)/.95 var(--disp);color:var(--accent);text-shadow:0 4px 0 #6a4312,0 10px 30px rgba(0,0,0,.6);margin:0}
+.logo small{display:block;font-size:.38em;color:var(--g12);text-shadow:0 2px 0 #000;letter-spacing:2px}
+.kcard{background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--kc) 40%,#241a12),#1b140e 72%);border:3px solid color-mix(in srgb,var(--kc) 75%,#000);box-shadow:inset 0 0 0 4px #120d09,0 18px 40px rgba(0,0,0,.6)}
+.kcard .crest{font:400 46px var(--disp)}.kcard h3{font-size:24px}
+.throne{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;padding:20px;border-radius:20px;background:radial-gradient(120% 120% at 0% 0%,color-mix(in srgb,var(--kc) 28%,#241a12),#1b140e 70%);border:2px solid color-mix(in srgb,var(--kc) 55%,#000);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.throne .crest{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--kc) 30%,#120d09);border:4px solid var(--kc);font:400 52px var(--disp);color:var(--kc);box-shadow:0 0 40px color-mix(in srgb,var(--kc) 40%,transparent)}
+.throne h1{font-size:clamp(32px,4.6vw,48px);margin:0 0 6px}
+.playbig{width:100%;min-height:64px;font-size:24px;margin-top:14px;border-radius:16px}
+.home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;justify-items:start;text-align:left;min-height:84px;padding:14px;border-radius:16px;background:linear-gradient(#2b2119,#201811);color:var(--g12);box-shadow:inset 0 0 0 1px var(--g6),0 4px 0 #0d0906;text-shadow:none}
+.tile:hover:not(:disabled){background:linear-gradient(#35291f,#261d15)}
+.tile .tic{grid-row:span 2;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#120d09;color:var(--accent);box-shadow:inset 0 0 0 1px var(--g6)}
+.tile .tic .ic{width:24px;height:24px}
+.tile b{font:400 18px var(--disp)}.tile span{font:700 13px var(--ui);color:var(--g11)}
+.deckfan{position:relative;height:150px;margin-top:6px;--cw:clamp(50px,13vw,70px);overflow:hidden;padding-top:10px}
+.deckfan .card{position:absolute;left:50%;bottom:0;transform-origin:50% 150%}
+.statline{display:flex;flex-wrap:wrap;gap:6px 14px;font:700 13px var(--ui);color:var(--g11)}.statline b{color:var(--g12)}
+/* aposta */
+.duel{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;align-items:start}
+.poster{position:relative;padding:22px;border-radius:18px;background:linear-gradient(170deg,var(--paper),var(--paper2));color:var(--ink);box-shadow:inset 0 0 0 2px rgba(80,50,20,.4),0 14px 34px rgba(0,0,0,.5);transform:rotate(-.6deg)}
+.poster .lbl{font:800 13px var(--ui);color:#7a5a2a}
+.poster h2{color:var(--ink);margin:4px 0 8px;font-size:clamp(28px,3.6vw,40px)}
+.poster p{font:700 15px/1.4 var(--ui)}
+.poster .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.poster .facts span{display:inline-flex;gap:6px;align-items:center;padding:5px 10px;border-radius:999px;background:rgba(80,50,20,.12);font:800 13px var(--ui)}
+.poster.boss{background:linear-gradient(170deg,#f7dcc8,#e5b796)}.poster .bt{display:inline-block;padding:3px 10px;border-radius:999px;background:#7a1f16;color:#ffe2c4;font:800 12px var(--ui);margin-left:6px;vertical-align:middle}
+.stepper{display:flex;align-items:center;gap:14px}.stepper button{width:48px;padding:0;font-size:24px}.stepper .v{font:400 44px/1 var(--disp);min-width:56px;text-align:center;color:var(--accent)}
+.conds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cond{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:#120d09;box-shadow:inset 0 0 0 1px var(--g6);font:700 14px var(--ui);cursor:pointer}
+.cond:has(input:checked){box-shadow:inset 0 0 0 2px var(--accent);background:color-mix(in srgb,var(--accent) 10%,#120d09)}
+.banner{padding:14px 18px;border-radius:14px;margin-bottom:14px;background:linear-gradient(90deg,#5a1f16,#2a120d);border:1px solid #a8503a;display:grid;gap:2px}
+.banner b{font:400 22px var(--disp);color:#ffd9b8}
+/* mesa */
+.table{display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px;align-items:stretch}
+.side{display:grid;gap:10px;align-content:start}
+.sb{border-radius:14px;padding:12px 14px;background:linear-gradient(#241c15,#1b1510);border:1px solid var(--g6);display:grid;gap:6px}
+.sb .k{font:800 12px var(--ui);color:var(--g10)}
+.sb .big{font:400 22px/1.05 var(--disp)}
+.sb.rv.boss{border-color:#a8503a;background:linear-gradient(#3a1a12,#1f120d)}
+.sb.ch{background:linear-gradient(#3e1733,#24101e);border-color:#8a2f68}.sb.ch .big{color:#ffb3df}
+.sb.ch.none{opacity:.7}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tags .tag{background:#120d09;color:var(--g11);box-shadow:inset 0 0 0 1px var(--g6);font-weight:800}
+.tags .tag.hot{background:#5a1f16;color:#ffd0b8;box-shadow:none}
+.felt{position:relative;border-radius:26px;padding:16px clamp(10px,2vw,22px) 14px;background:radial-gradient(90% 70% at 50% 40%,#2a6247,var(--felt) 55%,var(--felt2));border:10px solid #4a2f1a;box-shadow:inset 0 0 0 2px #6b4527,inset 0 0 60px rgba(0,0,0,.5),0 18px 40px rgba(0,0,0,.5);display:grid;gap:12px;justify-items:center;--cw:clamp(56px,min(5.6vw,9vh),86px);align-content:start}
+.chaosm{display:none;font:700 13px/1.35 var(--ui);color:#fbe3f1;background:rgba(74,26,58,.85);border:1px solid #d6409f;border-radius:12px;padding:6px 10px;text-align:center}.chaosm b{color:#ffb3df}
+.felt .minis{--cw:34px;gap:4px}.felt .rvplays:empty{display:none}.felt .rvplays.me{min-height:0}
+.packstage,.packstage .cards{--cw:96px}
+.vic{text-align:center;padding:26px;border-radius:20px;background:radial-gradient(80% 100% at 50% 0%,#2f5a3e,#17271c);border:2px solid #4fae79;margin-bottom:14px}.vic h2{font-size:clamp(32px,5vw,52px);color:#c9f5da;margin:0}.vic p{margin:6px 0 0;color:#cfe8d9}
+.duel .left{display:grid;gap:16px;align-content:start}
+.felt .rvplays{min-height:calc(var(--cw)*1.0);display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
+.board{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(10px,3vw,40px);width:100%}
+.score{justify-self:end;text-align:center;padding:10px 16px;border-radius:14px;background:rgba(8,20,14,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);min-width:110px}
+.score.r{justify-self:start}
+.score small{display:block;font:800 12px var(--ui);color:#b9d6c6}
+.score b{display:block;font:400 40px/1 var(--disp);color:#fff}
+.score em{font:700 12px var(--ui);color:#b9d6c6;font-style:normal}
+.score.win{box-shadow:inset 0 0 0 2px var(--good)}.score.win b{color:#8ff0bd}.score.lose b{color:#ffb0a8}
+.monslot{display:grid;justify-items:center;gap:8px;--cw:clamp(96px,min(9.5vw,16vh),140px)}
+.felt .phase{background:rgba(8,20,14,.6);color:#e6f3ea;font:800 12px var(--ui);letter-spacing:0;text-transform:none}
+.felt .phase.d{color:var(--moon)}.felt .phase.a{color:var(--sun)}
+.msg{max-width:640px;text-align:center;display:grid;gap:4px;justify-items:center;font:700 14px/1.4 var(--ui);color:#e6f3ea}
+.msg .res{font:400 30px/1 var(--disp)}
+.msg .spy{background:rgba(8,20,14,.6);border:1px solid rgba(255,255,255,.12);margin:0;align-items:center}
+.felt #hand{height:calc(var(--ch) + 46px)}
+.bolsa{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+.bolsa .lbl{font:800 12px var(--ui);color:#b9d6c6;margin-right:4px}
+.bolsa .chip{background:linear-gradient(var(--paper),var(--paper2));color:var(--ink);box-shadow:0 2px 0 #6b4a22}
+.bolsa .chip.d .ic{color:#5b3fa8}.bolsa .chip.a .ic{color:#b35a12}.bolsa .chip:disabled{opacity:.45}
+.felt .selsum{font:400 30px/1 var(--disp);color:#fff}
+.log{font:700 12px var(--ui);color:var(--g10)}.log summary{cursor:pointer}
+.sb .chip{min-height:30px;padding:4px 10px}
+.trailmap{background:radial-gradient(120% 90% at 30% 20%,#3a2c1a,#1c140c);border:2px solid #5a4428}
+.node{background:linear-gradient(#2b2119,#201811);box-shadow:inset 0 0 0 1px var(--g6),0 4px 0 #0d0906;text-shadow:none;color:var(--g12)}
+.node>b{font:400 24px var(--disp)}
+.mcard,.king{text-shadow:none}
+.toast{background:linear-gradient(#3a2d21,#2a2018);border-color:var(--g7);font-weight:700}
+@media(max-width:980px){.table{grid-template-columns:minmax(0,1fr)}.side{order:2}.chaosm{display:block}.felt{border-width:6px;border-radius:20px}.side{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.home,.duel{grid-template-columns:minmax(0,1fr)}.felt{min-height:0}}
+@media(max-width:600px){.tiles,.conds{grid-template-columns:minmax(0,1fr)}.board{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px}.score{min-width:0;padding:8px}.score b{font-size:28px}.throne{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.prog{min-width:100px}}
+
 </style>
 
 </head>
@@ -1074,17 +1211,17 @@ function cardH(g,o={}){
  if(o.mag){const m=MAG[o.mag];return tcard('magic',`Magia · ${RAR[m.r]}`,'spark',m.n,m.t,o,`--rc:var(--r${m.r})`)}
  const tr=[1,2,4,8,16,32].filter(t=>traits(g)&t).map(t=>ic(TICO[t])).join('');const mg=g.mg||[];const ns=slotsOf(g);
  const title=`${g.v} ${COR[g.c]} · ${RAR[g.r]}${mg.length?' · Magias: '+mg.map(m=>MAG[m].n).join(', '):''}`;
- return`<div class="card gob c${g.c} r${g.r} ${o.sm?'sm':''} ${o.cls||''}" style="--rc:var(--r${g.r});${o.sty||''}" ${act(o)} title="${title}" aria-label="${title}"><span class="sv">${g.v}</span>${ns?`<span class="slots" title="${ns} slot(s) de Magia: ${mg.length} usado(s)">${Array.from({length:ns},(_,i)=>`<b class="${i<mg.length?'on':''}">${i<mg.length?MAG[mg[i]].n[0]:''}</b>`).join('')}</span>`:''}<span class="bv">${g.v}</span>${mg.length&&!o.sm?`<span class="mgt">${mg.map(m=>MAG[m].n).join(' · ')}</span>`:''}<span class="trs">${tr}</span></div>`}
+ return`<div class="card gob c${g.c} r${g.r} ${o.sm?'sm':''} ${o.cls||''}" style="--rc:var(--r${g.r});${o.sty||''}" ${act(o)} title="${title}" aria-label="${title}"><span class="sv">${g.v}</span>${ns?`<span class="slots" title="${ns} slot(s) de Magia: ${mg.length} usado(s)">${Array.from({length:ns},(_,i)=>`<b class="${i<mg.length?'on':''}">${i<mg.length?MAG[mg[i]].n[0]:''}</b>`).join('')}</span>`:''}<span class="face"><span class="bv">${g.v}</span></span>${mg.length&&!o.sm?`<span class="mgt">${mg.map(m=>MAG[m].n).join(' · ')}</span>`:''}<span class="trs">${tr}</span></div>`}
 const back=(n)=>Array.from({length:n},()=>`<div class="card back"><span>F</span></div>`).join('');
 function monH(){const m=R.mon;const awake=R.ph!=='dormindo';
  const dots=ts=>`<span class="mdots">${ts.map(t=>`<i class="c${t}b" title="${COR[t]}"></i>`).join('')}</span>`;
  if(!awake){const peek=R.use.peek;return`<div class="card mon sleep">${dots(m.ts)}${ic('moon')}<span class="mlab">${peek?`Luneta: ${m.v}`:'vale de 10 a 40'}</span>${peek&&m.curse?`<span class="mcur">${ic(TICO[m.curse])}${TRN[m.curse]} = 0</span>`:''}</div>`.replace(ic('moon'),'<svg class="ic moonic" aria-hidden="true"><use href="#i-moon"/></svg>')}
  const mod=target()-m.v;
  return`<div class="card mon revin">${dots(m.ts)}${mod?`<span class="mmod">${mod>0?'+':''}${mod} → ${target()}</span>`:''}<span class="mv">${m.v}</span>${m.curse?`<span class="mcur">${ic(TICO[m.curse])}${TRN[m.curse]} = 0</span>`:''}<span class="mlab">Monstro</span></div>`}
-function top(){const k=M.rei!=null?KINGS[M.rei]:null;const galN=MK.filter(x=>M.gal[x]).length;return`<div class="top"><span class="brand">${ic('crown',18)} Falência <span class="mut" style="font-weight:600">Roguelike</span></span>
- <span class="pill"><span class="coin"></span><b>${M.ouro}</b> ouro</span>
- ${R?`<span class="pill"><span class="coin run"></span><b>${R.coins}</b> cobres</span><span class="pill">Partida <b>${R.n}</b> · <b>${R.wins}</b> vitórias</span>`:M.started?`<span class="pill">${ic('cards')} Mochila <b>${mochUsed()}/${mochCap()}</b></span><span class="pill">${ic('spark')} Galeria <b>${galN}/${MK.length}</b></span>`:''}
- ${k?`<span class="pill"><span class="dot c${k.cor}b"></span><b>${k.nome}</b></span>`:''}
+function top(){const k=M.rei!=null?KINGS[M.rei]:null;const rg=R?regiao(R.n):null;return`<div class="top"><span class="brand">${ic('crown',20)} Falência</span>
+ ${R?`<span class="prog"><b>Partida ${R.n} de 50 · ${rg[1]}</b><span class="bar"><i style="width:${Math.min(100,(R.n-1)/50*100)}%"></i></span></span><span class="res-pill" title="Cobres da run"><span class="coin run"></span>${R.coins}<small>cobres</small></span>`:''}
+ <span class="res-pill" title="Ouro (fica entre as runs)"><span class="coin"></span>${M.ouro}<small>ouro</small></span>
+ ${k?`<span class="crestm" style="--kc:var(--c${k.cor})" title="${k.nome}">${k.nome.split(' ').pop()[0]}</span>`:''}
  <button class="sec it" data-a="rules">${ic('book')} Regras</button></div>`}
 function deckOf(){return M.deck.map(id=>M.cards.find(g=>g.id===id)).filter(Boolean)}
 function kingCarousel(mode){const N=KINGS.length,k=S.kingPick;const pos=i=>{let d=i-k;if(d>N/2)d-=N;if(d<-N/2)d+=N;return d};
@@ -1093,15 +1230,16 @@ function kingCarousel(mode){const N=KINGS.length,k=S.kingPick;const pos=i=>{let 
 A.kingNav=v=>{S.kingPick=(S.kingPick+ +v+KINGS.length)%KINGS.length;render()};
 document.addEventListener('keydown',e=>{if(S.modal)return;const onCar=(S.scr==='inicio'&&!M.started)||(S.scr==='loja'&&(S.shopTab||'reis')==='reis');if(!onCar)return;if(e.key==='ArrowLeft')A.kingNav(-1);if(e.key==='ArrowRight')A.kingNav(1)});
 function scrInicio(){const k=S.kingPick;
- if(!M.started)return`<div class="wrap"><div class="steps"><span class="on">1. Escolha o rei</span><span>2. Abra os pacotes</span><span>3. Jogue</span></div><h1>Falência Roguelike</h1><p class="mut" style="max-width:640px">Chegue o mais perto do monstro, crave para roubar cartas e sobreviva o máximo de partidas. Escolha o seu primeiro rei ou rainha: depois você abre 4 pacotes com os seus 20 goblins iniciais.</p>
- ${kingCarousel('novo')}<p class="small mut" style="text-align:center">Use as setas (ou ← →) para passar pelos reis.</p>
- <p style="margin-top:18px"><button data-a="newGame">Começar com ${KINGS[k].nome}</button></p><p class="small mut">Protótipo das regras em rascunho: números e efeitos ainda vão mudar.</p></div>`;
- const deck=deckOf().sort((a,b)=>b.r-a.r||a.c-b.c||a.v-b.v).slice(0,8);const eqN=Object.values(M.equip).reduce((s,a)=>s+a.length,0);
- return`<div class="wrap"><div class="hero"><div><p class="note mut">Seu reino</p><h1>${KINGS[M.rei].nome}</h1><p class="mut"><b style="color:var(--g12)">${KINGS[M.rei].hab}:</b> ${KINGS[M.rei].txt}</p>
- <div class="stats" style="margin:10px 0"><span>${ic('cards')} Baralho <b>${M.deck.length}/${deckLimit()}</b></span><span>${ic('bag')} Mochila <b>${mochUsed()}/${mochCap()}</b></span><span>${ic('spark')} Magias equipadas <b>${eqN}</b></span><span>${ic('gauge')} Bolsa <b>${bolsaCap()}</b> itens</span><span>${ic('swords')} Melhor run <b>${M.best}</b></span></div>
- <div class="menu"><button class="mcard main" data-a="prep"><b>${ic('swords')} Jogar</b><span>Equipar Magias e começar a run</span></button><button class="mcard" data-a="go" data-v="colecao"><b>${ic('cards')} Mochila e baralho</b><span>Montar o baralho, fundir e sacrificar</span></button><button class="mcard" data-a="go" data-v="galeria"><b>${ic('spark')} Galeria de Magias</b><span>${MK.filter(x=>M.gal[x]).length} de ${MK.length} descobertas</span></button><button class="mcard" data-a="go" data-v="loja"><b>${ic('home')} Loja do início</b><span>Reis e melhorias com ouro</span></button><button class="mcard" data-a="go" data-v="arsenal"><b>${ic('bag')} Arsenal</b><span>${M.ars.length} itens · ${MIS.filter(m=>M.mis[m.id]).length} de ${MIS.length} missões</span></button><button class="mcard" data-a="glossario"><b>${ic('flag')} Glossário</b><span>Os termos do jogo em uma tela</span></button></div></div>
- <div class="box" style="background:var(--g2)"><p class="note mut">Seu baralho</p><div class="cards" style="justify-content:center">${deck.map(g=>cardH({...g,mg:M.equip[g.id]||[]},{a:'cardInfo',v:g.id})).join('')}</div><p class="small mut" style="text-align:center">${M.deck.length} goblins · os mais raros primeiro</p></div></div>
- <p style="margin-top:28px"><button class="sec it" data-a="reset">Apagar progresso</button></p></div>`}
+ if(!M.started)return`<div class="wrap"><div class="steps"><span class="on">1. Escolha o rei</span><span>2. Abra os pacotes</span><span>3. Jogue</span></div><h1 class="logo">Falência<small>Roguelike de goblins</small></h1><p class="mut" style="max-width:560px;margin-top:14px">Chegue mais perto do monstro que o rival, crave para roubar cartas e atravesse as Terras distantes até o Trono.</p>
+ ${kingCarousel('novo')}
+ <p style="margin-top:18px;text-align:center"><button data-a="newGame" style="min-height:56px;font-size:20px;padding:12px 28px">Começar com ${KINGS[k].nome}</button></p><p class="small mut" style="text-align:center">Use as setas ou ← → para trocar · protótipo: números ainda vão mudar</p></div>`;
+ const kg=KINGS[M.rei];const deck=deckOf().sort((a,b)=>b.r-a.r||a.c-b.c||a.v-b.v).slice(0,9);const eqN=Object.values(M.equip).reduce((s,a)=>s+a.length,0);const n=deck.length;
+ const T=[['go','colecao','cards','Mochila e baralho',`Baralho ${M.deck.length}/${deckLimit()} · Mochila ${mochUsed()}/${mochCap()}`],['go','loja','home','Loja do início','Reis, árvores e combos'],['go','arsenal','bag',`Arsenal`,`${M.ars.length} itens · ${MIS.filter(m=>M.mis[m.id]).length}/${MIS.length} missões`],['go','galeria','spark','Galeria de Magias',`${MK.filter(x=>M.gal[x]).length} de ${MK.length} descobertas`],['glossario','','flag','Glossário','Os termos do jogo'],['reset','','rotate','Apagar progresso','Recomeçar do zero']];
+ return`<div class="wrap"><div class="home"><div><div class="throne" style="--kc:var(--c${kg.cor})"><div class="crest">${kg.nome.split(' ').pop()[0]}</div><div><p class="note">Seu reino · Território ${COR[kg.cor]}</p><h1>${kg.nome}</h1><p class="small"><b style="color:var(--accent)">${kg.hab}:</b> ${kg.txt}</p></div></div>
+ <button class="playbig" data-a="prep">${ic('swords',22)} Jogar</button>
+ <p class="statline" style="margin-top:10px;justify-content:center"><span>Melhor run: <b>${M.best}</b> partidas</span><span>Magias equipadas: <b>${eqN}</b></span><span>Bolsa: <b>${bolsaCap()}</b> itens</span>${M.conq?`<span>Conquistas: <b>${M.conq}</b></span>`:''}</p>
+ <div class="deckfan">${deck.map((g,i)=>{const off=i-(n-1)/2;return cardH({...g,mg:M.equip[g.id]||[]},{a:'cardInfo',v:g.id,sty:`transform:translateX(calc(-50% + ${off} * min(44px,8.5vw))) translateY(${off*off*1.6}px) rotate(${off*5}deg);z-index:${i}`})}).join('')}</div></div>
+ <div class="tiles">${T.map(([a,v,i,t,d])=>`<button class="tile" data-a="${a}" data-v="${v}"><span class="tic">${ic(i)}</span><b>${t}</b><span>${d}</span></button>`).join('')}</div></div></div>`}
 function scrStarter(){const st=S.starter;return`<div class="wrap"><div class="steps"><span>1. Escolha o rei</span><span class="on">2. Abra os pacotes (${st.i+1}/4)</span><span>3. Jogue</span></div><h2>Pacote inicial ${st.i+1} de 4</h2><p class="mut">Seus goblins iniciais: todos Básicos, números de 1 a 20 (um de cada), com cores variadas para conhecer os territórios.</p>
  <div class="box packstage">${st.open?`<div class="foil tearing"><span class="ftop"></span><span class="fbody">FALÊNCIA<small>5 goblins</small></span></div><div class="cards md" style="justify-content:center">${st.packs[st.i].map((g,j)=>cardH(g,{cls:'cardfly',sty:'animation-delay:'+(0.45+j*0.12)+'s'})).join('')}</div>`:`<button class="foil" data-a="openStarter" aria-label="Rasgar o pacote"><span class="ftop"></span><span class="fbody">FALÊNCIA<small>Pacote inicial ${st.i+1}/4 · clique para rasgar</small></span></button>`}</div>
  <p style="margin-top:16px">${st.open?`<button data-a="nextStarter">${st.i<3?'Guardar e abrir o próximo':'Guardar na Mochila'}</button>`:`<button data-a="openStarter">Abrir pacote</button>`}</p></div>`}
@@ -1168,7 +1306,7 @@ function studyH(){const rv=R.rv;if(tl('a_estu')>=3&&R.round===1)return`<div clas
 function skillsH(){if(!R)return'';const k=KINGS[M.rei];const act=[...Object.keys(KSK).filter(x=>KSK[x].act&&ks(x)),...['a_lupa','a_mapa','g_brot'].filter(x=>tl(x))];
  const pas=[...Object.keys(KSK).filter(x=>!KSK[x].act&&ks(x)).map(x=>KSK[x].n+(KSK[x].max?' Nv'+ks(x):'')),...Object.keys(TSK).filter(x=>tl(x)&&!['a_lupa','a_mapa','g_brot'].includes(x)).map(x=>TSK[x].n+' Nv'+tl(x))];
  const gj=M.rei===3?`<div class="row" style="gap:6px">${[1,-1].map(sg=>`<button class="chip a" data-a="gorjeta" data-v="${sg}" ${R.ph==='acordado'&&(R.gorj||0)<gorjMax()&&R.coins>=gorjCost()?'':'disabled'}>${ic('sun')}Gorjeta ${sg>0?'+':'−'}${gorjVal()} · ${gorjCost()} cobre${gorjCost()>1?'s':''}</button>`).join('')}</div>`:'';
- return gj+`<span class="small"><b style="font:700 13px var(--ui)">${k.hab}</b>${pas.length?' · '+pas.join(' · '):''}</span>${act.length?`<div class="row" style="gap:6px">${act.map(x=>{const nm=(KSK[x]||TSK[x]).n;const left=usesLeft(x);return`<button class="chip d" data-a="skill" data-v="${x}" ${R.ph==='dormindo'&&left>0?'':'disabled'}>${ic('spark')}${nm} ${left}/${usesMax(x)}</button>`}).join('')}</div>`:''}`}
+ return gj+(pas.length?`<details class="small"><summary><b>${k.hab}</b> + ${pas.length} passiva${pas.length>1?'s':''}</summary>${pas.join(' · ')}</details>`:`<span class="small"><b>${k.hab}</b></span>`)+`${act.length?`<div class="row" style="gap:6px">${act.map(x=>{const nm=(KSK[x]||TSK[x]).n;const left=usesLeft(x);return`<button class="chip d" data-a="skill" data-v="${x}" ${R.ph==='dormindo'&&left>0?'':'disabled'}>${ic('spark')}${nm} ${left}/${usesMax(x)}</button>`}).join('')}</div>`:''}`}
 function scrCol(){const inDeck=new Set(M.deck);const deck=M.cards.filter(g=>inDeck.has(g.id)).sort((a,b)=>a.c-b.c||a.v-b.v);const moch=M.cards.filter(g=>!inDeck.has(g.id)).sort((a,b)=>b.r-a.r||a.v-b.v);
  const cnt=[0,0,0,0];deck.forEach(g=>cnt[g.c]++);const tab=S.colTab;
  const ms=S.msel||[];const list=(arr,mode)=>`<div class="cards">${arr.map(g=>`<div style="display:grid;gap:6px;justify-items:center">${cardH(g,{a:mode==='f'?'fsel':S.multi?'msel':'cardInfo',v:g.id,cls:mode==='f'&&S.fsel.includes(g.id)?'pick':S.multi&&ms.includes(g.id)?'msel':''})}${mode==='f'||S.multi?'':`<button class="sec it" style="min-height:30px;padding:2px 8px;font-size:12px" data-a="toggleDeck" data-v="${g.id}">${inDeck.has(g.id)?'→ Mochila':'→ Baralho'}</button>`}</div>`).join('')||'<p class="mut">Vazio.</p>'}</div>`;
@@ -1191,42 +1329,49 @@ function scrPreparar(){const deck=deckOf().sort((a,b)=>b.r-a.r||a.v-b.v);const n
  <div class="cards" style="margin-top:12px">${deck.map(g=>cardH({...g,mg:M.equip[g.id]||[]},{a:'equipPick',v:g.id,cls:slotsOf(g)?'':'dim'})).join('')}</div>
  <div class="box" style="margin-top:12px"><div class="row" style="justify-content:space-between"><b>${ic('bag')} Bolsa da run: ${(cleanKit(),M.kit.length)}/${bolsaCap()}</b><button class="sec it" data-a="go" data-v="arsenal">Trocar no Arsenal</button></div><span class="small mut">${M.kit.map(k=>IT(k).n).join(', ')||'Nenhum item escolhido.'}</span></div>
  <p style="margin-top:16px"><button data-a="start">${ic('swords')} Começar run</button></p></div>`}
-function scrAposta(){const rv=R.rv;const nC=Object.values(R.bet.c).filter(Boolean).length;const pre=R.items.map((k,i)=>[k,i]).filter(([k])=>IT(k).w==='P');
- return`<div class="wrap"><p class="note mut">Próxima partida · ${regiao(R.n)[1]} (${regiao(R.n)[2]})</p><h2>Partida ${R.n}: ${rv.n}${rv.boss?` <span class="tag" style="background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);vertical-align:middle">${rv.final?'Chefe final':rv.boss===2?'Chefe complexo':'Chefe'}</span>`:''}</h2>${R.n>=21&&regiao(R.n)[0]!==regiao(R.n-1)[0]?`<div class="box" style="margin-bottom:12px;border-color:var(--accent)"><b>Você entrou em ${regiao(R.n)[1]}.</b><span class="small mut">${R.n===50?'O Rei Falido espera no Trono. Vencê-lo conclui a jornada.':'Daqui em diante os rivais ficam mais duros. A jornada termina no Trono, na partida 50.'}</span></div>`:''}
- <div class="stats" style="margin-bottom:12px"><span>${ic('alert')} ${rv.pow}</span>${rv.boss?`<span>${ic('cards')} Baralho: ${rv.decks?`desconhecido (${rv.decks.length} possíveis)`:'normal'} · ${(rv.phases||[]).length} fase(s) escondida(s)</span>`:''}<span>${ic('cards')} <b>${rv.hand.length}</b> cartas</span><span>${ic('bag')} <b>${rv.items.length}</b> itens</span></div>
- <div class="box"><h3 style="margin:0">Aposta (opcional)</h3><p class="small mut">Recompensa da partida: <b style="color:var(--g12)">${R.reward}</b> cobres · Aposta máxima: <b style="color:var(--g12)">${R.maxBet}</b> · Você tem ${R.coins} cobres.</p>
- <div class="row"><button class="sec" data-a="betAmt" data-v="-1">−</button><span class="selsum" style="min-width:40px;text-align:center">${R.bet.v}</span><button class="sec" data-a="betAmt" data-v="1">+</button></div>
- <details class="small mut" style="margin:6px 0"><summary>Como a aposta funciona</summary><p>Os cobres apostados saem da sua mão quando a partida começa. Se você vencer a partida e cumprir todas as condições marcadas, recebe de volta a aposta, mais o dobro dela, mais 1 por condição. Se vencer mas falhar uma condição, a aposta fica com o rival e você paga mais 1 por condição marcada.</p><p>Exemplo: apostar 4 com 2 condições. Cumpriu tudo: volta 4 + 8 + 2 = 14 cobres (lucro de 10). Falhou uma condição: perde os 4 e paga mais 2 (prejuízo de 6). Sem condições, apostar 4 dá lucro de 8 ou prejuízo de 4.</p></details><p class="small mut">Condições (cada uma soma +1 no ganho e +1 na perda):</p>${Object.keys(CONDS).map(k=>`<label class="row small" style="gap:8px"><input type="checkbox" ${R.bet.c[k]?'checked':''} data-a="betCond" data-v="${k}" style="width:18px;height:18px"> ${CONDS[k]}</label>`).join('')}
- ${R.bet.v?`<p class="small">Se vencer e cumprir: <b style="color:var(--good)">+${R.bet.v*2+nC}</b> além da aposta de volta. Se não cumprir: <b style="color:var(--bad)">−${R.bet.v+nC}</b>.</p>`:''}</div>
- ${pre.length?`<div class="row" style="margin-top:12px">${pre.map(([k,i])=>`<button class="chip p rare" data-a="item" data-v="${i}">${ic('flag')} ${IT(k).n}: ${IT(k).t}</button>`).join('')}</div>`:''}${R.nextHand?'<p class="small" style="color:var(--accent)">Reforços ativos: começa com 15 cartas.</p>':''}
- <p style="margin-top:16px" class="row"><button data-a="fight">${ic('swords')} Entrar na partida</button><button class="sec" data-a="quit">Desistir da run</button></p></div>`}
+function scrAposta(){const rv=R.rv;const nC=Object.values(R.bet.c).filter(Boolean).length;const pre=R.items.map((k,i)=>[k,i]).filter(([k])=>IT(k).w==='P');const rg=regiao(R.n);
+ return`<div class="wrap">${R.n>=21&&rg[0]!==regiao(R.n-1)[0]?`<div class="banner"><b>Você entrou em ${rg[1]}</b><span class="small">${R.n===50?'O Rei Falido espera no Trono. Vencê-lo conclui a jornada.':'Daqui em diante os rivais ficam mais duros. A jornada termina no Trono, na partida 50.'}</span></div>`:''}
+ <div class="duel"><div class="left"><div class="poster ${rv.boss?'boss':''}"><span class="lbl">Partida ${R.n} · ${rg[1]}</span><h2>${rv.n}${rv.boss?`<span class="bt">${rv.final?'Chefe final':rv.boss===2?'Chefe complexo':'Chefe'}</span>`:''}</h2><p>${rv.pow}</p>
+ <div class="facts"><span>${ic('cards')} ${rv.hand.length} cartas</span><span>${ic('bag')} ${rv.items.length} itens</span>${rv.boss&&rv.decks?`<span>${rv.decks.length} baralhos possíveis</span>`:''}${rv.boss&&(rv.phases||[]).length?`<span>${rv.phases.length} fase(s) escondida(s)</span>`:''}<span>Prêmio: ${R.reward} cobres</span></div></div>
+ ${pre.length?`<div class="row">${pre.map(([k,i])=>`<button class="chip p rare" data-a="item" data-v="${i}">${ic('flag')} ${IT(k).n}: ${IT(k).t}</button>`).join('')}</div>`:''}${R.nextHand?'<p class="small" style="color:var(--accent);margin:0">Reforços ativos: começa com 15 cartas.</p>':''}
+ <div class="row"><button data-a="fight" style="min-height:56px;font-size:20px;padding:12px 28px">${ic('swords',20)} Entrar na partida</button><button class="sec" data-a="quit">Desistir da run</button></div></div>
+ <div class="box"><h3 style="margin:0">Aposta <span class="small mut" style="font:700 13px var(--ui)">opcional · máximo ${R.maxBet} · você tem ${R.coins}</span></h3>
+ <div class="stepper"><button class="sec" data-a="betAmt" data-v="-1" aria-label="Menos">−</button><span class="v">${R.bet.v}</span><button class="sec" data-a="betAmt" data-v="1" aria-label="Mais">+</button><span class="small mut">cobres</span></div>
+ <span class="small mut">Condições extras (cada uma +1 no ganho e +1 na perda):</span>
+ <div class="conds">${Object.keys(CONDS).map(k=>`<label class="cond"><input type="checkbox" ${R.bet.c[k]?'checked':''} data-a="betCond" data-v="${k}" style="width:18px;height:18px"> ${CONDS[k]}</label>`).join('')}</div>
+ ${R.bet.v?`<p class="small">Vencer e cumprir: <b style="color:var(--good)">+${R.bet.v*2+nC}</b> e a aposta de volta · Falhar: <b style="color:var(--bad)">−${R.bet.v+nC}</b></p>`:''}
+ <details class="small mut"><summary>Como a aposta funciona</summary><p>Os cobres apostados saem da sua mão quando a partida começa. Se você vencer e cumprir todas as condições marcadas, recebe a aposta de volta, mais o dobro dela, mais 1 por condição. Se vencer mas falhar uma condição, perde a aposta e paga mais 1 por condição.</p><p>Exemplo: apostar 4 com 2 condições. Cumpriu: volta 4 + 8 + 2 = 14 cobres. Falhou: perde 4 e paga mais 2.</p></details></div></div></div>`}
 function selSum(){const cards=S.sel.map(id=>R.hand.find(g=>g.uid===id)).filter(Boolean);return cards.reduce((s,g)=>s+(R.chaos==='minmax'?21-g.v:g.v),0)}
 function hintH(){const n=S.sel.length;
- const spy=R.rvUse.peek?`<div class="spy">${ic('monocle')} <b>${R.rv.n} olhou o monstro nesta rodada.</b> Ele vai mirar certo, mas gastou tempo olhando e joga 1 goblin a menos.${!R.use.peek&&R.ph==='dormindo'?` <button class="chip a" data-a="spyPeek" ${R.coins>=2?'':'disabled'}>Pagar 2 cobres e espiar também</button>`:''}</div>`:(!R.use.peek&&R.ph==='dormindo'&&R.chaos!=='nevoa'?`<div class="spy">${ic('monocle')} <span>Quer ver o monstro antes de jogar? Custa caro e fica mais caro a cada vez na partida.</span> <button class="chip a" data-a="spyPeek" ${R.coins>=spyCost()?'':'disabled'}>Espiar · ${spyCost()} cobres</button></div>`:'');
- if(R.ph==='dormindo')return spy+(R.leit?`<div class="spy">${ic('monocle')} Leitura: o rival vai jogar <b>${R.leit.n}</b> goblin(s)${ks('ov_leit')>=2?`, somando entre <b>${R.leit.lo}</b> e <b>${R.leit.hi}</b>`:''}.</div>`:'')+`<div class="ttl">${ic('moon')} Sua vez</div><span class="small">Escolha de <b>${minPlay()} a ${maxPlay()}</b> goblins tentando chegar perto do monstro (10 a 40). Antes, pode descartar até ${discMax()} cartas selecionadas.</span>${n?`<span class="small mut">Seleção: ${n} carta(s), soma <b style="color:var(--g12)">${selSum()}</b></span>`:''}`;
- if(R.ph==='acordado'){const {me,rv}=evalBoth();const w=me.dist<rv.dist,t=me.dist===rv.dist;return`<div class="ttl">${ic('sun')} Monstro acordado</div><span class="small">${w?'Você está <b style="color:var(--good)">ganhando</b>.':t?'Está <b>empatado</b>.':'Você está <b style="color:var(--bad)">perdendo</b>.'} Use itens ☀ da Bolsa se ajudarem e resolva a rodada.</span>`}
- const o=R.out;return`<div class="res ${o.win==='me'?'win':o.win==='rv'?'lose':''}">${o.win==='me'?(o.exact?'Cravou!':'Rodada sua'):o.win==='rv'?(o.exact?'O rival cravou':'Rodada do rival'):'Ninguém leva'}</div><span class="small">${o.txt}</span>`}
-function scrMesa(){const rv=R.rv;const awake=R.ph!=='dormindo';
- let tgt='';if(awake){const {me,rv:r}=evalBoth();const w=me.dist<r.dist,l=me.dist>r.dist;tgt=`<div class="target"><div class="${w?'win':l?'lose':''}">Você<b>${me.sum}</b>dist. ${me.dist}${me.margin?` (±${me.margin})`:''}</div><div>Rival<b>${r.sum}</b>dist. ${r.dist}${r.margin?` (±${r.margin})`:''}</div></div>`}
+ const spy=R.rvUse.peek?`<div class="spy">${ic('monocle')} <span><b>${R.rv.n} espiou o monstro</b> e joga 1 goblin a menos.</span>${!R.use.peek&&R.ph==='dormindo'?` <button class="chip a" data-a="spyPeek" ${R.coins>=2?'':'disabled'}>Espiar também · 2</button>`:''}</div>`:(!R.use.peek&&R.ph==='dormindo'&&R.chaos!=='nevoa'?`<button class="chip a" data-a="spyPeek" ${R.coins>=spyCost()?'':'disabled'} title="Ver o valor do monstro antes de jogar. Fica mais caro a cada uso na partida.">${ic('monocle')} Espiar o monstro · ${spyCost()} cobres</button>`:'');
+ if(R.ph==='dormindo')return spy+(R.leit?`<span>${ic('monocle')} Leitura: o rival vai jogar <b>${R.leit.n}</b> goblin(s)${ks('ov_leit')>=2?`, somando ${R.leit.lo} a ${R.leit.hi}`:''}.</span>`:'')+`<span>Escolha <b>${minPlay()===maxPlay()?minPlay():minPlay()+' a '+maxPlay()}</b> goblin${maxPlay()>1?'s':''} para chegar perto do monstro (10 a 40) · descarte até ${discMax()}.</span>`;
+ if(R.ph==='acordado'){const {me,rv}=evalBoth();const w=me.dist<rv.dist,t=me.dist===rv.dist;return`<span>${w?'Você está <b style="color:#8ff0bd">ganhando</b>.':t?'Está <b>empatado</b>.':'Você está <b style="color:#ffb0a8">perdendo</b>.'} Use itens ☀ da Bolsa ou resolva a rodada.</span>`}
+ const o=R.out;return`<div class="res ${o.win==='me'?'win':o.win==='rv'?'lose':''}">${o.win==='me'?(o.exact?'Cravou!':'Rodada sua'):o.win==='rv'?(o.exact?'O rival cravou':'Rodada do rival'):'Ninguém leva'}</div><span>${o.txt}</span>`}
+function scrMesa(){const rv=R.rv;const awake=R.ph!=='dormindo';const k=KINGS[M.rei];
  const n=S.sel.length;const canPlay=R.ph==='dormindo'&&n>=minPlay()&&selN()<=maxPlay();const canDisc=R.ph==='dormindo'&&n>0&&n<=discMax()&&R.discUsed<R.disc&&R.pile.length>=n;
- const hand=R.hand.slice().sort((a,b)=>a.c-b.c||a.v-b.v);const k=KINGS[M.rei];
- return`<div class="wrap">
- <div class="rulebar">${R.chaos?`<span class="rulechip">${ic('bolt')}<b>${CHAOS[R.chaos].n}</b>${chT(R.chaos)}</span>`:`<span class="rulechip" style="opacity:.7">${ic('bolt')}<b>Sem Caos</b>Primeira rodada</span>`}${R.next?`<span class="rulechip next">Próximo: <b>${CHAOS[R.next].n}</b></span>`:''}</div>
- <div class="seat ${rv.boss?'boss':''}"><div><div class="nm"><span class="dot" style="background:var(--g8)"></span>${rv.n}${rv.boss?` <span class="tag" style="background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)">Chefe</span>`:''}${R.stun?` <span class="tag" style="background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)">atordoado</span>`:''}${rv.boss&&rv.phase?` <span class="tag" style="background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)">${rv.phases[rv.phase-1].n}</span>`:''}${R.head?` <span class="tag">Cabeça: ${R.head}</span>`:''}${R.cocoon&&R.cocoon.length?` <span class="tag">${R.cocoon.length} no casulo</span>`:''}</div>
- <div class="stats"><span>${ic('cards')} <b>${rv.hand.length}</b></span><span>${ic('grave')} <b>${rv.grave.length}</b></span><span>${ic('bag')} <b>${rv.items.length}</b></span><span>${R.silenced?'<s>'+rv.pow+'</s> (Mordaça)':rv.pow}</span></div></div>
- <div class="plays">${awake?R.rvPlay.map(g=>cardH(g,{sm:1})).join(''):R.rvPre?R.rvPlay.map(g=>(R.clinS||[]).includes(g.uid)?cardH(g,{sm:1}):back(1)).join(''):studyH()}</div></div>
- <div class="center"><div class="hint" style="justify-self:start">${hintH()}<div class="log">${R.log.slice(0,3).join('<br>')}</div></div>
- <div class="mid"><span class="phase ${R.ph==='dormindo'?'d':R.ph==='acordado'?'a':'f'}">${ic(R.ph==='dormindo'?'moon':R.ph==='acordado'?'sun':'info')}${R.ph==='dormindo'?'Monstro dormindo':R.ph==='acordado'?'Monstro acordado':'Resultado'} · rodada ${R.round}</span><div class="slot">${monH()}</div>${tgt}<div class="plays">${R.play.map(g=>cardH(g,{sm:1})).join('')}</div></div>
- <div class="box" style="justify-self:end;width:100%;max-width:280px"><p class="note mut">Caos da rodada</p>${R.chaos?`<div style="--cw:118px">${chaosCard(R.chaos)}</div>`:'<p class="small mut">Nenhum na primeira rodada. O próximo é revelado no fim de cada rodada.</p>'}</div></div>
- <div class="dock"><div class="box"><div class="nm" style="display:flex;align-items:center;gap:7px;font:600 16px var(--disp)"><span class="dot c${k.cor}b"></span>Você</div>${skillsH()}
- <div class="stats"><span>${ic('cards')} Mão <b>${R.hand.length}</b></span><span>${ic('list')} Monte <b>${R.pile.length}</b></span><span>${ic('grave')} Cemitério <b>${R.grave.length}</b></span><span>${ic('rotate')} Descartes <b>${R.disc-R.discUsed}/${R.disc}</b></span></div></div>
- <div style="display:grid;justify-items:center;gap:8px;min-width:0"><div id="hand">${hand.map(g=>cardH(g,{a:R.ph==='dormindo'?'sel':'',v:g.uid,cls:S.sel.includes(g.uid)?'sel':''})).join('')||'<p class="mut" style="text-align:center;padding-top:40px">Sem cartas na mão.</p>'}</div>
- <div class="actions">${R.ph==='dormindo'?`${n?`<span class="selsum">${selSum()}</span>`:''}<button class="sec" data-a="discard" ${canDisc?'':'disabled'}>${ic('rotate')} Descartar ${n||''}</button><button data-a="play" ${canPlay?'':'disabled'}>Jogar ${n||''} goblin${n===1?'':'s'}</button>`:R.ph==='acordado'?`<button data-a="resolve">${ic('sun')} Resolver rodada</button>`:`<button data-a="next">${!R.hand.length||!R.rv.hand.length?'Ver resultado da partida':'Próxima rodada'}</button>`}</div></div>
- <div class="box tray"><div class="row" style="justify-content:space-between"><b>${ic('bag')} Bolsa</b><span class="small mut">${R.items.length}/${bolsaCap()}</span></div><div class="row" style="gap:6px">${R.items.map((kk,i)=>{const it=IT(kk);const ok=(it.w==='D'&&R.ph==='dormindo')||(it.w==='A'&&R.ph==='acordado');const w=it.w==='D'?'d':it.w==='A'?'a':'p';return`<button class="chip ${w} ${it.rare?'rare':''}" data-a="item" data-v="${i}" ${ok?'':'disabled'} title="${it.t}">${ic(it.w==='D'?'moon':it.w==='A'?'sun':it.w==='R'?'alert':'flag')}${it.n}</button>`}).join('')||'<span class="small mut">vazia</span>'}</div><span class="small mut">☾ antes de jogar · ☀ depois da revelação · ⚠ reage sozinho</span></div></div>
- <p style="margin-top:16px"><button class="sec it" data-a="quit">Desistir da run</button></p></div>`}
+ const hand=R.hand.slice().sort((a,b)=>a.c-b.c||a.v-b.v);
+ let L,Rt;if(awake){const {me,rv:r}=evalBoth();const w=me.dist<r.dist,l=me.dist>r.dist;
+  L=`<div class="score ${w?'win':l?'lose':''}"><small>Você</small><b>${me.sum}</b><em>distância ${me.dist}${me.margin?` · ±${me.margin}`:''}</em></div>`;
+  Rt=`<div class="score r ${l?'win':w?'lose':''}"><small>${rv.n}</small><b>${r.sum}</b><em>distância ${r.dist}${r.margin?` · ±${r.margin}`:''}</em></div>`}
+ else{L=`<div class="score"><small>Sua seleção</small><b>${n?selSum():'–'}</b><em>${n?n+' carta'+(n>1?'s':''):'escolha na mão'}</em></div>`;Rt=`<div class="score r"><small>${rv.n}</small><b>?</b><em>${R.rvPre?'já escolheu':'pensando'}</em></div>`}
+ const tags=[rv.boss?`<span class="tag hot">${rv.final?'Chefe final':'Chefe'}</span>`:'',R.stun?'<span class="tag hot">atordoado</span>':'',rv.boss&&rv.phase?`<span class="tag hot">${rv.phases[rv.phase-1].n}</span>`:'',R.head?`<span class="tag">Cabeça: ${R.head}</span>`:'',R.cocoon&&R.cocoon.length?`<span class="tag">${R.cocoon.length} no casulo</span>`:''].join('');
+ return`<div class="wrap"><div class="table"><aside class="side">
+ <div class="sb rv ${rv.boss?'boss':''}"><span class="k">Rival</span><span class="big">${rv.n}</span>${tags?`<div class="tags">${tags}</div>`:''}<span class="small">${R.silenced?'<s>'+rv.pow+'</s> (Mordaça)':rv.pow}</span><div class="stats"><span title="Mão">${ic('cards')} <b>${rv.hand.length}</b></span><span title="Cemitério">${ic('grave')} <b>${rv.grave.length}</b></span><span title="Itens">${ic('bag')} <b>${rv.items.length}</b></span></div></div>
+ <div class="sb ch ${R.chaos?'':'none'}"><span class="k">${ic('bolt')} Caos da rodada</span><span class="big">${R.chaos?CHAOS[R.chaos].n:'Nenhum'}</span><span class="small">${R.chaos?chT(R.chaos):'A primeira rodada é sempre limpa.'}</span>${R.next?`<span class="small" style="opacity:.8">Próximo: <b>${CHAOS[R.next].n}</b></span>`:''}</div>
+ <div class="sb"><span class="k"><span class="dot c${k.cor}b"></span> Você · ${k.nome}</span><div class="stats"><span title="Mão">${ic('cards')} Mão <b>${R.hand.length}</b></span><span title="Monte">${ic('list')} Monte <b>${R.pile.length}</b></span><span title="Cemitério">${ic('grave')} <b>${R.grave.length}</b></span><span title="Descartes">${ic('rotate')} Descartes <b>${R.disc-R.discUsed}/${R.disc}</b></span></div>${skillsH()}</div>
+ <details class="log sb"><summary>Histórico da partida</summary>${R.log.slice(0,8).join('<br>')}</details>
+ <button class="sec it" data-a="quit" style="justify-self:start">Desistir da run</button></aside>
+ <section class="felt">${R.chaos?`<span class="chaosm" title="${chT(R.chaos)}">${ic('bolt')} Caos: <b>${CHAOS[R.chaos].n}</b> · ${chT(R.chaos)}</span>`:''}<div class="rvplays">${awake?R.rvPlay.map(g=>cardH(g,{sm:1})).join(''):R.rvPre?R.rvPlay.map(g=>(R.clinS||[]).includes(g.uid)?cardH(g,{sm:1}):back(1)).join(''):studyH()}</div>
+ <div class="board">${L}<div class="monslot"><span class="phase ${R.ph==='dormindo'?'d':R.ph==='acordado'?'a':'f'}">${ic(R.ph==='dormindo'?'moon':R.ph==='acordado'?'sun':'info')} ${R.ph==='dormindo'?'Dormindo':R.ph==='acordado'?'Acordado':'Resultado'} · rodada ${R.round}</span>${monH()}</div>${Rt}</div>
+ <div class="rvplays me">${R.play.map(g=>cardH(g,{sm:1})).join('')}</div>
+ <div class="msg">${hintH()}</div>
+ <div id="hand" style="width:100%">${hand.map(g=>cardH(g,{a:R.ph==='dormindo'?'sel':'',v:g.uid,cls:S.sel.includes(g.uid)?'sel':''})).join('')||'<p style="text-align:center;padding-top:40px;color:#b9d6c6">Sem cartas na mão.</p>'}</div>
+ <div class="actions">${R.ph==='dormindo'?`<button class="sec" data-a="discard" ${canDisc?'':'disabled'}>${ic('rotate')} Descartar${n?' '+n:''}</button><button data-a="play" ${canPlay?'':'disabled'} style="min-width:180px">Jogar${n?' '+n:''} goblin${n===1?'':'s'}</button>`:R.ph==='acordado'?`<button data-a="resolve" style="min-width:180px">${ic('sun')} Resolver rodada</button>`:`<button data-a="next" style="min-width:180px">${!R.hand.length||!R.rv.hand.length?'Ver resultado':'Próxima rodada'}</button>`}</div>
+ <div class="bolsa"><span class="lbl">${ic('bag')} Bolsa ${R.items.length}/${bolsaCap()}</span>${R.items.map((kk,i)=>{const it=IT(kk);const ok=(it.w==='D'&&R.ph==='dormindo')||(it.w==='A'&&R.ph==='acordado');const w=it.w==='D'?'d':it.w==='A'?'a':'p';return`<button class="chip ${w} ${it.rare?'rare':''}" data-a="item" data-v="${i}" ${ok?'':'disabled'} title="${it.t}">${ic(it.w==='D'?'moon':it.w==='A'?'sun':it.w==='R'?'alert':'flag')}${it.n}</button>`}).join('')||'<span class="small" style="color:#b9d6c6">vazia</span>'}</div>
+ </section></div></div>`}
 A.packOpen=()=>{if(S.pack){S.pack.opened=true;render()}};
 function packH(){const P=S.pack;const ph=PHASE[P.idx||0];if(!P.opened)return`<div class="box" style="margin-top:16px;text-align:center;justify-items:center"><h3 style="margin:0">${ic('spark')} Você ganhou um pacote!</h3><button class="foil" data-a="packOpen" aria-label="Rasgar o pacote"><span class="ftop"></span><span class="fbody">FALÊNCIA<small>Pacote de ${P.type} · clique para rasgar</small></span></button><span class="small mut">Chance de cada carta: ${RAR.map((r,i)=>`${r} ${ph[i]}%`).join(' · ')}</span></div>`;return`<div class="box" style="margin-top:16px"><h3 style="margin:0">${ic('spark')} Pacote de ${P.type}: escolha 1 de 3</h3><span class="small mut">Chance de cada carta: ${RAR.map((r,i)=>`${r} ${ph[i]}%`).join(' · ')}${M.up.sorte?` · Sorte nos pacotes: +${5*M.up.sorte}% de subir 1 raridade`:''}</span><div class="cards lg" style="justify-content:center">${P.opts.map(o=>`<div style="display:grid;gap:6px;justify-items:center;max-width:150px">${o.kind==='g'?cardH(o.g,{a:'packPick',v:o.id,cls:(P.chosen===o.id?'sel ':'')+'cardfly'}):cardH(null,{mag:o.k,a:'packPick',v:o.id,cls:(P.chosen===o.id?'sel ':'')+'cardfly'})}<span class="small mut" style="text-align:center">${o.kind==='g'?`Goblin ${RAR[o.g.r]} · ${SLOTS[o.g.r]} slot(s)`:'Magia para os slots'}</span></div>`).join('')}</div><div class="row"><button data-a="packTake" ${P.chosen?'':'disabled'}>Pegar</button><button class="sec" data-a="packSkip">Recusar o pacote</button></div></div>`}
-function scrVitoria(){return`<div class="wrap"><p class="note" style="color:var(--good)">Vitória</p><h2>Partida ${R.n-1} vencida!</h2><div class="box">${R.endMsg.map(m=>`<span>${m}</span>`).join('')}<span class="small mut">Baralho da run: ${R.deck.filter(g=>!g.out).length} goblins · Cobres: ${R.coins}</span></div>${(R.stolenWait||[]).length?`<div class="box"><h3 style="margin:0">Roubados sem espaço</h3><span class="small mut">O baralho está cheio (${deckLimit()}). Para ficar com um roubado até o fim da run, escolha uma carta sua para sair. A carta que sai não se perde: ela volta para a coleção no fim da run.</span><div class="cards">${R.stolenWait.map((g,i)=>`<div style="display:grid;gap:6px;justify-items:center">${cardH(g,{sm:1})}<button class="it" data-a="stealSwap" data-v="${i}">Trocar</button><button class="sec it" data-a="stealDrop" data-v="${i}">Deixar</button></div>`).join('')}</div></div>`:''}
+function scrVitoria(){return`<div class="wrap"><div class="vic"><h2>Partida ${R.n-1} vencida!</h2><p>${regiao(R.n-1)[1]} · faltam ${50-(R.n-1)} partidas até o Trono</p></div><div class="box">${R.endMsg.map(m=>`<span>${m}</span>`).join('')}<span class="small mut">Baralho da run: ${R.deck.filter(g=>!g.out).length} goblins · Cobres: ${R.coins}</span></div>${(R.stolenWait||[]).length?`<div class="box"><h3 style="margin:0">Roubados sem espaço</h3><span class="small mut">O baralho está cheio (${deckLimit()}). Para ficar com um roubado até o fim da run, escolha uma carta sua para sair. A carta que sai não se perde: ela volta para a coleção no fim da run.</span><div class="cards">${R.stolenWait.map((g,i)=>`<div style="display:grid;gap:6px;justify-items:center">${cardH(g,{sm:1})}<button class="it" data-a="stealSwap" data-v="${i}">Trocar</button><button class="sec it" data-a="stealDrop" data-v="${i}">Deixar</button></div>`).join('')}</div></div>`:''}
  ${S.pack?packH():`<p style="margin-top:16px"><button data-a="trail">Seguir pela trilha</button></p>`}</div>`}
 function scrTrilhaOld(){const L={loja:['bag','Loja do caminho','Só itens. Os fortes ficam mais comuns conforme a run avança.'],evento:['alert','Evento','Algo acontece na estrada: pode ser bom ou ruim.'],descanso:['home','Acampamento','Escolha: 1 item ou 3 cobres.'],chefe:['crown','Caminho do chefe','O chefe espera na próxima partida.']};
  return`<div class="wrap"><p class="note mut">Entre partidas</p><h2>A trilha se divide</h2><p class="mut">Escolha o caminho até a partida ${R.n}${R.n%5===0?' (chefe!)':''}.</p><div class="grid">${R.nodes.map(k=>`<button class="node" data-a="node" data-v="${k}"><b>${ic(L[k][0])}${L[k][1]}</b><span class="small mut">${L[k][2]}</span></button>`).join('')}</div></div>`}
@@ -1240,10 +1385,10 @@ function scrTrilha(){const L={loja:['bag','Loja do caminho','Só itens descartá
   ${px.map((p,i)=>i?`<path d="${path(px[i-1].x,cy,p.x,cy)}" stroke="#6b5a3c" stroke-width="4" fill="none" stroke-dasharray="2 10" stroke-linecap="round"/>`:'').join('')}
   ${px.length?`<path d="${path(px[px.length-1].x,cy,cx,cy)}" stroke="#6b5a3c" stroke-width="4" fill="none" stroke-dasharray="2 10" stroke-linecap="round"/>`:''}
   ${by.map(y=>`<path d="${path(cx,cy,bx,y)}" stroke="#c9a96a" stroke-width="5" fill="none" stroke-dasharray="1 12" stroke-linecap="round" filter="url(#rough)"/><path d="${path(bx,y,nextX,cy)}" stroke="#7a6845" stroke-width="4" fill="none" stroke-dasharray="1 12" stroke-linecap="round" filter="url(#rough)"/>`).join('')}
-  ${px.map(p=>`<g><circle cx="${p.x}" cy="${cy}" r="15" fill="#2a2419" stroke="#6b5a3c" stroke-width="3"/><text x="${p.x}" y="${cy+5}" text-anchor="middle" font-size="14" fill="#a8916a" font-family="Figtree,system-ui,sans-serif">${p.h[0]==='p'?'✓':L[p.h]?L[p.h][3]:'·'}</text><text x="${p.x}" y="${cy+36}" text-anchor="middle" font-size="11" fill="#7a6845" font-family="Figtree,system-ui,sans-serif">${p.h[0]==='p'?'Partida '+p.h.slice(1):L[p.h]?L[p.h][1].split(' ')[0]:''}</text></g>`).join('')}
-  <g><circle cx="${cx}" cy="${cy}" r="30" fill="#ffc53d" stroke="#fff3c4" stroke-width="3"/><text x="${cx}" y="${cy+5}" text-anchor="middle" font-size="14" fill="#16120c" font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800">Você</text></g>
-  ${R.nodes.map((k,i)=>`<g class="tnode" data-a="node" data-v="${k}"><circle cx="${bx}" cy="${by[i]}" r="34" fill="#3a3020" stroke="#c9a96a" stroke-width="3"/><text x="${bx}" y="${by[i]+9}" text-anchor="middle" font-size="26" fill="#ffe7a8" font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800">${L[k][3]}</text><text x="${bx}" y="${by[i]+56}" text-anchor="middle" font-size="14" fill="#ffe7a8" font-family="Figtree,system-ui,sans-serif" font-weight="700">${L[k][1]}</text></g>`).join('')}
-  <g><circle cx="${nextX}" cy="${cy}" r="${boss?30:22}" fill="${boss?'#4a1d1d':'#2a2419'}" stroke="${boss?'#ec5d5e':'#a8916a'}" stroke-width="3"/><text x="${nextX}" y="${cy+7}" text-anchor="middle" font-size="${boss?24:16}" fill="${boss?'#ffb3b3':'#d9c49a'}" font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800">${boss?'♛':R.n}</text><text x="${nextX}" y="${cy+(boss?52:44)}" text-anchor="middle" font-size="12" fill="#d9c49a" font-family="Figtree,system-ui,sans-serif">${boss?'Chefe · ':''}Partida ${R.n}</text></g>
+  ${px.map(p=>`<g><circle cx="${p.x}" cy="${cy}" r="15" fill="#2a2419" stroke="#6b5a3c" stroke-width="3"/><text x="${p.x}" y="${cy+5}" text-anchor="middle" font-size="14" fill="#a8916a" font-family="Nunito,system-ui,sans-serif">${p.h[0]==='p'?'✓':L[p.h]?L[p.h][3]:'·'}</text><text x="${p.x}" y="${cy+36}" text-anchor="middle" font-size="11" fill="#7a6845" font-family="Nunito,system-ui,sans-serif">${p.h[0]==='p'?'Partida '+p.h.slice(1):L[p.h]?L[p.h][1].split(' ')[0]:''}</text></g>`).join('')}
+  <g><circle cx="${cx}" cy="${cy}" r="30" fill="#ffc53d" stroke="#fff3c4" stroke-width="3"/><text x="${cx}" y="${cy+5}" text-anchor="middle" font-size="14" fill="#16120c" font-family="Lilita One,Arial Black,sans-serif" font-weight="800">Você</text></g>
+  ${R.nodes.map((k,i)=>`<g class="tnode" data-a="node" data-v="${k}"><circle cx="${bx}" cy="${by[i]}" r="34" fill="#3a3020" stroke="#c9a96a" stroke-width="3"/><text x="${bx}" y="${by[i]+9}" text-anchor="middle" font-size="26" fill="#ffe7a8" font-family="Lilita One,Arial Black,sans-serif" font-weight="800">${L[k][3]}</text><text x="${bx}" y="${by[i]+56}" text-anchor="middle" font-size="14" fill="#ffe7a8" font-family="Nunito,system-ui,sans-serif" font-weight="700">${L[k][1]}</text></g>`).join('')}
+  <g><circle cx="${nextX}" cy="${cy}" r="${boss?30:22}" fill="${boss?'#4a1d1d':'#2a2419'}" stroke="${boss?'#ec5d5e':'#a8916a'}" stroke-width="3"/><text x="${nextX}" y="${cy+7}" text-anchor="middle" font-size="${boss?24:16}" fill="${boss?'#ffb3b3':'#d9c49a'}" font-family="Lilita One,Arial Black,sans-serif" font-weight="800">${boss?'♛':R.n}</text><text x="${nextX}" y="${cy+(boss?52:44)}" text-anchor="middle" font-size="12" fill="#d9c49a" font-family="Nunito,system-ui,sans-serif">${boss?'Chefe · ':''}Partida ${R.n}</text></g>
  </svg>`;
  return`<div class="wrap"><p class="note mut">Entre partidas</p><h2>A trilha se divide</h2><p class="mut">Escolha o caminho até a partida ${R.n}${boss?' (chefe!)':''}. Clique num dos pontos do mapa.</p><div class="trailmap">${svg}</div>
  <div class="grid" style="margin-top:12px">${R.nodes.map(k=>`<button class="node" data-a="node" data-v="${k}"><b>${ic(L[k][0])}${L[k][1]}</b><span class="small mut">${L[k][2]}</span></button>`).join('')}</div></div>`}

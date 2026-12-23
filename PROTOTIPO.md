@@ -106,6 +106,15 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 | Rei Olho-de-Vidro | Azul | **Lente de Vidro:** margem ±1 sempre; ±2 com monstro Azul |
 | Rainha Dente-de-Ouro | Amarelo | **Mercadora:** +2 moedas por partida vencida, 20% de desconto na loja do caminho e Gorjeta: depois da revelação, paga 2 moedas da run para mudar a soma em ±1 (1× por rodada) |
 
+## Mudanças da versão 11 (visual)
+
+- **Direção de arte de taverna**: madeira escura, latão e pergaminho; mesa de feltro verde com moldura de madeira (referências: Balatro, Slay the Spire, Inscryption). Fontes Lilita One (títulos e números) e Nunito (texto).
+- **Cartas de goblin** em pergaminho com o rosto na cor do território e número grande; verso vermelho com medalhão; monstro com moldura brilhante.
+- **Mesa reorganizada**: coluna lateral com Rival, Caos e Você; no feltro, só o jogo (cartas do rival, monstro com placar dos dois lados, sua mão em leque, ações e Bolsa). Instruções numa linha; histórico e passivas recolhidos.
+- **Barra do topo** enxuta: progresso até a partida 50, cobres e ouro como moedas, brasão do rei.
+- **Início** com brasão do rei, botão Jogar grande, leque do baralho e atalhos em blocos; **Aposta** com cartaz de "procurado" do rival e condições em blocos clicáveis; **Vitória** com faixa comemorativa.
+- Funciona no celular: a mesa vem primeiro e o Caos aparece dentro do feltro.
+
 ## Mudanças da versão 10.1
 
 - **Baralho até 30**: Baralho maior agora tem 5 níveis de +2 (70/110/155/215/290 ouro).
