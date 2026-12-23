@@ -19,6 +19,7 @@
    Ver https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale */
 @import '@radix-ui/colors/sand.css';
 @import '@radix-ui/colors/brown.css';
+@import '@radix-ui/colors/gray.css';
 @import '@radix-ui/colors/red.css';
 @import '@radix-ui/colors/tomato.css';
 @import '@radix-ui/colors/lime.css';
@@ -46,22 +47,14 @@
   --color-table-frame: var(--slate-6); /* moldura da mesa */
   --color-back: var(--slate-8); /* verso das cartas */
   /* o papel e a tinta (iguais em todos os temas) */
-  --color-paper: color-mix(
-    in oklab,
-    var(--brown-4) 55%,
-    var(--amber-4)
-  ); /* papel jornal: caixas, botões claros, placares */
-  --color-paper-2: color-mix(
-    in oklab,
-    var(--brown-6) 60%,
-    var(--amber-5)
-  ); /* papel mais velho: monstro, linhas alternadas */
+  --color-paper: var(--gray-5); /* papel cinza: caixas, botões claros, placares */
+  --color-paper-2: var(--gray-7); /* papel mais escuro: monstro, retratos, linhas alternadas */
   --color-ink: var(--sand-12); /* tinta preta: texto, bordas, botões escuros */
-  --color-ink-2: var(--brown-12); /* tinta gasta: texto secundário */
-  --color-muted: var(--brown-11); /* texto de apoio em cima do papel */
+  --color-ink-2: var(--sand-11); /* tinta gasta: texto secundário */
+  --color-muted: var(--gray-11); /* texto de apoio em cima do papel */
   --color-stamp: var(--red-11); /* o carimbo: destaque, botão principal, perigo */
   --color-stamp-2: var(--red-12); /* carimbo ao passar o mouse */
-  --color-on-stamp: var(--brown-2); /* texto em cima do carimbo */
+  --color-on-stamp: var(--gray-1); /* texto em cima do carimbo */
   --color-good: var(--grass-11);
   --color-done: var(--grass-4); /* fundo do que já foi comprado/cumprido */
   --color-gold: var(--amber-9); /* moeda de ouro */
@@ -73,7 +66,7 @@
   --color-sun: var(--orange-11); /* itens de monstro acordado */
   --color-chaos: var(--pink-11);
   --color-chaos-paper: var(--pink-7);
-  --color-item-paper: var(--brown-7);
+  --color-item-paper: var(--gray-8); /* cartas de item */
   --color-boss-paper: var(--tomato-5);
   /* papel de cada território: 0 Vermelho, 1 Verde, 2 Azul, 3 Amarelo */
   --color-terr-0: var(--tomato-8);

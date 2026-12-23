@@ -30,7 +30,7 @@ export function Bet() {
       <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start gap-[clamp(18px,3vw,40px)] narrow:grid-cols-1">
         <div className="grid content-start gap-4">
           <div
-            className={`grid -rotate-1 justify-items-center gap-1.5 border-[3px] border-ink p-5 text-center ${rv.boss ? 'bg-boss-paper' : 'bg-paper-2'}`}
+            className={`grid -rotate-1 justify-items-center gap-1.5 border-[3px] border-ink p-5 text-center text-ink ${rv.boss ? 'bg-boss-paper' : 'bg-paper-2'}`}
           >
             <p className={`${KICKER} text-xl tracking-[.14em]`}>
               {rv.boss ? (rv.final ? 'Chefe final' : 'Procura-se: chefe') : 'Procura-se'}

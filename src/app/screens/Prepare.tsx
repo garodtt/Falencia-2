@@ -64,7 +64,7 @@ export function Prepare() {
             key={g.id}
             g={g}
             mg={M.equip[g.id] || []}
-            dim={!slotsOf(g)}
+            dim={withSlots > 0 && !slotsOf(g)}
             onClick={slotsOf(g) ? () => A.equipPick(g.id) : undefined}
           />
         ))}
