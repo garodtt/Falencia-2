@@ -22,7 +22,10 @@ for(let p=0;p<P;p++){
   if(process.env.NOKIT)M.ars=M.ars.slice(0,2);if(process.env.NOCMB)M.cmbEq=[];if(process.env.NOBAR)M.up.baralho=0;if(process.env.NOREINO)for(const k in M.up)M.up[k]=0;
   M.kit=kitPick(M.ars);
   if(['terr','tudoA','tudoB'].includes(CFG)){tIds.filter(x=>!T.TSK[x].cap).forEach(x=>M.ks[x]=3);M.ks[tIds.filter(x=>T.TSK[x].cap)[cap]]=1}
-  if(['reino','tudoA','tudoB'].includes(CFG)){for(const k in T.UPS)if(T.UPS[k].tier<4)M.up[k]=T.UPS[k].max;M.up[cap?'guerr':'merc']=1}};
+  if(['reino','tudoA','tudoB'].includes(CFG)){for(const k in T.UPS)if(T.UPS[k].tier<4)M.up[k]=T.UPS[k].max;M.up[cap?'guerr':'merc']=1}
+  if(process.env.NOBAR)M.up.baralho=0;
+  if(['tudoA','tudoB'].includes(CFG)&&!process.env.NOBAR){while(M.deck.length<T.deckLimit()){const g=T.mkCard(1+Math.floor(Math.random()*20),Math.floor(Math.random()*4),Math.floor(Math.random()*3));M.cards.push(g);M.deck.push(g.id)}}
+ };
  const useItem=(i,best)=>{const R=T.R;const k=R.items[i];inc('item:'+T.ib(k));inc('itemlv:'+T.ilv(k));A.item(String(i));
   if(T.S.modal){const btns=[...w.document.querySelectorAll('.modal [data-a]')].filter(x=>x.dataset.a!=='close');if(!btns.length){A.close();return}
    let pick=btns[rnd(btns.length)];
@@ -35,7 +38,7 @@ for(let p=0;p<P;p++){
    {const d=M.deck.map(id=>M.cards.find(g=>g.id===id)).filter(Boolean);for(const k of T.CMK.slice().sort((a,b)=>T.COMBOS[a].p-T.COMBOS[b].p)){if(!M.cmb[k]&&T.COMBOS[k].ok(d)&&M.ouro>=T.COMBOS[k].p+40){M.ouro-=T.COMBOS[k].p;M.cmb[k]=1}}M.cmbEq=Object.keys(M.cmb).filter(k=>T.COMBOS[k].ok(d)).slice(0,2+(M.up.mesa||0))}
    M.kit=kitPick(M.ars||[]);
    if(M.cards.length>24){A.go('colecao');A.tab('fusao');const bas=M.cards.filter(g=>g.r===0&&!M.deck.includes(g.id)).slice(0,5);bas.forEach(g=>A.fsel(g.id));if(bas.length>=2){A.fuse();A.fuseGo('1')}}
-   const best=M.cards.slice().sort((a,b)=>b.r-a.r).slice(0,20).map(g=>g.id);M.deck.length=0;M.deck.push(...best);
+   const best=M.cards.slice().sort((a,b)=>b.r-a.r).slice(0,T.deckLimit()).map(g=>g.id);M.deck.length=0;M.deck.push(...best);
    A.prep();for(const id of M.deck){for(let t=0;t<5;t++){const k=Object.keys(M.gal).find(k=>M.gal[k]>0);if(!k)break;A.equip(id+':'+k)}A.close()}}
   else{A.newGame();for(let i=0;i<4;i++){A.openStarter();A.nextStarter()}M.gal={};M.equip={};setCfg();A.prep();A.close()}
   A.start();const seen=new Set();let seenRef=null,guard=0,lastRv=null,logRef=null,logN=0;

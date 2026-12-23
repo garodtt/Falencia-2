@@ -106,6 +106,13 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 | Rei Olho-de-Vidro | Azul | **Lente de Vidro:** margem ±1 sempre; ±2 com monstro Azul |
 | Rainha Dente-de-Ouro | Amarelo | **Mercadora:** +2 moedas por partida vencida, 20% de desconto na loja do caminho e Gorjeta: depois da revelação, paga 2 moedas da run para mudar a soma em ±1 (1× por rodada) |
 
+## Mudanças da versão 10.1
+
+- **Baralho até 30**: Baralho maior agora tem 5 níveis de +2 (70/110/155/215/290 ouro).
+- **Regiões das Terras distantes**: Fronteira (21–30), Ermos (31–40), Abismo (41–49), com rivais cada vez mais duros (mão maior, veteranos, margem ±1, elimina 2, rouba 3, Caos Pesado, espionagem).
+- **Fim da jornada**: partida 50 contra **O Rei Falido** (3 baralhos, 3 fases). Vencer conclui a run com +150 ouro e tela de vitória.
+- Simulação com tudo comprado: 29% das runs conquistam o Trono.
+
 ## Mudanças da versão 10
 
 Esta página compara a versão 9 com a 10: o que era, como ficou e por quê. Ela segue as 7 etapas do plano. Os valores das tabelas são os finais, depois da calibração da Etapa 7. As linhas da Etapa 7 explicam o que precisou ser corrigido depois que as simulações rodaram.
