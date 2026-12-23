@@ -16,7 +16,7 @@ export function Folheto({
   return (
     <article
       style={{ '--pp': paperOf(cor) } as CSSProperties}
-      className={`relative bg-(--pp) px-[18px] py-4 text-ink frame-print ${tilt ? '-rotate-1' : ''} ${className}`}
+      className={`print relative bg-(--pp) px-[18px] py-4 text-ink frame-print ${tilt ? '-rotate-1' : ''} ${className}`}
     >
       {children}
     </article>

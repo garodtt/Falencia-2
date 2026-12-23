@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 
 // Medidas e cores comuns às cartas. Todas escalam com --cw (largura) e --ch (altura = 1,42 × cw).
-export const CARD = 'relative flex-none select-none rounded-print w-(--cw) h-(--ch)';
+export const CARD = 'print relative flex-none select-none rounded-print w-(--cw) h-(--ch)';
 // papel do território (0 Vermelho, 1 Verde, 2 Azul, 3 Amarelo) para usar em `style`
 export const paperOf = (c: number) => `var(--color-terr-${c})`;
 export const rarOf = (r: number) => `var(--color-rar-${r})`;

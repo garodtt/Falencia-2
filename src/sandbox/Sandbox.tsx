@@ -32,7 +32,7 @@ const CARTAS: Card[] = [
 
 function Sec({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} className="grid gap-3 border-t-2 border-ink pt-4">
+    <section id={id} className="grid gap-3 border-t-2 border-line pt-4">
       <h2 className="m-0 text-title font-black">{title}</h2>
       {children}
     </section>
@@ -146,12 +146,12 @@ export function Sandbox() {
                 <iframe
                   title={c.nome + ' (desktop)'}
                   src={`#/cena/${c.id}`}
-                  className="h-[360px] w-[640px] origin-top-left border-2 border-ink bg-page"
+                  className="h-[360px] w-[640px] origin-top-left border-2 border-line bg-page"
                 />
                 <iframe
                   title={c.nome + ' (celular)'}
                   src={`#/cena/${c.id}`}
-                  className="h-[780px] w-[390px] border-2 border-ink bg-page"
+                  className="h-[780px] w-[390px] border-2 border-line bg-page"
                 />
               </div>
             </div>
@@ -189,7 +189,7 @@ export function Sandbox() {
             {[0, 1, 2, 3].map((i) => (
               <span
                 key={i}
-                className="size-16 border-2 border-ink bg-paper p-1 [--pp:var(--color-paper)]"
+                className="size-16 border-2 border-line bg-paper p-1 [--pp:var(--color-paper)]"
               >
                 <Xilo seed={'rei' + i} tr={[2, 16, 4, 32][i]} crown />
               </span>
@@ -202,7 +202,7 @@ export function Sandbox() {
             {TOKENS.map((t) => (
               <div key={t} className="grid gap-1 text-note">
                 <span
-                  className="h-10 border-2 border-ink"
+                  className="h-10 border-2 border-line"
                   style={{ background: `var(--color-${t})` }}
                 />
                 {t}

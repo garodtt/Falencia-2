@@ -91,7 +91,7 @@ export function SkillTree({ ids, opt = {} }: { ids: string[]; opt?: TreeOpts }) 
   const sel = S.treeSel && by[S.treeSel] ? S.treeSel : null;
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_280px] items-start gap-3.5 narrow:grid-cols-1">
-      <div className="overflow-x-auto rounded-print border-2 border-ink bg-paper text-ink">
+      <div className="overflow-x-auto rounded-print border-2 border-line bg-paper text-ink">
         <div className="relative" style={{ height: H + 20, minWidth: Math.max(640, maxRow * 132) }}>
           <svg
             viewBox={`0 0 1000 ${H}`}
@@ -153,12 +153,12 @@ export function SkillTree({ ids, opt = {} }: { ids: string[]; opt?: TreeOpts }) 
                 <span
                   className={`grid size-[52px] place-items-center rounded-full border-2 text-lg font-black ${
                     st === 'own'
-                      ? 'border-ink bg-ink text-paper'
+                      ? 'border-line bg-ink text-paper'
                       : st === 'part'
-                        ? 'border-ink bg-done'
+                        ? 'print border-line bg-done'
                         : st === 'open'
                           ? 'border-stamp bg-paper text-stamp'
-                          : 'border-ink bg-paper'
+                          : 'border-line bg-paper'
                   } ${sel === x.id ? 'outline-3 outline-offset-2 outline-stamp' : ''}`}
                 >
                   {o.own ? '✓' : ini}
@@ -185,7 +185,7 @@ export function SkillTree({ ids, opt = {} }: { ids: string[]; opt?: TreeOpts }) 
 }
 
 function NodeSide({ id }: { id: string | null }) {
-  const box = 'grid gap-2 rounded-print border-2 border-ink bg-paper p-4 text-ink';
+  const box = 'grid gap-2 rounded-print border-2 border-line bg-paper p-4 text-ink';
   if (!id)
     return (
       <div className={box}>
@@ -195,7 +195,7 @@ function NodeSide({ id }: { id: string | null }) {
           custa.
         </span>
         <span className="text-small text-muted">
-          Preto: comprado · Contorno vermelho: disponível · Apagado: bloqueado.
+          Cheio: comprado · Contorno vermelho: disponível · Apagado: bloqueado.
         </span>
       </div>
     );
@@ -212,7 +212,7 @@ function NodeSide({ id }: { id: string | null }) {
       {lv.map((x, i) => (
         <span
           key={i}
-          className={`rounded-print px-2 py-1 text-small ${i < o.cur ? 'bg-done' : 'bg-paper-2'}`}
+          className={`rounded-print px-2 py-1 text-small ${i < o.cur ? 'print bg-done' : 'bg-paper-2'}`}
         >
           {o.max > 1 ? <b>{i < o.cur ? '✓' : 'Nv' + (i + 1)} </b> : null}
           {x}

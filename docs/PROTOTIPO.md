@@ -110,7 +110,7 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 
 - O fundo marrom (kraft e madeira) saiu: as cartas e caixas de cordel agora ficam sobre o fundo escuro do jogo original. O padrão é **Ardósia** (cinza do jogo de mesa); no botão **Fundo** da barra de cima o jogador troca para **Feltro** (mesa verde, como a versão 12), **Noite** (azul-anil) ou **Kraft** (o marrom da versão 13). Fica salvo no navegador.
 - Só o fundo, a barra, a mesa e o verso das cartas mudam; cartas, papel, tinta e carimbo são os mesmos em todos.
-- O papel das caixas, placares, janelas e itens deixou de ser bege e virou cinza claro (escala gray do Radix), que contrasta com o preto da tinta e com o branco do texto no fundo.
+- Interface escura: painéis, janelas, placares e botões ficaram escuros com texto claro, como no jogo de mesa. Só o que é impresso continua papel claro com tinta preta (cartas, folhetos, cenas, retratos, o pacote e as caixas coloridas de Caos, chefe e Magia), e o papel virou cinza em vez de bege. Assim as cartas de cordel se destacam sobre a interface, em vez de competir com quadros claros.
 
 ## Mudanças da versão 14 (projeto estruturado)
 

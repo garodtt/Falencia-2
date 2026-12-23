@@ -30,12 +30,12 @@ export function Bet() {
       <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start gap-[clamp(18px,3vw,40px)] narrow:grid-cols-1">
         <div className="grid content-start gap-4">
           <div
-            className={`grid -rotate-1 justify-items-center gap-1.5 border-[3px] border-ink p-5 text-center text-ink ${rv.boss ? 'bg-boss-paper' : 'bg-paper-2'}`}
+            className={`grid -rotate-1 justify-items-center gap-1.5 border-[3px] border-line p-5 text-center text-ink ${rv.boss ? 'print bg-boss-paper' : 'bg-paper'}`}
           >
             <p className={`${KICKER} text-xl tracking-[.14em]`}>
               {rv.boss ? (rv.final ? 'Chefe final' : 'Procura-se: chefe') : 'Procura-se'}
             </p>
-            <div className="size-[150px] border-2 border-ink bg-paper-2 p-1.5 [--pp:var(--color-paper-2)]">
+            <div className="print size-[150px] border-2 border-line bg-paper-2 p-1.5 [--pp:var(--color-paper-2)]">
               <Xilo seed={'rv' + rv.n} tr={hsh(rv.n) % 64} crown={!!rv.boss} />
             </div>
             <h2 className="m-0 text-title leading-tight font-black">{rv.n}</h2>
@@ -87,7 +87,7 @@ export function Bet() {
             </button>
           </div>
         </div>
-        <div className="grid gap-2.5 rounded-print border-2 border-ink bg-paper px-5 py-5 text-ink">
+        <div className="grid gap-2.5 rounded-print border-2 border-line bg-paper px-5 py-5 text-ink">
           <p className={KICKER}>Nota promissória nº {R.n}</p>
           <p className="m-0 text-md">Eu, {kg.nome}, aposto</p>
           <div className="flex flex-wrap items-center gap-2.5">
@@ -122,7 +122,7 @@ export function Bet() {
             {Object.keys(CONDS).map((k) => (
               <label
                 key={k}
-                className="flex cursor-pointer items-center gap-2.5 border-b-[1.5px] border-dashed border-ink-2 px-0.5 py-2 text-body font-bold"
+                className="flex cursor-pointer items-center gap-2.5 border-b-[1.5px] border-dashed border-line-2 px-0.5 py-2 text-body font-bold"
               >
                 <input
                   type="checkbox"
@@ -130,7 +130,7 @@ export function Bet() {
                   checked={!!R.bet.c[k]}
                   onChange={() => A.betCond(k)}
                 />
-                <span className="grid size-6 flex-none place-items-center border-2 border-ink text-lg leading-none font-black text-stamp peer-focus-visible:outline-3 peer-focus-visible:outline-stamp">
+                <span className="grid size-6 flex-none place-items-center border-2 border-line text-lg leading-none font-black text-stamp peer-focus-visible:outline-3 peer-focus-visible:outline-stamp">
                   {R.bet.c[k] ? '✕' : ''}
                 </span>
                 {CONDS[k]}
@@ -142,7 +142,7 @@ export function Bet() {
               ? `Vencendo e cumprindo tudo: recebo a aposta de volta e mais ${R.bet.v * 2 + nC}. Falhando: perco ${R.bet.v + nC}.`
               : 'Sem aposta, a partida vale só a recompensa. Cada condição marcada soma 1 no ganho e 1 na perda.'}
           </p>
-          <p className="m-0 justify-self-end border-b-[1.5px] border-ink px-3 pb-0.5 text-xl font-bold italic">
+          <p className="m-0 justify-self-end border-b-[1.5px] border-line px-3 pb-0.5 text-xl font-bold italic">
             {kg.nome}
           </p>
           <details className="text-small">

@@ -29,7 +29,7 @@ export function KingPicker({
     return () => removeEventListener('keydown', on);
   }, []);
   const arrow =
-    'grid size-11 flex-none place-items-center rounded-print border-2 border-ink bg-paper text-ink hover:bg-paper-2';
+    'grid size-11 flex-none place-items-center rounded-print border-2 border-line bg-paper text-ink hover:bg-paper-2';
   return (
     <div className="grid justify-items-center gap-3">
       <div className="flex w-full max-w-[560px] items-center gap-2">
@@ -48,7 +48,7 @@ export function KingPicker({
         >
           <div
             style={{ '--pp': paperOf(x.cor) } as CSSProperties}
-            className="aspect-square w-full max-w-[150px] border-2 border-ink bg-(--pp) p-1.5"
+            className="print aspect-square w-full max-w-[150px] border-2 border-line bg-(--pp) p-1.5"
           >
             <Xilo seed={'rei' + k} tr={x.tr} crown />
           </div>
@@ -82,7 +82,7 @@ export function KingPicker({
             aria-label={y.nome}
             onClick={() => A.king(String(i))}
             style={{ '--pp': paperOf(y.cor) } as CSSProperties}
-            className={`size-14 border-2 bg-(--pp) p-1 ${i === k ? 'border-stamp outline-2 outline-stamp' : 'border-page-line opacity-70 hover:opacity-100'} ${off && off(i) ? 'grayscale' : ''}`}
+            className={`print size-14 border-2 bg-(--pp) p-1 ${i === k ? 'border-stamp outline-2 outline-stamp' : 'border-page-line opacity-70 hover:opacity-100'} ${off && off(i) ? 'grayscale' : ''}`}
           >
             <Xilo seed={'rei' + i} tr={y.tr} crown />
           </button>

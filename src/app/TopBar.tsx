@@ -46,7 +46,7 @@ export function TopBar() {
         <span
           title={k.nome}
           style={{ '--pp': paperOf(k.cor) } as CSSProperties}
-          className="size-[38px] border-2 border-page-line bg-(--pp) p-0.5 text-ink max-sm:hidden"
+          className="print size-[38px] border-2 border-page-line bg-(--pp) p-0.5 text-ink max-sm:hidden"
         >
           <Xilo seed={'rei' + M.rei} tr={k.tr} crown />
         </span>

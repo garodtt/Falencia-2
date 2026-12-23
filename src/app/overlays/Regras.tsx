@@ -29,7 +29,7 @@ function Passo({
   children: ReactNode;
 }) {
   return (
-    <div className="grid content-start justify-items-center gap-1.5 rounded-print border-2 border-ink p-3 text-center">
+    <div className="grid content-start justify-items-center gap-1.5 rounded-print border-2 border-line p-3 text-center">
       <div className="grid h-[110px] place-items-center">{art}</div>
       <b className="text-md">
         {n}. {title}
@@ -85,7 +85,7 @@ export function Regras() {
         </Passo>
       </div>
 
-      <div className="flex flex-wrap items-start gap-4 rounded-print border-2 border-ink p-3">
+      <div className="flex flex-wrap items-start gap-4 rounded-print border-2 border-line p-3">
         <div className="[--cw:118px]">
           <GobCard g={SLOTEX} tip={false} />
         </div>
@@ -97,10 +97,10 @@ export function Regras() {
           </span>
           <span>
             <b>Slots de Magia</b> em coluna embaixo do número:{' '}
-            <i className="inline-block size-2.5 rotate-45 border-[1.5px] border-ink bg-paper" />{' '}
+            <i className="print inline-block size-2.5 rotate-45 border-[1.5px] border-line bg-paper" />{' '}
             vazio,{' '}
-            <i className="inline-block size-2.5 rotate-45 border-[1.5px] border-ink bg-magic" /> com
-            Magia. Básica 0, Escassa 1, Rara 2, Épica 3, Lendária 5.
+            <i className="inline-block size-2.5 rotate-45 border-[1.5px] border-line bg-magic" />{' '}
+            com Magia. Básica 0, Escassa 1, Rara 2, Épica 3, Lendária 5.
           </span>
           <span>
             <b>Características</b> no rodapé. Itens e passivas de monstro olham para elas:

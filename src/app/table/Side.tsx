@@ -9,10 +9,10 @@ import { M, R } from '../../game/state.ts';
 import { Icon } from '../components/Icon.tsx';
 import { PAPER } from '../components/variants.ts';
 
-const BOXK = 'grid gap-1.5 rounded-print border-2 border-ink p-3 text-ink';
+const BOXK = 'grid gap-1.5 rounded-print border-2 border-line p-3 text-ink';
 const tag = 'rounded-print px-1.5 py-px text-note font-bold';
 const chip =
-  'inline-flex min-h-8 items-center gap-1.5 rounded-print border-[1.5px] border-ink bg-paper px-2 text-small font-bold text-ink disabled:opacity-40';
+  'inline-flex min-h-8 items-center gap-1.5 rounded-print border-[1.5px] border-line bg-paper px-2 text-small font-bold text-ink disabled:opacity-40';
 
 function Stat({ icon, label, v }: { icon: string; label?: string; v: ReactNode }) {
   return (
@@ -105,7 +105,7 @@ export function Side() {
   ].filter(Boolean);
   return (
     <aside className="grid content-start gap-3">
-      <div className={`${BOXK} ${rv.boss ? 'bg-boss-paper' : 'bg-paper'}`}>
+      <div className={`${BOXK} ${rv.boss ? 'print bg-boss-paper' : 'bg-paper'}`}>
         <span className="text-small font-bold text-ink-2">Rival</span>
         <span className="text-2xl leading-tight font-black">{rv.n}</span>
         {tags.length || R.head || (R.cocoon && R.cocoon.length) ? (
@@ -140,7 +140,7 @@ export function Side() {
           <Stat icon="bag" label="Itens" v={rv.items.length} />
         </div>
       </div>
-      <div className={`${BOXK} ${R.chaos ? 'bg-chaos-paper' : 'bg-paper'}`}>
+      <div className={`${BOXK} ${R.chaos ? 'print bg-chaos-paper' : 'bg-paper'}`}>
         <span className="flex items-center gap-1 text-small font-bold text-ink-2">
           <Icon name="bolt" /> Caos da rodada
         </span>

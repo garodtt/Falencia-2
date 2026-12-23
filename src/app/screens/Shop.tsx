@@ -64,7 +64,7 @@ function Combos() {
           return (
             <div
               key={k}
-              className="grid content-start gap-1.5 rounded-print border-2 border-ink bg-paper p-3.5 text-ink"
+              className="grid content-start gap-1.5 rounded-print border-2 border-line bg-paper p-3.5 text-ink"
             >
               <b>
                 {c.n}
@@ -126,7 +126,7 @@ export function Shop() {
             <Tabs.Trigger
               key={id}
               value={id}
-              className="rounded-t-print border-2 border-b-0 border-ink bg-paper px-3 py-1.5 text-ink text-small font-bold data-[state=active]:bg-ink data-[state=active]:text-paper"
+              className="rounded-t-print border-2 border-b-0 border-line bg-paper px-3 py-1.5 text-ink text-small font-bold data-[state=active]:bg-ink data-[state=active]:text-paper"
             >
               {n}
             </Tabs.Trigger>

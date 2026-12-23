@@ -38,7 +38,7 @@ export function GobTip({ g, mg }: { g: Card; mg: string[] }) {
             mg[i] ? (
               <span
                 key={i}
-                className="rounded-print border border-magic bg-magic-paper px-2 py-0.5"
+                className="print rounded-print border border-magic bg-magic-paper px-2 py-0.5"
               >
                 ◆ <b>{MAG[mg[i]].n}</b>: {MAG[mg[i]].t}
               </span>

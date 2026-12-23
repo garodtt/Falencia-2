@@ -46,16 +46,22 @@
   --color-table-2: var(--slate-4); /* veios do tampo */
   --color-table-frame: var(--slate-6); /* moldura da mesa */
   --color-back: var(--slate-8); /* verso das cartas */
-  /* o papel e a tinta (iguais em todos os temas) */
-  --color-paper: var(--gray-5); /* papel cinza: caixas, botões claros, placares */
-  --color-paper-2: var(--gray-7); /* papel mais escuro: monstro, retratos, linhas alternadas */
-  --color-ink: var(--sand-12); /* tinta preta: texto, bordas, botões escuros */
-  --color-ink-2: var(--sand-11); /* tinta gasta: texto secundário */
-  --color-muted: var(--gray-11); /* texto de apoio em cima do papel */
+  --color-surface: var(--slate-3); /* painéis, janelas, placares (a interface) */
+  --color-surface-2: var(--slate-4); /* painel dentro de painel, botão ao passar o mouse */
+  --color-line: var(--slate-6); /* borda dos painéis e botões */
+  /* Papel e tinta mudam de valor conforme o contexto: na interface (padrão) o "papel" é o painel
+     escuro e a "tinta" é o texto claro; dentro de algo impresso (cartas, folhetos, retratos: a
+     utilidade `print`) voltam a ser papel cinza e tinta preta. Assim a mesma classe (bg-paper,
+     text-ink) serve aos dois. */
+  --color-paper: var(--color-surface);
+  --color-paper-2: var(--color-surface-2);
+  --color-ink: var(--color-page-ink);
+  --color-ink-2: var(--color-page-ink-2);
+  --color-muted: var(--color-page-ink-2);
   --color-stamp: var(--red-11); /* o carimbo: destaque, botão principal, perigo */
   --color-stamp-2: var(--red-12); /* carimbo ao passar o mouse */
   --color-on-stamp: var(--gray-1); /* texto em cima do carimbo */
-  --color-good: var(--grass-11);
+  --color-good: var(--jade-11); /* verde de vitória (claro na interface; ver print) */
   --color-done: var(--grass-4); /* fundo do que já foi comprado/cumprido */
   --color-gold: var(--amber-9); /* moeda de ouro */
   --color-copper: var(--orange-8); /* moeda de cobre */
@@ -127,6 +133,17 @@
     inset 0 0 0 3.5px var(--color-ink),
     0 0 0 var(--ring, 0px) var(--rc, transparent);
 }
+/* algo impresso: papel cinza e tinta preta (cartas, folhetos, retratos, o pacote) */
+@utility print {
+  --color-paper: var(--gray-5);
+  --color-paper-2: var(--gray-7);
+  --color-ink: var(--sand-12);
+  --color-ink-2: var(--sand-11);
+  --color-muted: var(--gray-11);
+  --color-good: var(--grass-11);
+  --color-line: var(--sand-12);
+  color: var(--color-ink);
+}
 /* tampo da mesa, com veios */
 @utility bg-table {
   background-color: var(--color-table);
@@ -191,7 +208,7 @@
     gap: 8px;
     min-height: 44px;
     padding: 8px 16px;
-    border: 2px solid var(--color-ink);
+    border: 2px solid var(--color-line);
     border-radius: var(--radius-print);
     font-weight: 700;
     line-height: 1.15;
@@ -284,6 +301,9 @@
   --color-table-2: var(--jade-3);
   --color-table-frame: var(--jade-7);
   --color-back: var(--jade-7);
+  --color-surface: var(--jade-3);
+  --color-surface-2: var(--jade-4);
+  --color-line: var(--jade-6);
 }
 [data-tema='noite'] {
   --color-page: var(--iris-1);
@@ -295,6 +315,9 @@
   --color-table-2: var(--iris-4);
   --color-table-frame: var(--iris-6);
   --color-back: var(--iris-7);
+  --color-surface: var(--iris-3);
+  --color-surface-2: var(--iris-4);
+  --color-line: var(--iris-6);
 }
 /* o kraft da versão 13 (papel de embrulho e madeira) */
 [data-tema='kraft'] {
@@ -307,5 +330,9 @@
   --color-table-2: var(--brown-12);
   --color-table-frame: var(--brown-12);
   --color-back: var(--brown-9);
+  --color-surface: var(--gray-5);
+  --color-surface-2: var(--gray-7);
+  --color-line: var(--sand-12);
+  --color-good: var(--grass-11);
   color-scheme: light;
 }

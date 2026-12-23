@@ -58,7 +58,7 @@ export function Hand() {
           );
         })
       ) : (
-        <p className="m-0 pt-10 text-center text-paper">Sem cartas na mão.</p>
+        <p className="m-0 pt-10 text-center text-page-ink">Sem cartas na mão.</p>
       )}
     </div>
   );

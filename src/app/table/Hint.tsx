@@ -32,13 +32,13 @@ function Dica() {
 }
 
 const chip =
-  'inline-flex min-h-8 items-center gap-1.5 rounded-print border-[1.5px] border-ink bg-paper px-2.5 text-small font-bold text-ink disabled:opacity-40';
+  'inline-flex min-h-8 items-center gap-1.5 rounded-print border-[1.5px] border-line bg-paper px-2.5 text-small font-bold text-ink disabled:opacity-40';
 
 // a faixa de recado do meio da mesa: o que fazer agora, quem está na frente, o resultado
 export function Hint() {
   if (R.ph === 'dormindo') {
     const spy = R.rvUse.peek ? (
-      <div className="flex flex-wrap items-center justify-center gap-2 rounded-print border-2 border-ink bg-paper px-2.5 py-1 text-small text-ink">
+      <div className="flex flex-wrap items-center justify-center gap-2 rounded-print border-2 border-line bg-paper px-2.5 py-1 text-small text-ink">
         <span>
           <b>{R.rv.n} espiou o monstro</b> e joga 1 goblin a menos.
         </span>

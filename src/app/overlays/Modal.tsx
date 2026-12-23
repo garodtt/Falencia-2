@@ -26,7 +26,7 @@ export function ChoiceButton({ c }: { c: Choice }) {
       disabled={c.off}
       onClick={() => run(c)}
       style={c.color != null ? { background: paperOf(c.color) } : undefined}
-      className={`${c.color != null ? PAPER : cls} ${c.sub ? 'grid justify-items-start text-left' : ''} text-small`}
+      className={`${c.color != null ? `${PAPER} print` : cls} ${c.sub ? 'grid justify-items-start text-left' : ''} text-small`}
     >
       <span className="font-bold">{c.label}</span>
       {c.sub ? <span className="text-note font-medium opacity-80">{c.sub}</span> : null}
@@ -114,7 +114,7 @@ function CardInfo({ id }: { id: string }) {
         {Array.from({ length: ns }, (_, i) => (
           <span
             key={i}
-            className={`rounded-print border-[1.5px] px-2 py-1 ${eq[i] ? 'border-magic bg-magic-paper' : 'border-dashed border-muted'}`}
+            className={`rounded-print border-[1.5px] px-2 py-1 ${eq[i] ? 'print border-magic bg-magic-paper' : 'border-dashed border-muted'}`}
           >
             Slot {i + 1}:{' '}
             {eq[i] ? (
@@ -168,7 +168,7 @@ function Equip({ m }: { m: ModalT }) {
                   key={i}
                   type="button"
                   onClick={() => run(c)}
-                  className="grid gap-0.5 rounded-print border-2 border-ink bg-paper px-2.5 py-1.5 text-left hover:bg-magic-paper"
+                  className="grid gap-0.5 rounded-print border-2 border-line bg-paper px-2.5 py-1.5 text-left hover:bg-paper-2"
                 >
                   <b className="text-small">{c.label}</b>
                   <span className="text-note">{MAG[c.mag!].t}</span>

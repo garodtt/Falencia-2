@@ -28,7 +28,7 @@ export function Tooltip({
           collisionPadding={8}
           className="pointer-events-none z-tooltip data-[state=delayed-open]:animate-rise"
         >
-          <div className="w-max max-w-[280px] overflow-hidden rounded-print border-2 border-ink bg-paper text-left font-ui text-small leading-[1.4] font-medium text-ink">
+          <div className="w-max max-w-[280px] overflow-hidden rounded-print border-2 border-line bg-paper text-left font-ui text-small leading-[1.4] font-medium text-ink">
             {content()}
           </div>
           <Radix.Arrow width={14} height={7} className="fill-ink" />

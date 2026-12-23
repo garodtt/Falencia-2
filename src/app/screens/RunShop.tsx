@@ -21,7 +21,7 @@ export function RunShop() {
       <p className="m-0 text-page-ink-2">
         Itens descartáveis: valem só nesta run. Os fortes ficam mais comuns conforme você avança.
       </p>
-      <div className="flex flex-wrap justify-center gap-6 rounded-print border-2 border-b-[14px] border-ink border-b-table-frame bg-paper px-5 pt-5 text-ink [--cw:118px]">
+      <div className="flex flex-wrap justify-center gap-6 rounded-print border-2 border-b-[14px] border-line border-b-table-frame bg-paper px-5 pt-5 text-ink [--cw:118px]">
         {s.its.length ? (
           s.its.map((x, i) => (
             <div

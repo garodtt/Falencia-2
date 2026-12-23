@@ -56,7 +56,7 @@ function Actions() {
 function Bolsa() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-1.5">
-      <span className="inline-flex items-center gap-1 text-small font-bold text-paper">
+      <span className="inline-flex items-center gap-1 text-small font-bold text-page-ink">
         <Icon name="bag" /> Bolsa {R.items.length}/{bolsaCap()}
       </span>
       {R.items.length ? (
@@ -76,7 +76,7 @@ function Bolsa() {
                 type="button"
                 disabled={!ok}
                 onClick={() => A.item(String(i))}
-                className={`inline-flex min-h-8 items-center gap-1 rounded-print border-2 border-ink bg-item-paper px-2 text-small font-bold text-ink disabled:opacity-45 ${it.rare ? 'outline-2 outline-stamp' : ''}`}
+                className={`inline-flex min-h-8 items-center gap-1 print rounded-print border-2 border-line bg-item-paper px-2 text-small font-bold text-ink disabled:opacity-45 ${it.rare ? 'outline-2 outline-stamp' : ''}`}
               >
                 <Icon name={whenIcon(it.w)} />
                 {it.n}
@@ -85,7 +85,7 @@ function Bolsa() {
           );
         })
       ) : (
-        <span className="text-small text-paper/80">vazia</span>
+        <span className="text-small text-page-ink-2">vazia</span>
       )}
     </div>
   );
@@ -118,12 +118,12 @@ export function Table() {
       </div>
       <section
         data-felt
-        className="relative flex min-h-0 flex-col items-center justify-between gap-2 overflow-hidden rounded-[4px] border-8 border-table-frame bg-table px-[clamp(8px,2vw,20px)] pt-2.5 pb-2 text-paper [--cw:clamp(50px,min(7vw,calc((100dvh-350px)/3.75)),120px)] narrow:h-[calc(100dvh-96px)] narrow:flex-none narrow:border-[5px] narrow:[--cw:clamp(46px,min(18vw,calc((100dvh-380px)/4)),96px)] land:h-auto land:min-h-[calc(100dvh-60px)] land:[--cw:58px]"
+        className="relative flex min-h-0 flex-col items-center justify-between gap-2 overflow-hidden rounded-[4px] border-8 border-table-frame bg-table px-[clamp(8px,2vw,20px)] pt-2.5 pb-2 text-page-ink [--cw:clamp(50px,min(7vw,calc((100dvh-350px)/3.75)),120px)] narrow:h-[calc(100dvh-96px)] narrow:flex-none narrow:border-[5px] narrow:[--cw:clamp(46px,min(18vw,calc((100dvh-380px)/4)),96px)] land:h-auto land:min-h-[calc(100dvh-60px)] land:[--cw:58px]"
       >
         <Flash />
         {R.chaos ? (
           <span
-            className="hidden max-w-full rounded-print border-2 border-ink bg-chaos-paper px-2 py-0.5 text-center text-note font-bold text-ink narrow:block"
+            className="print hidden max-w-full rounded-print border-2 border-line bg-chaos-paper px-2 py-0.5 text-center text-note font-bold text-ink narrow:block"
             title={chT(R.chaos)}
           >
             <Icon name="bolt" /> Caos: <b>{CHAOS[R.chaos].n}</b> · {chT(R.chaos)}

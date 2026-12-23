@@ -62,7 +62,7 @@ export function Collection() {
             <Tabs.Trigger
               key={id}
               value={id}
-              className="rounded-t-print border-2 border-b-0 border-ink bg-paper px-3 py-1.5 text-ink text-small font-bold data-[state=active]:bg-ink data-[state=active]:text-paper"
+              className="rounded-t-print border-2 border-b-0 border-line bg-paper px-3 py-1.5 text-ink text-small font-bold data-[state=active]:bg-ink data-[state=active]:text-paper"
             >
               {n}
             </Tabs.Trigger>
@@ -125,7 +125,7 @@ export function Collection() {
                 {COR.map((c, i) => (
                   <span key={c} className="inline-flex items-center gap-1" title={c}>
                     <i
-                      className="block size-3 border border-ink"
+                      className="block size-3 border border-line"
                       style={{ background: paperOf(i) }}
                     />
                     <b>{cnt[i]}</b>
@@ -142,11 +142,11 @@ export function Collection() {
             </p>
             <p className="m-0 flex flex-wrap items-center gap-x-3 gap-y-1 text-small text-muted">
               <span>
-                <i className="mr-1 inline-block size-2.5 rotate-45 border-[1.5px] border-ink bg-paper" />
+                <i className="print mr-1 inline-block size-2.5 rotate-45 border-[1.5px] border-line bg-paper" />
                 slot de Magia vazio
               </span>
               <span>
-                <i className="mr-1 inline-block size-2.5 rotate-45 border-[1.5px] border-ink bg-magic" />
+                <i className="mr-1 inline-block size-2.5 rotate-45 border-[1.5px] border-line bg-magic" />
                 slot com Magia
               </span>
               <span>

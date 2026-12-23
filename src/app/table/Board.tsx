@@ -31,7 +31,7 @@ function Score({
   return (
     <div
       data-sum={e ? e.sum : undefined}
-      className={`grid min-w-[96px] max-w-full justify-items-center rounded-print border-2 bg-paper px-3 py-1.5 text-center text-ink max-sm:min-w-0 max-sm:px-1.5 max-sm:py-1 ${win ? 'border-good' : 'border-ink'}`}
+      className={`grid min-w-[96px] max-w-full justify-items-center rounded-print border-2 bg-paper px-3 py-1.5 text-center text-ink max-sm:min-w-0 max-sm:px-1.5 max-sm:py-1 ${win ? 'border-good' : 'border-line'}`}
     >
       <small className="max-w-[14ch] truncate text-small font-bold text-ink-2">{who}</small>
       <b
@@ -85,7 +85,7 @@ function Study() {
   return (
     <div className="grid justify-items-center gap-1">
       {R.study ? (
-        <span className="text-note text-paper">
+        <span className="text-note text-page-ink">
           Estudo: {R.study.min} a {R.study.max}
         </span>
       ) : null}
@@ -97,7 +97,7 @@ function Study() {
           <GobCard key={g.uid} g={g} mini />
         ))}
         {Array.from({ length: Math.min(rv.hand.length - seen.length, 14) }, (_, i) => (
-          <i key={i} className="block h-6 w-4 rounded-print border-[1.5px] border-ink bg-back" />
+          <i key={i} className="block h-6 w-4 rounded-print border-[1.5px] border-line bg-back" />
         ))}
       </div>
     </div>
@@ -151,11 +151,11 @@ export function Board() {
         <div className="flex max-w-full items-center gap-2">
           <span
             style={{ '--pp': 'var(--color-paper-2)' } as CSSProperties}
-            className="size-11 flex-none border-2 border-ink bg-paper-2 p-0.5 text-ink max-sm:size-9"
+            className="print size-11 flex-none border-2 border-line bg-paper-2 p-0.5 text-ink max-sm:size-9"
           >
             <Xilo seed={'rv' + rv.n} tr={hsh(rv.n) % 64} crown={!!rv.boss} mood={mood} />
           </span>
-          <span className="min-w-0 text-md leading-tight font-black text-paper max-sm:hidden">
+          <span className="min-w-0 text-md leading-tight font-black text-page-ink max-sm:hidden">
             {rv.n}
           </span>
         </div>

@@ -22,7 +22,7 @@ export function TemaMenu({ className }: { className: string }) {
         <DropdownMenu.Content
           align="end"
           sideOffset={6}
-          className="z-tooltip grid min-w-[180px] gap-0.5 rounded-print border-2 border-ink bg-paper p-1 text-ink"
+          className="z-tooltip grid min-w-[180px] gap-0.5 rounded-print border-2 border-line bg-paper p-1 text-ink"
         >
           <DropdownMenu.RadioGroup value={tema} onValueChange={escolher}>
             {TEMAS.map(([id, nome]) => (

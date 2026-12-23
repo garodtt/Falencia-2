@@ -39,7 +39,7 @@ export function Home() {
     >
       <article
         style={{ '--pp': pc } as CSSProperties}
-        className="grid max-w-[520px] -rotate-1 text-ink justify-items-center gap-2.5 bg-(--pp) p-[clamp(20px,3vw,34px)] text-center frame-print narrow:mx-auto narrow:rotate-0"
+        className="print grid max-w-[520px] -rotate-1 text-ink justify-items-center gap-2.5 bg-(--pp) p-[clamp(20px,3vw,34px)] text-center frame-print narrow:mx-auto narrow:rotate-0"
       >
         <p className="m-0 font-display text-small font-black tracking-widest">
           Literatura de goblin
