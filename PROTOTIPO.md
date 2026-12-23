@@ -112,7 +112,7 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 - **Cartas de goblin** em pergaminho com o rosto na cor do território e número grande; verso vermelho com medalhão; monstro com moldura brilhante.
 - **Mesa reorganizada**: coluna lateral com Rival, Caos e Você; no feltro, só o jogo (cartas do rival, monstro com placar dos dois lados, sua mão em leque, ações e Bolsa). Instruções numa linha; histórico e passivas recolhidos.
 - **Barra do topo** enxuta: progresso até a partida 50, cobres e ouro como moedas, brasão do rei.
-- **Início** com brasão do rei, botão Jogar grande, leque do baralho e atalhos em blocos; **Aposta** com cartaz de "procurado" do rival e condições em blocos clicáveis; **Vitória** com faixa comemorativa.
+- **Tela inicial em estilo tela de título** (como Balatro): logo grande, carta do rei no centro com o baralho em leque atrás, botão Jogar e 4 botões coloridos (Baralho, Loja, Arsenal, Magias); o resto virou uma linha discreta. **Aposta** **Aposta** com cartaz de "procurado" do rival e condições em blocos clicáveis; **Vitória** com faixa comemorativa.
 - Funciona no celular: a mesa vem primeiro e o Caos aparece dentro do feltro.
 
 ## Mudanças da versão 10.1
