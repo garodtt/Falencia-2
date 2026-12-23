@@ -115,6 +115,10 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 - **Tela inicial em estilo tela de título** (como Balatro): logo grande, carta do rei no centro com o baralho em leque atrás, botão Jogar e 4 botões coloridos (Baralho, Loja, Arsenal, Magias); o resto virou uma linha discreta. **Aposta** **Aposta** com cartaz de "procurado" do rival e condições em blocos clicáveis; **Vitória** com faixa comemorativa.
 - Funciona no celular: a mesa vem primeiro e o Caos aparece dentro do feltro.
 
+- **Trilha mais espaçada**: paradas (loja, evento, acampamento) só depois das partidas 2 e 4 de cada bloco de 5 (2, 4, 7, 9, 12…); nas outras você segue direto para a próxima partida. O Acampamento ficou melhor para compensar: 1 item e 2 cobres, ou 6 cobres. Simulação: mesma duração média de run (14,6 → 14,3 partidas, dentro do ruído).
+- **Dica ao passar o mouse** nas cartas de goblin: número, cor, raridade, características com ícone, o que a maldição do monstro faz e cada slot de Magia (vazio ou com a Magia e o efeito).
+- **Slots de Magia visíveis**: bolinhas no canto de cima da carta (vazias com aro dourado, cheias em roxo brilhante) e legenda na tela de Baralho.
+
 ## Mudanças da versão 10.1
 
 - **Baralho até 30**: Baralho maior agora tem 5 níveis de +2 (70/110/155/215/290 ouro).
