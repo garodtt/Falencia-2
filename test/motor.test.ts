@@ -1,6 +1,6 @@
 // Gabarito do motor: runs só do robô, com sorteio fixo, têm que terminar exatamente iguais.
 // O gabarito (test/golden.json) foi gerado pelo motor novo depois de conferido rodada a rodada
-// contra a versão antiga (test/paridade.test.ts).
+// contra a versão 13, de um arquivo só (npm run paridade).
 // Mudou uma regra DE PROPÓSITO? Regenere com: UPDATE_GOLDEN=1 npm test
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';

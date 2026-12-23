@@ -1,5 +1,6 @@
-// Adaptador do robô para a versão antiga, de um arquivo só (legado/index.html), num jsdom.
-import { readFileSync } from 'node:fs';
+// Adaptador do robô para a versão antiga (a 13, de um arquivo só), num jsdom. O arquivo não fica
+// mais na árvore do projeto: ele é lido do histórico do git, no commit da versão 13.
+import { execFileSync } from 'node:child_process';
 import { JSDOM } from 'jsdom';
 import type { Adaptador, Escolha } from './robo.ts';
 
@@ -9,9 +10,14 @@ interface Antigo {
   Math: Math;
   Date: DateConstructor;
 }
+// commit da versão 13 (o último com o jogo num arquivo só)
+export const V13 = 'c7286c8';
 let html = '';
 export function versaoAntiga(random: () => number, n = 0): Adaptador {
-  html ||= readFileSync(new URL('../legado/index.html', import.meta.url), 'utf8');
+  html ||= execFileSync('git', ['show', `${V13}:index.html`], {
+    encoding: 'utf8',
+    maxBuffer: 1 << 24,
+  });
   const dom = new JSDOM(html, { runScripts: 'dangerously', url: `https://antigo${n}.test/` });
   const w = dom.window as unknown as Antigo & Window;
   w.Math.random = random;

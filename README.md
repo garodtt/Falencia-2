@@ -14,7 +14,6 @@ do Rei Falido, na partida 50.
 | `docs/REGRAS.md`    | as regras do roguelike, com todas as tabelas                        |
 | `docs/PROTOTIPO.md` | o que o jogo implementa, números, improvisos e histórico de versões |
 | `ferramentas/`      | o robô que joga runs sozinho (testes, paridade e simulador)         |
-| `legado/`           | a versão 13, de um arquivo só (referência)                          |
 | `CLAUDE.md`         | como o projeto é organizado e as regras para mexer nele             |
 
 ## Rodar
@@ -23,7 +22,8 @@ do Rei Falido, na partida 50.
 npm install
 npm run dev      # abre o jogo; #/sandbox para a vitrine
 npm run check    # formatação, lint e tipos
-npm test         # testes (motor, paridade com a versão antiga, regras, telas)
+npm test         # testes (motor, regras, padrão do código, telas)
+npm run paridade # confere o motor contra a versão 13 (do histórico do git)
 npm run build    # gera dist/
 npm run sim -- 0 rei 20   # robô: rei 0, árvore do rei comprada, 20 runs
 ```

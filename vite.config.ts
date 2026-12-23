@@ -13,7 +13,7 @@ export default defineConfig({
       browser: true,
       node: true,
     },
-    ignorePatterns: ['dist', 'node_modules', 'legado'],
+    ignorePatterns: ['dist', 'node_modules'],
     rules: {
       'constructor-super': 'error',
       'for-direction': 'error',
@@ -154,7 +154,7 @@ export default defineConfig({
     singleQuote: true,
     printWidth: 100,
     sortPackageJson: false,
-    ignorePatterns: ['dist', 'package-lock.json', 'test/golden.json', 'legado'],
+    ignorePatterns: ['dist', 'package-lock.json', 'test/golden.json'],
   },
   plugins: [tailwindcss(), react()],
   build: { chunkSizeWarningLimit: 700 },

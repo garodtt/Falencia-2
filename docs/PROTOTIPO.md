@@ -1,6 +1,6 @@
 # Falência Roguelike — O que o jogo implementa
 
-Este arquivo descreve tudo o que o jogo implementa: telas, regras, números, listas e o que foi improvisado. Desde a versão 14 o código mora em `src/game/` (motor) e `src/app/` (telas); até a versão 13 era um arquivo só, guardado em `legado/index.html`. As seções antigas abaixo das mudanças podem citar valores de versões anteriores; quando o código mudar, este arquivo também deve mudar.
+Este arquivo descreve tudo o que o jogo implementa: telas, regras, números, listas e o que foi improvisado. Desde a versão 14 o código mora em `src/game/` (motor) e `src/app/` (telas); até a versão 13 era um arquivo só (`index.html`, no histórico do git até o commit `c7286c8`). As seções antigas abaixo das mudanças podem citar valores de versões anteriores; quando o código mudar, este arquivo também deve mudar.
 
 Jogar: https://garodtt.github.io/Falencia-2/ · Regras em rascunho: [REGRAS.md](REGRAS.md)
 
@@ -10,7 +10,7 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 
 ## Técnico
 
-- Projeto TypeScript + React (ver `CLAUDE.md` e a versão 14 abaixo). Até a versão 13 era um arquivo só, guardado em `legado/index.html`.
+- Projeto TypeScript + React (ver `CLAUDE.md` e a versão 14 abaixo). Até a versão 13 era um arquivo só (commit `c7286c8`).
 - Visual copiado do jogo original (`garodtt/falencia`): tema escuro com as cores Radix (ardósia, âmbar de destaque, territórios vermelho/verde/índigo/âmbar), cartas de goblin na cor do território com ícones de característica em traço (sem a coroa de característica herdada, que não existe no roguelike), monstro roxo com a lua no verso, Caos em rosa, mão em leque e a mesa em três faixas (rival, centro, sua área). Magias usam violeta; a raridade aparece como contorno colorido da carta.
 - O progresso (ouro, reis, goblins, baralho, Galeria, Magias equipadas, predefinições, melhorias, desafios, recorde) fica no `localStorage` do navegador, na chave `falencia-roguelike-v2`. A versão anterior usava outra chave, então o progresso antigo não aparece aqui.
 - A run em andamento **não** é salva: recarregar a página no meio de uma run perde a run.
@@ -110,7 +110,7 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 
 O jogo saiu do arquivo único e virou um projeto organizado, com a mesma estrutura do `garodtt/falencia`: TypeScript + React 19 + Zustand + Tailwind v4 (tokens das escalas do Radix Colors) + Radix Primitives, ferramentas do Vite+ (`vp`), testes e publicação automática.
 
-- **Regras iguais, comprovado.** O motor (`src/game/`) foi portado linha a linha. Um robô joga runs inteiras com sorteio fixo no motor novo e na versão antiga (`legado/index.html`, num navegador de mentira) e as rodadas saem idênticas, texto por texto, em todos os reis e configurações de árvore, inclusive uma run até o Rei Falido (`test/paridade.test.ts`). Um gabarito (`test/golden.json`) trava o motor novo.
+- **Regras iguais, comprovado.** O motor (`src/game/`) foi portado linha a linha. Um robô joga runs inteiras com sorteio fixo no motor novo e na versão 13 (lida do histórico do git, num navegador de mentira) e as rodadas saem idênticas, texto por texto, em todos os reis e configurações de árvore, inclusive uma run até o Rei Falido (`npm run paridade`). Um gabarito (`test/golden.json`) trava o motor novo. O projeto não guarda mais HTML: o único é o `index.html` de uma linha que monta o React.
 - **Cartas legíveis.** Toda carta de goblin mostra as características escritas no rodapé (ícone + abreviação: Chp, Cic, Mon, Fed, Mal, Per) e os slots de Magia em losangos embaixo do número (vazio = papel, cheio = roxo). Número, slots e as primeiras características ficam na metade esquerda da carta, a parte que aparece na mão em leque. O balão (passar o mouse) continua com tudo por extenso.
 - **Mesa cabe na tela.** A mesa ocupa exatamente a altura da janela e a carta se ajusta à altura (a mão sempre visível). O placar e as cartas jogadas ficam ao lado do monstro (você à esquerda, o rival à direita), o que economiza duas faixas. No celular em pé, a mesa ocupa a tela e o painel do rival/Caos/você vai para baixo.
 - **Textos que quebravam.** A escolha de rei virou um cartão só (setas e os 4 retratos embaixo), sem cartas laterais sobrepostas; o botão "Começar com..." quebra linha em vez de vazar.

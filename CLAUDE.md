@@ -9,7 +9,7 @@ mensagens de commit.
 
 ```bash
 npm run check   # formatação + lint + tipos
-npm test        # motor (gabarito e paridade), regras, guarda-corpo do padrão e testes de tela
+npm test        # motor (gabarito), regras, guarda-corpo do padrão e testes de tela
 npm run build
 ```
 
@@ -36,10 +36,11 @@ a mesa em vários momentos. Também vai para o ar, em `.../#/sandbox`.
   improvisos, está em `docs/PROTOTIPO.md` (com o histórico de versões).
 - Regra mudou? Mude **juntos**: os docs, o código em `src/game/`, um teste em `test/regras.test.ts`
   e o gabarito (`UPDATE_GOLDEN=1 npm test`).
-- **Paridade:** `test/paridade.test.ts` joga as mesmas runs no motor novo e na versão antiga
-  (`legado/index.html`, a versão 13 de um arquivo só, num jsdom) e exige rodadas idênticas. Mudou
-  uma regra de propósito? A versão antiga deixa de ser referência: apague o teste de paridade (o
-  gabarito passa a ser a referência) e anote no `docs/PROTOTIPO.md`. Não mexa em `legado/`.
+- **Paridade:** o motor novo foi conferido contra a versão 13 (o jogo num arquivo só, que ficou
+  só no histórico do git, commit `c7286c8`): o mesmo robô, com o mesmo sorteio, joga as mesmas runs
+  nos dois e as rodadas saem idênticas (`npm run paridade`). O gabarito (`test/golden.json`) guarda
+  esse resultado. Enquanto nenhuma regra mudar de propósito, `npm run paridade` continua igual;
+  depois da primeira mudança de regra ele deixa de valer (é esperado) e o gabarito manda.
 - Só regenere o gabarito quando a mudança de regra for de propósito. Se `npm test` acusar
   diferença sem você ter mudado regra, é bug: conserte, não regenere.
 
@@ -50,11 +51,10 @@ src/game/      motor: dados, regras, rival, partida, run, ações. NUNCA importa
   data/        tabelas puras: reis, Magias, itens, Caos, rivais, árvores, glossário
   state.ts     M (meta, salva no localStorage), R (run, null fora dela), S (fluxo de telas)
   actions.ts   tudo que o jogador pode fazer: A.nome(valor)
-src/app/       a tela inteira, em React. index.html só tem <div id="root">.
+src/app/       a tela inteira, em React. index.html só tem <div id="root"> (HTML no projeto: só ele).
 src/sandbox/   a página #/sandbox. O jogo não importa nada daqui.
 ferramentas/   o robô (robo.ts), os adaptadores dele (motor.ts, antigo.ts), paridade e simulador
-legado/        a versão 13, de um arquivo só (referência da paridade; não editar)
-test/          node:test: padrão, regras, gabarito e paridade
+test/          node:test: padrão, regras e gabarito
 docs/          regras e o que o jogo implementa
 ```
 
@@ -68,7 +68,7 @@ docs/          regras e o que o jogo implementa
 - Som e animação: `app/fx.ts` (sons pelo `hooks.sfx`; FLIP das cartas, tremor e moedas depois de
   cada render). Medir posição com `querySelector` é permitido; mudar a tela por ele, não.
 - Tudo que sorteia passa por `Math.random` (`game/rng.ts`): os testes trocam por um sorteio fixo.
-  Não use outro gerador nem mude a ordem dos sorteios sem querer (quebra gabarito e paridade).
+  Não use outro gerador nem mude a ordem dos sorteios sem querer (quebra o gabarito).
 
 ## Tela: só React
 
@@ -122,7 +122,7 @@ por território. Use **só** os tokens:
 
 ## Testes
 
-- `test/*.test.ts` (node:test): padrão, regras, gabarito (`motor.test.ts`) e paridade.
+- `test/*.test.ts` (node:test): padrão, regras e gabarito (`motor.test.ts`).
 - `src/**/*.test.tsx` (Vitest + Testing Library): telas. Importe de `src/test-utils.tsx`.
 - Robô e simulador: `npm run sim -- [rei] [config] [runs]` mostra quantas partidas o robô vence
   (bom para medir balanço depois de mudar números).

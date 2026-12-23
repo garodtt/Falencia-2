@@ -1,7 +1,7 @@
 // Robô que joga runs inteiras sozinho. Ele só fala com o jogo por um "adaptador", então o mesmo
-// robô joga o motor novo (src/game) e a versão antiga de um arquivo só (legado/index.html, num
-// jsdom). Com o mesmo sorteio fixo, os dois têm que jogar exatamente as mesmas partidas: é o
-// teste de paridade (test/paridade.test.ts). Também serve de simulador de balanço (sim.ts).
+// robô joga o motor novo (src/game) e a versão 13, de um arquivo só (lida do histórico do git, num
+// jsdom). Com o mesmo sorteio fixo, os dois têm que jogar exatamente as mesmas partidas: é
+// a paridade (npm run paridade). Também serve de simulador de balanço (sim.ts).
 import type { Card, Flow, Meta, Run, SkillNode } from '../src/game/types.ts';
 
 export interface Escolha {
