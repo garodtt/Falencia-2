@@ -106,6 +106,20 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 | Rei Olho-de-Vidro | Azul | **Lente de Vidro:** margem ±1 sempre; ±2 com monstro Azul |
 | Rainha Dente-de-Ouro | Amarelo | **Mercadora:** +2 moedas por partida vencida, 20% de desconto na loja do caminho e Gorjeta: depois da revelação, paga 2 moedas da run para mudar a soma em ±1 (1× por rodada) |
 
+## Mudanças da versão 13 (identidade de cordel)
+
+Pesquisa: sinais de interface feita por IA (caixas arredondadas iguais, brilhos, rótulos em cima de tudo, gradientes, animação em tudo), jogos de referência (Darkest Dungeon, Papers, Please, Inscryption, Buckshot Roulette, Card Shark, Pentiment, Balatro, Slay the Spire, Hades) e literatura de cordel com xilogravura.
+
+- **Identidade de folheto de cordel**: papel kraft, folhetos coloridos por território, tinta preta, carimbo vermelho como único destaque; fontes Alegreya e Alegreya SC; cantos quase retos, sem brilhos nem gradientes.
+- **Retratos em xilogravura gerados** para cada goblin a partir das características (chapéu, cicatriz, monóculo, fedor, olho maluco, pereba); reis com coroa; rivais com retrato e expressão (debocha quando vence, murcha quando perde); monstro em xilogravura invertida, dormindo de olhos fechados.
+- **Cartas como folhetos**: número grande no canto (leitura em leque), raridade em losangos, slots de Magia como furos; carta jogada mostra o valor que realmente contou (ex.: 0 pela maldição).
+- **Mesa de madeira**: rival sentado do outro lado; placar em papeletas com a soma montada (16 + 8 = 24); resultado como carimbo (CRAVOU!, RODADA SUA, RODADA DO RIVAL, EMPATE).
+- **Início como capa de cordel** ("A peleja da Rainha Musgo-Podre contra o Rei Falido") e balcão com objetos talhados: Baú do baralho, Barraca do Reino, Arsenal, Livro de Magias.
+- **Aposta como nota promissória** assinada, com o cartaz de "Procura-se" do rival; **fim de run como folheto em sextilha** com carimbo FALIDO/FALIDA, guardado na **Estante de cordéis**.
+- **Chefe visível antes**: a aposta e a trilha dizem qual chefe espera na próxima partida múltipla de 5.
+- **Escrivão**: dicas curtas na mesa nas 3 primeiras partidas das 3 primeiras runs.
+- Evento e Acampamento redesenhados em xilogravura.
+
 ## Mudanças da versão 12 (game feel e telas)
 
 Base: pesquisa sobre Balatro (camadas de resposta em cada jogada), Slay the Spire (tela limpa, dica nas palavras-chave), Inscryption (mesa física), Game UI Database e textos sobre carga cognitiva no HUD. Animações feitas com a Web Animations API do navegador, sem biblioteca externa.
