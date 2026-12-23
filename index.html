@@ -413,6 +413,70 @@ button.link{all:unset;cursor:pointer;color:var(--g11);text-decoration:underline;
 .card .slots b.on{background:radial-gradient(circle at 35% 30%,#e8dcff,#9b7bff 45%,#4b2fa8);box-shadow:0 0 0 1.5px #d9c8ff,0 0 8px #9b7bff}
 .slotleg{display:inline-flex;align-items:center;gap:6px}.slotleg i{width:12px;height:12px;border-radius:50%;background:#3a2a18;box-shadow:0 0 0 1.5px #b08a4a;display:inline-block}.slotleg i.on{background:#9b7bff;box-shadow:0 0 0 1.5px #d9c8ff}
 
+/* ===== v12: game feel, cenas, recibo, álbum ===== */
+#hand .card{transition:transform .15s cubic-bezier(.34,1.56,.64,1)}
+#hand .card:hover{transform:var(--base) translateY(-12px) scale(1.05)!important;z-index:40!important}
+#hand .card.sel{transform:var(--base) translateY(-24px) scale(1.08)!important;z-index:41!important}
+.cards .card[data-a]:hover,.deckfan .card:hover{translate:0 -6px}
+.cards .card{transition:translate .15s}
+.mon.sleep{animation:breathe 3.4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.025) translateY(-2px)}}
+.felt{position:relative;overflow:hidden}.flash{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;border-radius:inherit}
+.coin.fly{position:fixed;left:0;top:0;z-index:70;pointer-events:none;width:20px;height:20px}
+.toast{top:70px;bottom:auto;max-width:min(560px,92vw);background:linear-gradient(170deg,var(--paper),var(--paper2));color:var(--ink);border:0;box-shadow:inset 0 0 0 2px rgba(80,50,20,.35),0 14px 30px rgba(0,0,0,.5);font:700 14px/1.4 var(--ui);padding:12px 18px;text-align:center}
+.snd[aria-pressed=false]{opacity:.7}
+.scrhead{display:flex;align-items:center;gap:14px;margin-bottom:6px}.scrhead h2{margin:0;flex:1}
+/* cenas */
+.scene{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center;padding:clamp(16px,3vw,34px);border-radius:24px;background:radial-gradient(120% 100% at 30% 0%,#2b2a4a,#151226 60%,#0f0c18);border:2px solid #3a3360;box-shadow:0 18px 40px rgba(0,0,0,.5);min-height:min(520px,70vh)}
+.sceneart{width:100%;height:auto;max-height:360px;overflow:visible}
+.flame{transform-origin:181px 186px;animation:flick 1.1s ease-in-out infinite alternate}
+@keyframes flick{0%{transform:scale(1,1) skewX(0)}50%{transform:scale(.96,1.06) skewX(2deg)}100%{transform:scale(1.03,.95) skewX(-2deg)}}
+.scenebody{display:grid;gap:12px;justify-items:start}.scenebody h2{margin:0;font-size:clamp(28px,4vw,44px)}
+.parch{padding:16px 18px;border-radius:12px;background:linear-gradient(170deg,var(--paper),var(--paper2));color:var(--ink);font:700 17px/1.45 var(--ui);box-shadow:inset 0 0 0 2px rgba(80,50,20,.35),0 8px 18px rgba(0,0,0,.4);max-width:46ch}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
+.choice{display:grid;justify-items:center;gap:6px;text-align:center;padding:18px 14px;min-height:150px;border-radius:16px;background:linear-gradient(170deg,var(--paper),var(--paper2));color:var(--ink);text-shadow:none;box-shadow:inset 0 0 0 2px rgba(80,50,20,.35),0 5px 0 #6b4a22,0 12px 24px rgba(0,0,0,.45)}
+.choice:hover:not(:disabled){filter:none;transform:translateY(-4px) rotate(-.6deg)}
+.choice b{font:400 21px var(--disp)}.choice>span:last-child{font:700 14px var(--ui);color:#5a4128}
+.choice .cic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#2a1d12;color:var(--accent)}
+/* recibo do fim */
+.endwrap{display:grid;justify-items:center;gap:18px}
+.receipt{width:min(460px,100%);padding:26px 26px 34px;background:linear-gradient(#f7ecd2,#ead8b0);color:var(--ink);box-shadow:0 20px 44px rgba(0,0,0,.55);transform:rotate(-1deg);clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),95% 100%,90% calc(100% - 12px),85% 100%,80% calc(100% - 12px),75% 100%,70% calc(100% - 12px),65% 100%,60% calc(100% - 12px),55% 100%,50% calc(100% - 12px),45% 100%,40% calc(100% - 12px),35% 100%,30% calc(100% - 12px),25% 100%,20% calc(100% - 12px),15% 100%,10% calc(100% - 12px),5% 100%,0 calc(100% - 12px));display:grid;gap:10px;text-align:center}
+.receipt .mut{color:#6a5035}.receipt .rk{margin:0;font:800 13px var(--ui);color:#8a4a22}.receipt h2{margin:0;font-size:clamp(36px,6vw,52px);color:#7a1f16}.receipt.gold h2{color:#8a6414}
+.rstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px 0;border-block:2px dashed rgba(80,50,20,.35)}
+.rstats span{display:grid;font:700 12px var(--ui);color:#6a5035}.rstats b{font:400 30px/1 var(--disp);color:var(--ink)}
+.bill{display:grid;gap:4px;text-align:left;font:700 14px var(--ui);font-variant-numeric:tabular-nums}.bill div{display:flex;justify-content:space-between;gap:10px}
+.bill .total{margin-top:6px;padding-top:8px;border-top:2px solid var(--ink);font:400 22px var(--disp)}.bill .total b{color:#8a6414}
+/* álbum */
+.album{margin-top:18px}.album h3{margin:0 0 8px}
+.slots-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:14px;--cw:112px}
+.aslot{position:relative;display:grid;gap:6px;justify-items:center;align-content:start;text-align:center}.aslot .small{font-size:12px;line-height:1.3}
+.aslot .cnt{position:absolute;top:-6px;right:6px;background:var(--accent);color:var(--on-accent);font:400 14px var(--disp);padding:1px 8px;border-radius:999px}
+.card.ghost{display:grid;place-items:center;border:2px dashed color-mix(in srgb,var(--rc) 60%,transparent);background:repeating-linear-gradient(45deg,#1f1812 0 8px,#241c15 8px 16px);color:color-mix(in srgb,var(--rc) 80%,#fff)}
+.card.ghost span{font:400 40px var(--disp);opacity:.8}
+/* missões */
+.mislist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:0 18px;border-top:1px solid var(--g6)}
+.mis{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--g6)}
+.mis .chk{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--g7);display:grid;place-items:center;font:800 14px var(--ui);color:#140f0b}
+.mis.done .chk{background:var(--good);box-shadow:none}.mis.done{opacity:.55}
+.mis b{display:block;font:400 16px var(--disp)}.mis div span{font:600 13px var(--ui);color:var(--g11)}
+.mis .prize{font:800 12px var(--ui);padding:3px 9px;border-radius:999px;background:#120d09;color:var(--g11);box-shadow:inset 0 0 0 1px var(--g6);white-space:nowrap}.mis .prize.rare{color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+/* regras */
+.howto{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.howto>div{display:grid;gap:4px;align-content:start;padding:12px;border-radius:14px;background:#120d09;box-shadow:inset 0 0 0 1px var(--g6)}
+.howto b{font:400 17px var(--disp)}.howto span{font:600 13px/1.4 var(--ui);color:var(--g11)}
+.hv{display:flex;gap:6px;justify-content:center;align-items:center;min-height:96px}.howto .hvbig{font:400 64px/1 var(--disp);color:var(--good)}
+.modal>.box{background:linear-gradient(#2b2119,#1c150f);border-color:var(--g7)}
+@media(max-width:780px){.scene{grid-template-columns:minmax(0,1fr)}.sceneart{max-height:220px}.choices,.howto{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.mon.sleep,.flame{animation:none}}
+
+.shelf{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;padding:22px 18px 0;border-radius:18px 18px 6px 6px;background:linear-gradient(#241a12,#1b140e);box-shadow:inset 0 0 0 1px var(--g6);border-bottom:16px solid #6b4527;--cw:118px}
+.ware{display:grid;justify-items:center;gap:8px;margin-bottom:-8px}
+.ware .card{transform:rotate(-1.5deg)}.ware:nth-child(even) .card{transform:rotate(1.5deg)}
+.price{min-height:36px;padding:4px 14px;font-size:16px;gap:6px;position:relative;z-index:2}.price .coin{width:16px;height:16px}
+details.box>summary{cursor:pointer;list-style:none}details.box>summary::-webkit-details-marker{display:none}details.box>summary::before{content:'▸ ';color:var(--accent)}details.box[open]>summary::before{content:'▾ '}
+.scrhead .res-pill{font-size:16px}
+
+.snd{width:40px;padding:0}@media(max-width:600px){.top .lbl{display:none}.top .it{padding:6px 10px}.top .res-pill small{display:none}.top .crestm{display:none}.top .brand{font-size:19px}.prog{min-width:0;flex:1 1 100%;order:9}}
 </style>
 
 </head>
@@ -440,6 +504,7 @@ button.link{all:unset;cursor:pointer;color:var(--g11);text-decoration:underline;
 <symbol id="i-rotate" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M5.5 8A8 8 0 0 1 18 6"/><path d="M18.5 2.5V6.5h-4"/></symbol>
 <symbol id="i-swords" viewBox="0 0 24 24"><path d="M4 4l9 9M20 4l-9 9M6 16l-2 4M18 16l2 4M8 14l2 2M16 14l-2 2"/></symbol>
 <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+<symbol id="i-snd" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol><symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></symbol>
 <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></symbol>
 </defs></svg>
 <div id="tip" role="tooltip"></div><div id="app"><div class="wrap"><h1>Falência Roguelike</h1><p>Carregando a mesa…</p></div></div>
@@ -1117,12 +1182,12 @@ function cleanKit(){const left={};M.ars.forEach(k=>left[k]=(left[k]||0)+1);M.kit
 function bossLoot(){if(!R.rv.boss)return null;const p=R.rv.boss===2?1:.35;if(Math.random()>=p)return null;const k=Math.random()<(R.rv.boss===2?.3:0)?pick(IKR):pick(IKC);M.ars.push(k);return k}
 function scrArsenal(){cleanKit();const groups={};M.ars.forEach(k=>groups[k]=(groups[k]||0)+1);const keys=Object.keys(groups).sort((a,b)=>IT(a).n.localeCompare(IT(b).n));
  const done=MIS.filter(m=>M.mis[m.id]).length;
- return`<div class="wrap"><div class="row" style="justify-content:space-between"><h2>Arsenal</h2><button class="sec" data-a="go" data-v="inicio">Voltar</button></div>
+ return`<div class="wrap"><div class="scrhead"><button class="sec it" data-a="go" data-v="inicio">‹ Voltar</button><h2>Arsenal</h2></div>
  <p class="mut">Seus itens permanentes. Escolha quais vão na Bolsa da próxima run. Um item gasto na run volta para o Arsenal quando a run acaba. Itens achados durante a run (lojas, vitórias, eventos) são descartáveis e somem no fim.</p>
  <div class="box"><div class="row" style="justify-content:space-between"><b>${ic('bag')} Bolsa da próxima run: ${M.kit.length}/${bolsaCap()}</b></div><div class="cards md">${M.kit.length?M.kit.map(k=>`<div style="display:grid;gap:6px;justify-items:center">${itemCard(k)}<button class="sec it" data-a="kitDel" data-v="${k}">Tirar</button></div>`).join(''):'<span class="small mut">Vazia. Escolha itens abaixo.</span>'}</div></div>
  <h3>Itens no Arsenal (${M.ars.length})</h3><div class="cards md">${keys.map(k=>{const l=ilv(k),b=ib(k);const free=groups[k]-kitCount(k);return`<div style="display:grid;gap:6px;justify-items:center">${itemCard(k)}<span class="small mut">${groups[k]}× · ${free} livre(s)</span><button class="it" data-a="kitAdd" data-v="${k}" ${free>0&&M.kit.length<bolsaCap()?'':'disabled'}>Levar</button>${ITEMS[b].lv&&l<3?`<button class="magb it" data-a="forja" data-v="${k}" ${M.ouro>=FORJA[l]?'':'disabled'}>Forjar Nv${l+1} · ${FORJA[l]} ouro</button>`:''}</div>`}).join('')}</div>
  <h3>Missões (${done}/${MIS.length})</h3><p class="small mut">Cada missão cumprida dá um item permanente. Chefes também podem deixar itens: 35% de chance nos chefes e item garantido nos chefes complexos.</p>
- <div class="grid">${MIS.map(m=>`<div class="node" style="cursor:default;${M.mis[m.id]?'opacity:.55':''}"><b>${M.mis[m.id]?'✓ ':''}${m.n}</b><span class="small">${m.d}</span><span class="small mut">Prêmio: ${IT(m.it).n}${ITEMS[m.it].rare?' (raro)':''}</span></div>`).join('')}</div></div>`}
+ <div class="mislist">${MIS.slice().sort((a,b)=>(M.mis[a.id]?1:0)-(M.mis[b.id]?1:0)).map(m=>`<div class="mis ${M.mis[m.id]?'done':''}"><span class="chk">${M.mis[m.id]?'✓':''}</span><div><b>${m.n}</b><span>${m.d}</span></div><span class="prize${ITEMS[m.it].rare?' rare':''}">${IT(m.it).n}</span></div>`).join('')}</div></div>`}
 // ================= Combos (comprados na loja do início) =================
 const COMBOS={
  bando_cor:{n:'Bando da Cor',p:20,c:'8+ goblins da mesma cor no baralho',t:'Margem ±1 contra monstros dessa cor.',ok:d=>[0,1,2,3].some(c=>d.filter(g=>g.c===c).length>=8)},
@@ -1233,14 +1298,18 @@ A.savePreset=v=>{const i=+v;M.presets[i]={name:`Predefinição ${i+1}`,equip:JSO
 A.loadPreset=v=>{const p=M.presets[+v];if(!p)return;M.equip=JSON.parse(JSON.stringify(p.equip));cleanEquip();toast('Predefinição carregada (o que faltava na Galeria ou no baralho ficou de fora).');render()};
 A.reset=()=>{S.modal={t:'Apagar progresso?',body:'<p>Some o ouro, a Mochila, a Galeria, os reis e as melhorias.</p><button data-a="resetYes">Apagar tudo</button> <button class="sec" data-a="close">Voltar</button>'};render()};
 A.resetYes=()=>{M=fresh();save();S={scr:'inicio',modal:null,sel:[],kingPick:0,colTab:'baralho',fsel:[]};R=null;render()};
-A.rules=()=>{S.modal={t:'Como jogar (protótipo)',body:`<ol class="small">
+A.rules=()=>{const ex=[mkCard(12,1),mkCard(9,2)];S.modal={t:'Como jogar',body:`<div class="howto"><div><div class="hv" style="--cw:64px"><div class="card mon sleep"><svg class="ic moonic" aria-hidden="true"><use href="#i-moon"/></svg><span class="mlab">10 a 40</span></div></div><b>1. O monstro dorme</b><span>Ele vale de 10 a 40. Você só vê o valor depois de jogar.</span></div>
+<div><div class="hv" style="--cw:56px">${ex.map(g=>cardH(g,{})).join('')}</div><b>2. Jogue 1 a 3 goblins</b><span>A soma deles tenta chegar o mais perto do monstro, para cima ou para baixo.</span></div>
+<div><div class="hv"><span class="hvbig">21</span></div><b>3. Quem chegar mais perto leva</b><span>Acertou em cheio (cravou): rouba 2 cartas do rival. Chegou mais perto: elimina 1.</span></div>
+<div><div class="hv"><span class="hvbig" style="color:var(--bad)">0</span></div><b>4. Mão vazia é falência</b><span>Esvazie a mão do rival para vencer a partida. A run segue até você perder ou vencer o Trono.</span></div></div>
+<details class="small"><summary><b>Todas as regras</b></summary><ol class="small">
 <li>Cada rodada um monstro de 10 a 40 aparece dormindo. Escolha de 1 a 3 goblins tentando chegar o mais perto do valor dele, para cima ou para baixo.</li>
 <li>Na partida você tem 10 cartas na mão e o resto do baralho no monte. Antes de jogar, pode descartar até 2 cartas selecionadas (2 descartes por partida).</li>
 <li>Depois da revelação, use itens ☀ e veja a conta ao vivo. Margem ±1 quando um goblin seu é da cor do monstro.</li>
 <li>Cravou: rouba 2 cartas. Chegou mais perto: elimina 1. Perdeu: suas cartas jogadas vão para o cemitério. Mão vazia = falência.</li>
 <li>Vencer a partida devolve tudo; perder encerra a run. Chefe a cada 5 partidas, sempre com pacote.</li>
 <li>Pacotes (3 opções, escolha 1) são a única fonte de goblins novos e de Magias. Magias vão nos slots dos goblins Escassos ou melhores.</li>
-<li>Antes da run, equipe Magias em Preparar run. Na Mochila, funda ou sacrifique goblins.</li></ol><button class="sec" data-a="close">Fechar</button>`};render()};
+<li>Antes da run, equipe Magias em Preparar run. Na Mochila, funda ou sacrifique goblins.</li></ol></details><p><button data-a="close">Entendi</button></p>`};render()};
 let toastT;function toast(m){S.toast=m;render();clearTimeout(toastT);toastT=setTimeout(()=>{S.toast=null;render()},3500)}
 // ================= render =================
 const TICO={1:'hat',2:'scar',4:'monocle',8:'stink',16:'spiral',32:'sore'};
@@ -1255,18 +1324,18 @@ function cardH(g,o={}){
  const title=`${g.v} ${COR[g.c]} · ${RAR[g.r]}${mg.length?' · Magias: '+mg.map(m=>MAG[m].n).join(', '):''}`;
  const trn=[1,2,4,8,16,32].filter(t=>traits(g)&t);const esc=x=>String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
  const tip=`<b>${g.v} · ${COR[g.c]} · ${RAR[g.r]}</b><div class="tt">${trn.map(t=>`<span>${ic(TICO[t])}${TRN[t]}</span>`).join('')||'<span>sem características</span>'}</div><small>Se o monstro amaldiçoar uma característica (ex.: “Chapéu = 0”), quem a tem vale 0 nessa rodada.</small>${ns?`<div class="ts">${Array.from({length:ns},(_,i)=>mg[i]?`<span class="on">◆ <b>${MAG[mg[i]].n}</b>: ${MAG[mg[i]].t}</span>`:'<span>◇ slot de Magia vazio</span>').join('')}</div>`:'<small>Sem slot de Magia (só Escassa ou melhor tem).</small>'}`;
- return`<div class="card gob c${g.c} r${g.r} ${o.sm?'sm':''} ${o.cls||''}" style="--rc:var(--r${g.r});${o.sty||''}" ${act(o)} data-tip="${esc(tip)}" aria-label="${title}"><span class="sv">${g.v}</span>${ns?`<span class="slots">${Array.from({length:ns},(_,i)=>`<b class="${i<mg.length?'on':''}">${i<mg.length?MAG[mg[i]].n[0]:''}</b>`).join('')}</span>`:''}<span class="face"><span class="bv">${g.v}</span></span>${mg.length&&!o.sm?`<span class="mgt">${mg.map(m=>MAG[m].n).join(' · ')}</span>`:''}<span class="trs">${tr}</span></div>`}
+ return`<div class="card gob c${g.c} r${g.r} ${o.sm?'sm':''} ${o.cls||''}" data-u="${g.uid||g.id}" style="--rc:var(--r${g.r});${o.sty||''}" ${act(o)} data-tip="${esc(tip)}" aria-label="${title}"><span class="sv">${g.v}</span>${ns?`<span class="slots">${Array.from({length:ns},(_,i)=>`<b class="${i<mg.length?'on':''}">${i<mg.length?MAG[mg[i]].n[0]:''}</b>`).join('')}</span>`:''}<span class="face"><span class="bv">${g.v}</span></span>${mg.length&&!o.sm?`<span class="mgt">${mg.map(m=>MAG[m].n).join(' · ')}</span>`:''}<span class="trs">${tr}</span></div>`}
 const back=(n)=>Array.from({length:n},()=>`<div class="card back"><span>F</span></div>`).join('');
 function monH(){const m=R.mon;const awake=R.ph!=='dormindo';
  const dots=ts=>`<span class="mdots">${ts.map(t=>`<i class="c${t}b" title="${COR[t]}"></i>`).join('')}</span>`;
  if(!awake){const peek=R.use.peek;return`<div class="card mon sleep">${dots(m.ts)}${ic('moon')}<span class="mlab">${peek?`Luneta: ${m.v}`:'vale de 10 a 40'}</span>${peek&&m.curse?`<span class="mcur">${ic(TICO[m.curse])}${TRN[m.curse]} = 0</span>`:''}</div>`.replace(ic('moon'),'<svg class="ic moonic" aria-hidden="true"><use href="#i-moon"/></svg>')}
  const mod=target()-m.v;
- return`<div class="card mon revin">${dots(m.ts)}${mod?`<span class="mmod">${mod>0?'+':''}${mod} → ${target()}</span>`:''}<span class="mv">${m.v}</span>${m.curse?`<span class="mcur">${ic(TICO[m.curse])}${TRN[m.curse]} = 0</span>`:''}<span class="mlab">Monstro</span></div>`}
-function top(){const k=M.rei!=null?KINGS[M.rei]:null;if(S.scr==='inicio'&&M.started&&!R)return`<div class="top bare"><span class="res-pill" title="Ouro"><span class="coin"></span>${M.ouro}<small>ouro</small></span><button class="sec it" data-a="rules">${ic('book')} Regras</button></div>`;const rg=R?regiao(R.n):null;return`<div class="top"><span class="brand">${ic('crown',20)} Falência</span>
- ${R?`<span class="prog"><b>Partida ${R.n} de 50 · ${rg[1]}</b><span class="bar"><i style="width:${Math.min(100,(R.n-1)/50*100)}%"></i></span></span><span class="res-pill" title="Cobres da run"><span class="coin run"></span>${R.coins}<small>cobres</small></span>`:''}
- <span class="res-pill" title="Ouro (fica entre as runs)"><span class="coin"></span>${M.ouro}<small>ouro</small></span>
+ return`<div class="card mon ${FX.ph==='dormindo'?'revin':''}">${dots(m.ts)}${mod?`<span class="mmod">${mod>0?'+':''}${mod} → ${target()}</span>`:''}<span class="mv">${m.v}</span>${m.curse?`<span class="mcur">${ic(TICO[m.curse])}${TRN[m.curse]} = 0</span>`:''}<span class="mlab">Monstro</span></div>`}
+function top(){const k=M.rei!=null?KINGS[M.rei]:null;if(S.scr==='inicio'&&M.started&&!R)return`<div class="top bare"><span class="res-pill our" title="Ouro"><span class="coin"></span>${M.ouro}<small>ouro</small></span><button class="sec it snd" data-a="som" aria-pressed="${M.som!==false}" aria-label="${M.som===false?'Ligar o som':'Desligar o som'}" title="${M.som===false?'Som desligado':'Som ligado'}">${ic(M.som===false?'mute':'snd',18)}</button><button class="sec it" data-a="rules" aria-label="Regras">${ic('book')}<span class="lbl"> Regras</span></button></div>`;const rg=R?regiao(R.n):null;return`<div class="top"><span class="brand">${ic('crown',20)} Falência</span>
+ ${R?`<span class="prog"><b>Partida ${R.n} de 50 · ${rg[1]}</b><span class="bar"><i style="width:${Math.min(100,(R.n-1)/50*100)}%"></i></span></span><span class="res-pill cob" title="Cobres da run"><span class="coin run"></span>${R.coins}<small>cobres</small></span>`:''}
+ <span class="res-pill our" title="Ouro (fica entre as runs)"><span class="coin"></span>${M.ouro}<small>ouro</small></span>
  ${k?`<span class="crestm" style="--kc:var(--c${k.cor})" title="${k.nome}">${k.nome.split(' ').pop()[0]}</span>`:''}
- <button class="sec it" data-a="rules">${ic('book')} Regras</button></div>`}
+ <button class="sec it snd" data-a="som" aria-pressed="${M.som!==false}" aria-label="${M.som===false?'Ligar o som':'Desligar o som'}" title="${M.som===false?'Som desligado':'Som ligado'}">${ic(M.som===false?'mute':'snd',18)}</button><button class="sec it" data-a="rules" aria-label="Regras">${ic('book')}<span class="lbl"> Regras</span></button></div>`}
 function deckOf(){return M.deck.map(id=>M.cards.find(g=>g.id===id)).filter(Boolean)}
 function kingCarousel(mode){const N=KINGS.length,k=S.kingPick;const pos=i=>{let d=i-k;if(d>N/2)d-=N;if(d<-N/2)d+=N;return d};
  return`<div class="carousel"><button class="sec car-arrow" data-a="kingNav" data-v="-1" aria-label="Rei anterior">‹</button><div class="car-stage">${KINGS.map((x,i)=>{const d=pos(i);const own=M.reis.includes(i);return`<div class="kcard ${mode==='loja'&&!own?'off':''}" style="--kc:var(--c${x.cor});transform:translateX(${d*230}px) scale(${d?0.78:1}) rotateY(${d*-18}deg);opacity:${Math.abs(d)>1?0:d?.55:1};z-index:${10-Math.abs(d)}" data-a="king" data-v="${i}"><div class="crest">${x.nome.split(' ').pop()[0]}</div><div><h3>${x.nome}</h3><span class="small mut">Território ${COR[x.cor]} · herdeiros ${x.heirs[0]} a ${x.heirs[1]}</span></div><span class="small"><b>${x.hab}:</b> ${x.txt}</span>${mode==='loja'?(own?(M.rei===i?'<span class="tag" style="color:var(--good)">Jogando</span>':'<span class="tag">Comprado</span>'):'<span class="tag">60 ouro</span>'):''}</div>`}).join('')}</div><button class="sec car-arrow" data-a="kingNav" data-v="1" aria-label="Próximo rei">›</button></div>
@@ -1315,10 +1384,10 @@ function scrLoja(){const tab=S.shopTab||'reis';const k=KINGS[M.rei];const T=[['r
  else if(tab==='terr'){const ids=Object.keys(TSK).filter(x=>TSK[x].c===k.cor);const t=skTree(ids,{cols:4,tier:id=>TSK[id].cap?2:1,col:id=>TSK[id].cap?(TSK[id].col===1?1:2):TSK[id].col,reqs:id=>TSK[id].cap?Object.keys(TSK).filter(x=>TSK[x].c===k.cor&&!TSK[x].cap).map(x=>x+':2'):[],tierName:t=>t===2?'Final · escolha 1 de 2 · pede 2 trilhas no Nv2':'Trilhas · 3 níveis cada'});body=`<p class="small mut">Valem quando você joga com um rei do território ${COR[k.cor]}.</p><div class="skwrap">${t.html}${skSide(t.sel)}</div>`}
  else if(tab==='reino'){const t=skTree(Object.keys(UPS),{tierName:t=>t===4?'Final · escolha 1 de 2':'Nível '+t});body=`<p class="small mut">Melhorias gerais que valem para qualquer rei.</p><div class="skwrap">${t.html}${skSide(t.sel)}</div>`}
  else body=combosH();
- return`<div class="wrap"><div class="row" style="justify-content:space-between"><h2>Loja do início</h2><button class="sec" data-a="go" data-v="inicio">Voltar</button></div>
+ return`<div class="wrap"><div class="scrhead"><button class="sec it" data-a="go" data-v="inicio">‹ Voltar</button><h2>Loja do início</h2></div>
  <p class="small mut">Aqui você compra reis, habilidades e combos com ouro. Goblins, Magias e pacotes só caem durante a run.</p>
  <div class="shoptabs">${T.map(([id,n])=>`<button class="${tab===id?'on':'sec'}" data-a="shopTab" data-v="${id}">${n}</button>`).join('')}</div>${body}</div>`}
-function scrLojaOld(){return`<div class="wrap"><div class="row" style="justify-content:space-between"><h2>Loja do início</h2><button class="sec" data-a="go" data-v="inicio">Voltar</button></div>
+function scrLojaOld(){return`<div class="wrap"><div class="scrhead"><button class="sec it" data-a="go" data-v="inicio">‹ Voltar</button><h2>Loja do início</h2></div>
  <p class="small mut">A loja não vende goblins, Magias nem pacotes: eles só caem durante a run. Aqui você compra reis, as árvores de habilidade do rei e do território, e melhorias gerais.</p>
  <h3 style="margin-top:14px">Reis e rainhas</h3><div class="kings">${KINGS.map((x,i)=>`<div class="king"><b><span class="dot c${x.cor}b"></span>${x.nome}</b><span class="small">${x.hab}: ${x.txt}</span>${M.reis.includes(i)?(M.rei===i?'<span class="tag" style="background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)">Jogando</span>':`<button class="sec it" data-a="useKing" data-v="${i}">Jogar com ele</button>`):`<button class="it" data-a="buyKing" data-v="${i}" ${M.ouro<60?'disabled':''}>Comprar · 60 ouro</button>`}</div>`).join('')}</div>
  ${treesH()}
@@ -1356,19 +1425,20 @@ function scrCol(){const inDeck=new Set(M.deck);const deck=M.cards.filter(g=>inDe
  const cnt=[0,0,0,0];deck.forEach(g=>cnt[g.c]++);const tab=S.colTab;
  const ms=S.msel||[];const list=(arr,mode)=>`<div class="cards">${arr.map(g=>`<div style="display:grid;gap:6px;justify-items:center">${cardH(g,{a:mode==='f'?'fsel':S.multi?'msel':'cardInfo',v:g.id,cls:mode==='f'&&S.fsel.includes(g.id)?'pick':S.multi&&ms.includes(g.id)?'msel':''})}${mode==='f'||S.multi?'':`<button class="sec it" style="min-height:30px;padding:2px 8px;font-size:12px" data-a="toggleDeck" data-v="${g.id}">${inDeck.has(g.id)?'→ Mochila':'→ Baralho'}</button>`}</div>`).join('')||'<p class="mut">Vazio.</p>'}</div>`;
  const fsc=S.fsel.map(id=>M.cards.find(g=>g.id===id)).filter(Boolean);const fv=fsc.length?Math.ceil(fsc.reduce((s,g)=>s+g.v,0)/fsc.length):0;
- return`<div class="wrap"><div class="row" style="justify-content:space-between"><h2>Mochila e baralho</h2><button class="sec" data-a="go" data-v="inicio">Voltar</button></div>
+ return`<div class="wrap"><div class="scrhead"><button class="sec it" data-a="go" data-v="inicio">‹ Voltar</button><h2>Mochila e baralho</h2></div>
  <div class="tabs"><button class="${tab==='baralho'?'':'sec'} it" data-a="tab" data-v="baralho">Baralho e Mochila</button><button class="${tab==='fusao'?'':'sec'} it" data-a="tab" data-v="fusao">Fundir e sacrificar</button></div>
  ${tab==='baralho'?`<div class="box" style="margin-bottom:12px"><div class="row" style="justify-content:space-between"><span class="small">${S.multi?`<b>${ms.length}</b> selecionado(s). Clique nas cartas para marcar.`:'Mova várias cartas de uma vez com a seleção múltipla.'}</span><span class="row" style="gap:6px">${S.multi?`<button class="it" data-a="mMove" data-v="moch" ${ms.some(id=>inDeck.has(id))?'':'disabled'}>→ Mochila (${ms.filter(id=>inDeck.has(id)).length})</button><button class="it" data-a="mMove" data-v="deck" ${ms.some(id=>!inDeck.has(id))?'':'disabled'}>→ Baralho (${ms.filter(id=>!inDeck.has(id)).length})</button><button class="sec it" data-a="mAll">Marcar Mochila toda</button>`:''}<button class="sec it" data-a="multi">${S.multi?'Concluir':'Selecionar vários'}</button></span></div></div><div class="box"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${ic('cards')} Baralho ${deck.length}/${deckLimit()}</h3><span class="stats">${COR.map((c,i)=>`<span><span class="dot c${i}b"></span><b>${cnt[i]}</b></span>`).join('')}</span></div><p class="small mut">Combos ativos: ${M.cmbEq.length?M.cmbEq.map(k=>COMBOS[k].n+(cmbActive()[k]?' ✓':' (sem condição)')).join(', '):'nenhum'} (compre e escolha na loja do início). 14 goblins de uma cor dão +1 descarte com Afinidade de cor.</p><p class="small mut slotleg"><i></i> slot de Magia vazio <i class="on"></i> slot com Magia · no canto de cima da carta. Básica: 0 · Escassa: 1 · Rara: 2 · Épica: 3 · Lendária: 5. Passe o mouse numa carta para ver tudo dela.</p>${list(deck)}</div>
  <div class="box" style="margin-top:14px"><h3 style="margin:0">${ic('bag')} Mochila ${moch.length}/${mochCap()}</h3>${list(moch)}</div>`:
  `<div class="box"><p class="small"><b>Fundir:</b> 2 a 4 goblins da mesma raridade viram um goblin dessa raridade, com o número igual à média (arredondada para cima) e o território que você escolher. 5 de uma vez sobem uma raridade (Básica → Escassa → Rara → Épica → Lendária). Fundir 5 Lendárias dá uma Lendária com 1 característica a mais. O <b>ápice</b> é uma Lendária com as 6 características: daí em diante a fusão só muda o número e o território. <b>Sacrificar:</b> vira ouro (Básica 2, Escassa 5, Rara 10, Épica 20, Lendária 40). <b>Molde:</b> no detalhe de um goblin, faça uma cópia Básica dele (mesmo número e cor) por 12 ouro, para montar baralhos de números repetidos.</p>
  <div class="row"><button data-a="fuse" ${fsc.length>=2&&new Set(fsc.map(g=>g.r)).size===1?'':'disabled'}>Fundir ${fsc.length||''}${fsc.length>=2?` → ${fv}`:''}</button><button class="sec" data-a="sacrifice" ${fsc.length?'':'disabled'}>Sacrificar ${fsc.length||''} (+${fsc.reduce((s,g)=>s+SACR[g.r],0)} ouro)</button></div>
  ${list(M.cards.slice().sort((a,b)=>b.r-a.r||a.v-b.v),'f')}</div>`}</div>`}
-function scrGal(){const by=[0,1,2,3,4].map(r=>MK.filter(k=>MAG[k].r===r));
- return`<div class="wrap"><div class="row" style="justify-content:space-between"><h2>Galeria de Magias</h2><button class="sec" data-a="go" data-v="inicio">Voltar</button></div>
- <p class="mut">Descobertas: <b style="color:var(--g12)">${MK.filter(k=>M.gal[k]).length}/${MK.length}</b>. Magias caem nos pacotes da run; as de desafio só aparecem depois de liberadas.</p>
- ${by.map((ks,r)=>`<h3 style="margin-top:16px;color:var(--r${r===0?2:r})">${RAR[r]}</h3><div class="mgl">${ks.map(k=>{const m=MAG[k];const have=M.gal[k]||0;const locked=m.d&&!M.unl[k];return`<div class="mgi ${have?'':'lock'}" style="--rc:var(--r${r})"><b>${have?`${m.n} ×${have}`:'???'}</b><span class="small mut">${have?m.t:locked?'Desafio: '+m.d:'Ainda não descoberta'}</span></div>`}).join('')}</div>`).join('')}</div>`}
+function scrGal(){const by=[0,1,2,3,4].map(r=>MK.filter(k=>MAG[k].r===r));const tot=MK.filter(k=>M.gal[k]).length;
+ return`<div class="wrap"><div class="scrhead"><button class="sec it" data-a="go" data-v="inicio">‹ Voltar</button><h2>Galeria de Magias</h2><span class="res-pill">${tot}<small>de ${MK.length}</small></span></div>
+ <p class="mut">Seu álbum. Magias caem nos pacotes durante a run; as de desafio só começam a cair depois de liberadas.</p>
+ ${by.map((ks,r)=>`<section class="album"><h3 style="color:var(--r${r===0?2:r})">${RAR[r]} <span class="small mut">${ks.filter(k=>M.gal[k]).length}/${ks.length}</span></h3><div class="slots-grid">${ks.map(k=>{const m=MAG[k];const have=M.gal[k]||0;const locked=m.d&&!M.unl[k];
+  return have?`<div class="aslot">${cardH(null,{mag:k})}${have>1?`<span class="cnt">×${have}</span>`:''}</div>`:`<div class="aslot"><div class="card ghost" style="--rc:var(--r${r})"><span>${locked?ic('alert',20):'?'}</span></div><span class="small mut">${locked?'Desafio: '+m.d:'Ainda não descoberta'}</span></div>`}).join('')}</div></section>`).join('')}</div>`}
 function scrPreparar(){const deck=deckOf().sort((a,b)=>b.r-a.r||a.v-b.v);const np=1+M.up.presets;const withSlots=deck.filter(g=>slotsOf(g)).length;
- return`<div class="wrap"><div class="row" style="justify-content:space-between"><h2>Preparar run</h2><button class="sec" data-a="go" data-v="inicio">Voltar</button></div>
+ return`<div class="wrap"><div class="scrhead"><button class="sec it" data-a="go" data-v="inicio">‹ Voltar</button><h2>Preparar run</h2></div>
  <p class="mut">Clique num goblin com slots para equipar Magias da Galeria. Quando a run acabar, todas voltam para a Galeria.${withSlots?'':' <b style="color:var(--g12)">Nenhum goblin do baralho tem slot ainda</b>: Escassos ou melhores caem nos pacotes dos chefes.'}</p>
  <div class="box"><div class="row" style="justify-content:space-between"><b>Predefinições</b><button class="sec it" data-a="clearEquip">Tirar todas</button></div><div class="row">${Array.from({length:np},(_,i)=>`<span class="row" style="gap:4px"><button class="sec it" data-a="savePreset" data-v="${i}">Salvar ${i+1}</button><button class="magb it" data-a="loadPreset" data-v="${i}" ${M.presets[i]?'':'disabled'}>Carregar ${i+1}</button></span>`).join('')}</div></div>
  <div class="cards" style="margin-top:12px">${deck.map(g=>cardH({...g,mg:M.equip[g.id]||[]},{a:'equipPick',v:g.id,cls:slotsOf(g)?'':'dim'})).join('')}</div>
@@ -1437,30 +1507,92 @@ function scrTrilha(){const L={loja:['bag','Loja do caminho','Só itens descartá
  </svg>`;
  return`<div class="wrap"><p class="note mut">Entre partidas</p><h2>A trilha se divide</h2><p class="mut">Escolha o caminho até a partida ${R.n}${boss?' (chefe!)':''}. Clique num dos pontos do mapa.</p><div class="trailmap">${svg}</div>
  <div class="grid" style="margin-top:12px">${R.nodes.map(k=>`<button class="node" data-a="node" data-v="${k}"><b>${ic(L[k][0])}${L[k][1]}</b><span class="small mut">${L[k][2]}</span></button>`).join('')}</div></div>`}
-function scrLojaRun(){const s=R.shop;return`<div class="wrap"><h2>Loja do caminho</h2><div class="stats" style="margin-bottom:12px"><span><span class="coin run"></span> <b>${R.coins}</b> cobres</span><span>${ic('bag')} Bolsa <b>${R.items.length}/${bolsaCap()}</b></span></div>
- <div class="cards md">${s.its.map((x,i)=>`<div style="display:grid;gap:6px;justify-items:center">${itemCard(x.k)}<button class="it" data-a="buyIt" data-v="${i}" ${R.coins<x.p?'disabled':''}>${x.free?'Grátis (Mercado Negro)':x.p+' cobres'}</button></div>`).join('')||'<p class="mut">Esgotado.</p>'}</div>
- <div class="box" style="margin-top:16px"><h3 style="margin:0">Tirar um goblin do baralho da run · ${s.rem} cobres</h3><span class="small mut">Ele fica fora até o fim da run.</span><div class="cards">${R.deck.filter(g=>!g.out).map(g=>cardH(g,{sm:1,a:'remove',v:g.uid})).join('')}</div></div>
- <p style="margin-top:14px"><button data-a="toBet">Seguir para a partida</button></p></div>`}
-function scrEvento(){return`<div class="wrap"><p class="note mut">Evento</p><h2>Na estrada</h2><div class="box"><span>${R.ev}</span></div>${S.pack?packH():`<p style="margin-top:14px"><button data-a="toBet">Seguir para a partida</button></p>`}</div>`}
-function scrDescanso(){return`<div class="wrap"><p class="note mut">Acampamento</p><h2>Uma pausa na estrada</h2><div class="grid"><button class="node" data-a="rest" data-v="item"><b>${ic('bag')}Revirar a bolsa</b><span class="small mut">Ganhe 1 item aleatório e 2 cobres.</span></button><button class="node" data-a="rest" data-v="coins"><b>${ic('gauge')}Contar cobres</b><span class="small mut">Ganhe 6 cobres.</span></button></div></div>`}
-function scrFim(){const pn=R.pendingNew||[];const moch=M.cards.filter(g=>!M.deck.includes(g.id));
- return`<div class="wrap">${R.victory?`<p class="note" style="color:var(--good)">Jornada concluída</p><h2>As Terras distantes são suas!</h2><p class="mut">Você derrotou O Rei Falido no Trono, depois de ${R.wins} vitórias. ${M.conq>1?`É a sua ${M.conq}ª conquista.`:'É a sua primeira conquista.'}</p>`:`<p class="note" style="color:var(--bad)">Fim da run</p><h2>Falência!</h2>`}<div class="box"><span>${R.victory?'A run terminou em vitória':`A run acabou na partida ${R.n} (${regiao(R.n)[1]})`} com <b>${R.wins}</b> vitória(s) e <b>${R.bosses}</b> chefe(s).</span><span>Você ganhou <b style="color:var(--accent)">${R.gain} ouro</b>. As Magias voltaram para a Galeria.</span>${R.goldParts?`<span class="small mut">Conta do ouro: ${R.goldParts.v?'150 pela conquista + ':''}${R.goldParts.c} cobres que sobraram${R.goldParts.d?` + ${R.goldParts.d} (Dente-de-Ouro)`:''} + ${R.goldParts.w} pelas vitórias (6 cada) + ${R.goldParts.b} pelos chefes (20 cada)${R.goldParts.m?`, com bônus de +${R.goldParts.m}%`:''}.</span>`:''}${R.unlocked.length?`<span>Magias liberadas por desafio: <b style="color:#cbbdff">${R.unlocked.map(k=>MAG[k].n).join(', ')}</b>.</span>`:''}</div>
- ${pn.length?`<div class="box" style="margin-top:14px"><h3 style="margin:0">Mochila cheia: ${pn.length} goblin(s) novo(s) esperando</h3><div class="row" style="align-items:flex-start">${cardH(pn[0],{})}<div style="flex:1"><p class="small">Para ficar com ele, sacrifique um goblin da Mochila (clique abaixo), ou descarte o novo.</p><button class="sec" data-a="newDrop">Descartar o novo</button></div></div><div class="cards">${moch.map(g=>cardH(g,{sm:1,a:'newSac',v:g.id})).join('')}</div></div>`:`<p style="margin-top:14px"><button data-a="home">Voltar ao início</button></p>`}</div>`}
+function scrLojaRun(){const s=R.shop;return`<div class="wrap"><div class="scrhead"><h2>Loja do caminho</h2><span class="res-pill">${ic('bag')} ${R.items.length}/${bolsaCap()}<small>na Bolsa</small></span></div>
+ <p class="mut">Itens descartáveis: valem só nesta run. Os fortes ficam mais comuns conforme você avança.</p>
+ <div class="shelf">${s.its.map((x,i)=>`<div class="ware">${itemCard(x.k)}<button class="price" data-a="buyIt" data-v="${i}" ${R.coins<x.p?'disabled':''}>${x.free?'Grátis':`<span class="coin run"></span>${x.p}`}</button></div>`).join('')||'<p class="mut">Esgotado.</p>'}</div>
+ <details class="box" style="margin-top:16px"><summary><b>Tirar um goblin do baralho da run</b> · ${s.rem} cobres <span class="small mut">(ele fica fora até o fim da run)</span></summary><div class="cards">${R.deck.filter(g=>!g.out).map(g=>cardH(g,{sm:1,a:'remove',v:g.uid})).join('')}</div></details>
+ <p style="margin-top:16px"><button data-a="toBet" style="min-height:52px;font-size:18px">Seguir para a partida ${R.n}</button></p></div>`}
+function scrEvento(){return`<div class="wrap"><div class="scene"><svg class="sceneart" viewBox="0 0 360 230" aria-hidden="true"><g fill="#f6ecd8" opacity=".7"><circle cx="30" cy="40" r="1.3"/><circle cx="120" cy="20" r="1"/><circle cx="210" cy="36" r="1.5"/><circle cx="330" cy="30" r="1.2"/></g>
+<path d="M60 40a18 18 0 1 0 14 30a15 15 0 1 1-14-30z" fill="#f2e1b0"/>
+<path d="M0 150c60-22 120-26 180-14s120 8 180-10v104H0z" fill="#2a2018"/><path d="M0 180c80-18 160-18 240-6s90 6 120 0v56H0z" fill="#1c140d"/>
+<path d="M118 230C150 200 176 172 186 146h10c6 26 26 56 64 84z" fill="#3e3022"/><path d="M186 146h10c2 10 6 20 12 30h-30c4-10 6-20 8-30z" fill="#4c3b2a"/><path d="M190 160v8M188 186v10M184 212v12" stroke="#6b5640" stroke-width="3" stroke-linecap="round"/>
+<rect x="246" y="86" width="9" height="112" rx="3" fill="#6b4527"/><rect x="249" y="86" width="3" height="112" fill="#8a5c34"/>
+<path d="M214 96h72l14 12l-14 12h-72z" fill="#9a6a3e"/><path d="M214 96h72l14 12h-86z" fill="#b07c48"/>
+<path d="M288 130h-66l-12 11l12 11h66z" fill="#7d5230"/><path d="M288 130h-66l-12 11h78z" fill="#8f603a"/>
+<g fill="#2a1d12" font-family="Lilita One,Arial Black,sans-serif" font-size="12"><text x="228" y="112">TRONO</text><text x="232" y="146">CASA</text></g>
+<path d="M92 200c-6-26 4-40 16-50c-2 16 8 22 6 50z" fill="#24563f"/><path d="M80 204c-4-18 2-28 12-34c0 12 6 18 4 34z" fill="#1d4632"/></svg><div class="scenebody"><p class="note">Evento na estrada</p><h2>Algo no caminho</h2><div class="parch">${R.ev}</div>${S.pack?'':`<button data-a="toBet" style="min-height:52px;font-size:18px">Seguir para a partida ${R.n}</button>`}</div></div>${S.pack?packH():''}</div>`}
+function scrDescanso(){const full=R.items.length>=bolsaCap();return`<div class="wrap"><div class="scene"><svg class="sceneart" viewBox="0 0 360 230" aria-hidden="true"><defs><radialGradient id="cg" cx="50%" cy="70%" r="55%"><stop offset="0" stop-color="#ffb347" stop-opacity=".55"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs>
+<g fill="#f6ecd8" opacity=".7"><circle cx="40" cy="30" r="1.4"/><circle cx="96" cy="58" r="1"/><circle cx="150" cy="22" r="1.6"/><circle cx="250" cy="40" r="1.2"/><circle cx="318" cy="24" r="1.5"/><circle cx="290" cy="80" r="1"/></g>
+<path d="M300 34a16 16 0 1 0 12 26a13 13 0 1 1-12-26z" fill="#f2e1b0"/>
+<ellipse cx="180" cy="200" rx="170" ry="26" fill="#1c140d"/><circle cx="180" cy="160" r="120" fill="url(#cg)"/>
+<g fill="#5b5148"><ellipse cx="128" cy="196" rx="14" ry="8"/><ellipse cx="232" cy="196" rx="14" ry="8"/><ellipse cx="156" cy="204" rx="13" ry="7"/><ellipse cx="206" cy="204" rx="13" ry="7"/><ellipse cx="180" cy="207" rx="12" ry="6"/></g>
+<g><rect x="126" y="182" width="110" height="16" rx="8" fill="#6b4527" transform="rotate(-14 181 190)"/><rect x="126" y="182" width="110" height="16" rx="8" fill="#7d5230" transform="rotate(14 181 190)"/><rect x="126" y="182" width="110" height="6" rx="3" fill="#9a6a3e" transform="rotate(14 181 190)"/></g>
+<g class="flame"><path d="M181 186c-34 0-40-30-24-52c6 12 14 14 14 14c-4-22 8-44 26-54c-4 18 6 28 14 40c8 12 10 22 6 32c-4 12-16 20-36 20z" fill="#d9453b"/><path d="M181 186c-22 0-26-20-14-34c4 8 10 9 10 9c-2-14 6-28 16-34c-2 12 4 18 8 26c6 10 4 18 0 24c-4 6-10 9-20 9z" fill="#f2862e"/><path d="M181 186c-12 0-14-12-6-20c2 5 6 5 6 5c0-8 4-14 10-18c0 8 4 12 4 18c0 9-6 15-14 15z" fill="#ffd47e"/></g></svg><div class="scenebody"><p class="note">Acampamento</p><h2>Uma pausa ao pé do fogo</h2><p class="mut">Escolha uma coisa antes de seguir para a partida ${R.n}.</p><div class="choices"><button class="choice" data-a="rest" data-v="item"><span class="cic">${ic('bag',28)}</span><b>Revirar a bolsa</b><span>1 item aleatório e 2 cobres${full?' (Bolsa cheia: só os cobres)':''}</span></button><button class="choice" data-a="rest" data-v="coins"><span class="cic"><span class="coin run" style="width:28px;height:28px"></span></span><b>Contar cobres</b><span>6 cobres</span></button></div></div></div></div>`}
+function scrFim(){const pn=R.pendingNew||[];const moch=M.cards.filter(g=>!M.deck.includes(g.id));const gp=R.goldParts;
+ const lines=gp?[[gp.v,'Conquista do Trono'],[gp.c,'Cobres que sobraram'],[gp.d,'Bônus da Dente-de-Ouro'],[gp.w,`Vitórias (${R.wins} × 6)`],[gp.b,`Chefes (${R.bosses} × 20)`]].filter(x=>x[0]):[];
+ return`<div class="wrap"><div class="endwrap"><div class="receipt ${R.victory?'gold':''}"><p class="rk">${R.victory?'Jornada concluída':'Recibo de falência'}</p><h2>${R.victory?'As Terras distantes são suas!':'Falência!'}</h2>
+ <p class="small">${R.victory?`Você derrotou O Rei Falido no Trono. ${M.conq>1?`É a sua ${M.conq}ª conquista.`:'É a sua primeira conquista.'}`:`A run acabou na partida ${R.n}, em ${regiao(R.n)[1]}.`}</p>
+ <div class="rstats"><span><b>${R.wins}</b>vitórias</span><span><b>${R.bosses}</b>chefes</span><span><b>${R.n}</b>partida alcançada</span></div>
+ <div class="bill">${lines.map(([v,t])=>`<div><span>${t}</span><b>+${v}</b></div>`).join('')}${gp&&gp.m?`<div><span>Bônus do Tesouro</span><b>+${gp.m}%</b></div>`:''}<div class="total"><span>Ouro ganho</span><b>${R.gain}</b></div></div>
+ ${R.unlocked.length?`<p class="small">Magias liberadas por desafio: <b>${R.unlocked.map(k=>MAG[k].n).join(', ')}</b>.</p>`:''}<p class="small mut">As Magias voltaram para a Galeria e os itens usados, para o Arsenal.</p></div>
+ ${pn.length?`<div class="box"><h3 style="margin:0">Mochila cheia: ${pn.length} goblin(s) novo(s) esperando</h3><div class="row" style="align-items:flex-start">${cardH(pn[0],{})}<div style="flex:1"><p class="small">Para ficar com ele, sacrifique um goblin da Mochila (clique abaixo), ou descarte o novo.</p><button class="sec" data-a="newDrop">Descartar o novo</button></div></div><div class="cards">${moch.map(g=>cardH(g,{sm:1,a:'newSac',v:g.id})).join('')}</div></div>`:`<button data-a="home" style="min-height:56px;font-size:20px;padding:12px 30px">Voltar ao início</button>`}</div></div>`}
 function fan(){const el=document.getElementById('hand');if(!el)return;const cs=[...el.querySelectorAll('.card')];const n=cs.length;if(!n)return;
  const cw=cs[0].offsetWidth||70,hw=el.clientWidth||520;const span=Math.min(cw*.75,Math.max(10,(hw-cw-10)/Math.max(n-1,1)));const many=n>14;
  cs.forEach((c,i)=>{const off=i-(n-1)/2;const base=`translateX(calc(-50% + ${off*span}px)) translateY(${off*off*(many?.18:.5)}px) rotate(${off*(many?1.2:2.2)}deg)`;c.style.setProperty('--base',base);c.style.transform=base;c.style.zIndex=i+1})}
+
+// ================= game feel: movimento, placar, tremor, moedas e som =================
+const RM=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return true}})();
+const FX={scr:null,ph:null,round:null,coins:null,ouro:null,toast:null,n:null};
+function fxSnap(){const m=new Map();if(RM||typeof document.body.animate!=='function')return m;document.querySelectorAll('#app [data-u]').forEach(e=>{const r=e.getBoundingClientRect();if(r.width)m.set(e.dataset.u,r)});return m}
+const EASE='cubic-bezier(.34,1.56,.64,1)';
+function fxCount(el,to,delay){const from=0,t0=performance.now()+delay,d=500;el.textContent=from;const step=t=>{const k=Math.min(1,Math.max(0,(t-t0)/d));el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function fxShake(el,px,rot){if(!el)return;const k=[];for(let i=0;i<7;i++){const a=px*(1-i/7);k.push({transform:`translate(${(Math.random()*2-1)*a}px,${(Math.random()*2-1)*a}px) rotate(${(Math.random()*2-1)*rot}deg)`})}k.push({transform:'none'});el.animate(k,{duration:px>6?500:300,easing:'ease-out'})}
+function fxFlash(el,color){if(!el)return;const f=document.createElement('div');f.className='flash';f.style.background=color;el.appendChild(f);f.animate([{opacity:.55},{opacity:0}],{duration:450,easing:'ease-out'}).onfinish=()=>f.remove()}
+function fxCoins(n,sel,from){const to=document.querySelector(sel);if(!to)return;const tr=to.getBoundingClientRect();const fr=from?from.getBoundingClientRect():{left:innerWidth/2-20,top:innerHeight/2,width:40,height:40};const run=sel.includes('cob');
+ for(let i=0;i<Math.min(n,8);i++){const c=document.createElement('span');c.className='coin fly'+(run?' run':'');document.body.appendChild(c);const x0=fr.left+fr.width/2+(Math.random()*60-30),y0=fr.top+fr.height/2+(Math.random()*30-15),x1=tr.left+16,y1=tr.top+tr.height/2-10;
+  c.animate([{transform:`translate(${x0}px,${y0}px) scale(.6)`,opacity:0},{transform:`translate(${x0}px,${y0-40}px) scale(1.1)`,opacity:1,offset:.25},{transform:`translate(${x1}px,${y1}px) scale(.8)`,opacity:1}],{duration:650,delay:i*70,easing:'cubic-bezier(.5,0,.75,0)',fill:'backwards'}).onfinish=()=>{c.remove();if(i===Math.min(n,8)-1){to.animate([{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:260,easing:EASE});sfx('coin')}}}}
+function fxRun(prev){const ok=!RM&&typeof document.body.animate==='function';const same=FX.scr===S.scr;
+ if(ok&&same&&prev.size){let k=0;document.querySelectorAll('#app [data-u]').forEach(e=>{const r0=prev.get(e.dataset.u);const r=e.getBoundingClientRect();if(!r.width)return;const base=e.style.transform||'';
+  if(r0){const dx=r0.left-r.left,dy=r0.top-r.top;if(Math.abs(dx)+Math.abs(dy)>24)e.animate([{transform:`translate(${dx}px,${dy}px) ${base}`},{transform:base||'none'}],{duration:440,easing:'cubic-bezier(.2,.9,.3,1.12)'})}
+  else if(S.scr==='mesa'&&e.closest('#hand'))e.animate([{transform:`translate(0,170px) ${base}`,opacity:0},{transform:base||'none',opacity:1}],{duration:380,delay:(k++)*45,easing:'cubic-bezier(.2,.9,.3,1.1)',fill:'backwards'})})}
+ if(ok&&S.scr==='mesa'&&R&&same){const felt=document.querySelector('.felt');
+  if(FX.ph==='dormindo'&&R.ph==='acordado'){document.querySelectorAll('.score b').forEach((b,i)=>{const v=+b.textContent;if(!isNaN(v))fxCount(b,v,150+i*120)});sfx('reveal')}
+  if(FX.ph!=='fim'&&R.ph==='fim'&&R.out){const o=R.out;const res=document.querySelector('.msg .res');if(res)res.animate([{transform:'scale(.4)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:420,easing:EASE});
+   if(o.win==='me'){fxShake(felt,o.exact?9:4,o.exact?1:0);fxFlash(felt,o.exact?'#ffd47e':'#8ff0bd');sfx(o.exact?'crava':'win')}else if(o.win==='rv'){fxShake(felt,o.exact?6:2,0);fxFlash(felt,'#ff6b5e');sfx('lose')}else sfx('tie')}}
+ if(ok&&S.scr==='mesa'&&R&&!same){const m=document.querySelector('.monslot .mon');if(m)m.animate([{transform:'translateY(-30px) scale(.9)',opacity:0},{transform:'none',opacity:1}],{duration:500,easing:EASE})}
+ if(ok&&R&&FX.coins!=null&&R.coins>FX.coins)fxCoins(R.coins-FX.coins,'.res-pill.cob',document.querySelector('.msg')||document.querySelector('.vic'));
+ if(ok&&FX.ouro!=null&&M.ouro>FX.ouro)fxCoins(Math.ceil((M.ouro-FX.ouro)/10),'.res-pill.our',document.querySelector('.receipt .total')||document.querySelector('.tile,.skside,.box'));
+ if(ok&&S.toast&&S.toast!==FX.toast){const t=document.querySelector('.toast');if(t)t.animate([{transform:'translate(-50%,-30px)',opacity:0},{transform:'translate(-50%,0)',opacity:1}],{duration:320,easing:EASE})}
+ if(ok&&!same){const w=document.querySelector('#app>.wrap,#app>.title');if(w)w.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'})}
+ FX.scr=S.scr;FX.ph=R?R.ph:null;FX.coins=R?R.coins:null;FX.ouro=M.ouro;FX.toast=S.toast}
+let AC=null;
+function sfx(t){if(M.som===false)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=AC||new C();if(AC.state==='suspended')AC.resume();
+ const now=AC.currentTime,out=AC.createGain();out.gain.value=.12;out.connect(AC.destination);
+ const tone=(f,at,d,type='triangle',v=1)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,now+at);g.gain.setValueAtTime(0,now+at);g.gain.linearRampToValueAtTime(v,now+at+.01);g.gain.exponentialRampToValueAtTime(.001,now+at+d);o.connect(g);g.connect(out);o.start(now+at);o.stop(now+at+d+.02)};
+ const N={C:523,D:587,E:659,F:698,G:784,A:880,C2:1047};
+ ({tick:()=>tone(900,0,.05,'square',.35),
+   play:()=>{tone(260,0,.12,'sawtooth',.25);tone(180,.04,.14,'sawtooth',.2)},
+   reveal:()=>{tone(196,0,.5,'sine',1);tone(294,.02,.45,'sine',.5)},
+   win:()=>{['C','E','G'].forEach((n,i)=>tone(N[n],i*.07,.2))},
+   crava:()=>{['C','D','E','F','G','C2'].forEach((n,i)=>tone(N[n],i*.06,.22,'square',.5));tone(98,0,.4,'sine',1)},
+   lose:()=>{tone(330,0,.18,'sawtooth',.3);tone(247,.12,.3,'sawtooth',.3)},
+   tie:()=>tone(440,0,.15,'sine',.6),
+   coin:()=>{tone(1320,0,.08,'square',.3);tone(1760,.06,.12,'square',.3)},
+   pack:()=>{[392,494,587,784].forEach((f,i)=>tone(f,i*.05,.16,'triangle',.6))}})[t]?.()}catch(e){}}
+A.som=()=>{M.som=M.som===false?true:false;save();render();sfx('tick')};
 function render(){const app=document.getElementById('app');let h=top();
  const f={inicio:scrInicio,pacotesIniciais:scrStarter,loja:scrLoja,colecao:scrCol,arsenal:scrArsenal,galeria:scrGal,preparar:scrPreparar,aposta:scrAposta,mesa:scrMesa,vitoria:scrVitoria,trilha:scrTrilha,lojaRun:scrLojaRun,evento:scrEvento,descanso:scrDescanso,fim:scrFim}[S.scr]||scrInicio;
  h+=f();
  if(S.modal)h+=`<div class="modal"><div class="box"><h3>${S.modal.t}</h3>${S.modal.body}${S.modalAfter?'<p><button class="sec" data-a="close">Cancelar</button></p>':''}</div></div>`;
- if(S.toast)h+=`<div class="toast">${S.toast}</div>`;
- app.innerHTML=h;fan()}
+ if(S.toast)h+=`<div class="toast" role="status">${S.toast}</div>`;
+ const snap=fxSnap();app.innerHTML=h;fan();fxRun(snap)}
 window.addEventListener('resize',()=>fan());
 {const tip=document.getElementById('tip');let cur=null;
  document.addEventListener('mouseover',e=>{const c=e.target.closest('[data-tip]');if(c===cur)return;cur=c;if(!c){tip.classList.remove('on');return}tip.innerHTML=c.dataset.tip;const r=c.getBoundingClientRect();tip.classList.add('on');const tw=tip.offsetWidth,th=tip.offsetHeight;let x=Math.min(Math.max(8,r.left+r.width/2-tw/2),innerWidth-tw-8),y=r.top-th-10;if(y<8)y=r.bottom+10;tip.style.left=x+'px';tip.style.top=y+'px'});
  document.addEventListener('click',()=>{cur=null;tip.classList.remove('on')},true);}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(f){if(b.tagName==='INPUT')e.preventDefault();f(b.dataset.v)}});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.card[data-a]')){e.preventDefault();e.target.click()}});
+for(const [k,t] of [['sel','tick'],['play','play'],['discard','play'],['buyIt','coin'],['packOpen','pack'],['openStarter','pack'],['msel','tick']]){const f=A[k];if(f)A[k]=v=>{sfx(t);return f(v)}}
 window.__T={evalBoth,target,baseTarget,A,mkCard,deckLimit,COMBOS,CMK,spyCost,MIS,cmbActive,MAG,IT,ib,ilv,bolsaCap,maxPlay,minPlay,CHAOS,gorjMax,gorjCost,gorjVal,ITEMS,RIV,BOSSB,BOSSC,EXTRA,KSK,TSK,UPS,canBuy,priceOf,lvOf,maxOf,reqOk,exBy,KINGS,get R(){return R},get S(){return S},get M(){return M}};
 render();
 }

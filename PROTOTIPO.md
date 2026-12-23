@@ -106,6 +106,19 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 | Rei Olho-de-Vidro | Azul | **Lente de Vidro:** margem ±1 sempre; ±2 com monstro Azul |
 | Rainha Dente-de-Ouro | Amarelo | **Mercadora:** +2 moedas por partida vencida, 20% de desconto na loja do caminho e Gorjeta: depois da revelação, paga 2 moedas da run para mudar a soma em ±1 (1× por rodada) |
 
+## Mudanças da versão 12 (game feel e telas)
+
+Base: pesquisa sobre Balatro (camadas de resposta em cada jogada), Slay the Spire (tela limpa, dica nas palavras-chave), Inscryption (mesa física), Game UI Database e textos sobre carga cognitiva no HUD. Animações feitas com a Web Animations API do navegador, sem biblioteca externa.
+
+- **Resposta a cada ação**: cartas voam da mão para a mesa e de volta; a mão nova é distribuída; placares contam até o valor na revelação; o resultado aparece com um pulo; a mesa treme e pisca (forte ao cravar, leve ao perder); moedas voam até o contador de cobres e de ouro.
+- **Mão no padrão Balatro**: passar o mouse sobe 12px e aumenta 5%; selecionada sobe 24px e aumenta 8%. O monstro adormecido "respira".
+- **Sons gerados no navegador** (clique, jogada, revelação, vitória, cravada, derrota, moeda, pacote), com botão de som no topo.
+- **Evento e Acampamento** viraram cenas ilustradas (estrada com placa, fogueira animada) com escolhas em cartas grandes.
+- **Fim de run** virou um recibo de falência: vitórias, chefes, partida alcançada e a conta do ouro linha a linha.
+- **Galeria** virou álbum de cartas (vazias com o desafio embaixo); **missões do Arsenal** viraram lista compacta com prêmio.
+- **Loja do caminho** com prateleira e preço em moeda; **Regras** em 4 passos ilustrados; avisos descem do topo.
+- Respeita "reduzir movimento" do sistema: sem animações nem tremor.
+
 ## Mudanças da versão 11 (visual)
 
 - **Direção de arte de taverna**: madeira escura, latão e pergaminho; mesa de feltro verde com moldura de madeira (referências: Balatro, Slay the Spire, Inscryption). Fontes Lilita One (títulos e números) e Nunito (texto).
