@@ -1,0 +1,204 @@
+import type { ReactNode } from 'react';
+import { COR, RAR } from '../game/data/base.ts';
+import { ICONS, Icon } from '../app/components/Icon.tsx';
+import { Coin } from '../app/components/Coin.tsx';
+import { Xilo } from '../app/components/Xilo.tsx';
+import { CardBack } from '../app/components/cards/CardBack.tsx';
+import { GobCard } from '../app/components/cards/GobCard.tsx';
+import { MonsterCard } from '../app/components/cards/MonsterCard.tsx';
+import { ChaosCard, ItemCard, MagicCard } from '../app/components/cards/TextCard.tsx';
+import { TooltipProvider } from '../app/components/tooltip/Tooltip.tsx';
+import { INK, MAGIC, PAPER, STAMP } from '../app/components/variants.ts';
+import type { Card } from '../game/types.ts';
+import { CENAS } from './scenes.ts';
+
+// cartas fixas (não sorteiam): uma de cada raridade e território, com Magias variadas
+const G = (id: string, v: number, c: number, r: number, xt: number, mg: string[] = []): Card => ({
+  id,
+  v,
+  c,
+  r,
+  xt,
+  mg,
+});
+const CARTAS: Card[] = [
+  G('s1', 1, 0, 0, 0),
+  G('s2', 7, 1, 1, 32, []),
+  G('s3', 12, 2, 2, 1 | 4, ['forca']),
+  G('s4', 16, 3, 3, 2 | 16, ['mira', 'tocha']),
+  G('s5', 20, 0, 4, 1 | 4, ['camaleao', 'gemeo', 'dragao']),
+];
+
+function Sec({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  return (
+    <section id={id} className="grid gap-3 border-t-2 border-ink pt-4">
+      <h2 className="m-0 text-title font-black">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+const TOKENS = [
+  'kraft',
+  'kraft-2',
+  'paper',
+  'paper-2',
+  'ink',
+  'ink-2',
+  'muted',
+  'stamp',
+  'wood',
+  'wood-2',
+  'good',
+  'magic',
+  'magic-paper',
+  'chaos-paper',
+  'item-paper',
+  'boss-paper',
+  'terr-0',
+  'terr-1',
+  'terr-2',
+  'terr-3',
+  'gold',
+  'copper',
+];
+
+// #/sandbox: tudo que o jogo tem de visual, com os componentes de verdade
+export function Sandbox() {
+  return (
+    <TooltipProvider>
+      <div className="mx-auto grid max-w-[1200px] gap-6 px-safe py-6">
+        <header className="grid gap-1">
+          <h1 className="m-0 font-display text-5xl leading-none font-black">Sandbox</h1>
+          <nav className="flex flex-wrap gap-3 text-small font-bold underline">
+            {[
+              ['cartas', 'Cartas'],
+              ['mesa', 'Mesa'],
+              ['pecas', 'Peças'],
+              ['tokens', 'Tokens'],
+            ].map(([id, n]) => (
+              <a
+                key={id}
+                href={`#/sandbox`}
+                onClick={(e) => (e.preventDefault(), document.getElementById(id)?.scrollIntoView())}
+              >
+                {n}
+              </a>
+            ))}
+          </nav>
+        </header>
+
+        <Sec id="cartas" title="Cartas">
+          <p className="m-0 text-small">
+            Goblin: número, raridade (losangos coloridos), slots de Magia (losangos no canto),
+            retrato e características (rodapé). Passe o mouse para ver o balão.
+          </p>
+          {[56, 84, 120].map((w) => (
+            <div
+              key={w}
+              className="flex flex-wrap items-end gap-3"
+              style={{ ['--cw' as string]: `${w}px` }}
+            >
+              <span className="w-12 text-note">{w}px</span>
+              {CARTAS.map((g) => (
+                <GobCard key={g.id} g={g} />
+              ))}
+              <GobCard g={CARTAS[2]} sel />
+              <GobCard g={CARTAS[3]} eff={21} />
+            </div>
+          ))}
+          <div className="flex flex-wrap items-end gap-3 [--cw:110px]">
+            <MonsterCard m={{ v: 27, ts: [3], curse: 8 }} awake={false} />
+            <MonsterCard m={{ v: 27, ts: [3], curse: 8 }} awake={false} peek />
+            <MonsterCard m={{ v: 34, ts: [2, 0], curse: 0 }} awake target={44} />
+            <CardBack />
+            <ItemCard k="porrete:2" />
+            <ItemCard k="luneta" />
+            <ChaosCard k="festa" />
+            <MagicCard k="coringa" />
+          </div>
+          <p className="m-0 text-small">
+            Raridades: {RAR.join(', ')}. Territórios: {COR.join(', ')}.
+          </p>
+        </Sec>
+
+        <Sec id="mesa" title="Mesa">
+          <p className="m-0 text-small">
+            Cada cena é uma run real do robô, com sorteio fixo, parada no momento. Desktop
+            (1280×720) e celular (390×780).
+          </p>
+          {CENAS.map((c) => (
+            <div key={c.id} className="grid gap-1.5">
+              <b>{c.nome}</b>
+              <div className="flex flex-wrap items-start gap-3">
+                <iframe
+                  title={c.nome + ' (desktop)'}
+                  src={`#/cena/${c.id}`}
+                  className="h-[360px] w-[640px] origin-top-left border-2 border-ink bg-kraft"
+                />
+                <iframe
+                  title={c.nome + ' (celular)'}
+                  src={`#/cena/${c.id}`}
+                  className="h-[780px] w-[390px] border-2 border-ink bg-kraft"
+                />
+              </div>
+            </div>
+          ))}
+        </Sec>
+
+        <Sec id="pecas" title="Peças">
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className={STAMP}>
+              Carimbo
+            </button>
+            <button type="button" className={INK}>
+              Tinta
+            </button>
+            <button type="button" className={PAPER}>
+              Papel
+            </button>
+            <button type="button" className={MAGIC}>
+              Magia
+            </button>
+            <button type="button" className={INK} disabled>
+              Desabilitado
+            </button>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            {Object.keys(ICONS).map((k) => (
+              <span key={k} className="inline-flex items-center gap-1 text-note">
+                <Icon name={k} className="size-6" />
+                {k}
+              </span>
+            ))}
+          </div>
+          <div className="flex items-center gap-3">
+            <Coin /> ouro <Coin run /> cobre
+            {[0, 1, 2, 3].map((i) => (
+              <span
+                key={i}
+                className="size-16 border-2 border-ink bg-paper p-1 [--pp:var(--color-paper)]"
+              >
+                <Xilo seed={'rei' + i} tr={[2, 16, 4, 32][i]} crown />
+              </span>
+            ))}
+          </div>
+        </Sec>
+
+        <Sec id="tokens" title="Tokens">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(130px,1fr))] gap-2">
+            {TOKENS.map((t) => (
+              <div key={t} className="grid gap-1 text-note">
+                <span
+                  className="h-10 border-2 border-ink"
+                  style={{ background: `var(--color-${t})` }}
+                />
+                {t}
+              </div>
+            ))}
+          </div>
+        </Sec>
+      </div>
+    </TooltipProvider>
+  );
+}

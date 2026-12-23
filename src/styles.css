@@ -1,0 +1,270 @@
+/* Tokens, resets e o que não cabe em classe utilitária (o leque da mão, keyframes, --cw). O resto
+   do visual é Tailwind direto no className dos componentes, usando SÓ os tokens daqui: cor nova,
+   sombra nova, tamanho de letra novo... entra primeiro neste @theme.
+
+   Identidade: literatura de cordel. Papel kraft na mesa, folhetos coloridos (um por território),
+   tinta preta de xilogravura e o carimbo vermelho. Cantos retos, sem brilho e sem gradiente. */
+@import 'tailwindcss';
+
+/* letras: Alegreya (texto) e Alegreya SC (títulos e números grandes), servidas pelo próprio site */
+@import '@fontsource/alegreya/latin-500.css';
+@import '@fontsource/alegreya/latin-500-italic.css';
+@import '@fontsource/alegreya/latin-700.css';
+@import '@fontsource/alegreya/latin-900.css';
+@import '@fontsource/alegreya-sc/latin-700.css';
+@import '@fontsource/alegreya-sc/latin-900.css';
+
+/* Cores: escalas do Radix Colors (12 tons cada, versão clara).
+   Ver https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale */
+@import '@radix-ui/colors/sand.css';
+@import '@radix-ui/colors/brown.css';
+@import '@radix-ui/colors/red.css';
+@import '@radix-ui/colors/tomato.css';
+@import '@radix-ui/colors/lime.css';
+@import '@radix-ui/colors/blue.css';
+@import '@radix-ui/colors/amber.css';
+@import '@radix-ui/colors/grass.css';
+@import '@radix-ui/colors/violet.css';
+@import '@radix-ui/colors/indigo.css';
+@import '@radix-ui/colors/orange.css';
+@import '@radix-ui/colors/pink.css';
+
+@theme static {
+  /* a mesa e o papel */
+  --color-kraft: var(--brown-8); /* fundo das telas (papel de embrulho) */
+  --color-kraft-2: var(--brown-9); /* verso das cartas, sombra do kraft */
+  --color-paper: color-mix(
+    in oklab,
+    var(--brown-4) 55%,
+    var(--amber-4)
+  ); /* papel jornal: caixas, botões claros, placares */
+  --color-paper-2: color-mix(
+    in oklab,
+    var(--brown-6) 60%,
+    var(--amber-5)
+  ); /* papel mais velho: monstro, linhas alternadas */
+  --color-ink: var(--sand-12); /* tinta preta: texto, bordas, botões escuros */
+  --color-ink-2: var(--brown-12); /* tinta gasta: texto secundário */
+  --color-muted: var(--brown-11); /* texto de apoio em cima do papel */
+  --color-stamp: var(--red-11); /* o carimbo: destaque, botão principal, perigo */
+  --color-stamp-2: var(--red-12); /* carimbo ao passar o mouse */
+  --color-on-stamp: var(--brown-2); /* texto em cima do carimbo */
+  --color-wood: var(--brown-11); /* tampo da mesa */
+  --color-wood-2: var(--brown-12); /* moldura e veios da mesa */
+  --color-good: var(--grass-11);
+  --color-done: var(--grass-4); /* fundo do que já foi comprado/cumprido */
+  --color-gold: var(--amber-9); /* moeda de ouro */
+  --color-copper: var(--orange-8); /* moeda de cobre */
+  --color-magic: var(--violet-11); /* Magias e slots preenchidos */
+  --color-magic-paper: var(--violet-6);
+  --color-magic-paper-2: var(--violet-7);
+  --color-moon: var(--indigo-11); /* itens de monstro dormindo */
+  --color-sun: var(--orange-11); /* itens de monstro acordado */
+  --color-chaos: var(--pink-11);
+  --color-chaos-paper: var(--pink-7);
+  --color-item-paper: var(--brown-7);
+  --color-boss-paper: var(--tomato-5);
+  /* papel de cada território: 0 Vermelho, 1 Verde, 2 Azul, 3 Amarelo */
+  --color-terr-0: var(--tomato-8);
+  --color-terr-1: var(--lime-7);
+  --color-terr-2: var(--blue-7);
+  --color-terr-3: var(--amber-7);
+  /* raridade: Básica, Escassa, Rara, Épica, Lendária */
+  --color-rar-0: var(--sand-12);
+  --color-rar-1: var(--blue-11);
+  --color-rar-2: var(--violet-11);
+  --color-rar-3: var(--red-11);
+  --color-rar-4: var(--amber-11);
+
+  --font-display: 'Alegreya SC', Georgia, serif;
+  --font-ui: 'Alegreya', Georgia, serif;
+
+  /* letra fora da escala padrão do Tailwind (xs 12, sm 14, base 16, lg 18, xl 20, 2xl 24...) */
+  --text-note: 12px; /* etiquetas */
+  --text-small: 14px; /* texto secundário, botões pequenos */
+  --text-body: 16px; /* texto corrido */
+  --text-md: 18px; /* destaque em caixa */
+  --text-title: 26px; /* título de tela e de janela */
+  --text-sum: 42px; /* soma na mesa */
+  --text-carimbo: 32px; /* carimbo de resultado */
+
+  --radius-print: 2px; /* tudo que é impresso: cartas, caixas, botões */
+
+  --shadow-lift: 0 6px 0 var(--brown-10); /* papel levantado do kraft (cartaz, capa) */
+  --shadow-press: 0 2px 0 var(--sand-12); /* botão de tinta */
+
+  /* camadas da tela, de baixo para cima. Dentro de uma carta use z-1..z-5 */
+  --z-index-hand: 20;
+  --z-index-top: 30;
+  --z-index-fly: 40;
+  --z-index-modal: 50;
+  --z-index-toast: 55;
+  --z-index-tooltip: 60;
+
+  --animate-flame: flame 1.4s ease-in-out infinite alternate;
+  --animate-stamp: stampIn 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --animate-rise: rise 0.2s ease-out;
+}
+
+/* telas até 960px (celular e tablet); pin = em pé, land = deitado */
+@custom-variant narrow (@media (max-width: 960px));
+@custom-variant pin (@media (max-width: 960px) and (orientation: portrait));
+@custom-variant land (@media (max-width: 960px) and (orientation: landscape));
+
+/* margem lateral das telas, respeitando o entalhe do celular */
+@utility px-safe {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+/* filete duplo dos folhetos: borda de tinta, papel, filete de tinta */
+@utility frame-print {
+  border: 2px solid var(--color-ink);
+  box-shadow:
+    inset 0 0 0 2px var(--pp, var(--color-paper)),
+    inset 0 0 0 3.5px var(--color-ink),
+    0 0 0 var(--ring, 0px) var(--rc, transparent);
+}
+/* tampo da mesa: madeira com veios */
+@utility bg-table {
+  background-color: var(--color-wood);
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0 46px,
+    var(--color-wood-2) 46px 48px
+  );
+}
+/* linhas de caderno (nota promissória) */
+@utility bg-ruled {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0 31px,
+    color-mix(in oklab, var(--color-ink) 14%, transparent) 31px 32px
+  );
+}
+
+:root {
+  /* largura da carta. A mesa redefine pela altura da tela (ver Table.tsx) */
+  --cw: 92px;
+  color-scheme: light;
+}
+* {
+  --ch: calc(var(--cw) * 1.42);
+}
+@layer base {
+  html {
+    overflow-x: hidden;
+  }
+  body {
+    margin: 0;
+    background: var(--color-kraft);
+    color: var(--color-ink);
+    font:
+      500 16px/1.45 var(--font-ui),
+      Georgia,
+      serif;
+    font-variant-numeric: lining-nums tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-stamp);
+    outline-offset: 2px;
+  }
+}
+
+/* Botões: a forma vem daqui (perde para as utilidades); a cor, de variants.ts */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-print);
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+    transition:
+      background-color 0.12s,
+      transform 0.08s;
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    opacity: 0.4;
+  }
+}
+
+/* O leque da mão: cada carta recebe --base (posição no leque) do Hand.tsx; passar o mouse e
+   selecionar sobem a carta a partir dessa posição, por isso o !important */
+.fan-card {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform-origin: 50% 140%;
+  transform: var(--base);
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.fan-card:hover {
+  transform: var(--base) translateY(-12px) scale(1.05) !important;
+  z-index: 40 !important;
+}
+.fan-card[data-sel='true'] {
+  transform: var(--base) translateY(-24px) scale(1.06) !important;
+  z-index: 41 !important;
+}
+@media (hover: none) {
+  .fan-card:hover {
+    transform: var(--base) !important;
+  }
+  .fan-card[data-sel='true'] {
+    transform: var(--base) translateY(-22px) !important;
+  }
+}
+
+@keyframes flame {
+  from {
+    transform: scaleY(1) translateY(0);
+  }
+  to {
+    transform: scaleY(1.06) translateY(-2px);
+  }
+}
+@keyframes stampIn {
+  from {
+    scale: 0.4;
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+@keyframes flash {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 0;
+  }
+}

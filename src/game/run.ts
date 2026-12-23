@@ -1,0 +1,253 @@
+// A run: começo, aposta antes de cada partida, trilha entre partidas (loja, evento,
+// acampamento), troca de cartas ganhas e o fim (ouro, folheto de cordel).
+import { COR, RAR } from './data/base.ts';
+import { IT, ilv } from './data/itens.ts';
+import { MAG } from './data/magias.ts';
+import { KINGS, isQueen } from './data/reis.ts';
+import { deckOf, newMonsters, rollItem, slotsOf } from './cards.ts';
+import { mkPack } from './match.ts';
+import { bolsaCap, ks, mochCap, mochUsed, tl } from './meta.ts';
+import { cleanKit, misCheck } from './missoes.ts';
+import { pick, rnd, uid } from './rng.ts';
+import { buildRival, rivalFor } from './rival.ts';
+import { M, R, S, render, save, setR, toast } from './state.ts';
+import type { Card, Modal, Run } from './types.ts';
+
+export function startRun() {
+  const deck = deckOf();
+  if (deck.length < 10) {
+    toast('Monte um baralho com pelo menos 10 goblins na Mochila.');
+    return;
+  }
+  M.runs++;
+  save();
+  cleanKit();
+  const ini = M.kit.slice(0, bolsaCap());
+  for (let i = 0; i < (M.up.bolsaIni || 0) && ini.length < bolsaCap(); i++)
+    ini.push(rollItem(0.15));
+  // o resto da run (rival, aposta, mão...) entra em prepMatch e startMatch
+  const run: Partial<Run> = {
+    n: 1,
+    wins: 0,
+    bosses: 0,
+    coins: 5 * (M.up.carteira || 0) + (ks('do_magn') ? 15 : 0),
+    items: ini,
+    deck: deck.map((g) => ({ ...g, uid: uid(), own: 1, mg: (M.equip[g.id] || []).slice() })),
+    log: [],
+    mons: newMonsters(),
+    won: [],
+    unlocked: [],
+    mono: new Set(deck.map((g) => g.c)).size === 1,
+    nextHand: 0,
+    discTot: 0,
+  };
+  setR(run as Run);
+  S.scr = 'aposta';
+  prepMatch();
+  render();
+}
+
+export function prepMatch() {
+  R.rv = buildRival(R.n);
+  R.reward = 4 + R.n + (R.rv.boss ? 6 * R.rv.boss : 0);
+  R.maxBet = 2 + Math.floor(R.n / 2) + (R.rv.boss ? 3 : 0) + (ks('do_comp') ? 3 : 0);
+  R.bet = { v: 0, c: {} };
+}
+
+// paradas da trilha: depois das partidas 2 e 4 de cada bloco de 5
+export const isStop = (won: number) => won % 5 === 2 || won % 5 === 4;
+// o próximo chefe (null se a partida atual já é de chefe)
+export function nextBoss() {
+  const nb = Math.ceil(R.n / 5) * 5;
+  return nb === R.n ? null : { n: nb, b: rivalFor(nb) };
+}
+
+export function toBet() {
+  prepMatch();
+  S.scr = 'aposta';
+  render();
+}
+
+export const itemPrice = (k: string) => Math.ceil(IT(k).p * (1 + 0.5 * (ilv(k) - 1)));
+export function mkShop() {
+  const disc =
+    (M.rei === 3 ? 0.8 : 1) * (1 - 0.1 * (M.up.desconto || 0)) * (tl('y_contra') ? 0.6 : 1);
+  const rareP = Math.min(0.75, 0.1 + 0.02 * R.n + (M.up.merc ? 0.25 : 0));
+  const its: { k: string; p: number; free?: number }[] = [];
+  const nI = 4 + (M.up.merc ? 1 : 0) + (ks('do_mercd') ? 2 : 0);
+  for (let i = 0; i < nI; i++) {
+    const k = rollItem(i === 0 && ks('do_mercd') ? 1 : rareP);
+    its.push({ k, p: Math.max(1, Math.ceil(itemPrice(k) * disc)) });
+  }
+  const ml = tl('y_merc');
+  if (ml) its.unshift({ k: rollItem(ml === 1 ? 0 : ml === 2 ? 0.5 : 1), p: 0, free: 1 });
+  return { its, rem: Math.ceil(4 * Math.min(1, disc + 0.2)) };
+}
+
+export function doEvent() {
+  const e = rnd(5);
+  if (e === 0) {
+    R.coins += 5;
+    return 'Taverna dos Afogados: você ganhou 5 cobres numa queda de braço.';
+  }
+  if (e === 1) {
+    S.pack = mkPack(R.n, 0);
+    return 'Você encontrou um pacote esquecido na beira da estrada.';
+  }
+  if (e === 2) {
+    const pool = R.deck.filter((g) => !g.out);
+    if (pool.length > 10) {
+      const g = pick(pool);
+      g.out = true;
+      return `Ladrões na estrada! Você perdeu o ${g.v} ${COR[g.c]} até o fim da run.`;
+    }
+    return 'Ladrões na estrada, mas você correu mais rápido.';
+  }
+  if (e === 3) {
+    if (R.items.length < bolsaCap()) {
+      const k = rollItem(0.25);
+      R.items.push(k);
+      return `Baú abandonado: ${IT(k).n}.`;
+    }
+    R.coins += 3;
+    return 'Baú abandonado com 3 cobres.';
+  }
+  if (R.coins >= 4) {
+    if (Math.random() < 0.5) {
+      R.coins += 4;
+      return 'Dados viciados: você apostou 4 e dobrou.';
+    }
+    R.coins -= 4;
+    return 'Dados viciados: você apostou 4 e perdeu.';
+  }
+  return 'Um goblin oferece dados, mas você não tem 4 cobres.';
+}
+
+export function finishRun() {
+  R.goldParts = {
+    v: R.victory ? 150 : 0,
+    c: R.coins,
+    d: M.rei === 3 ? Math.min(R.coins, 30) : 0,
+    w: 6 * R.wins,
+    b: 20 * R.bosses,
+    m: Math.round((0.1 * (M.up.tesouro || 0) + (tl('y_cofre') ? 0.5 : 0)) * 100),
+  };
+  const gain = Math.round(
+    (R.coins +
+      (M.rei === 3 ? Math.min(R.coins, 30) : 0) +
+      6 * R.wins +
+      20 * R.bosses +
+      (R.victory ? 150 : 0)) *
+      (1 + 0.1 * (M.up.tesouro || 0) + (tl('y_cofre') ? 0.5 : 0)),
+  );
+  M.ouro += gain;
+  M.best = Math.max(M.best, R.wins);
+  R.gain = gain;
+  misCheck({});
+  R.pendingNew = R.won.slice();
+  R.won = [];
+  placeNew();
+  R.verso = versos();
+  M.cordeis = (M.cordeis || [])
+    .concat([{ t: R.verso.t, v: R.verso.v, c: KINGS[M.rei!].cor }])
+    .slice(-24);
+  S.scr = 'fim';
+  S.pack = null;
+  save();
+  render();
+}
+
+// goblins ganhos na run vão para a Mochila enquanto houver vaga
+export function placeNew() {
+  while (R.pendingNew!.length && mochUsed() < mochCap()) {
+    const g = R.pendingNew!.shift()!;
+    M.cards.push({ ...g, id: uid() });
+  }
+  save();
+}
+
+// ---------- janelas de troca ----------
+
+export function swapModal(g: Card): Modal {
+  return {
+    kind: 'escolha',
+    t: `Pegar o ${g.v} ${COR[g.c]} (${RAR[g.r]})?`,
+    text: [
+      'Para entrar no baralho da run, escolha um goblin para sair. Ele vai para a Mochila e fica fora até o fim da run. O goblin novo é seu e vai para a Mochila no fim da run.',
+    ],
+    choices: [
+      ...R.deck
+        .filter((x) => !x.out && !x.tmp)
+        .map((x) => ({ a: 'swapOut' as const, v: x.uid!, card: x })),
+      { a: 'swapNo', v: '', label: 'Não pegar', tone: 'ghost' },
+    ],
+  };
+}
+export function equipRunModal(k: string): Modal {
+  const cards = R.deck.filter((x) => !x.out && slotsOf(x) > 0);
+  return {
+    kind: 'escolha',
+    t: `Magia ${MAG[k].n}: equipar`,
+    text: [
+      `${MAG[k].t} Escolha um goblin com slot livre, ou um cheio para substituir uma Magia (a que sai volta para a Galeria).`,
+    ],
+    note: cards.length ? undefined : 'Nenhum goblin do baralho tem slot.',
+    choices: [
+      ...cards.map((x) => ({ a: 'equipRun' as const, v: x.uid!, card: x })),
+      { a: 'equipKeep', v: '', label: 'Só guardar na Galeria', tone: 'ghost' },
+    ],
+  };
+}
+
+// ---------- o folheto de cordel do fim da run ----------
+
+export function versos() {
+  const kg = KINGS[M.rei!];
+  const fem = isQueen(kg);
+  const a = fem ? 'da' : 'do',
+    f = fem ? 'falida' : 'falido',
+    el = fem ? 'dela' : 'dele';
+  const nome = kg.nome,
+    rv = R.rv ? R.rv.n : 'o rival',
+    w = R.wins,
+    n = R.n;
+  if (R.victory)
+    return {
+      t: `A vitória ${a} ${nome} no Trono`,
+      v: [
+        'Acabou-se a grande peleja,',
+        'o Trono enfim caiu;',
+        `${nome} venceu ${w} vezes`,
+        'e o Rei Falido sumiu;',
+        'as Terras distantes são ' + el,
+        'do jeito que ninguém viu.',
+      ],
+    };
+  const T = [
+    [
+      'Vou contar uma peleja',
+      `${a} ${nome} sem vintém,`,
+      `que derrubou ${w} rival${w === 1 ? '' : 'es'}`,
+      'e não parou por ninguém,',
+      `até que na partida ${n}`,
+      'faliu e ficou sem ninguém.',
+    ],
+    [
+      'No reino dos goblins pobres',
+      `${nome} jogou com fé;`,
+      'cravou, roubou e apostou,',
+      'lutou de cabeça em pé,',
+      `mas ${rv}, na partida ${n},`,
+      'levou até o seu boné.',
+    ],
+    [
+      'Quem aposta contra o monstro',
+      'precisa ter coração;',
+      `${nome} venceu ${w} vez${w === 1 ? '' : 'es'}`,
+      'com cobre na palma da mão,',
+      `mas caiu na partida ${n},`,
+      `${f}, sem um tostão.`,
+    ],
+  ];
+  return { t: `A peleja ${a} ${nome} contra ${rv}`, v: T[(M.runs + n) % T.length] };
+}

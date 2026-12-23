@@ -1,0 +1,186 @@
+import type { ReactNode } from 'react';
+import { A, gorjCost, gorjMax, gorjVal } from '../../game/actions.ts';
+import { KSK, TSK } from '../../game/data/arvores.ts';
+import { CHAOS } from '../../game/data/caos.ts';
+import { KINGS } from '../../game/data/reis.ts';
+import { chT } from '../../game/match.ts';
+import { ks, tl, usesLeft, usesMax } from '../../game/meta.ts';
+import { M, R } from '../../game/state.ts';
+import { Icon } from '../components/Icon.tsx';
+import { PAPER } from '../components/variants.ts';
+
+const BOXK = 'grid gap-1.5 rounded-print border-2 border-ink p-3 text-ink';
+const tag = 'rounded-print px-1.5 py-px text-note font-bold';
+const chip =
+  'inline-flex min-h-8 items-center gap-1.5 rounded-print border-[1.5px] border-ink bg-paper px-2 text-small font-bold text-ink disabled:opacity-40';
+
+function Stat({ icon, label, v }: { icon: string; label?: string; v: ReactNode }) {
+  return (
+    <span className="inline-flex items-center gap-1 text-small text-ink-2" title={label}>
+      <Icon name={icon} />
+      {label ? <span className="max-sm:hidden">{label}</span> : null}
+      <b className="text-ink">{v}</b>
+    </span>
+  );
+}
+
+const ACTIVE_T = ['a_lupa', 'a_mapa', 'g_brot'];
+
+// habilidades do rei: Gorjeta (Dente-de-Ouro), passivas e ativas com usos
+function Skills() {
+  const k = KINGS[M.rei!];
+  const act = [
+    ...Object.keys(KSK).filter((x) => KSK[x].act && ks(x)),
+    ...ACTIVE_T.filter((x) => tl(x)),
+  ];
+  const pas = [
+    ...Object.keys(KSK)
+      .filter((x) => !KSK[x].act && ks(x))
+      .map((x) => KSK[x].n + (KSK[x].max ? ' Nv' + ks(x) : '')),
+    ...Object.keys(TSK)
+      .filter((x) => tl(x) && !ACTIVE_T.includes(x))
+      .map((x) => TSK[x].n + ' Nv' + tl(x)),
+  ];
+  return (
+    <>
+      {M.rei === 3 ? (
+        <div className="flex flex-wrap gap-1.5">
+          {[1, -1].map((sg) => (
+            <button
+              key={sg}
+              type="button"
+              className={chip}
+              disabled={
+                !(R.ph === 'acordado' && (R.gorj || 0) < gorjMax() && R.coins >= gorjCost())
+              }
+              onClick={() => A.gorjeta(String(sg))}
+            >
+              <Icon name="sun" />
+              Gorjeta {sg > 0 ? '+' : '−'}
+              {gorjVal()} · {gorjCost()} cobre{gorjCost() > 1 ? 's' : ''}
+            </button>
+          ))}
+        </div>
+      ) : null}
+      {pas.length ? (
+        <details className="text-small">
+          <summary className="cursor-pointer">
+            <b>{k.hab}</b> + {pas.length} passiva{pas.length > 1 ? 's' : ''}
+          </summary>
+          {pas.join(' · ')}
+        </details>
+      ) : (
+        <span className="text-small">
+          <b>{k.hab}</b>
+        </span>
+      )}
+      {act.length ? (
+        <div className="flex flex-wrap gap-1.5">
+          {act.map((x) => (
+            <button
+              key={x}
+              type="button"
+              className={chip}
+              disabled={!(R.ph === 'dormindo' && usesLeft(x) > 0)}
+              onClick={() => A.skill(x)}
+            >
+              <Icon name="spark" />
+              {(KSK[x] || TSK[x]).n} {usesLeft(x)}/{usesMax(x)}
+            </button>
+          ))}
+        </div>
+      ) : null}
+    </>
+  );
+}
+
+// a coluna da esquerda (embaixo da mesa no celular): rival, Caos, você, histórico
+export function Side() {
+  const rv = R.rv;
+  const k = KINGS[M.rei!];
+  const tags = [
+    rv.boss ? (rv.final ? 'Chefe final' : 'Chefe') : '',
+    R.stun ? 'atordoado' : '',
+    rv.boss && rv.phase ? rv.phases![rv.phase - 1].n : '',
+  ].filter(Boolean);
+  return (
+    <aside className="grid content-start gap-3">
+      <div className={`${BOXK} ${rv.boss ? 'bg-boss-paper' : 'bg-paper'}`}>
+        <span className="text-small font-bold text-ink-2">Rival</span>
+        <span className="text-2xl leading-tight font-black">{rv.n}</span>
+        {tags.length || R.head || (R.cocoon && R.cocoon.length) ? (
+          <div className="flex flex-wrap gap-1">
+            {tags.map((t) => (
+              <span key={t} className={`${tag} bg-stamp text-on-stamp`}>
+                {t}
+              </span>
+            ))}
+            {R.head ? (
+              <span className={`${tag} inset-ring-[1.5px] inset-ring-ink`}>Cabeça: {R.head}</span>
+            ) : null}
+            {R.cocoon && R.cocoon.length ? (
+              <span className={`${tag} inset-ring-[1.5px] inset-ring-ink`}>
+                {R.cocoon.length} no casulo
+              </span>
+            ) : null}
+          </div>
+        ) : null}
+        <span className="text-small">
+          {R.silenced ? (
+            <>
+              <s>{rv.pow}</s> (Mordaça)
+            </>
+          ) : (
+            rv.pow
+          )}
+        </span>
+        <div className="flex flex-wrap gap-3">
+          <Stat icon="cards" label="Mão" v={rv.hand.length} />
+          <Stat icon="grave" label="Cemitério" v={rv.grave.length} />
+          <Stat icon="bag" label="Itens" v={rv.items.length} />
+        </div>
+      </div>
+      <div className={`${BOXK} ${R.chaos ? 'bg-chaos-paper' : 'bg-paper'}`}>
+        <span className="flex items-center gap-1 text-small font-bold text-ink-2">
+          <Icon name="bolt" /> Caos da rodada
+        </span>
+        <span className="text-xl leading-tight font-black">
+          {R.chaos ? CHAOS[R.chaos].n : 'Nenhum'}
+        </span>
+        <span className="text-small">
+          {R.chaos ? chT(R.chaos) : 'A primeira rodada é sempre limpa.'}
+        </span>
+        {R.next ? (
+          <span className="text-small text-ink-2">
+            Próximo: <b>{CHAOS[R.next].n}</b>
+          </span>
+        ) : null}
+      </div>
+      <div className={`${BOXK} bg-paper`}>
+        <span className="text-small font-bold text-ink-2">Você, {k.nome}</span>
+        <div className="flex flex-wrap gap-x-3 gap-y-1">
+          <Stat icon="cards" label="Mão" v={R.hand.length} />
+          <Stat icon="list" label="Monte" v={R.pile.length} />
+          <Stat icon="grave" label="Cemitério" v={R.grave.length} />
+          <Stat icon="rotate" label="Descartes" v={`${R.disc - R.discUsed}/${R.disc}`} />
+        </div>
+        <Skills />
+      </div>
+      <details className={`${BOXK} bg-paper text-small`}>
+        <summary className="cursor-pointer font-bold">Histórico da partida</summary>
+        {R.log.slice(0, 10).map((l, i) => (
+          <span key={i} className="block border-t border-paper-2 pt-1 text-ink-2">
+            {l}
+          </span>
+        ))}
+      </details>
+      <button
+        type="button"
+        className={`${PAPER} justify-self-start text-small`}
+        onClick={() => A.quit()}
+      >
+        Desistir da run
+      </button>
+    </aside>
+  );
+}

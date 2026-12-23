@@ -1,0 +1,359 @@
+// Tipos do motor. Tudo aqui é dado puro (JSON): a Mochila e a run vão para o localStorage.
+import type { ActName } from './actions.ts';
+
+// ---------- cartas ----------
+
+// Um goblin. `id` é o da coleção (fica para sempre); `uid` é o da cópia em jogo (run/partida).
+export interface Card {
+  id: string;
+  v: number; // número impresso, 1 a 20
+  c: number; // território (cor): 0 Vermelho, 1 Verde, 2 Azul, 3 Amarelo
+  r: number; // raridade: 0 Básica ... 4 Lendária
+  xt: number; // características extras (máscara de bits, ver data/base.ts)
+  uid?: string;
+  mg?: string[]; // Magias equipadas nesta cópia
+  own?: number; // 1 = é sua (cartas do rival não têm)
+  tmp?: number; // roubada do rival: fica só até o fim da run
+  temp?: number; // criada só para esta partida (Recrutas, Selva...)
+  out?: boolean; // fora do baralho da run até o fim dela
+  fresh?: number; // ganha nesta run (vai para a Mochila no fim)
+}
+
+export interface Monster {
+  v: number; // 10 a 40
+  ts: number[]; // cores do monstro (1 ou 2)
+  curse: number; // característica que vale 0 (máscara) ou 0
+}
+
+// ---------- dados ----------
+
+export interface King {
+  nome: string;
+  cor: number;
+  tr: number;
+  heirs: [number, number];
+  hab: string;
+  txt: string;
+}
+export interface Magia {
+  n: string;
+  r: number;
+  t: string;
+  d?: string; // desafio que libera
+}
+export interface Item {
+  n: string;
+  w: 'D' | 'A' | 'P' | 'R'; // quando: Dormindo, Acordado, antes da Partida, Reação
+  t: string;
+  p: number;
+  lv?: string[];
+  fam?: string;
+  rare?: number;
+  temp?: number;
+}
+// item já resolvido com o nível (IT('porrete:2'))
+export interface ItemView extends Item {
+  lvl: number;
+}
+export interface Chaos {
+  n: string;
+  f: string;
+  tier: number;
+  t: string;
+}
+export interface DeckVar {
+  d: string;
+  lo: number;
+  hi: number;
+  cw?: number[];
+}
+export interface BossPhase {
+  at: number;
+  n: string;
+  t: string;
+  add?: string[];
+  del?: string[];
+  fx?: string;
+}
+export interface RivalDef {
+  n: string;
+  lo: number;
+  hi: number;
+  pow: string;
+  pows: string[];
+  tier?: number;
+  size?: number;
+  boss?: number; // 1 chefe, 2 chefe complexo
+  final?: number;
+  strat?: string;
+  decks?: DeckVar[];
+  phases?: BossPhase[];
+}
+export interface Rival extends RivalDef {
+  deckName?: string;
+  cw?: number[];
+  hand: Card[];
+  grave: Card[];
+  items: string[];
+  start: number;
+  guard: boolean;
+  phase: number;
+  fx: Record<string, number>;
+}
+// nó de árvore (melhoria do Reino, habilidade de rei ou de território)
+export interface SkillNode {
+  n: string;
+  t?: string;
+  tp?: string;
+  lv?: string[];
+  p?: number | number[];
+  max?: number;
+  tier?: number;
+  col?: number;
+  req?: string[];
+  ex?: string;
+  act?: number;
+  k?: number; // rei (habilidades de rei)
+  c?: number; // cor (habilidades de território)
+  cap?: number; // final de território
+}
+
+// ---------- meta (fica entre as runs) ----------
+
+export interface Cordel {
+  t: string;
+  v: string[];
+  c: number; // cor do papel (território do rei)
+}
+export interface Preset {
+  name: string;
+  equip: Record<string, string[]>;
+}
+export interface Meta {
+  ouro: number;
+  reis: number[];
+  rei: number | null;
+  cards: Card[];
+  deck: string[];
+  gal: Record<string, number>;
+  unl: Record<string, boolean>;
+  equip: Record<string, string[]>;
+  presets: (Preset | undefined)[];
+  up: Record<string, number>;
+  best: number;
+  runs: number;
+  clean: number;
+  started: boolean;
+  ks: Record<string, number>;
+  ars: string[] | null;
+  kit: string[];
+  mis: Record<string, number>;
+  st: Record<string, number>;
+  cmb: Record<string, number>;
+  cmbEq: string[];
+  conq?: number;
+  som?: boolean;
+  cordeis?: Cordel[];
+}
+
+// ---------- run e partida ----------
+
+export interface Use {
+  peek: boolean;
+  tambor: number | false;
+  band: number | null;
+  delta: number;
+  escudo: boolean;
+  amuleto: boolean;
+  grito: number;
+  pancada: boolean;
+  disf?: number;
+  fuga?: number;
+  rugido?: boolean;
+  marca?: number;
+}
+export interface RvUse {
+  delta: number;
+  escudo: boolean;
+  peek: boolean;
+}
+export interface Outcome {
+  win: 'me' | 'rv' | 'tie' | 'none';
+  exact: boolean;
+  txt: string;
+}
+export interface ShopSlot {
+  k: string;
+  p: number;
+  free?: number;
+}
+export interface PackOpt {
+  kind: 'g' | 'm';
+  id: string;
+  g?: Card;
+  k?: string;
+}
+export interface Pack {
+  type: string;
+  opts: PackOpt[];
+  chosen: string | null;
+  idx: number;
+  opened?: boolean;
+}
+export interface GoldParts {
+  v: number;
+  c: number;
+  d: number;
+  w: number;
+  b: number;
+  m: number;
+}
+
+export interface Run {
+  n: number; // número da partida (1 a 50)
+  wins: number;
+  bosses: number;
+  coins: number;
+  items: string[];
+  deck: Card[];
+  log: string[];
+  mons: Monster[];
+  won: Card[];
+  unlocked: string[];
+  mono: boolean;
+  nextHand: number;
+  discTot: number;
+  trail?: string[];
+  nodes?: string[];
+  shop?: { its: ShopSlot[]; rem: number };
+  ev?: string;
+  endMsg?: string[];
+  stolenWait?: Card[];
+  pendingNew?: Card[];
+  victory?: boolean;
+  goldParts?: GoldParts;
+  gain?: number;
+  verso?: { t: string; v: string[] };
+  tempItems?: string[];
+  misDone?: string[];
+  folegoUsed?: number;
+  caosPrun?: number;
+  // partida atual
+  rv: Rival;
+  reward: number;
+  maxBet: number;
+  bet: { v: number; c: Record<string, boolean> };
+  cmbAct: Record<string, number>;
+  hand: Card[];
+  pile: Card[];
+  grave: Card[];
+  play: Card[];
+  rvPlay: Card[];
+  spyN: number;
+  uses: Record<string, number>;
+  cocoon: Card[];
+  cocoonEnd?: number;
+  ritualBroken: number;
+  head: string | null;
+  lastMySum: number;
+  elimRv: number;
+  lostPrev: boolean;
+  study: { min: number; max: number } | null;
+  studied: string[];
+  disc: number;
+  rvEsc: boolean;
+  forceNext: string | null;
+  discUsed: number;
+  discCards?: number;
+  round: number;
+  exacts: number;
+  streak: number;
+  lost: number;
+  lostRival: number;
+  chaos: string | null;
+  next: string | null;
+  guard: boolean;
+  rvGuard: boolean;
+  silenced: boolean;
+  // rodada atual
+  mon: Monster;
+  ph: 'dormindo' | 'acordado' | 'fim';
+  use: Use;
+  rvUse: RvUse;
+  out: Outcome | null;
+  stun: boolean;
+  rvPre: boolean;
+  clin: string | null;
+  clinS: string[];
+  gorj: number;
+  festa: number | null;
+  gorjFree: boolean;
+  cnt: { me: number; rv: number };
+  intim: boolean;
+  leit: { n: number; lo: number; hi: number } | null;
+  mutAdj?: number;
+  bruxa?: number;
+  aries?: boolean;
+}
+
+// ---------- tela (o que o motor pede para a tela mostrar) ----------
+
+export type Screen =
+  | 'inicio'
+  | 'pacotesIniciais'
+  | 'loja'
+  | 'colecao'
+  | 'arsenal'
+  | 'galeria'
+  | 'preparar'
+  | 'aposta'
+  | 'mesa'
+  | 'vitoria'
+  | 'trilha'
+  | 'lojaRun'
+  | 'evento'
+  | 'descanso'
+  | 'fim';
+
+// Uma escolha de janela: botão (label) ou carta clicável (card / mag). Ao clicar, a tela chama
+// A[a](v). `tone` muda só o visual do botão.
+export interface Choice {
+  a: ActName;
+  v: string;
+  label?: string;
+  sub?: string;
+  card?: Card;
+  mag?: string;
+  color?: number; // botão pintado com a cor do território
+  tone?: 'primary' | 'ghost' | 'magic';
+  off?: boolean; // desabilitado
+}
+// Janela aberta. As janelas comuns são só título + texto + escolhas; as especiais têm `kind` e
+// a tela monta um componente próprio (regras, glossário, estante, detalhe de carta...).
+export type ModalKind = 'escolha' | 'regras' | 'glossario' | 'estante' | 'carta' | 'equipar';
+export interface Modal {
+  kind: ModalKind;
+  t: string;
+  text?: string[];
+  choices: Choice[];
+  cardId?: string; // kind 'carta' / 'equipar'
+  note?: string;
+}
+
+export interface Flow {
+  scr: Screen;
+  modal: Modal | null;
+  modalAfter: (() => void) | null; // roda depois que a janela de um item fecha com escolha
+  sel: string[]; // uids selecionados na mão
+  kingPick: number;
+  colTab: 'baralho' | 'fusao';
+  fsel: string[]; // ids marcados para fundir/sacrificar
+  msel: string[];
+  multi: boolean;
+  pack: Pack | null;
+  pending: { kind: 'g'; g: Card } | { kind: 'm'; k: string } | null;
+  starter: { packs: Card[][]; i: number; open: boolean } | null;
+  treeSel: string | null;
+  shopTab: 'reis' | 'rei' | 'terr' | 'reino' | 'combos';
+  toast: { id: number; msg: string } | null;
+}

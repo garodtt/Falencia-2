@@ -1,0 +1,134 @@
+# Falência: Roguelike de goblins
+
+Roguelike de cartas para um jogador, com identidade de literatura de cordel. TypeScript + React 19 +
+Zustand + Tailwind v4 + Radix, ferramentas do Vite+ (`vp`). A estrutura segue a do
+`garodtt/falencia` (o jogo de mesa). Tudo em pt-BR: textos do jogo, comentários, nomes de teste e
+mensagens de commit.
+
+## Antes de dizer que terminou
+
+```bash
+npm run check   # formatação + lint + tipos
+npm test        # motor (gabarito e paridade), regras, guarda-corpo do padrão e testes de tela
+npm run build
+```
+
+Os três têm que passar. O CI roda os mesmos comandos e **não publica** se algum falhar.
+Mexeu na tela? Confira no **sandbox** (`npm run dev` e abra `#/sandbox`), inclusive a mesa no
+celular em pé.
+
+## Sandbox (`#/sandbox`)
+
+Página com tudo que o jogo tem de visual, usando os componentes de verdade: cartas, peças, tokens e
+a mesa em vários momentos. Também vai para o ar, em `.../#/sandbox`.
+
+- Componente, carta ou peça **nova entra no sandbox** (`src/sandbox/Sandbox.tsx`). Token novo entra
+  na lista de Tokens.
+- Os cenários da mesa (`src/sandbox/scenes.ts`) são runs reais do robô com sorteio fixo, paradas no
+  momento pedido. Momento novo = uma entrada em `CENAS` com a condição `chegou`. O teste
+  `scenes.test.ts` garante que todas continuam acontecendo. Cada cena abre sozinha em `#/cena/<id>`.
+- O sandbox só é baixado quando alguém abre `#/sandbox` (import sob demanda em `app/mount.tsx`):
+  não importe nada de `src/sandbox/` no jogo.
+
+## Regras do jogo
+
+- A fonte da verdade das regras é `docs/REGRAS.md`; o que o jogo implementa, com números e
+  improvisos, está em `docs/PROTOTIPO.md` (com o histórico de versões).
+- Regra mudou? Mude **juntos**: os docs, o código em `src/game/`, um teste em `test/regras.test.ts`
+  e o gabarito (`UPDATE_GOLDEN=1 npm test`).
+- **Paridade:** `test/paridade.test.ts` joga as mesmas runs no motor novo e na versão antiga
+  (`legado/index.html`, a versão 13 de um arquivo só, num jsdom) e exige rodadas idênticas. Mudou
+  uma regra de propósito? A versão antiga deixa de ser referência: apague o teste de paridade (o
+  gabarito passa a ser a referência) e anote no `docs/PROTOTIPO.md`. Não mexa em `legado/`.
+- Só regenere o gabarito quando a mudança de regra for de propósito. Se `npm test` acusar
+  diferença sem você ter mudado regra, é bug: conserte, não regenere.
+
+## Arquitetura
+
+```
+src/game/      motor: dados, regras, rival, partida, run, ações. NUNCA importa app/ nem toca no DOM.
+  data/        tabelas puras: reis, Magias, itens, Caos, rivais, árvores, glossário
+  state.ts     M (meta, salva no localStorage), R (run, null fora dela), S (fluxo de telas)
+  actions.ts   tudo que o jogador pode fazer: A.nome(valor)
+src/app/       a tela inteira, em React. index.html só tem <div id="root">.
+src/sandbox/   a página #/sandbox. O jogo não importa nada daqui.
+ferramentas/   o robô (robo.ts), os adaptadores dele (motor.ts, antigo.ts), paridade e simulador
+legado/        a versão 13, de um arquivo só (referência da paridade; não editar)
+test/          node:test: padrão, regras, gabarito e paridade
+docs/          regras e o que o jogo implementa
+```
+
+- O estado é mutável: o motor muda `M`, `R` e `S` e chama `render()` (o gancho `hooks.render`, que
+  a tela liga em `app/render.ts`). Sem tela (testes, robô), `render()` não faz nada.
+- A tela lê o estado direto e re-renderiza assinando `useTick()` (`app/store.ts`). Estado que é só
+  de tela (moedas voando, clarão) fica na store `useUi`.
+- Janelas: o motor põe em `S.modal` um dado tipado (`types.ts`: título, texto, escolhas
+  `{ a: 'acao', v: 'valor' }`); a tela desenha (`app/overlays/Modal.tsx`) e chama `A[a](v)`.
+  Nada de HTML em texto no motor.
+- Som e animação: `app/fx.ts` (sons pelo `hooks.sfx`; FLIP das cartas, tremor e moedas depois de
+  cada render). Medir posição com `querySelector` é permitido; mudar a tela por ele, não.
+- Tudo que sorteia passa por `Math.random` (`game/rng.ts`): os testes trocam por um sorteio fixo.
+  Não use outro gerador nem mude a ordem dos sorteios sem querer (quebra gabarito e paridade).
+
+## Tela: só React
+
+- **Proibido** (o `test/padrao.test.ts` falha): `innerHTML`, HTML em string,
+  `document.createElement`, `appendChild`, `classList`. Mostrar/esconder é renderização condicional.
+- Cliques: `onClick={() => A.nome(valor)}`. A lógica fica em `game/actions.ts`; o componente só chama.
+- Ícone: `<Icon name="..." />`. Ícone novo = uma entrada em `ICONS` (`app/components/Icon.tsx`).
+- Retratos: `<Xilo seed=... tr=... />` (xilogravura gerada pela semente e pelas características).
+- Comportamento de componente (janela, abas, balão) vem do **Radix** (`import { Dialog } from 'radix-ui'`).
+  Balão: `<Tooltip content={() => ...}>`. Abas: `Tabs`. Janela: `Dialog` (já no `Modal`).
+- Um componente por arquivo, nome do arquivo = nome do componente. Telas em `app/screens/`, a mesa
+  em `app/table/`, peças comuns em `app/components/` (cartas em `cards/`).
+- Gancho para teste é atributo `data-*` (`data-card`, `data-trait`, `data-slot`, `data-sum`...).
+
+### A carta de goblin
+
+`GobCard` é a carta. Ela **sempre** mostra: número, raridade (losangos coloridos ao lado do número e
+borda colorida), slots de Magia (losangos em coluna embaixo do número: papel = vazio, roxo = com
+Magia), retrato e as características no rodapé (ícone + abreviação). Tudo o que importa fica na
+metade esquerda, porque é o que aparece na mão em leque. Não esconda características nem slots
+atrás de balão.
+
+## Estilo: Tailwind só com os tokens
+
+Os tokens ficam no `@theme static` de `src/styles.css`, apontando para as escalas do **Radix Colors**
+(versão clara). A identidade é cordel: kraft, papel, tinta, carimbo vermelho, madeira, e um papel
+por território. Use **só** os tokens:
+
+| Tipo       | Use                                                                                                                                                                                                                                   |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cor        | `bg-kraft`, `bg-paper`, `bg-paper-2`, `text-ink`, `text-ink-2`, `text-muted`, `bg-stamp`, `bg-wood`, `text-good`, `bg-magic`, `bg-magic-paper`, `bg-chaos-paper`, `bg-item-paper`, `bg-boss-paper`, `bg-gold`, `bg-copper`, `bg-done` |
+| Território | `paperOf(c)` em `style` (`cards/cardBase.ts`) ou `bg-terr-0..3`                                                                                                                                                                       |
+| Raridade   | `rarOf(r)` em `style` ou `text-rar-0..4`                                                                                                                                                                                              |
+| Letra      | escala do Tailwind + `text-note` (12), `text-small` (14), `text-body` (16), `text-md` (18), `text-title` (26), `text-sum` (42), `text-carimbo` (32)                                                                                   |
+| Canto      | `rounded-print` (2px: tudo é impresso)                                                                                                                                                                                                |
+| Moldura    | `frame-print` (filete duplo dos folhetos), `bg-table` (madeira), `bg-ruled` (caderno)                                                                                                                                                 |
+| Camada     | `z-hand`, `z-top`, `z-fly`, `z-modal`, `z-toast`, `z-tooltip`; dentro de uma carta, `z-1`..`z-5`                                                                                                                                      |
+| Tela       | `narrow:` (≤ 960px), `pin:` (em pé), `land:` (deitado), `max-sm:`; margem lateral `px-safe`                                                                                                                                           |
+
+- **Proibido** (o guarda-corpo falha): cor em hex ou `rgb()` no código, `text-[13px]`,
+  `color-mix(..., transparent)` em classe, sombra com `rgba` e `z-[NN]`.
+- Valor novo que vai se repetir? Crie o token primeiro, com comentário, depois use a classe.
+- O Tailwind só gera a classe que aparece **inteira** no código: nada de montar nome de classe com
+  template (`text-terr-${c}`); para cor dinâmica use `style` com `paperOf`/`rarOf`.
+- Medida proporcional à carta: `text-[max(9px,calc(var(--cw)*0.12))]`. As cartas escalam com
+  `--cw`/`--ch`; a mesa define `--cw` pela altura da tela (`table/Table.tsx`).
+- Botões: `INK` (padrão), `PAPER` (secundário), `STAMP` (a ação principal da tela), `MAGIC`
+  (`components/variants.ts`); o tamanho se ajusta no uso.
+- `styles.css` fora do `@theme` é só para o que classe não resolve (o leque da mão, keyframes, base).
+  Regras de base ficam em `@layer base` (fora dele elas venceriam as utilidades).
+
+## Testes
+
+- `test/*.test.ts` (node:test): padrão, regras, gabarito (`motor.test.ts`) e paridade.
+- `src/**/*.test.tsx` (Vitest + Testing Library): telas. Importe de `src/test-utils.tsx`.
+- Robô e simulador: `npm run sim -- [rei] [config] [runs]` mostra quantas partidas o robô vence
+  (bom para medir balanço depois de mudar números).
+
+## Git
+
+- Commits pequenos e com um assunto só, mensagem em pt-BR dizendo o que mudou e por quê.
+- O deploy roda no push para `main` (GitHub Pages pelo Actions: Settings → Pages → Source =
+  GitHub Actions).
