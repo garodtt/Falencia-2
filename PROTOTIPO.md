@@ -1,6 +1,6 @@
 # Falência Roguelike — O que tem no protótipo (`index.html`)
 
-Este arquivo descreve tudo o que o protótipo jogável implementa: telas, regras, números, listas e o que foi improvisado. Ele reflete o código do `index.html` (versão com Magias, Mochila e Bolsa); quando o código mudar, este arquivo também deve mudar.
+Este arquivo descreve tudo o que o protótipo jogável implementa: telas, regras, números, listas e o que foi improvisado. Ele reflete o código do `index.html` (versão 10: Arsenal, combos comprados, árvores com níveis e chefes com fases; as seções antigas abaixo das mudanças podem citar valores da versão 9); quando o código mudar, este arquivo também deve mudar.
 
 Jogar: https://garodtt.github.io/Falencia-2/ · Regras em rascunho: [REGRAS.md](REGRAS.md)
 
@@ -105,6 +105,120 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 | Rainha Musgo-Podre | Verde | **Brotar:** a cada 2 rodadas, se você tem menos cartas que o rival, 1 carta aleatória do seu cemitério volta |
 | Rei Olho-de-Vidro | Azul | **Lente de Vidro:** margem ±1 sempre; ±2 com monstro Azul |
 | Rainha Dente-de-Ouro | Amarelo | **Mercadora:** +2 moedas por partida vencida, 20% de desconto na loja do caminho e Gorjeta: depois da revelação, paga 2 moedas da run para mudar a soma em ±1 (1× por rodada) |
+
+## Mudanças da versão 10
+
+Esta página compara a versão 9 com a 10: o que era, como ficou e por quê. Ela segue as 7 etapas do plano. Os valores das tabelas são os finais, depois da calibração da Etapa 7. As linhas da Etapa 7 explicam o que precisou ser corrigido depois que as simulações rodaram.
+
+### Resultado em números
+
+| Medida | Versão 9 | Versão 10 |
+| --- | --- | --- |
+| Partidas vencidas por run, sem nada comprado | 4,0 a 5,0 | 4,3 a 5,5 |
+| Partidas vencidas por run, com tudo comprado | 25,2 a 30,4 | 39,7 a 47,7 |
+| Progressão (média das primeiras 15–20 runs) | 9,2 a 16,2 (Olho-de-Vidro muito à frente) | 10,0 a 13,6 (reis próximos) |
+| Rodadas por partida da Musgo-Podre | 7 | 5,6 |
+| Vitória contra o Javali Coroado (partida 5) | 86,8% | 96,6% |
+| Vitória contra o Rei Lich (partida 40) | 80,5% | 100% (17 partidas; com o Ritual interrompível) |
+| Rodadas vencidas com Monstro Faminto | 69,0% | 58,0% |
+| Rodadas vencidas no geral | 61,8% | 61,6% |
+| Ouro para completar um rei (rei + território + Reino) | cerca de 2.250 | cerca de 3.200 (+400 em combos) |
+| Magias / itens com coleção / combos | 28 / não / automáticos | 41 / Arsenal com 24 missões / 9 comprados |
+
+
+### Etapa 1 — Regras base, glossário e nomes
+| Tema | Antes (v9) | Agora (v10) | Motivo |
+| --- | --- | --- | --- |
+| Moeda da run | "moedas da run" | **Cobre** (cobres) | Separar bem da moeda permanente (Ouro) |
+| Melhoria de moedas iniciais | Carteira | **Cofrinho** | Não confundir com a Bolsa |
+| Juros (Dente) | Juros de Ouro | Juros | Rende cobre, não ouro |
+| Trilha amarela | Moeda da Sorte | Cobre da Sorte | Consistência |
+| Baralho | Fixo em 20 | 20, ou 22 com **Baralho maior** (Árvore do Reino, 70 ouro) | Pedido: baralho expansível (testamos +4 e ficou forte demais) |
+| Roubados no fim da partida | Entravam só se houvesse vaga; o resto se perdia | Com baralho cheio, aparece "Roubados sem espaço": trocar cada um por uma carta do baralho (que volta no fim da run) ou deixar | Escolha do jogador, nada some sem aviso |
+| Mão | Sem limite na partida (não documentado) | Igual, agora explicado no glossário | Dúvida do jogador |
+| Cemitério | Zera a cada partida (não documentado) | Igual, agora explicado | Dúvida do jogador |
+| +1 descarte com 14 da mesma cor | Automático | Só com a passiva **Afinidade de cor** (Reino Nv2, 50) | Pedido: virar compra |
+| Bolsa | 5 → 6 → 8 → 10 | **2** → 4 → 6 → 8 → 10 (4 níveis: 15/30/50/70 ouro); Dente-de-Ouro +2 vagas | Pedido: começar com 2; Dente valoriza itens |
+| Espiar o monstro | Só quando o rival espiava, por 2 | Continua 2 quando o rival espia; em qualquer outra rodada, **6 cobres, +3 a cada vez na mesma partida** | Pedido: opção cara |
+| Aposta | Texto curto | Explicação com exemplo numérico na tela de aposta | Pedido: explicar melhor |
+| Ouro | Só o total no fim | Fim da run mostra a conta: sobra + Dente + vitórias×6 + chefes×20 + bônus | Pedido: detalhar ouro |
+| Glossário | Não havia | Botão "Glossário" no início, 16 termos | Sugestão minha: normalizar termos |
+
+### Etapa 2 — Itens viram coleção (Arsenal) e missões
+| Tema | Antes (v9) | Agora (v10) | Motivo |
+| --- | --- | --- | --- |
+| Itens iniciais da run | Porrete fixo + 1 comum sorteado | A Bolsa sai do **Arsenal**: você escolhe quais itens levar (até o tamanho da Bolsa) | Montar estratégia antes da run, como o baralho |
+| Itens no começo do jogo | Nenhum permanente | 2 itens básicos junto com os goblins: 1 de soma (Porrete, Pé de Cabra ou Ajuste Fino) e 1 entre Grito de Guerra, Poção Maluca, Pomada de Pereba e Escudo de Panela | Pedido (o item de soma garantido segura o começo) |
+| Itens permanentes | Não existiam | Itens do Arsenal são permanentes; gastos na run, voltam no fim dela | Coleção de itens |
+| Itens achados na run | Somem no fim | Continuam descartáveis (lojas, vitórias, eventos) | Separar coleção de consumíveis |
+| Como ganhar itens permanentes | — | **24 missões** (cada uma dá um item específico) + espólio de chefes (35% nos chefes, garantido nos complexos, 30% de raro) | Pedido: forma diferente da dos goblins |
+| Forja | — | Subir item do Arsenal para Nv2 (30 ouro) e Nv3 (70 ouro) | Sugestão minha: dar uso ao ouro e progressão aos itens |
+| Tela nova | — | **Arsenal**: Bolsa da próxima run, itens, forja e lista de missões com status | Interface da coleção |
+| Preparar run | Só Magias | Mostra a Bolsa da run e leva ao Arsenal | Lembrar o jogador do kit |
+
+Missões: Primeira vitória (Ajuste Fino), Mão quente (Chapéu), Sem arranhão (Amuleto), Bolso cheio (Saco de Cobres), Caçador de chefes (Escudo), Olho treinado (Monóculo), Nuvem verde (Nariz de Ferro), Veterano da estrada (Pá de Coveiro), Curioso (Sino), Mãos ocupadas (Mão Leve), Ladrão de goblins (Ladrão de Túmulos), Domador do Caos (Selo Real), Uma cor só (Bandeira), Embaralhador (Fuga Fedorenta), Isca viva (Isca), Mestre dos disfarces (Disfarce), Sem trocar nada (Saco Furado*), Relâmpago (Tambor*), Longe de casa (Bola de Cristal*), Apostador (Rasteira*), Quebra-regras (Mordaça*), Mira de elite (Luneta*), Rei da estrada (Pancada*), Terras distantes (Reforços*). (* raro)
+
+### Etapa 3 — Goblins, raridade, combos e Magias
+| Tema | Antes (v9) | Agora (v10) | Motivo |
+| --- | --- | --- | --- |
+| Repetidos | Já possíveis, mas limitados pela Mochila (máx. 50) | Mochila até 100; **Molde**: cópia Básica de qualquer goblin por 12 ouro (baralho todo de 2 Azul é possível) | Pedido |
+| % de raridade | Só no guia | Mostrada em cada pacote, com o bônus de Sorte | Pedido |
+| Melhoria de raridade | Sorte nos pacotes no Nível 3 do Reino (até +15%) | Sorte nos pacotes no **Nível 1**, 4 níveis (até +20%) | Pedido: algo para comprar e evoluir |
+| Combos | Automáticos (8 da cor ±1; 14 +1 descarte; 20 ±2) | **9 combos comprados** na loja, 2 vagas (3 com Mesa de Combos); só valem se o baralho cumprir a condição; alguns se excluem | Pedido: comprar e pensar se faz sentido juntar |
+| Fusão | Texto curto | Regras completas na tela; **ápice** = Lendária com as 6 características (depois disso só muda número e cor) | Dúvida do jogador |
+| Magias | 28, textos curtos | **41 Magias**, todas com "quando" e números claros; 13 novas | Pedido |
+| Desafios de Magia | 5 lendárias | **11**: Faísca e Sombra (básicas, desafios simples), Eco, Maestro, Dragão, Ampulheta + as 5 antigas | Pedido: mais desafios em mais categorias |
+
+### Etapa 4 — Reis e árvores
+| Tema | Antes (v9) | Agora (v10) | Motivo |
+| --- | --- | --- | --- |
+| Atordoar | Rival joga até 2 goblins, sem itens | Rival joga **só 1 goblin**, sem itens | Pedido |
+| Brotar | A cada 2 rodadas, só com menos cartas que o rival | **A cada 3 rodadas**, também com o mesmo número de cartas; a Raiz Mestra volta para 2 rodadas e acrescenta efeitos | Pedido (Brotar forte); a condição ficou mais fácil para a Musgo não morrer cedo |
+| Árvores dos reis | 3 ramos de 1 nível + upgrades + final | **4 ramos de 3 níveis** + 3 nós de 2 níveis que exigem **Nv2** do ramo de cima + final de 2 opções | Pedido: níveis, preço crescente e requisito de nível mínimo |
+| Novas mecânicas | — | Rugido, Cabeça de Aríete (empate em rodada de atordoar vira vitória), Intimidar, Saque de Guerra (cobre por eliminação), Raiz Mestra, Espinheiro, Praga Verde, Adubo novo, Marcar (anula um número), Visão Clara, Leitura (vê quantos goblins o rival joga), Lente Polida nova, Leilão (troca carta com o rival), Agiota (apostas) | Pedido: variedade, não só melhorias |
+| Olho-de-Vidro | Previsão até 2× (Clarividência) e Lente que roubava carta | Previsão com 3 níveis mas no máximo 2 usos (Nv3 revela o próximo Caos); Lente Polida rouba carta só contra monstro de duas cores | Progredia rápido demais (16,2 contra 9–11); agora 12,0, no meio dos outros |
+| Musgo-Podre | Partidas longas (7 rodadas) | Ramos que tiram cartas do rival (Raiz Mestra Nv2, Espinheiro, Praga Verde, Adubo) | Partidas mais curtas |
+| Árvore do Reino | 4 níveis com requisito simples | Requisitos por nível mínimo (ex.: Baralho maior pede Mochila Nv2), novas: Baralho maior, Afinidade de cor, Mesa de Combos | Pedido |
+
+### Etapa 5 — Chefes e balanço
+| Tema | Antes (v9) | Agora (v10) | Motivo |
+| --- | --- | --- | --- |
+| Baralho dos chefes | Fixo | **2 ou 3 baralhos possíveis** por chefe, sorteados e revelados só na rodada 2 | Pedido: não saber tudo |
+| Estratégia | Igual a todos | **Alto, certeiro, imitador, blefe e cabeças** (cada chefe mira de um jeito) | Pedido |
+| Fases | Não havia | Todo chefe muda de fase quando perde parte das cartas: Fúria do Javali, Casulo, Desmoronar, Bagunça, Pisotear, Penhora → Execução, Duas Cabeças, Troca de Mãos → Inversão, Ritual | Pedido: quebrar a lógica do jogador |
+| Javali Coroado | Margem ±1 o tempo todo | Sem margem na 1ª fase; só ganha margem ±1 e joga 3 na Fúria | Mortes cedo na partida 5 |
+| Rei Lich | 3 cartas voltam a cada 3 rodadas desde o começo | Ritual só na 2ª fase, 2 cartas, e **cravar interrompe o ritual por 3 rodadas** | Parede na partida 40 (80,5%) |
+| A Hidra | Sempre no máximo 2 goblins | Cabeças: Fogo (3 goblins, mira alto), Gelo (espia, 2 goblins), Veneno (elimina 2) | Estava fácil (95%) e sem graça |
+| Monstro Faminto | Rival ignorava o aumento | Rival passa a contar os goblins na mesa | Estava fácil (69%) |
+| Espiada do rival | O guia dizia "46,6% das rodadas" | Corrigido: só chefes que espiam (Cobrador, Mago, Hidra/Gelo); 46,6% era a sua vitória quando ele espiava | Erro no guia |
+
+### Etapa 6 — Visual
+| Tela | Antes (v9) | Agora (v10) | Motivo |
+| --- | --- | --- | --- |
+| Escolha de rei | Botões em grade | **Carrossel** com cartão grande do rei, vizinhos inclinados e apagados, setas, pontos e teclas ← → | Pedido: algo de videogame que cresça com mais reis |
+| Pacotes | Cartas apareciam viradas | **Pacote de figurinha**: embalagem metalizada balançando; ao clicar, a ponta rasga, o pacote cai e as cartas saem voando e girando, uma de cada vez | Pedido |
+| Loja do início | Uma página vertical com cartões | **Abas** (Reis, Árvore do rei, Território, Reino, Combos) e **árvore de habilidades** com nós ligados por linhas, pontos de nível e painel lateral de detalhe | Pedido: filtros claros e árvore de videogame |
+| Mochila/Baralho | Uma carta por vez | **Seleção múltipla**: marcar várias e mover para Mochila ou Baralho de uma vez (e "Marcar Mochila toda") | Pedido |
+| Slots de Magia na carta | Pontinhos minúsculos | Quadrados no canto da carta: tracejado = vazio, roxo com inicial = Magia; no detalhe, lista de slots com nome e efeito | Pedido |
+| Trilha | Dois botões | **Mapa** em pergaminho: caminho percorrido, "Você", a estrada que se divide em dois e se junta na próxima partida (chefe em vermelho) | Pedido: estilo Inscryption |
+
+### Etapa 7 — Calibração com simulações
+| Ajuste | Antes | Depois | Motivo |
+| --- | --- | --- | --- |
+| Terras distantes (novo) | Rivais só cresciam até 14 cartas e 1 poder de veterano | Mão +1 a cada 5 partidas depois da 20; 2 veteranos na 35; margem ±1 na 26, elimina 2 na 36, rouba 3 na 46 | Com tudo comprado as runs passavam de 80 partidas |
+| Musgo-Podre | Raízes Nv3 devolvia 2, Adubo +2 cartas, Raiz Mestra Nv2 comprava carta, Praga Verde 3/2 rodadas, Espinheiro 100% | Raízes Nv3 +2 cobres, Adubo +1 carta, Raiz Mestra Nv2 escolhe a maior carta, Praga Verde 4/3, Espinheiro 50% | Musgo era o mais forte com tudo |
+| Quebra-Crânio | Pancada Nv2 atordoava a cada 2 rodadas; Rugido tirava 1 goblin; Crânio Duro 3×; Carnificina também roubava ao cravar | Atordoar sempre a cada 3; Rugido limita a 2 goblins; Crânio Duro 2× (+1 cobre no Nv3); Carnificina só aproximação | Atordoar com 1 goblin ficou muito forte em combinação |
+| Olho-de-Vidro | Previsão até 3×; Lente dava margem ±2 em monstros de 2 cores | Previsão até 2× (Nv3 revela o próximo Caos); Lente rouba +1 carta | Excesso de espiadas e margem |
+| Dente-de-Ouro | Só cobres por vitória; Gorjeta por 2 cobres | +1 item descartável por partida vencida; Gorjeta por 1 cobre; Juros Nv3 dá +1 carta com 20+ cobres; Propina Nv2 dá +2 cobres ao cravar com Gorjeta | Ficava atrás com tudo e na progressão (6,9 → 10,0) |
+| Árvore do Reino | Baralho maior +4; Mesa de Combos +2 | Baralho maior +2; Mesa de Combos +1 | Amplificavam demais |
+| Combos Elite e Pesos-pesados | Sempre ativos | Só quando a rodada usa as cartas da condição | Fortes demais com 3 combos |
+| Chefes | Fases enfraqueciam alguns (Aranha perdia a teia; Lich parava com 1 cravada) | Aranha mantém a teia; cravar interrompe o Ritual por 3 rodadas; chefes espiam 20–35% das rodadas | Chefes estavam fáceis (73–93% de rodadas vencidas) |
+| Começo de jogo | Rival com 6 cartas nas partidas 1–3; itens iniciais totalmente sorteados | Rival com 5 cartas nas partidas 1–3 e 7 nas partidas 4–5; 1 dos 2 itens iniciais é sempre de soma | Com Bolsa de 2 vagas e sem combo grátis, as mortes antes da partida 5 subiram |
+| Brotar (Musgo-Podre) | Só com menos cartas que o rival | Também com o mesmo número de cartas; Raiz Mestra Nv3 devolve 2 cartas | Musgo-Podre morria cedo demais sem compras |
+| Colheita (final da Musgo-Podre) | Cartas eliminadas sempre iam para a sua mão | 50% de chance | Com tudo comprado, a Musgo-Podre com Colheita passava de 70 partidas |
+
+
+Guia completo da versão 10 (tabelas de reis, árvores, itens, Caos, rivais, chefes, desbloqueios e relatório): ver o documento do guia.
 
 ## Mudanças da versão 9
 

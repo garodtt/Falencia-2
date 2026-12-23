@@ -1,5 +1,7 @@
 # Falência: Roguelike — Regras (rascunho)
 
+> **Versão 10:** esta é a versão de rascunho das regras. As mudanças da versão 10 (cobres, Arsenal e missões, combos comprados, 41 Magias, árvores com níveis, chefes com fases e Terras distantes) estão em [PROTOTIPO.md](PROTOTIPO.md#mudanças-da-versão-10). Onde este arquivo e o PROTOTIPO.md divergirem, vale o PROTOTIPO.md.
+
 Regras do modo roguelike do Falência: Goblins, montadas em conversa. Tudo aqui é rascunho: números, nomes e efeitos ainda vão mudar. O que está marcado como **Em aberto** ainda não foi decidido.
 
 Sumário: [Definições](#definições) · [Visão geral](#visão-geral) · [Baralho](#baralho-mão-monte-e-descarte) · [Cores, Magias e itens](#cores-combos-magias-e-itens) · [Partida](#partida) · [Rivais](#rivais-e-chefes) · [Trilha](#a-trilha-da-run) · [Moedas e apostas](#moedas-e-apostas) · [Reis](#reis-territórios-e-maestria) · [Loja do início](#loja-do-início-desbloqueios-e-conquistas) · [Cartas, Magias e pacotes](#cartas-magias-e-pacotes) · [Raridades](#raridades) · [Galeria de Magias](#galeria-de-magias) · [Fusão e sacrifício](#fusão-e-sacrifício) · [Melhorias gerais](#melhorias-gerais) · [Habilidades do rei](#habilidades-do-rei) · [Habilidades do território](#habilidades-do-território) · [Itens](#itens) · [Caos](#caos)
