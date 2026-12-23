@@ -18,7 +18,7 @@ export function Prepare() {
   return (
     <div data-screen className={`${WRAP} grid gap-3`}>
       <BackHead title="Preparar run" />
-      <p className="m-0 text-ink-2">
+      <p className="m-0 text-page-ink-2">
         Clique num goblin com slots (os losangos no canto) para equipar Magias do Livro. Quando a
         run acabar, todas voltam para o Livro.
         {withSlots

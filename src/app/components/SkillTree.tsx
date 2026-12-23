@@ -91,7 +91,7 @@ export function SkillTree({ ids, opt = {} }: { ids: string[]; opt?: TreeOpts }) 
   const sel = S.treeSel && by[S.treeSel] ? S.treeSel : null;
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_280px] items-start gap-3.5 narrow:grid-cols-1">
-      <div className="overflow-x-auto rounded-print border-2 border-ink bg-paper">
+      <div className="overflow-x-auto rounded-print border-2 border-ink bg-paper text-ink">
         <div className="relative" style={{ height: H + 20, minWidth: Math.max(640, maxRow * 132) }}>
           <svg
             viewBox={`0 0 1000 ${H}`}
@@ -185,7 +185,7 @@ export function SkillTree({ ids, opt = {} }: { ids: string[]; opt?: TreeOpts }) 
 }
 
 function NodeSide({ id }: { id: string | null }) {
-  const box = 'grid gap-2 rounded-print border-2 border-ink bg-paper p-4';
+  const box = 'grid gap-2 rounded-print border-2 border-ink bg-paper p-4 text-ink';
   if (!id)
     return (
       <div className={box}>

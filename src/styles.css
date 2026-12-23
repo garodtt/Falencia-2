@@ -2,8 +2,9 @@
    do visual é Tailwind direto no className dos componentes, usando SÓ os tokens daqui: cor nova,
    sombra nova, tamanho de letra novo... entra primeiro neste @theme.
 
-   Identidade: literatura de cordel. Papel kraft na mesa, folhetos coloridos (um por território),
-   tinta preta de xilogravura e o carimbo vermelho. Cantos retos, sem brilho e sem gradiente. */
+   Identidade: literatura de cordel sobre a mesa escura do jogo original. Folhetos coloridos (um por
+   território), papel, tinta preta de xilogravura e o carimbo vermelho. Cantos retos, sem brilho.
+   O fundo e a mesa mudam com o tema (data-tema no <html>, ver o fim deste arquivo). */
 @import 'tailwindcss';
 
 /* letras: Alegreya (texto) e Alegreya SC (títulos e números grandes), servidas pelo próprio site */
@@ -28,11 +29,23 @@
 @import '@radix-ui/colors/indigo.css';
 @import '@radix-ui/colors/orange.css';
 @import '@radix-ui/colors/pink.css';
+/* escalas escuras (o <html> tem a classe "dark"): só para o fundo e a mesa dos temas */
+@import '@radix-ui/colors/slate-dark.css';
+@import '@radix-ui/colors/jade-dark.css';
+@import '@radix-ui/colors/iris-dark.css';
 
 @theme static {
-  /* a mesa e o papel */
-  --color-kraft: var(--brown-8); /* fundo das telas (papel de embrulho) */
-  --color-kraft-2: var(--brown-9); /* verso das cartas, sombra do kraft */
+  /* o fundo e a mesa (o tema troca estes; ver [data-tema] no fim do arquivo) */
+  --color-page: var(--slate-1); /* fundo das telas */
+  --color-page-ink: var(--slate-12); /* texto direto no fundo */
+  --color-page-ink-2: var(--slate-11); /* texto secundário direto no fundo */
+  --color-page-line: var(--slate-6); /* linhas e bordas direto no fundo */
+  --color-top: var(--slate-2); /* barra de cima */
+  --color-table: var(--slate-3); /* tampo da mesa */
+  --color-table-2: var(--slate-4); /* veios do tampo */
+  --color-table-frame: var(--slate-6); /* moldura da mesa */
+  --color-back: var(--slate-8); /* verso das cartas */
+  /* o papel e a tinta (iguais em todos os temas) */
   --color-paper: color-mix(
     in oklab,
     var(--brown-4) 55%,
@@ -49,8 +62,6 @@
   --color-stamp: var(--red-11); /* o carimbo: destaque, botão principal, perigo */
   --color-stamp-2: var(--red-12); /* carimbo ao passar o mouse */
   --color-on-stamp: var(--brown-2); /* texto em cima do carimbo */
-  --color-wood: var(--brown-11); /* tampo da mesa */
-  --color-wood-2: var(--brown-12); /* moldura e veios da mesa */
   --color-good: var(--grass-11);
   --color-done: var(--grass-4); /* fundo do que já foi comprado/cumprido */
   --color-gold: var(--amber-9); /* moeda de ouro */
@@ -90,7 +101,6 @@
 
   --radius-print: 2px; /* tudo que é impresso: cartas, caixas, botões */
 
-  --shadow-lift: 0 6px 0 var(--brown-10); /* papel levantado do kraft (cartaz, capa) */
   --shadow-press: 0 2px 0 var(--sand-12); /* botão de tinta */
 
   /* camadas da tela, de baixo para cima. Dentro de uma carta use z-1..z-5 */
@@ -124,13 +134,13 @@
     inset 0 0 0 3.5px var(--color-ink),
     0 0 0 var(--ring, 0px) var(--rc, transparent);
 }
-/* tampo da mesa: madeira com veios */
+/* tampo da mesa, com veios */
 @utility bg-table {
-  background-color: var(--color-wood);
+  background-color: var(--color-table);
   background-image: repeating-linear-gradient(
     0deg,
     transparent 0 46px,
-    var(--color-wood-2) 46px 48px
+    var(--color-table-2) 46px 48px
   );
 }
 /* linhas de caderno (nota promissória) */
@@ -145,7 +155,7 @@
 :root {
   /* largura da carta. A mesa redefine pela altura da tela (ver Table.tsx) */
   --cw: 92px;
-  color-scheme: light;
+  color-scheme: dark;
 }
 * {
   --ch: calc(var(--cw) * 1.42);
@@ -156,8 +166,8 @@
   }
   body {
     margin: 0;
-    background: var(--color-kraft);
-    color: var(--color-ink);
+    background: var(--color-page);
+    color: var(--color-page-ink);
     font:
       500 16px/1.45 var(--font-ui),
       Georgia,
@@ -267,4 +277,42 @@
   to {
     opacity: 0;
   }
+}
+
+/* Temas: só o fundo, a barra, a mesa e o verso das cartas mudam. O padrão (sem data-tema) é o
+   Ardósia, o cinza do jogo de mesa. */
+[data-tema='feltro'] {
+  --color-page: var(--jade-1);
+  --color-page-ink: var(--jade-12);
+  --color-page-ink-2: var(--jade-11);
+  --color-page-line: var(--jade-6);
+  --color-top: var(--jade-2);
+  --color-table: var(--jade-4);
+  --color-table-2: var(--jade-3);
+  --color-table-frame: var(--jade-7);
+  --color-back: var(--jade-7);
+}
+[data-tema='noite'] {
+  --color-page: var(--iris-1);
+  --color-page-ink: var(--iris-12);
+  --color-page-ink-2: var(--iris-11);
+  --color-page-line: var(--iris-6);
+  --color-top: var(--iris-2);
+  --color-table: var(--iris-3);
+  --color-table-2: var(--iris-4);
+  --color-table-frame: var(--iris-6);
+  --color-back: var(--iris-7);
+}
+/* o kraft da versão 13 (papel de embrulho e madeira) */
+[data-tema='kraft'] {
+  --color-page: var(--brown-8);
+  --color-page-ink: var(--sand-12);
+  --color-page-ink-2: var(--brown-12);
+  --color-page-line: var(--sand-12);
+  --color-top: var(--sand-12);
+  --color-table: var(--brown-11);
+  --color-table-2: var(--brown-12);
+  --color-table-frame: var(--brown-12);
+  --color-back: var(--brown-9);
+  color-scheme: light;
 }

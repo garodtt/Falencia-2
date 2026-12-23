@@ -11,6 +11,7 @@ import { TooltipProvider } from '../app/components/tooltip/Tooltip.tsx';
 import { INK, MAGIC, PAPER, STAMP } from '../app/components/variants.ts';
 import type { Card } from '../game/types.ts';
 import { CENAS } from './scenes.ts';
+import { TemaMenu } from '../app/components/TemaMenu.tsx';
 
 // cartas fixas (não sorteiam): uma de cada raridade e território, com Magias variadas
 const G = (id: string, v: number, c: number, r: number, xt: number, mg: string[] = []): Card => ({
@@ -39,16 +40,21 @@ function Sec({ id, title, children }: { id: string; title: string; children: Rea
 }
 
 const TOKENS = [
-  'kraft',
-  'kraft-2',
+  'page',
+  'page-ink',
+  'page-ink-2',
+  'page-line',
+  'top',
+  'table',
+  'table-2',
+  'table-frame',
+  'back',
   'paper',
   'paper-2',
   'ink',
   'ink-2',
   'muted',
   'stamp',
-  'wood',
-  'wood-2',
   'good',
   'magic',
   'magic-paper',
@@ -69,7 +75,13 @@ export function Sandbox() {
     <TooltipProvider>
       <div className="mx-auto grid max-w-[1200px] gap-6 px-safe py-6">
         <header className="grid gap-1">
-          <h1 className="m-0 font-display text-5xl leading-none font-black">Sandbox</h1>
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="m-0 font-display text-5xl leading-none font-black">Sandbox</h1>
+            <TemaMenu className={PAPER} />
+            <span className="text-small text-page-ink-2">
+              o fundo escolhido vale também para as cenas (recarregue)
+            </span>
+          </div>
           <nav className="flex flex-wrap gap-3 text-small font-bold underline">
             {[
               ['cartas', 'Cartas'],
@@ -134,12 +146,12 @@ export function Sandbox() {
                 <iframe
                   title={c.nome + ' (desktop)'}
                   src={`#/cena/${c.id}`}
-                  className="h-[360px] w-[640px] origin-top-left border-2 border-ink bg-kraft"
+                  className="h-[360px] w-[640px] origin-top-left border-2 border-ink bg-page"
                 />
                 <iframe
                   title={c.nome + ' (celular)'}
                   src={`#/cena/${c.id}`}
-                  className="h-[780px] w-[390px] border-2 border-ink bg-kraft"
+                  className="h-[780px] w-[390px] border-2 border-ink bg-page"
                 />
               </div>
             </div>

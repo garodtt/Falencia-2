@@ -54,7 +54,7 @@ export function Collection() {
     <div data-screen className={`${WRAP} grid gap-3`}>
       <BackHead title="Mochila e baralho" />
       <Tabs.Root value={S.colTab} onValueChange={(v) => A.tab(v)} className="grid gap-3">
-        <Tabs.List className="flex gap-1 border-b-2 border-ink">
+        <Tabs.List className="flex gap-1 border-b-2 border-page-line">
           {[
             ['baralho', 'Baralho e Mochila'],
             ['fusao', 'Fundir e sacrificar'],
@@ -62,7 +62,7 @@ export function Collection() {
             <Tabs.Trigger
               key={id}
               value={id}
-              className="rounded-t-print border-2 border-b-0 border-ink bg-paper px-3 py-1.5 text-small font-bold data-[state=active]:bg-ink data-[state=active]:text-paper"
+              className="rounded-t-print border-2 border-b-0 border-ink bg-paper px-3 py-1.5 text-ink text-small font-bold data-[state=active]:bg-ink data-[state=active]:text-paper"
             >
               {n}
             </Tabs.Trigger>

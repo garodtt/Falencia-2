@@ -97,7 +97,7 @@ function Study() {
           <GobCard key={g.uid} g={g} mini />
         ))}
         {Array.from({ length: Math.min(rv.hand.length - seen.length, 14) }, (_, i) => (
-          <i key={i} className="block h-6 w-4 rounded-print border-[1.5px] border-ink bg-kraft-2" />
+          <i key={i} className="block h-6 w-4 rounded-print border-[1.5px] border-ink bg-back" />
         ))}
       </div>
     </div>

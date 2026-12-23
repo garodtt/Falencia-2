@@ -118,7 +118,7 @@ export function Table() {
       </div>
       <section
         data-felt
-        className="relative flex min-h-0 flex-col items-center justify-between gap-2 overflow-hidden rounded-[4px] border-8 border-wood-2 bg-table px-[clamp(8px,2vw,20px)] pt-2.5 pb-2 text-paper [--cw:clamp(50px,min(7vw,calc((100dvh-350px)/3.75)),120px)] narrow:h-[calc(100dvh-96px)] narrow:flex-none narrow:border-[5px] narrow:[--cw:clamp(46px,min(18vw,calc((100dvh-380px)/4)),96px)] land:h-auto land:min-h-[calc(100dvh-60px)] land:[--cw:58px]"
+        className="relative flex min-h-0 flex-col items-center justify-between gap-2 overflow-hidden rounded-[4px] border-8 border-table-frame bg-table px-[clamp(8px,2vw,20px)] pt-2.5 pb-2 text-paper [--cw:clamp(50px,min(7vw,calc((100dvh-350px)/3.75)),120px)] narrow:h-[calc(100dvh-96px)] narrow:flex-none narrow:border-[5px] narrow:[--cw:clamp(46px,min(18vw,calc((100dvh-380px)/4)),96px)] land:h-auto land:min-h-[calc(100dvh-60px)] land:[--cw:58px]"
       >
         <Flash />
         {R.chaos ? (

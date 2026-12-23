@@ -164,7 +164,7 @@ export function Trail() {
           </>
         ) : null}
       </p>
-      <div className="overflow-x-auto rounded-print border-2 border-ink bg-paper">
+      <div className="overflow-x-auto rounded-print border-2 border-ink bg-paper text-ink">
         <Mapa />
       </div>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-3">
@@ -173,7 +173,7 @@ export function Trail() {
             key={k}
             type="button"
             onClick={() => A.node(k)}
-            className="grid gap-1 rounded-print border-2 border-ink bg-paper p-4 text-left hover:-rotate-1 hover:bg-paper-2"
+            className="grid gap-1 rounded-print border-2 border-ink bg-paper p-4 text-left text-ink hover:-rotate-1 hover:bg-paper-2"
           >
             <b className="flex items-center gap-2 text-xl font-black">
               <Icon name={L[k][0]} />

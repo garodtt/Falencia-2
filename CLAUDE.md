@@ -93,20 +93,32 @@ atrás de balão.
 
 ## Estilo: Tailwind só com os tokens
 
-Os tokens ficam no `@theme static` de `src/styles.css`, apontando para as escalas do **Radix Colors**
-(versão clara). A identidade é cordel: kraft, papel, tinta, carimbo vermelho, madeira, e um papel
-por território. Use **só** os tokens:
+Os tokens ficam no `@theme static` de `src/styles.css`, apontando para as escalas do **Radix Colors**.
+A identidade é cordel sobre a mesa escura do jogo original: papel, tinta, carimbo vermelho e um
+papel por território, em cima de um fundo escuro.
 
-| Tipo       | Use                                                                                                                                                                                                                                   |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Cor        | `bg-kraft`, `bg-paper`, `bg-paper-2`, `text-ink`, `text-ink-2`, `text-muted`, `bg-stamp`, `bg-wood`, `text-good`, `bg-magic`, `bg-magic-paper`, `bg-chaos-paper`, `bg-item-paper`, `bg-boss-paper`, `bg-gold`, `bg-copper`, `bg-done` |
-| Território | `paperOf(c)` em `style` (`cards/cardBase.ts`) ou `bg-terr-0..3`                                                                                                                                                                       |
-| Raridade   | `rarOf(r)` em `style` ou `text-rar-0..4`                                                                                                                                                                                              |
-| Letra      | escala do Tailwind + `text-note` (12), `text-small` (14), `text-body` (16), `text-md` (18), `text-title` (26), `text-sum` (42), `text-carimbo` (32)                                                                                   |
-| Canto      | `rounded-print` (2px: tudo é impresso)                                                                                                                                                                                                |
-| Moldura    | `frame-print` (filete duplo dos folhetos), `bg-table` (madeira), `bg-ruled` (caderno)                                                                                                                                                 |
-| Camada     | `z-hand`, `z-top`, `z-fly`, `z-modal`, `z-toast`, `z-tooltip`; dentro de uma carta, `z-1`..`z-5`                                                                                                                                      |
-| Tela       | `narrow:` (≤ 960px), `pin:` (em pé), `land:` (deitado), `max-sm:`; margem lateral `px-safe`                                                                                                                                           |
+**Temas:** só o fundo, a barra de cima, a mesa e o verso das cartas mudam (tokens `page*`, `top`,
+`table*`, `back`). O padrão é Ardósia (cinza, escalas escuras do Radix); `[data-tema=...]` no fim do
+`styles.css` troca para Feltro, Noite ou Kraft. O jogador escolhe no botão Fundo da barra
+(`components/TemaMenu.tsx`, salvo no navegador); `?tema=nome` na URL também escolhe. Tema novo =
+um bloco `[data-tema]` com os mesmos tokens e uma entrada em `TEMAS` (`app/tema.ts`).
+
+**Fundo × papel:** texto direto no fundo usa `text-page-ink`/`text-page-ink-2` e bordas
+`border-page-line`; tudo que é papel (caixa, carta, janela) põe `text-ink` e dentro dele vale
+`text-ink`, `text-ink-2`, `text-muted`. Esquecer o `text-ink` numa caixa de papel deixa o texto claro
+sobre o papel: confira as telas nos temas escuros. Use **só** os tokens:
+
+| Tipo       | Use                                                                                                                                                                                                            |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Fundo      | `bg-page`, `text-page-ink`, `text-page-ink-2`, `border-page-line`, `bg-top`, `bg-table`, `border-table-frame`, `bg-back`                                                                                       |
+| Papel      | `bg-paper`, `bg-paper-2`, `text-ink`, `text-ink-2`, `text-muted`, `bg-stamp`, `text-good`, `bg-magic`, `bg-magic-paper`, `bg-chaos-paper`, `bg-item-paper`, `bg-boss-paper`, `bg-gold`, `bg-copper`, `bg-done` |
+| Território | `paperOf(c)` em `style` (`cards/cardBase.ts`) ou `bg-terr-0..3`                                                                                                                                                |
+| Raridade   | `rarOf(r)` em `style` ou `text-rar-0..4`                                                                                                                                                                       |
+| Letra      | escala do Tailwind + `text-note` (12), `text-small` (14), `text-body` (16), `text-md` (18), `text-title` (26), `text-sum` (42), `text-carimbo` (32)                                                            |
+| Canto      | `rounded-print` (2px: tudo é impresso)                                                                                                                                                                         |
+| Moldura    | `frame-print` (filete duplo dos folhetos), `bg-table` (mesa com veios), `bg-ruled` (caderno)                                                                                                                   |
+| Camada     | `z-hand`, `z-top`, `z-fly`, `z-modal`, `z-toast`, `z-tooltip`; dentro de uma carta, `z-1`..`z-5`                                                                                                               |
+| Tela       | `narrow:` (≤ 960px), `pin:` (em pé), `land:` (deitado), `max-sm:`; margem lateral `px-safe`                                                                                                                    |
 
 - **Proibido** (o guarda-corpo falha): cor em hex ou `rgb()` no código, `text-[13px]`,
   `color-mix(..., transparent)` em classe, sombra com `rgba` e `z-[NN]`.

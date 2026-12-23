@@ -13,7 +13,7 @@ export function Victory() {
   const stop = isStop(won);
   return (
     <div data-screen className={`${WRAP} grid gap-4`}>
-      <div className="grid gap-1 rounded-print border-[3px] border-ink bg-paper p-5">
+      <div className="grid gap-1 rounded-print border-[3px] border-ink bg-paper p-5 text-ink">
         <h2 className="m-0 font-display text-[clamp(28px,4vw,40px)] leading-tight font-black text-good">
           Partida {won} vencida!
         </h2>
@@ -68,7 +68,7 @@ export function Victory() {
             {stop ? 'Seguir pela trilha' : `Seguir para a partida ${R.n}`}
           </button>
           {!stop ? (
-            <span className="text-small text-ink-2">
+            <span className="text-small text-page-ink-2">
               Próxima parada na trilha: depois da partida{' '}
               {[1, 2, 3, 4, 5].map((d) => won + d).find(isStop)}
             </span>

@@ -106,6 +106,11 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 | Rei Olho-de-Vidro    | Azul     | **Lente de Vidro:** margem ±1 sempre; ±2 com monstro Azul                                                                                                                     |
 | Rainha Dente-de-Ouro | Amarelo  | **Mercadora:** +2 moedas por partida vencida, 20% de desconto na loja do caminho e Gorjeta: depois da revelação, paga 2 moedas da run para mudar a soma em ±1 (1× por rodada) |
 
+## Mudanças da versão 14.1 (fundo escuro com cordel)
+
+- O fundo marrom (kraft e madeira) saiu: as cartas e caixas de cordel agora ficam sobre o fundo escuro do jogo original. O padrão é **Ardósia** (cinza do jogo de mesa); no botão **Fundo** da barra de cima o jogador troca para **Feltro** (mesa verde, como a versão 12), **Noite** (azul-anil) ou **Kraft** (o marrom da versão 13). Fica salvo no navegador.
+- Só o fundo, a barra, a mesa e o verso das cartas mudam; cartas, papel, tinta e carimbo são os mesmos em todos.
+
 ## Mudanças da versão 14 (projeto estruturado)
 
 O jogo saiu do arquivo único e virou um projeto organizado, com a mesma estrutura do `garodtt/falencia`: TypeScript + React 19 + Zustand + Tailwind v4 (tokens das escalas do Radix Colors) + Radix Primitives, ferramentas do Vite+ (`vp`), testes e publicação automática.

@@ -39,7 +39,7 @@ export function Home() {
     >
       <article
         style={{ '--pp': pc } as CSSProperties}
-        className="grid max-w-[520px] -rotate-1 justify-items-center gap-2.5 bg-(--pp) p-[clamp(20px,3vw,34px)] text-center frame-print narrow:mx-auto narrow:rotate-0"
+        className="grid max-w-[520px] -rotate-1 text-ink justify-items-center gap-2.5 bg-(--pp) p-[clamp(20px,3vw,34px)] text-center frame-print narrow:mx-auto narrow:rotate-0"
       >
         <p className="m-0 font-display text-small font-black tracking-widest">
           Literatura de goblin
@@ -67,14 +67,14 @@ export function Home() {
           {M.best ? `Melhor run: ${M.best} partidas.` : 'Ainda nenhuma run.'}
           {M.conq ? ` Conquistas: ${M.conq}.` : ''}
         </p>
-        <ul className="m-0 grid list-none border-t-2 border-ink p-0">
+        <ul className="m-0 grid list-none border-t-2 border-page-line p-0">
           {objs.map(([v, i, t, d]) => (
             <li key={v}>
               <Obj icon={OBJ[i]} title={t} sub={d} color={pc} onClick={() => A.go(v)} />
             </li>
           ))}
         </ul>
-        <p className="m-0 flex flex-wrap gap-x-5 gap-y-1.5 text-body font-bold text-ink-2">
+        <p className="m-0 flex flex-wrap gap-x-5 gap-y-1.5 text-body font-bold text-page-ink-2">
           <button type="button" className={LINK} onClick={() => A.estante()}>
             Estante de cordéis{(M.cordeis || []).length ? ` (${M.cordeis!.length})` : ''}
           </button>
@@ -108,12 +108,12 @@ function Obj({
       type="button"
       onClick={onClick}
       style={{ '--pp': color } as CSSProperties}
-      className="grid min-h-[80px] w-full grid-cols-[60px_minmax(0,1fr)] items-center gap-3.5 border-b-2 border-ink px-1 py-2.5 text-left hover:bg-paper/45"
+      className="grid min-h-[80px] w-full grid-cols-[60px_minmax(0,1fr)] items-center gap-3.5 border-b-2 border-page-line px-1 py-2.5 text-left hover:bg-page-line/40"
     >
-      <span className="size-[58px] text-ink">{icon}</span>
+      <span className="size-[58px] text-page-ink">{icon}</span>
       <span className="grid">
         <b className="text-2xl leading-tight font-black">{title}</b>
-        <small className="text-body text-ink-2">{sub}</small>
+        <small className="text-body text-page-ink-2">{sub}</small>
       </span>
     </button>
   );
@@ -127,7 +127,7 @@ function FirstTime() {
         {['Escolha o rei', 'Abra os pacotes', 'Jogue'].map((s, i) => (
           <li
             key={s}
-            className={`rounded-print border-[1.5px] px-2.5 py-1 ${i === 0 ? 'border-ink bg-ink text-paper' : 'border-ink-2 text-ink-2'}`}
+            className={`rounded-print border-[1.5px] px-2.5 py-1 ${i === 0 ? 'border-page-ink bg-page-ink text-page' : 'border-page-line text-page-ink-2'}`}
           >
             {i + 1}. {s}
           </li>
@@ -135,11 +135,11 @@ function FirstTime() {
       </ol>
       <h1 className="m-0 font-display text-[clamp(52px,9vw,96px)] leading-[0.95] font-black">
         Falência
-        <small className="block text-[clamp(16px,2.4vw,24px)] font-bold text-ink-2">
+        <small className="block text-[clamp(16px,2.4vw,24px)] font-bold text-page-ink-2">
           Roguelike de goblins
         </small>
       </h1>
-      <p className="m-0 max-w-[560px] text-ink-2">
+      <p className="m-0 max-w-[560px] text-page-ink-2">
         Chegue mais perto do monstro que o rival, crave para roubar cartas e atravesse as Terras
         distantes até o Trono.
       </p>
@@ -151,7 +151,7 @@ function FirstTime() {
       >
         Começar com {k.nome}
       </button>
-      <p className="m-0 text-small text-ink-2">Use as setas ou ← → para trocar de rei.</p>
+      <p className="m-0 text-small text-page-ink-2">Use as setas ou ← → para trocar de rei.</p>
     </div>
   );
 }

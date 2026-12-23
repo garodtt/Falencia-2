@@ -19,7 +19,7 @@ export function Arsenal() {
   return (
     <div data-screen className={`${WRAP} grid gap-4`}>
       <BackHead title="Arsenal" />
-      <p className="m-0 text-ink-2">
+      <p className="m-0 text-page-ink-2">
         Seus itens permanentes. Escolha quais vão na Bolsa da próxima run. Um item gasto na run
         volta para o Arsenal quando a run acaba. Itens achados durante a run (lojas, vitórias,
         eventos) são descartáveis e somem no fim.
@@ -56,7 +56,7 @@ export function Arsenal() {
           return (
             <div key={k} className="grid justify-items-center gap-1.5">
               <ItemCard k={k} />
-              <span className="text-small text-muted">
+              <span className="text-small text-page-ink-2">
                 {groups[k]}× · {free} livre(s)
               </span>
               <button
@@ -84,29 +84,29 @@ export function Arsenal() {
       <h3 className="m-0 text-xl font-black">
         Missões ({done}/{MIS.length})
       </h3>
-      <p className="m-0 text-small text-muted">
+      <p className="m-0 text-small text-page-ink-2">
         Cada missão cumprida dá um item permanente. Chefes também podem deixar itens: 35% de chance
         nos chefes e item garantido nos chefes complexos.
       </p>
-      <div className="grid border-t-2 border-ink">
+      <div className="grid border-t-2 border-page-line">
         {MIS.slice()
           .sort((a, b) => (M.mis[a.id] ? 1 : 0) - (M.mis[b.id] ? 1 : 0))
           .map((m) => (
             <div
               key={m.id}
-              className="grid grid-cols-[28px_minmax(0,1fr)_auto] items-center gap-3 border-b-[1.5px] border-ink-2 py-2"
+              className="grid grid-cols-[28px_minmax(0,1fr)_auto] items-center gap-3 border-b-[1.5px] border-page-line py-2"
             >
               <span
-                className={`grid size-6 place-items-center rounded-print font-black text-paper inset-ring-2 inset-ring-ink ${M.mis[m.id] ? 'bg-good' : ''}`}
+                className={`grid size-6 place-items-center rounded-print font-black text-paper inset-ring-2 inset-ring-page-line ${M.mis[m.id] ? 'bg-good' : ''}`}
               >
                 {M.mis[m.id] ? '✓' : ''}
               </span>
               <div className="grid">
                 <b className="text-md">{m.n}</b>
-                <span className="text-small text-ink-2">{m.d}</span>
+                <span className="text-small text-page-ink-2">{m.d}</span>
               </div>
               <span
-                className={`rounded-print px-2 py-0.5 text-note font-bold whitespace-nowrap inset-ring-[1.5px] ${ITEMS[m.it].rare ? 'text-stamp inset-ring-stamp' : 'inset-ring-ink'}`}
+                className={`rounded-print px-2 py-0.5 text-note font-bold whitespace-nowrap inset-ring-[1.5px] ${ITEMS[m.it].rare ? 'text-stamp inset-ring-stamp' : 'inset-ring-page-line'}`}
               >
                 {IT(m.it).n}
               </span>

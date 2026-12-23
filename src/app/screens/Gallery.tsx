@@ -20,7 +20,7 @@ export function Gallery() {
           </span>
         }
       />
-      <p className="m-0 text-ink-2">
+      <p className="m-0 text-page-ink-2">
         Seu álbum. Magias caem nos pacotes durante a run; as de desafio só começam a cair depois de
         liberadas.
       </p>
@@ -30,7 +30,7 @@ export function Gallery() {
           <section key={r} className="grid gap-2.5">
             <h3 className="m-0 text-xl font-black" style={{ color: rarOf(r) }}>
               {RAR[r]}{' '}
-              <span className="text-small text-muted">
+              <span className="text-small text-page-ink-2">
                 {ks.filter((k) => M.gal[k]).length}/{ks.length}
               </span>
             </h3>
@@ -52,10 +52,10 @@ export function Gallery() {
                       </>
                     ) : (
                       <>
-                        <div className="grid h-(--ch) w-(--cw) place-items-center rounded-print border-2 border-dashed border-ink-2 text-2xl text-ink-2">
+                        <div className="grid h-(--ch) w-(--cw) place-items-center rounded-print border-2 border-dashed border-page-line text-2xl text-page-ink-2">
                           {locked ? <Icon name="alert" /> : '?'}
                         </div>
-                        <span className="text-center text-note text-muted">
+                        <span className="text-center text-note text-page-ink-2">
                           {locked ? 'Desafio: ' + m.d : 'Ainda não descoberta'}
                         </span>
                       </>

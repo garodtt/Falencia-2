@@ -51,7 +51,7 @@ function Combos() {
   const act = cmbActive();
   return (
     <div className="grid gap-3">
-      <p className="m-0 text-small text-muted">
+      <p className="m-0 text-small text-page-ink-2">
         Compre combos e escolha até <b>{cmbSlots()}</b> para levar. Um combo só funciona se o
         baralho cumprir a condição; alguns não combinam entre si (Pesos-pesados e Miudeza, Exército
         Puro e Quatro Reinos).
@@ -64,7 +64,7 @@ function Combos() {
           return (
             <div
               key={k}
-              className="grid content-start gap-1.5 rounded-print border-2 border-ink bg-paper p-3.5"
+              className="grid content-start gap-1.5 rounded-print border-2 border-ink bg-paper p-3.5 text-ink"
             >
               <b>
                 {c.n}
@@ -116,17 +116,17 @@ export function Shop() {
   return (
     <div data-screen className={`${WRAP} grid gap-3`}>
       <BackHead title="Barraca do Reino" />
-      <p className="m-0 text-small text-muted">
+      <p className="m-0 text-small text-page-ink-2">
         Aqui você compra reis, habilidades e combos com ouro. Goblins, Magias e pacotes só caem
         durante a run.
       </p>
       <Tabs.Root value={S.shopTab} onValueChange={(v) => A.shopTab(v)} className="grid gap-3">
-        <Tabs.List className="flex flex-wrap gap-1 border-b-2 border-ink">
+        <Tabs.List className="flex flex-wrap gap-1 border-b-2 border-page-line">
           {T.map(([id, n]) => (
             <Tabs.Trigger
               key={id}
               value={id}
-              className="rounded-t-print border-2 border-b-0 border-ink bg-paper px-3 py-1.5 text-small font-bold data-[state=active]:bg-ink data-[state=active]:text-paper"
+              className="rounded-t-print border-2 border-b-0 border-ink bg-paper px-3 py-1.5 text-ink text-small font-bold data-[state=active]:bg-ink data-[state=active]:text-paper"
             >
               {n}
             </Tabs.Trigger>
@@ -136,7 +136,7 @@ export function Shop() {
           <Reis />
         </Tabs.Content>
         <Tabs.Content value="rei" className="grid gap-2">
-          <p className="m-0 text-small text-muted">
+          <p className="m-0 text-small text-page-ink-2">
             <b>{k.hab}</b> (base): {k.txt}
           </p>
           <SkillTree
@@ -152,7 +152,7 @@ export function Shop() {
           />
         </Tabs.Content>
         <Tabs.Content value="terr" className="grid gap-2">
-          <p className="m-0 text-small text-muted">
+          <p className="m-0 text-small text-page-ink-2">
             Valem quando você joga com um rei do território {COR[k.cor]}.
           </p>
           <SkillTree
@@ -171,7 +171,9 @@ export function Shop() {
           />
         </Tabs.Content>
         <Tabs.Content value="reino" className="grid gap-2">
-          <p className="m-0 text-small text-muted">Melhorias gerais que valem para qualquer rei.</p>
+          <p className="m-0 text-small text-page-ink-2">
+            Melhorias gerais que valem para qualquer rei.
+          </p>
           <SkillTree
             ids={Object.keys(UPS)}
             opt={{ tierName: (t) => (t === 4 ? 'Final · escolha 1 de 2' : 'Nível ' + t) }}

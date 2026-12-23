@@ -2,7 +2,7 @@
 // o tamanho se ajusta no uso (`${PRIMARY} text-small`).
 
 // tinta: o botão padrão
-export const INK = 'btn bg-ink text-paper hover:bg-ink-2';
+export const INK = 'btn border-page-line bg-ink text-paper hover:bg-ink-2';
 // papel: botão secundário
 export const PAPER = 'btn bg-paper text-ink hover:bg-paper-2';
 // carimbo: a ação principal da tela (uma só por tela)

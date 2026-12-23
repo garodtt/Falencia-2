@@ -8,16 +8,17 @@ import { Icon } from './components/Icon.tsx';
 import { Xilo } from './components/Xilo.tsx';
 import { paperOf } from './components/cards/cardBase.ts';
 import { useTick } from './store.ts';
+import { TemaMenu } from './components/TemaMenu.tsx';
 
 // barra de cima: marca, progresso da run, moedas, rei, som e regras
 export function TopBar() {
   useTick();
   const bare = S.scr === 'inicio' && M.started && !R;
   const k = M.rei != null ? KINGS[M.rei] : null;
-  const btn = `inline-flex min-h-9 items-center gap-1.5 rounded-print border-2 px-2.5 text-small font-bold ${bare ? 'border-ink' : 'border-paper'}`;
+  const btn = `inline-flex min-h-9 items-center gap-1.5 rounded-print border-2 px-2.5 text-small font-bold border-page-line`;
   return (
     <header
-      className={`${bare ? 'relative' : 'sticky top-0'} z-top flex min-h-12 flex-wrap items-center gap-x-4 gap-y-1 px-safe py-1.5 ${bare ? 'text-ink' : 'bg-ink text-paper'}`}
+      className={`${bare ? 'relative' : 'sticky top-0'} z-top flex min-h-12 flex-wrap items-center gap-x-4 gap-y-1 px-safe py-1.5 ${bare ? 'text-page-ink' : 'bg-top text-page-ink'}`}
     >
       {!bare ? (
         <span className="font-display text-2xl font-black tracking-wide max-sm:text-xl">
@@ -29,9 +30,9 @@ export function TopBar() {
           <b className="text-small font-bold whitespace-nowrap">
             Partida {R.n} de 50, {regiao(R.n)[1]}
           </b>
-          <span className="block h-[5px] bg-ink-2">
+          <span className="block h-[5px] bg-page-line">
             <i
-              className="block h-full bg-paper"
+              className="block h-full bg-page-ink"
               style={{ width: `${Math.min(100, ((R.n - 1) / 50) * 100)}%` }}
             />
           </span>
@@ -45,11 +46,12 @@ export function TopBar() {
         <span
           title={k.nome}
           style={{ '--pp': paperOf(k.cor) } as CSSProperties}
-          className="size-[38px] border-2 border-paper bg-(--pp) p-0.5 text-ink max-sm:hidden"
+          className="size-[38px] border-2 border-page-line bg-(--pp) p-0.5 text-ink max-sm:hidden"
         >
           <Xilo seed={'rei' + M.rei} tr={k.tr} crown />
         </span>
       ) : null}
+      <TemaMenu className={btn} />
       <button
         type="button"
         className={`${btn} w-10 justify-center px-0`}

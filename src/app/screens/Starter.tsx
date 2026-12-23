@@ -13,14 +13,14 @@ export function Starter() {
         {['Escolha o rei', `Abra os pacotes (${st.i + 1}/4)`, 'Jogue'].map((s, i) => (
           <li
             key={s}
-            className={`rounded-print border-[1.5px] px-2.5 py-1 ${i === 1 ? 'border-ink bg-ink text-paper' : 'border-ink-2 text-ink-2'}`}
+            className={`rounded-print border-[1.5px] px-2.5 py-1 ${i === 1 ? 'border-page-ink bg-page-ink text-page' : 'border-page-line text-page-ink-2'}`}
           >
             {i + 1}. {s}
           </li>
         ))}
       </ol>
       <h2 className={H2}>Pacote inicial {st.i + 1} de 4</h2>
-      <p className="m-0 text-ink-2">
+      <p className="m-0 text-page-ink-2">
         Seus goblins iniciais: todos Básicos, números de 1 a 20 (um de cada), com cores variadas
         para conhecer os territórios. Repare no rodapé de cada carta: são as características do
         goblin.
