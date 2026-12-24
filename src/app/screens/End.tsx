@@ -18,7 +18,7 @@ export function End() {
     ? (
         [
           [gp.v, 'Conquista do Trono'],
-          [gp.c, 'Cobres que sobraram'],
+          [gp.c, `Cobres que sobraram (${R.coins} ÷ 4, até 100)`],
           [gp.d, 'Bônus da Dente-de-Ouro'],
           [gp.w, `Vitórias (${R.wins} × 6)`],
           [gp.b, `Chefes (${R.bosses} × 20)`],

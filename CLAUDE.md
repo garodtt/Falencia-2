@@ -142,8 +142,11 @@ tokens:
 
 - `test/*.test.ts` (node:test): padrão, regras e gabarito (`motor.test.ts`).
 - `src/**/*.test.tsx` (Vitest + Testing Library): telas. Importe de `src/test-utils.tsx`.
-- Robô e simulador: `npm run sim -- [rei] [config] [runs]` mostra quantas partidas o robô vence
-  (bom para medir balanço depois de mudar números).
+- Robô e simulador: `npm run sim -- [rei] [config] [runs] [semente] [perfil]` mostra quantas
+  partidas o robô vence (bom para medir balanço depois de mudar números). Perfis: `iniciante`,
+  `medio` (padrão, o do gabarito) e `experiente` (testa as melhores jogadas numa cópia da mesa;
+  é bem mais lento). `npm run campanha -- [rei] [perfil] [runs]` joga runs seguidas guardando o
+  ouro e comprando nas árvores, como uma pessoa: é o jeito de medir o ritmo da progressão.
 
 ## Git
 

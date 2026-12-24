@@ -106,6 +106,28 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 | Rei Olho-de-Vidro    | Azul     | **Lente de Vidro:** margem ±1 sempre; ±2 com monstro Azul                                                                                                                     |
 | Rainha Dente-de-Ouro | Amarelo  | **Mercadora:** +2 moedas por partida vencida, 20% de desconto na loja do caminho e Gorjeta: depois da revelação, paga 2 moedas da run para mudar a soma em ±1 (1× por rodada) |
 
+## Mudanças da versão 16.1 (jogadores simulados e campanha)
+
+Pedido: simular como uma pessoa jogaria, com um bot inteligente.
+
+- **Três perfis de jogador no robô** (`perfil` em `ferramentas/robo.ts`):
+  - **iniciante:** não lê o rival (mira no meio), erra a conta de cabeça, esquece itens metade das vezes, quase não usa habilidades e não descarta;
+  - **médio:** o robô de sempre (é o que o gabarito usa);
+  - **experiente:** entre as 8 melhores jogadas, testa cada uma 16 vezes numa cópia da mesa, com o monstro e a mão do rival sorteados (ele não vê os de verdade), e fica com a de maior ganho médio. Todas as jogadas enfrentam os mesmos sorteios, para a comparação ser justa.
+- **Campanha** (`npm run campanha -- [rei] [perfil] [runs]`): o robô joga runs seguidas como uma pessoa, com a Mochila e o ouro continuando de uma run para outra, e compra nas árvores antes de cada run (rei, depois território, depois Reino). Mostra run a run as vitórias, o ouro ganho, os pontos e o que comprou. `npm run sim` também aceita o perfil.
+- **O que a campanha mostrou e foi corrigido:**
+  - **O ouro explodia:** os cobres que sobravam viravam ouro 1 por 1, sem teto. Numa run longa sobravam milhares de cobres: o médio fechou as três árvores do Quebra-Crânio em 13 runs e o experiente em 10, com runs rendendo 2.000 a 4.000 de ouro. Agora cada 4 cobres viram 1 de ouro, até 100 (o resto da conta não mudou). O folheto do fim mostra a conta.
+  - **A cor do monstro entregava o número:** a cor de quem dorme saía do valor (10, 14, 18… Vermelhos; 11, 15… Verdes) e, cruzando com os monstros já vistos, sobravam poucos números possíveis. O experiente que usava isso cravava 35% das rodadas (13% sem). Agora as cores são sorteadas.
+- **Campanha depois das correções** (Quebra-Crânio, média de vitórias por bloco de 5 runs, pontos nas árvores ao fim da run 30):
+
+| Jogador    | Runs 1–5 | 6–10 | 11–15 | 16–20 | 21–25 | 26–30 | Pontos |
+| ---------- | -------- | ---- | ----- | ----- | ----- | ----- | ------ |
+| iniciante  | 2,6      | 3,8  | 3,8   | 8,4   | 8,4   | 12,6  | 47     |
+| médio      | 2,6      | 5,6  | 5,0   | 7,0   | 15,2  | 20,2  | 57     |
+| experiente | 4,8      | 7,0  | 10,0  | 13,2  | 19,6  | 27,4  | 71     |
+
+As três árvores do Quebra-Crânio somam 88 pontos. Com a Musgo-Podre o iniciante quase não sai do lugar (2 a 5 vitórias por run em 30 runs); com o Olho-de-Vidro o médio faz 5,8 nas primeiras 5 runs.
+
 ## Mudanças da versão 16 (árvores maiores, teto da rodada, rivais mais duros)
 
 Pedido: a progressão estava rápida demais (na 2ª run dava para comprar quase uma trilha inteira e montar um combo que cravava fácil e tirava 4 ou mais cartas logo no começo) e rivais e chefes estavam fáceis.
@@ -631,7 +653,7 @@ O rival de cada partida é sorteado pela faixa: partidas 1–4 só nível 0; 5�
 
 ## Fim da run
 
-- Ouro ganho: moedas da run + 6 por vitória + 20 por chefe.
+- Ouro ganho (v16.1): 1 por cada 4 cobres que sobraram (até 100) + 6 por vitória + 20 por chefe (+150 se conquistou o Trono), com os bônus de Tesouro e Cofre Real.
 - As Magias voltam para a Galeria (as ganhas na run continuam lá).
 - Goblins ganhos em pacotes vão para a Mochila se houver vaga. Com a Mochila cheia, para cada um: sacrificar um goblin da Mochila (vira ouro) ou descartar o novo.
 - Goblins roubados do rival somem.
@@ -759,7 +781,7 @@ Não vende goblins, Magias nem pacotes. Vende reis novos (60 ouro cada) e as tr�
 ## Moedas
 
 - **Moeda da run:** partidas, apostas, eventos, Mercenário; gasta na loja do caminho e nos dados.
-- **Ouro:** fim da run (moedas que sobraram + 6 por vitória + 20 por chefe) e sacrifícios.
+- **Ouro:** fim da run (cobres que sobraram ÷ 4, até 100, + 6 por vitória + 20 por chefe) e sacrifícios.
 
 ## Improvisos e diferenças das regras
 

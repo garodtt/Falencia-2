@@ -69,10 +69,11 @@ export function rollItem(rareP: number) {
 // o monte de monstros: um de cada valor, de 10 a 40, embaralhados
 export function newMonsters(): Monster[] {
   const out: Monster[] = [];
+  // v16.1: as cores são sorteadas; antes saíam do número e entregavam o valor de quem dormia
   for (let v = 10; v <= 40; v++) {
-    const t1 = (v - 10) % 4,
+    const t1 = rnd(4),
       ts = [t1];
-    if (v % 3 === 1) ts.push((t1 + 1 + (v % 2)) % 4);
+    if (Math.random() < 1 / 3) ts.push((t1 + 1 + rnd(3)) % 4);
     out.push({ v, ts, curse: CURSE[v] || 0 });
   }
   return shuf(out);

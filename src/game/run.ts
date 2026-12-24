@@ -1,6 +1,6 @@
 // A run: começo, aposta antes de cada partida, trilha entre partidas (loja, evento,
 // acampamento), troca de cartas ganhas e o fim (ouro, folheto de cordel).
-import { COR, LUNETAS, RAR } from './data/base.ts';
+import { COR, LUNETAS, OURO_COBRE_MAX, RAR } from './data/base.ts';
 import { IT, ilv } from './data/itens.ts';
 import { MAG } from './data/magias.ts';
 import { KINGS, isQueen } from './data/reis.ts';
@@ -11,7 +11,7 @@ import { cleanKit, misCheck } from './missoes.ts';
 import { pick, rnd, uid } from './rng.ts';
 import { buildRival, rivalFor } from './rival.ts';
 import { M, R, S, render, save, setR, toast } from './state.ts';
-import type { Card, Modal, Run } from './types.ts';
+import type { Card, GoldParts, Modal, Run } from './types.ts';
 
 export function startRun() {
   const deck = deckOf();
@@ -127,23 +127,26 @@ export function doEvent() {
   return 'Um goblin oferece dados, mas você não tem 4 cobres.';
 }
 
-export function finishRun() {
-  R.goldParts = {
+// o ouro do fim da run e a conta dele (cada parte aparece no folheto do fim)
+export function goldOf(): { parts: GoldParts; gain: number } {
+  // v16.1: cobres que sobram valem 1 de ouro a cada 4, até 100 (antes era 1 por 1, sem teto, e
+  // uma run longa rendia milhares de ouro)
+  const c = Math.min(OURO_COBRE_MAX, Math.floor(R.coins / 4));
+  const parts: GoldParts = {
     v: R.victory ? 150 : 0,
-    c: R.coins,
-    d: M.rei === 3 ? Math.min(R.coins, 30) : 0,
+    c,
+    d: M.rei === 3 ? Math.min(c, 30) : 0,
     w: 6 * R.wins,
     b: 20 * R.bosses,
     m: Math.round((0.1 * (M.up.tesouro || 0) + (tl('y_cofre') ? 0.5 : 0)) * 100),
   };
-  const gain = Math.round(
-    (R.coins +
-      (M.rei === 3 ? Math.min(R.coins, 30) : 0) +
-      6 * R.wins +
-      20 * R.bosses +
-      (R.victory ? 150 : 0)) *
-      (1 + 0.1 * (M.up.tesouro || 0) + (tl('y_cofre') ? 0.5 : 0)),
-  );
+  const gain = Math.round((parts.v + parts.c + parts.d + parts.w + parts.b) * (1 + parts.m / 100));
+  return { parts, gain };
+}
+
+export function finishRun() {
+  const { parts, gain } = goldOf();
+  R.goldParts = parts;
   M.ouro += gain;
   M.best = Math.max(M.best, R.wins);
   R.gain = gain;

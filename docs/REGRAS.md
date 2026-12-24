@@ -167,7 +167,7 @@ Condições de exemplo:
 
 - Sem nenhuma condição, a aposta é sobre o quê? Perder a partida já encerra a run.
 - Se uma condição soma o mesmo no ganho e na perda, cada condição nova piora a aposta: ganhar fica mais difícil sem pagar proporcionalmente mais.
-- Como a moeda da run vira moeda total no fim da run.
+- Como a moeda da run vira moeda total no fim da run. (No protótipo, v16.1: cada 4 cobres que sobram viram 1 de ouro, até 100, mais 6 por vitória e 20 por chefe.)
 
 ## Reis, territórios e maestria
 

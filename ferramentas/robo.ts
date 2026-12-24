@@ -34,13 +34,30 @@ export interface Adaptador {
   // escolhas da janela aberta (sem as de fechar)
   escolhas: () => Escolha[];
   clicar: (e: Escolha) => void;
-  comprar?: (ouro: number) => void;
+  comprar?: (ouro?: number) => string[];
+  // joga a rodada várias vezes numa cópia da mesa e devolve o ganho médio da seleção
+  simular?: (sel: string[], n: number, ms: number[], semente: number) => number;
 }
 
 export interface Resultado {
   runs: number[]; // vitórias em cada run
   trace: string[]; // o texto de cada rodada e o fim de cada run, em ordem
+  campanha?: Etapa[]; // só no modo campanha: o que aconteceu em cada run
 }
+export interface Etapa {
+  run: number;
+  vitorias: number;
+  ouro: number; // ouro ganho no fim da run
+  pontos: number; // pontos gastos nas árvores até aqui (rei, território e Reino)
+  comprou: string[]; // nós comprados antes desta run
+}
+
+// Perfis de jogador:
+//   iniciante  não lê o rival (mira no meio), erra a conta, esquece itens e habilidades, não descarta
+//   medio      o robô de sempre: lê os monstros que faltam e a mira provável do rival
+//   experiente o médio e mais: entre as 8 melhores jogadas, testa cada uma várias vezes numa cópia
+//              da mesa (monstro e mão do rival sorteados, porque ele não os vê) antes de escolher
+export type Perfil = 'iniciante' | 'medio' | 'experiente';
 
 export interface Opcoes {
   K: number; // rei
@@ -48,6 +65,11 @@ export interface Opcoes {
   N: number; // runs
   MAXN?: number; // para a run quando chega nesta partida
   parar?: () => boolean; // para no meio (cenas do sandbox): o estado fica como está
+  perfil?: Perfil; // padrão: medio (o do gabarito)
+  // campanha: a Mochila e o ouro continuam de uma run para a outra e, antes de cada run, o robô
+  // gasta o ouro nas árvores (o nó mais barato que der); CFG é ignorado
+  campanha?: boolean;
+  amostras?: number; // experiente: quantas vezes testa cada jogada (padrão 12)
 }
 
 const rnd = (n: number) => Math.floor(Math.random() * n);
@@ -76,6 +98,10 @@ const PREF = [
 
 export function jogar(G: Adaptador, o: Opcoes): Resultado {
   const { A, K, CFG } = { A: G.A, K: o.K, CFG: o.CFG };
+  const perfil: Perfil = o.perfil || 'medio';
+  const ini = perfil === 'iniciante',
+    exp = perfil === 'experiente';
+  const etapas: Etapa[] = [];
   const runs: number[] = [];
   const trace: string[] = [];
   const kitPick = (a: string[]) =>
@@ -198,16 +224,25 @@ export function jogar(G: Adaptador, o: Opcoes): Resultado {
     A.openStarter();
     A.nextStarter();
   }
+  let comprou: string[] = [];
   for (let run = 0; run < o.N; run++) {
-    A.newGame();
-    for (let i = 0; i < 4; i++) {
-      A.openStarter();
-      A.nextStarter();
+    if (!o.campanha || run === 0) {
+      A.newGame();
+      for (let i = 0; i < 4; i++) {
+        A.openStarter();
+        A.nextStarter();
+      }
     }
     const M0 = G.M();
     M0.gal = {};
     M0.equip = {};
-    setCfg();
+    if (o.campanha) {
+      // campanha: nada de configuração pronta; gasta o ouro que ganhou nas runs anteriores
+      M0.rei = K;
+      if (!M0.reis.includes(K)) M0.reis.push(K);
+      comprou = G.comprar ? G.comprar() : [];
+      M0.kit = kitPick(M0.ars || []).slice(0, G.bolsaCap());
+    } else setCfg();
     A.prep();
     A.close();
     A.start();
@@ -273,7 +308,7 @@ export function jogar(G: Adaptador, o: Opcoes): Resultado {
             }
             if (
               (['a_lupa', 'ov_prev'].includes(sk) && R.rvUse.peek && !R.use.peek) ||
-              Math.random() < 0.45
+              Math.random() < (ini ? 0.12 : 0.45)
             ) {
               A.skill(sk);
               if (G.S().modal) {
@@ -288,6 +323,7 @@ export function jogar(G: Adaptador, o: Opcoes): Resultado {
           }
           const S2 = G.S();
           if (
+            !ini &&
             R.discUsed < R.disc &&
             Math.random() < 0.3 &&
             R.pile.length >= 2 &&
@@ -357,7 +393,7 @@ export function jogar(G: Adaptador, o: Opcoes): Resultado {
               n = 0;
             for (const m of ms) {
               const t = Tof(m);
-              const aims = rvPeek ? [t] : [18, 20, 22, 24, 26].map((a) => a + off);
+              const aims = rvPeek || ini ? [t] : [18, 20, 22, 24, 26].map((a) => a + off);
               for (const a of aims) {
                 const r = Math.min(rvMax, Math.max(rvMin, a));
                 const dm = Math.abs(sum - t),
@@ -397,19 +433,42 @@ export function jogar(G: Adaptador, o: Opcoes): Resultado {
                 sc = ev(sum);
               }
               sc -= Math.random() * 0.01;
+              if (ini) sc += (Math.random() - 0.5) * 2.5; // erra a conta de cabeça
+              if (exp) todas.push({ sc, c });
               if (!best || sc > best.sc) best = { sc, c };
             }
             if (c.length === mxp) return;
             for (let i = st; i < h.length; i++) rec(i + 1, c.concat(i));
           };
+          const todas: { sc: number; c: number[] }[] = [];
           rec(0, []);
+          if (exp && G.simular && todas.length > 1) {
+            // testa as melhores jogadas numa cópia da mesa e fica com a de maior ganho médio
+            const top = todas.sort((a, b) => b.sc - a.sc).slice(0, 8);
+            const sem = 1 + rnd(1e9);
+            let mv = -1e9;
+            for (const x of top) {
+              const v = G.simular(
+                x.c.map((i) => h[i].uid!),
+                o.amostras || 16,
+                ms,
+                sem,
+              );
+              if (v > mv) {
+                mv = v;
+                best = x;
+              }
+            }
+          }
           G.S().sel = best!.c.map((i) => h[i].uid!);
           A.play();
           continue;
         }
         if (R.ph === 'acordado') {
           let e = G.evalBoth();
-          for (let pass = 0; pass < 2 && e.me.dist >= e.rv.dist; pass++) {
+          // o iniciante esquece os itens metade das vezes
+          const passes = ini ? (Math.random() < 0.5 ? 0 : 1) : 2;
+          for (let pass = 0; pass < passes && e.me.dist >= e.rv.dist; pass++) {
             const i = R.items.findIndex(
               (k) =>
                 [
@@ -528,6 +587,18 @@ export function jogar(G: Adaptador, o: Opcoes): Resultado {
         }
         runs.push(R.wins);
         trace.push(`fim n${R.n} v${R.wins} ouro${G.M().ouro}`);
+        if (o.campanha) {
+          const M = G.M();
+          etapas.push({
+            run: run + 1,
+            vitorias: R.wins,
+            ouro: R.gain || 0,
+            pontos:
+              Object.values(M.ks).reduce((a, b) => a + b, 0) +
+              Object.values(M.up).reduce((a, b) => a + (b || 0), 0),
+            comprou,
+          });
+        }
         A.home();
         break;
       }
@@ -535,7 +606,7 @@ export function jogar(G: Adaptador, o: Opcoes): Resultado {
     }
     if (guard >= 80000) throw new Error('o robô ficou preso num laço');
   }
-  return { runs, trace };
+  return o.campanha ? { runs, trace, campanha: etapas } : { runs, trace };
 }
 
 // sorteio fixo (mulberry32): mesma semente, mesma sequência

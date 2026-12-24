@@ -11,7 +11,8 @@
     "test": "node --test test/*.test.ts && vp test run --passWithNoTests",
     "test:watch": "vp test",
     "sim": "node ferramentas/sim.ts",
-    "paridade": "node ferramentas/paridade.ts"
+    "paridade": "node ferramentas/paridade.ts",
+    "campanha": "node ferramentas/campanha.ts"
   },
   "dependencies": {
     "@fontsource/alegreya": "^5.3.1",

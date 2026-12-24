@@ -19,7 +19,7 @@ export const GLOSS: [string, string][] = [
   ['Bolsa', 'As vagas de item durante a run: 2 no começo, até 10 com melhorias.'],
   [
     'Cobre',
-    'A moeda da run. Compra itens e paga apostas e Gorjetas. Some no fim da run, mas o que sobra vira ouro.',
+    'A moeda da run. Compra itens e paga apostas e Gorjetas. Some no fim da run; cada 4 que sobram viram 1 de ouro (até 100).',
   ],
   [
     'Ouro',

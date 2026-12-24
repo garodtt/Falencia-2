@@ -55,6 +55,8 @@ export const PHASE = [
 // teto de cartas que você tira do rival numa rodada vencida (roubo + eliminação somados)
 export const TETO_CRAVA = 3;
 export const TETO_PERTO = 2;
+// no fim da run, cada 4 cobres que sobram viram 1 de ouro, até este máximo
+export const OURO_COBRE_MAX = 100;
 export const LUNETAS = 3; // Lunetas (o item de espiar) que dá para comprar na run toda
 export const BOLSA = [2, 4, 6, 8, 10]; // vagas de item por nível da Bolsa
 export const FORJA = [0, 30, 70]; // ouro para forjar o nível seguinte de um item

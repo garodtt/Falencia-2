@@ -12,7 +12,9 @@ import { take } from '../src/game/match.ts';
 import { PRECO_V15 } from '../src/game/data/arvores-v15.ts';
 import { buildRival, rivalChoose, rivalEspia, rivalFor } from '../src/game/rival.ts';
 import { evalSide, options } from '../src/game/rules.ts';
-import { isStop, mkShop } from '../src/game/run.ts';
+import { goldOf, isStop, mkShop } from '../src/game/run.ts';
+import { newMonsters } from '../src/game/cards.ts';
+import { motorNovo as motorTeste } from '../ferramentas/motor.ts';
 import {
   M,
   R,
@@ -286,4 +288,52 @@ void test('Bolsa: dá para descartar item fora da mesa, não durante a partida',
   S.scr = 'mesa';
   A.dropIt('0');
   assert.deepEqual(R.items, ['pe']);
+});
+
+void test('ouro do fim da run: cada 4 cobres que sobram viram 1 de ouro, até 100', () => {
+  M.rei = 0;
+  runMin({ coins: 37, wins: 3, bosses: 0, victory: false } as Partial<Run>);
+  assert.equal(goldOf().gain, 9 + 18);
+  R.coins = 5000;
+  R.bosses = 1;
+  assert.equal(goldOf().parts.c, 100);
+  assert.equal(goldOf().gain, 100 + 18 + 20);
+});
+
+void test('a cor do monstro não entrega o número dele', () => {
+  const cores = new Set<number>();
+  for (let i = 0; i < 40; i++) cores.add(newMonsters().find((m) => m.v === 10)!.ts[0]);
+  assert.equal(cores.size, 4);
+});
+
+void test('robô: testar uma jogada numa cópia da mesa não muda o jogo de verdade', () => {
+  const [r0, d0] = [Math.random, Date.now];
+  Date.now = () => 0;
+  Math.random = seeded(3);
+  try {
+    const G = motorTeste();
+    let feito = false;
+    jogar(G, {
+      K: 0,
+      CFG: 'none',
+      N: 1,
+      parar: () => {
+        const R1 = G.R();
+        if (feito || !R1 || R1.ph !== 'dormindo' || G.S().scr !== 'mesa' || R1.round < 2)
+          return false;
+        feito = true;
+        return true;
+      },
+    });
+    assert.ok(feito);
+    const antes = JSON.stringify([G.R(), G.S(), G.M()]);
+    const rnd = Math.random;
+    const sel = [G.R()!.hand[0].uid!];
+    const v = G.simular!(sel, 8, [20, 25, 30], 7);
+    assert.equal(typeof v, 'number');
+    assert.equal(Math.random, rnd, 'o sorteio do jogo volta');
+    assert.equal(JSON.stringify([G.R(), G.S(), G.M()]), antes);
+  } finally {
+    [Math.random, Date.now] = [r0, d0];
+  }
 });
