@@ -7,6 +7,7 @@ import { CardBack } from '../app/components/cards/CardBack.tsx';
 import { GobCard } from '../app/components/cards/GobCard.tsx';
 import { MonsterCard } from '../app/components/cards/MonsterCard.tsx';
 import { ChaosCard, ItemCard, MagicCard } from '../app/components/cards/TextCard.tsx';
+import { ItemTip } from '../app/components/tips/ItemTip.tsx';
 import { TooltipProvider } from '../app/components/tooltip/Tooltip.tsx';
 import { INK, MAGIC, PAPER, STAMP } from '../app/components/variants.ts';
 import type { Card } from '../game/types.ts';
@@ -123,9 +124,16 @@ export function Sandbox() {
             <MonsterCard m={{ v: 27, ts: [3], curse: 8 }} awake={false} />
             <MonsterCard m={{ v: 27, ts: [3], curse: 8 }} awake={false} peek />
             <MonsterCard m={{ v: 34, ts: [2, 0], curse: 0 }} awake target={44} />
+            <MonsterCard m={{ v: 22, ts: [1], curse: 0 }} awake target={19} />
             <CardBack />
             <ItemCard k="porrete:2" />
             <ItemCard k="luneta" />
+            <div
+              data-sandbox-item-tip
+              className="w-[260px] rounded-print border-2 border-line bg-paper text-small text-ink"
+            >
+              <ItemTip k="chapeu:2" why="Só com o monstro acordado, depois de jogar." />
+            </div>
             <ChaosCard k="festa" />
             <MagicCard k="coringa" />
           </div>

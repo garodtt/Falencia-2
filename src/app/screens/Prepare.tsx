@@ -5,6 +5,8 @@ import { bolsaCap } from '../../game/meta.ts';
 import { cleanKit } from '../../game/missoes.ts';
 import { M } from '../../game/state.ts';
 import { BackHead } from '../components/BackHead.tsx';
+import { ItemTip } from '../components/tips/ItemTip.tsx';
+import { Tooltip } from '../components/tooltip/Tooltip.tsx';
 import { Icon } from '../components/Icon.tsx';
 import { GobCard } from '../components/cards/GobCard.tsx';
 import { BOX, MAGIC, PAPER, STAMP, WRAP } from '../components/variants.ts';
@@ -82,8 +84,19 @@ export function Prepare() {
             Trocar no Arsenal
           </button>
         </div>
-        <span className="text-small text-muted">
-          {M.kit.map((k) => IT(k).n).join(', ') || 'Nenhum item escolhido.'}
+        <span className="flex flex-wrap gap-1.5 text-small text-muted">
+          {M.kit.length
+            ? M.kit.map((k, i) => (
+                <Tooltip key={i} content={() => <ItemTip k={k} />}>
+                  <span
+                    tabIndex={0}
+                    className="print rounded-print border-2 border-line bg-item-paper px-1.5 font-bold text-ink"
+                  >
+                    {IT(k).n}
+                  </span>
+                </Tooltip>
+              ))
+            : 'Nenhum item escolhido.'}
         </span>
       </div>
       <p className="m-0">

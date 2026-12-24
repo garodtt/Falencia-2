@@ -146,6 +146,12 @@ export function Board() {
             target={awake ? target() : undefined}
           />
         </div>
+        {awake && target() !== R.mon.v ? (
+          <span data-alvo className="text-small font-bold text-page-ink">
+            Alvo {target()}: monstro {R.mon.v} {target() > R.mon.v ? '+' : '−'}{' '}
+            {Math.abs(target() - R.mon.v)}
+          </span>
+        ) : null}
       </div>
       <div className="grid justify-items-start gap-2 max-sm:justify-items-center">
         <div className="flex max-w-full items-center gap-2">

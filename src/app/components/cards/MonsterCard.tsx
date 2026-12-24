@@ -47,13 +47,16 @@ export function MonsterCard({
       {awake ? (
         <>
           {mod ? (
-            <span className="absolute right-0 bottom-[33%] left-0 text-center text-[max(10px,calc(var(--cw)*0.1))] font-black text-terr-3">
-              {mod > 0 ? '+' : ''}
-              {mod} = {target}
+            // alvo alterado (Caos, itens): etiqueta impressa bem visível e o número grande já é o alvo
+            <span
+              data-mod
+              className="print absolute bottom-[36%] left-1/2 z-3 -translate-x-1/2 rounded-print border-2 border-ink bg-paper px-[0.4em] py-[0.1em] text-[max(11px,calc(var(--cw)*0.13))] leading-none font-black whitespace-nowrap text-ink"
+            >
+              {m.v} {mod > 0 ? '+' : '−'} {Math.abs(mod)}
             </span>
           ) : null}
           <span className="absolute right-0 bottom-[6%] left-0 text-center font-display text-[calc(var(--cw)*0.36)] leading-none font-black">
-            {m.v}
+            {mod ? target : m.v}
           </span>
         </>
       ) : (

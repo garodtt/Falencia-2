@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import { RAR } from '../../../game/data/base.ts';
 import { CHAOS } from '../../../game/data/caos.ts';
-import { IT } from '../../../game/data/itens.ts';
+import { IT, itemTxt } from '../../../game/data/itens.ts';
 import { MAG } from '../../../game/data/magias.ts';
 import { Icon } from '../Icon.tsx';
 import { CARD, rarOf } from './cardBase.ts';
@@ -83,7 +83,7 @@ export function ItemCard({
       icon={whenIcon(it.w)}
       kicker={whenOf(it.w) + (it.rare ? ' · raro' : '')}
       title={it.n}
-      text={it.t}
+      text={itemTxt(k)}
       ring={it.rare ? 'var(--color-stamp)' : undefined}
       onClick={onClick}
       className={className}

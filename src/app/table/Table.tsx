@@ -6,6 +6,7 @@ import { bolsaCap } from '../../game/meta.ts';
 import { R, S } from '../../game/state.ts';
 import { Icon } from '../components/Icon.tsx';
 import { whenIcon } from '../components/cards/TextCard.tsx';
+import { ItemTip } from '../components/tips/ItemTip.tsx';
 import { Tooltip } from '../components/tooltip/Tooltip.tsx';
 import { INK, PAPER } from '../components/variants.ts';
 import { useUi } from '../store.ts';
@@ -63,20 +64,24 @@ function Bolsa() {
         R.items.map((k, i) => {
           const it = IT(k);
           const ok = (it.w === 'D' && R.ph === 'dormindo') || (it.w === 'A' && R.ph === 'acordado');
+          const why = ok
+            ? undefined
+            : it.w === 'P'
+              ? 'Use na tela da aposta, antes da partida.'
+              : it.w === 'R'
+                ? 'Funciona sozinho, na hora certa.'
+                : it.w === 'D'
+                  ? 'Só com o monstro dormindo, antes de jogar.'
+                  : 'Só com o monstro acordado, depois de jogar.';
           return (
-            <Tooltip
-              key={i}
-              content={() => (
-                <p className="m-0 p-2.5">
-                  <b>{it.n}</b>: {it.t}
-                </p>
-              )}
-            >
+            // aria-disabled (e não disabled) para o balão abrir mesmo quando não dá para usar
+            <Tooltip key={i} content={() => <ItemTip k={k} why={why} />}>
               <button
                 type="button"
-                disabled={!ok}
-                onClick={() => A.item(String(i))}
-                className={`inline-flex min-h-8 items-center gap-1 print rounded-print border-2 border-line bg-item-paper px-2 text-small font-bold text-ink disabled:opacity-45 ${it.rare ? 'outline-2 outline-stamp' : ''}`}
+                data-item={k}
+                aria-disabled={!ok}
+                onClick={ok ? () => A.item(String(i)) : undefined}
+                className={`inline-flex min-h-8 items-center gap-1 print rounded-print border-2 border-line bg-item-paper px-2 text-small font-bold text-ink aria-disabled:opacity-45 ${it.rare ? 'outline-2 outline-stamp' : ''}`}
               >
                 <Icon name={whenIcon(it.w)} />
                 {it.n}

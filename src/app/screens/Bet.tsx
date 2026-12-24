@@ -1,6 +1,6 @@
 import { A } from '../../game/actions.ts';
 import { CONDS, regiao } from '../../game/data/base.ts';
-import { IT } from '../../game/data/itens.ts';
+import { IT, itemTxt } from '../../game/data/itens.ts';
 import { KINGS } from '../../game/data/reis.ts';
 import { nextBoss } from '../../game/run.ts';
 import { M, R } from '../../game/state.ts';
@@ -66,7 +66,7 @@ export function Bet() {
                   className={`${PAPER} text-small`}
                   onClick={() => A.item(String(i))}
                 >
-                  {IT(k).n}: {IT(k).t}
+                  {IT(k).n}: {itemTxt(k)}
                 </button>
               ))}
             </div>

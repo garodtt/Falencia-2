@@ -267,6 +267,13 @@ export const IT = (x: string): ItemView => {
     lvl: l,
   };
 };
+// texto completo de um item no nível dele: o efeito base e, do nível II em diante, o que muda
+export const itemTxt = (x: string) => {
+  const b = ITEMS[ib(x)] || ITEMS.porrete;
+  const l = ilv(x);
+  const base = b.lv ? b.lv[0] : b.t;
+  return l > 1 && b.lv ? `${base} Nível ${['', 'II', 'III'][l - 1]}: ${b.lv[l - 1]}` : base;
+};
 // itens que podem ser sorteados (os de loja ficam de fora)
 export const IK = Object.keys(ITEMS).filter((k) => !ITEMS[k].loja),
   IKC = IK.filter((k) => !ITEMS[k].rare),
