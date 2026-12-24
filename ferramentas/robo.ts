@@ -34,6 +34,7 @@ export interface Adaptador {
   // escolhas da janela aberta (sem as de fechar)
   escolhas: () => Escolha[];
   clicar: (e: Escolha) => void;
+  comprar?: (ouro: number) => void;
 }
 
 export interface Resultado {
@@ -93,10 +94,17 @@ export function jogar(G: Adaptador, o: Opcoes): Resultado {
       cap = CFG === 'tudoB' ? 1 : 0;
     const kIds = Object.keys(G.KSK).filter((x) => G.KSK[x].k === K),
       tIds = Object.keys(G.TSK).filter((x) => G.TSK[x].c === color);
-    if (['rei', 'tudoA', 'tudoB'].includes(CFG)) {
-      kIds.filter((x) => G.KSK[x].tier! < 3).forEach((x) => (M.ks[x] = G.KSK[x].max || 1));
-      M.ks[kIds.filter((x) => G.KSK[x].tier === 3)[cap]] = 1;
-    }
+    // compra a árvore toda; nos finais (escolha 1 de 2) fica com o primeiro (tudoB: o segundo)
+    const encher = (ids: string[], nos: Record<string, SkillNode>) => {
+      const fins: Record<string, string[]> = {};
+      ids.forEach((x) => {
+        const n = nos[x];
+        if (n.ex) (fins[n.ex] = fins[n.ex] || []).push(x);
+        else M.ks[x] = n.max || (n.lv ? n.lv.length : 1);
+      });
+      Object.values(fins).forEach((f) => (M.ks[f[Math.min(cap, f.length - 1)]] = 1));
+    };
+    if (['rei', 'tudoA', 'tudoB'].includes(CFG)) encher(kIds, G.KSK);
     if (['tudoA', 'tudoB'].includes(CFG)) {
       M.ars = [
         'porrete',
@@ -115,20 +123,21 @@ export function jogar(G: Adaptador, o: Opcoes): Resultado {
       const d = M.deck.map((id) => M.cards.find((g) => g.id === id)!);
       M.cmb = {};
       M.cmbEq = [];
-      G.CMK.filter((k) => G.comboOk(k, d))
-        .slice(0, 2 + (M.up.mesa || 0))
-        .forEach((k) => {
-          M.cmb[k] = 1;
-          M.cmbEq.push(k);
-        });
+      if (!process.env.SEMCMB)
+        G.CMK.filter((k) => G.comboOk(k, d))
+          .slice(0, 2 + (M.up.mesa || 0))
+          .forEach((k) => {
+            M.cmb[k] = 1;
+            M.cmbEq.push(k);
+          });
     }
-    M.kit = kitPick(M.ars || []);
+    M.kit = process.env.SEMKIT ? [] : kitPick(M.ars || []);
+    if (process.env.OURO && G.comprar) G.comprar(+process.env.OURO);
     if (['terr', 'tudoA', 'tudoB'].includes(CFG)) {
-      tIds.filter((x) => !G.TSK[x].cap).forEach((x) => (M.ks[x] = 3));
-      M.ks[tIds.filter((x) => G.TSK[x].cap)[cap]] = 1;
+      encher(tIds, G.TSK);
     }
     if (['tudoA', 'tudoB'].includes(CFG)) {
-      for (const k in G.UPS) if (G.UPS[k].tier! < 4) M.up[k] = G.UPS[k].max!;
+      if (!process.env.SEMUPS) for (const k in G.UPS) if (!G.UPS[k].ex) M.up[k] = G.UPS[k].max!;
       M.up[cap ? 'guerr' : 'merc'] = 1;
       while (M.deck.length < G.deckLimit()) {
         const g = G.mkCard(

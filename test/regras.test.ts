@@ -7,11 +7,25 @@ import { motorNovo } from '../ferramentas/motor.ts';
 import { jogar, seeded } from '../ferramentas/robo.ts';
 import { A } from '../src/game/actions.ts';
 import { rollItem } from '../src/game/cards.ts';
-import { rp, priceOf, sellBlock } from '../src/game/meta.ts';
+import { fxSum, priceOf, reqOk, rp, sellBlock } from '../src/game/meta.ts';
+import { take } from '../src/game/match.ts';
+import { PRECO_V15 } from '../src/game/data/arvores-v15.ts';
 import { buildRival, rivalChoose, rivalEspia, rivalFor } from '../src/game/rival.ts';
 import { evalSide, options } from '../src/game/rules.ts';
 import { isStop, mkShop } from '../src/game/run.ts';
-import { M, R, S, fresh, freshFlow, setM, setR, setS } from '../src/game/state.ts';
+import {
+  M,
+  R,
+  S,
+  ARVORES,
+  STORAGE_KEY,
+  fresh,
+  freshFlow,
+  load,
+  setM,
+  setR,
+  setS,
+} from '../src/game/state.ts';
 import type { Card, Run } from '../src/game/types.ts';
 
 beforeEach(() => {
@@ -104,9 +118,11 @@ void test('chefes: a cada 5 partidas; complexo a cada 10; o Rei Falido na 50', (
   assert.equal(rivalFor(3).boss, undefined);
 });
 
-void test('rival da partida 1 tem 5 cartas; da 26 em diante ganha margem ±1', () => {
-  assert.equal(buildRival(1).hand.length, 5);
-  assert.ok(buildRival(27).pows.includes('trolls'));
+void test('rival da partida 1 tem 7 cartas; da 21 em diante ganha margem ±1', () => {
+  assert.equal(buildRival(1).hand.length, 7);
+  assert.ok(!buildRival(19).pows.includes('trolls'));
+  assert.ok(buildRival(22).pows.includes('trolls'));
+  assert.ok(buildRival(17).pows.includes('escudeiros'));
 });
 
 void test('trilha: paradas só depois das partidas 2 e 4 de cada bloco de 5', () => {
@@ -123,10 +139,72 @@ void test('trilha: paradas só depois das partidas 2 e 4 de cada bloco de 5', ()
   ]);
 });
 
-void test('preços da loja: tabela × 0,6, de 5 em 5', () => {
-  assert.equal(rp(30), 20);
-  assert.equal(rp(55), 35);
-  assert.equal(priceOf('mochila'), 25);
+void test('preços da loja: tabela × 0,8, de 5 em 5', () => {
+  assert.equal(rp(30), 25);
+  assert.equal(rp(55), 45);
+  assert.equal(priceOf('mochila'), 30);
+});
+
+void test('árvore: cada andar pede pontos gastos na mesma árvore, além do nó de cima', () => {
+  M.rei = 0;
+  M.ouro = 5000;
+  assert.equal(reqOk('qc_furia'), false);
+  A.buyNode('qc_brigao');
+  A.buyNode('qc_brigao');
+  assert.equal(reqOk('qc_furia'), false, '2 pontos ainda não abrem o andar 2');
+  A.buyNode('mp_raiz'); // ponto de outra árvore não conta
+  assert.equal(reqOk('qc_furia'), false);
+  A.buyNode('qc_cranio');
+  assert.equal(reqOk('qc_furia'), true);
+  assert.equal(reqOk('qc_fome'), false, 'Fome de Briga pede Couro de Javali');
+  assert.equal(reqOk('qc_carn'), false, 'o final pede 24 pontos');
+});
+
+void test('teto: ao cravar você tira no máximo 3 cartas do rival; por aproximação, 2', () => {
+  runMin({
+    rv: { hand: [1, 2, 3, 4, 5, 6, 7, 8].map((v) => gob(v)), pows: [] },
+  } as unknown as Partial<Run>);
+  R.teto = 3;
+  R.tirados = 0;
+  assert.equal(take('rv', 5, 'steal').length, 3);
+  assert.equal(take('rv', 2, 'elim').length, 0);
+  assert.equal(R.tetoBateu, true);
+  R.teto = 2;
+  R.tirados = 0;
+  assert.equal(take('rv', 1, 'elim').length, 1);
+  assert.equal(take('rv', 3, 'elim').length, 1);
+  R.teto = null;
+  assert.equal(take('rv', 2, 'elim').length, 2, 'fora da resolução não há teto');
+});
+
+void test('efeitos simples das árvores somam, até o teto de cada um', () => {
+  M.rei = 0;
+  M.ks.qc_casca = 2; // escudo 2
+  assert.equal(fxSum('escudo'), 2);
+  M.up.r_escudo = 1; // +1 do Reino passaria de 2
+  assert.equal(fxSum('escudo'), 2);
+  M.ks.qc_fome = 1;
+  M.ks.qc_veter = 1;
+  M.up.r_couro = 1;
+  assert.equal(fxSum('mao'), 2);
+  assert.equal(fxSum('perde'), 1);
+  M.rei = 1; // árvore de outro rei não vale
+  assert.equal(fxSum('mao'), 0);
+});
+
+void test('árvores novas: o que foi comprado nas antigas volta em ouro', () => {
+  const salvo = JSON.stringify({ ...fresh(), ouro: 10, ks: { qc_furia: 2, v_sang: 1 } });
+  const mem: Record<string, string> = { [STORAGE_KEY]: salvo };
+  const g = globalThis as unknown as { localStorage?: unknown };
+  g.localStorage = { getItem: (k: string) => mem[k] ?? null, setItem: () => {} };
+  try {
+    const m = load();
+    assert.equal(m.ouro, 10 + PRECO_V15.qc_furia[0] + PRECO_V15.qc_furia[1] + PRECO_V15.v_sang[0]);
+    assert.deepEqual(m.ks, {});
+    assert.equal(m.arv, ARVORES, 'marca a versão para não devolver de novo');
+  } finally {
+    delete g.localStorage;
+  }
 });
 
 void test('Luneta: nunca é sorteada; a loja do caminho oferece uma até 3 compradas na run', () => {

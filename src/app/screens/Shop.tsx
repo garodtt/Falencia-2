@@ -139,45 +139,23 @@ export function Shop() {
           <p className="m-0 text-small text-page-ink-2">
             <b>{k.hab}</b> (base): {k.txt}
           </p>
-          <SkillTree
-            ids={Object.keys(KSK).filter((x) => KSK[x].k === M.rei)}
-            opt={{
-              tierName: (t) =>
-                t === 3
-                  ? 'Final · escolha 1 de 2'
-                  : t === 2
-                    ? 'Nível 2 · pede o ramo de cima no Nv2'
-                    : 'Nível 1',
-            }}
-          />
+          <p className="m-0 text-small text-page-ink-2">
+            Ataque à esquerda, defesa à direita. Cada andar pede pontos gastos nesta árvore; o que
+            mais facilita cravar fica lá embaixo.
+          </p>
+          <SkillTree ids={Object.keys(KSK).filter((x) => KSK[x].k === M.rei)} />
         </Tabs.Content>
         <Tabs.Content value="terr" className="grid gap-2">
           <p className="m-0 text-small text-page-ink-2">
             Valem quando você joga com um rei do território {COR[k.cor]}.
           </p>
-          <SkillTree
-            ids={terr}
-            opt={{
-              cols: 4,
-              tier: (id) => (TSK[id].cap ? 2 : 1),
-              col: (id) => (TSK[id].cap ? (TSK[id].col === 1 ? 1 : 2) : TSK[id].col!),
-              reqs: (id) =>
-                TSK[id].cap ? terr.filter((x) => !TSK[x].cap).map((x) => x + ':2') : [],
-              tierName: (t) =>
-                t === 2
-                  ? 'Final · escolha 1 de 2 · pede 2 trilhas no Nv2'
-                  : 'Trilhas · 3 níveis cada',
-            }}
-          />
+          <SkillTree ids={terr} />
         </Tabs.Content>
         <Tabs.Content value="reino" className="grid gap-2">
           <p className="m-0 text-small text-page-ink-2">
             Melhorias gerais que valem para qualquer rei.
           </p>
-          <SkillTree
-            ids={Object.keys(UPS)}
-            opt={{ tierName: (t) => (t === 4 ? 'Final · escolha 1 de 2' : 'Nível ' + t) }}
-          />
+          <SkillTree ids={Object.keys(UPS)} />
         </Tabs.Content>
         <Tabs.Content value="combos">
           <Combos />

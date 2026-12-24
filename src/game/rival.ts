@@ -36,17 +36,18 @@ export function buildRival(n: number): Rival {
   const t: RivalDef & { deckName?: string; cw?: number[] } = dv
     ? { ...t0, lo: dv.lo, hi: dv.hi, deckName: dv.d, cw: dv.cw }
     : t0;
+  // v16: rivais com mais cartas (eram 5 no começo e 12 antes da partida 20)
   const size =
     n <= 3
-      ? 5
+      ? 7
       : n <= 5 && !t.boss
-        ? 7
+        ? 9
         : Math.max(
-            5,
+            7,
             (n >= 20
-              ? Math.min(24, 14 + Math.floor((n - 20) / 4))
-              : Math.min(12, 8 + Math.floor(n / 3))) +
-              (t.boss && n !== 5 ? 2 : 0) +
+              ? Math.min(32, 18 + Math.floor((n - 20) / 2))
+              : Math.min(16, 10 + Math.floor(n / 3))) +
+              (t.boss ? 4 : 0) +
               (t.size || 0),
           );
   const pows = t.pows.slice();
@@ -65,11 +66,13 @@ export function buildRival(n: number): Rival {
         extra += ` ${regiao(n)[1]}: ${txt}.`;
       }
     };
-    if (n >= 26) add('trolls', 'margem ±1 sempre');
-    if (n >= 34) add('bando', 'elimina 2 ao vencer por aproximação');
-    if (n >= 41) add('assassinos', 'rouba 3 ao cravar');
-    if (n >= 44) add('feiticeiras', 'o próximo Caos é sempre Pesado');
-    if (n >= 46) add('olheiro', 'espia o monstro em 1 de cada 4 rodadas');
+    // v16: as regiões apertam mais cedo
+    if (n >= 16) add('escudeiros', 'a 1ª eliminação da partida é ignorada');
+    if (n >= 21) add('trolls', 'margem ±1 sempre');
+    if (n >= 26) add('bando', 'elimina 2 ao vencer por aproximação');
+    if (n >= 31) add('assassinos', 'rouba 3 ao cravar');
+    if (n >= 36) add('feiticeiras', 'o próximo Caos é sempre Pesado');
+    if (n >= 41) add('olheiro', 'espia o monstro em 1 de cada 4 rodadas');
   }
   const cards: Card[] = [];
   for (let i = 0; i < size; i++) {
@@ -213,7 +216,12 @@ export function rivalChoose() {
       R.chaos === 'menor' ? 2 : pw('forca3') || (pw('hidra') && R.head === 'Fogo') ? 3 : 1,
       maxN,
     );
-  let guess = R.rvUse.peek ? baseTarget() + rnd(5) - 2 : baseTarget() - R.mon.v + 22 + rnd(9) - 4;
+  // v16: rivais de regiões mais fundas e chefes erram menos o palpite e jogam com menos ruído
+  const esp = R.rv.boss ? 3 : Math.min(3, R.rv.tier || 0);
+  const erro = [4, 3, 2, 2][esp];
+  let guess = R.rvUse.peek
+    ? baseTarget() + rnd(5) - 2
+    : baseTarget() - R.mon.v + 22 + rnd(2 * erro + 1) - erro;
   if (R.rv.boss && !R.rvUse.peek) guess = bossGuess(guess);
   if (R.chaos === 'faminto') guess += maxN + 2;
   const ctx = {
@@ -242,7 +250,7 @@ export function rivalChoose() {
           : R.chaos === 'inverso'
             ? -e.raw
             : e.dist) +
-      Math.random() * 3 +
+      Math.random() * [3, 2, 1.2, 0.8][esp] +
       cards.length * 0.6 +
       (R.chaos === 'zona' && e.sum >= 20 && e.sum <= 30 ? 50 : 0);
     if (!best || sc < best.sc) best = { sc, s };

@@ -111,13 +111,27 @@ export interface SkillNode {
   max?: number;
   tier?: number;
   col?: number;
-  req?: string[];
+  req?: string[]; // pede todos estes
+  reqAny?: string[]; // pede pelo menos um destes
   ex?: string;
   act?: number;
   k?: number; // rei (habilidades de rei)
   c?: number; // cor (habilidades de território)
-  cap?: number; // final de território
+  fx?: NodeFx; // efeitos simples (data/arvores.ts explica cada um)
 }
+
+export type FxKey =
+  | 'mao'
+  | 'desc'
+  | 'rvIni'
+  | 'perde'
+  | 'escudo'
+  | 'cura'
+  | 'cobreV'
+  | 'cobreIni'
+  | 'marg1'
+  | 'monte';
+export type NodeFx = Partial<Record<FxKey, number[]>>;
 
 // ---------- meta (fica entre as runs) ----------
 
@@ -141,6 +155,8 @@ export interface Meta {
   equip: Record<string, string[]>;
   presets: (Preset | undefined)[];
   up: Record<string, number>;
+  arv?: number; // versão das árvores (state.ts ARVORES)
+  devolvido?: number; // ouro devolvido na última troca de árvores (aviso no balcão)
   best: number;
   runs: number;
   clean: number;
@@ -251,6 +267,10 @@ export interface Run {
   play: Card[];
   rvPlay: Card[];
   lunetas: number; // Lunetas compradas nesta run (máximo LUNETAS)
+  teto?: number | null; // teto de cartas tiradas do rival na rodada que está se resolvendo
+  tirados?: number; // quantas já saíram nessa rodada
+  tetoBateu?: boolean; // algum bônus foi cortado pelo teto
+  perto?: boolean; // o rival venceu a rodada por aproximação (vale para as defesas)
   uses: Record<string, number>;
   cocoon: Card[];
   cocoonEnd?: number;

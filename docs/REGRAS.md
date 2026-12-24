@@ -105,6 +105,7 @@ Você perde a partida quando a mão esvazia, mesmo que ainda haja cartas no mont
 - **Magias:** ficam nos goblins a run inteira e voltam para a Galeria quando a run acaba.
 - **Habilidades do rei e do território:** cada uma é passiva (sempre), ou de uso 1 vez por rodada, ou 1 vez por partida.
 - **Monstros e Caos:** continuam como no original.
+- **Teto da rodada:** ao vencer uma rodada, você tira no máximo **3 cartas do rival se cravou** e **2 se venceu por aproximação** (roubo e eliminação somados, além das cartas que ele jogou e perdeu). Bônus a mais não passam do teto. Assim nenhum combo transforma cada cravada em 4 ou 5 cartas.
 - **Espiar o monstro:** só com o item **Luneta**, que **só se compra na loja do caminho** (uma por loja) e no máximo **3 na run toda**. Ela não cai em vitória, baú, chefe nem vai para o Arsenal. É para o momento crítico.
 - **Rival que espia:** ou o rival tem a habilidade de espiar (Cobrador, Mago do Caos, a cabeça de Gelo da Hidra e o poder extra Olheiro, das Terras distantes), ou nunca espia. Quem espia vê o monstro de longe: joga 1 goblin a menos naquela rodada e ainda pode errar a conta por até 2 para cada lado.
 
@@ -124,6 +125,8 @@ Os rivais são sorteados a cada partida, para a run não ficar repetitiva.
 
 - Todo rival tem baralho próprio, com as mesmas 6 características e as 4 cores dos territórios. O que muda é a composição do baralho e os poderes.
 - Derrotar um chefe dá chance de ganhar um pacote de cartas.
+
+- **Dificuldade (v16):** o rival começa com mais cartas a cada 3 partidas e a cada região; chefes têm 4 a mais. Rivais de nível alto e chefes erram menos o palpite. Cada região soma um poder a todos os rivais (a partir das partidas 16, 21, 26, 31, 36 e 41).
 
 **Em aberto:** como a dificuldade sobe numa run infinita (rivais com mais cartas, mais poderes, Caos fixo, apostas maiores).
 
@@ -199,6 +202,7 @@ A loja do início **não vende goblins, Magias nem pacotes**: eles só são ganh
 - Habilidades da árvore do rei e da árvore do território
 - Melhorias gerais (ex.: mais vagas na Mochila, Bolsa maior, chance de pacote em rivais comuns)
 
+- **Árvores em andares (v16):** cada árvore tem andares. Um andar só abre depois de gastar um mínimo de pontos naquela mesma árvore e de ter os nós que ele pede. O que mais facilita cravar (roubar cartas a mais, ver o monstro, margem) fica nos andares de baixo e custa mais. Ataque de um lado, defesa do outro. Tabelas completas em `PROTOTIPO.md`.
 - **Devolver pontos:** fora da run, qualquer nível comprado nas árvores pode ser devolvido com o ouro todo de volta (do último nível para o primeiro, e só se nada comprado depender dele). Serve para testar outros caminhos sem medo de errar.
 
 Na loja do início também dá para **sacrificar** goblins da Mochila em troca de ouro, e **fundir** goblins (veja Cartas, Magias e pacotes).

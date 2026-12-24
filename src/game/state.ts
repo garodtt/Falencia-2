@@ -2,9 +2,13 @@
 // M: meta (Mochila, ouro, árvores...), fica no localStorage entre as runs.
 // R: a run em andamento. É null fora de uma run (no balcão); quem roda nessa hora checa `R &&`.
 // S: o fluxo de telas (tela atual, janela aberta, seleção da mão). Não vai para o localStorage.
+import { UPS } from './data/arvores.ts';
+import { PRECO_V15 } from './data/arvores-v15.ts';
 import type { Flow, Meta, Run } from './types.ts';
 
 export const STORAGE_KEY = 'falencia-roguelike-v2';
+// versão das árvores de rei e território: quando muda, o que foi comprado volta em ouro
+export const ARVORES = 16;
 
 export function fresh(): Meta {
   return {
@@ -17,24 +21,8 @@ export function fresh(): Meta {
     unl: {},
     equip: {},
     presets: [],
-    up: {
-      mochila: 0,
-      bolsa: 0,
-      pacote: 0,
-      sorte: 0,
-      presets: 0,
-      mao: 0,
-      descarte: 0,
-      carteira: 0,
-      bolsaIni: 0,
-      folego: 0,
-      desconto: 0,
-      tesouro: 0,
-      merc: 0,
-      guerr: 0,
-      baralho: 0,
-      afin: 0,
-    },
+    up: Object.fromEntries(Object.keys(UPS).map((k) => [k, 0])),
+
     best: 0,
     runs: 0,
     clean: 0,
@@ -136,6 +124,18 @@ export function load(): Meta {
     m.kit = ['porrete', 'pe'];
   }
   if (!m.ars) m.ars = [];
+  // v16: árvores de rei e território novas; tudo o que foi comprado nelas volta em ouro
+  if ((m.arv || 0) < ARVORES) {
+    let back = 0;
+    for (const id in m.ks) {
+      const p = PRECO_V15[id];
+      if (p) for (let l = 0; l < Math.min(m.ks[id] || 0, p.length); l++) back += p[l];
+    }
+    m.ouro += back;
+    m.ks = {};
+    m.arv = ARVORES;
+    if (back) m.devolvido = back;
+  }
   // v15.1: a Luneta virou item só de loja; quem tinha no Arsenal ganha uma Armadilha no lugar
   const semLuneta = (k: string) => (k.split(':')[0] === 'luneta' ? 'armadilha' : k);
   m.ars = m.ars.map(semLuneta);

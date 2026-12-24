@@ -6,7 +6,7 @@ import { MAG } from './data/magias.ts';
 import { KINGS, isQueen } from './data/reis.ts';
 import { deckOf, newMonsters, rollItem, slotsOf } from './cards.ts';
 import { mkPack } from './match.ts';
-import { bolsaCap, ks, mochCap, mochUsed, tl } from './meta.ts';
+import { bolsaCap, fxSum, ks, mochCap, mochUsed, tl } from './meta.ts';
 import { cleanKit, misCheck } from './missoes.ts';
 import { pick, rnd, uid } from './rng.ts';
 import { buildRival, rivalFor } from './rival.ts';
@@ -30,7 +30,7 @@ export function startRun() {
     n: 1,
     wins: 0,
     bosses: 0,
-    coins: 5 * (M.up.carteira || 0) + (ks('do_magn') ? 15 : 0),
+    coins: 5 * (M.up.carteira || 0) + (ks('do_magn') ? 15 : 0) + fxSum('cobreIni'),
     items: ini,
     deck: deck.map((g) => ({ ...g, uid: uid(), own: 1, mg: (M.equip[g.id] || []).slice() })),
     log: [],

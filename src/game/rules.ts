@@ -2,7 +2,7 @@
 // a melhor soma de cada lado. Nada aqui sorteia: dá para chamar quantas vezes quiser.
 import { cmbOn } from './combos.ts';
 import { hasM, traits } from './cards.ts';
-import { ks, tl } from './meta.ts';
+import { fxSum, ks, tl } from './meta.ts';
 import { M, R } from './state.ts';
 import type { Card } from './types.ts';
 
@@ -103,6 +103,7 @@ export function marginOf(cards: Card[], ctx: Ctx, side: 'me' | 'rv') {
   if (own && M.rei === 2) m = Math.max(m, ts.includes(2) ? 2 : 1);
   if (!own && pw('trolls')) m = Math.max(m, 1);
   if (own && tl('a_mare')) m = Math.max(m, 1);
+  if (own && R.round === 1 && fxSum('marg1')) m = Math.max(m, 1);
   if (own && R.stun && ks('qc_dupla') >= 3) m += 1;
   if (own && ks('ov_mira')) m = Math.max(m, ts.includes(2) || ts.includes(1) ? 2 : 1);
   cards.forEach((g) => {
@@ -114,7 +115,7 @@ export function marginOf(cards: Card[], ctx: Ctx, side: 'me' | 'rv') {
     const cnt = combo();
     ts.forEach((t) => {
       if (cmbOn('exercito') && cnt[t] >= 20) m = Math.max(m, 2);
-      else if (cmbOn('bando_cor') && cnt[t] >= 8) m = Math.max(m, 1);
+      else if (cmbOn('bando_cor') && cnt[t] >= 12) m = Math.max(m, 1);
     });
   }
   return m;

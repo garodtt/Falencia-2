@@ -10,6 +10,8 @@ import {
   reqOk,
   reqPass,
   sellBlock,
+  tierPts,
+  treePts,
 } from '../../game/meta.ts';
 import { M, S } from '../../game/state.ts';
 import { INK, PAPER } from './variants.ts';
@@ -29,15 +31,15 @@ function nodeObj(id: string) {
     open,
     canUp: open && cur < max,
     price: cur < max ? priceOf(id) : 0,
-    reqTxt: n.cap
-      ? '2 habilidades deste território no Nv2'
-      : n.req
-        ? n.req.map(reqName).join(' ou ')
-        : '',
+    reqTxt: [
+      tierPts(id) ? `${tierPts(id)} pontos nesta árvore (você tem ${treePts(id) - cur})` : '',
+      n.req ? n.req.map(reqName).join(' e ') : '',
+      n.reqAny ? n.reqAny.map(reqName).join(' ou ') : '',
+    ]
+      .filter(Boolean)
+      .join(' · '),
   };
 }
-
-const TIERN: Record<number, string> = { 1: 'Nível 1', 2: 'Nível 2', 3: 'Nível 3', 4: 'Final' };
 
 export interface TreeOpts {
   cols?: number;
@@ -45,6 +47,16 @@ export interface TreeOpts {
   col?: (id: string) => number;
   reqs?: (id: string) => string[];
   tierName?: (t: number) => string;
+}
+
+// nome do andar: quantos pontos ele pede e se é o final
+function andar(ids: string[], t: number) {
+  const um = ids.find((id) => (NODE(id).tier || 1) === t);
+  const pts = um ? tierPts(um) : 0;
+  const fim = ids.filter((id) => (NODE(id).tier || 1) === t).every((id) => NODE(id).ex);
+  return (
+    (fim ? 'Final · escolha 1 de 2' : `Andar ${t}`) + (pts ? ` · pede ${pts} pontos aqui` : '')
+  );
 }
 
 // A árvore: nós em linhas por nível, ligados por curvas (verde = requisito cumprido; tracejado =
@@ -62,7 +74,10 @@ export function SkillTree({ ids, opt = {} }: { ids: string[]; opt?: TreeOpts }) 
       y: 0,
     };
   });
-  const cols = opt.cols || 4;
+  // só as colunas usadas (a árvore de território usa 2): elas se espalham pela largura toda
+  const usadas = [...new Set(nodes.map((x) => x.col))].sort((a, b) => a - b);
+  nodes.forEach((x) => (x.col = usadas.indexOf(x.col)));
+  const cols = opt.cols || usadas.length;
   const tiers = [...new Set(nodes.map((x) => x.tier))].sort((a, b) => a - b);
   const RH = 150,
     TOP = 30;
@@ -81,8 +96,7 @@ export function SkillTree({ ids, opt = {} }: { ids: string[]; opt?: TreeOpts }) 
   });
   tiers.forEach((t) => {
     const row = nodes.filter((x) => x.tier === t);
-    if (row.every((x) => x.n.ex || x.n.cap))
-      row.forEach((x, i) => (x.x = ((i + 1) / (row.length + 1)) * 100));
+    if (row.every((x) => x.n.ex)) row.forEach((x, i) => (x.x = ((i + 1) / (row.length + 1)) * 100));
   });
   const by: Record<string, (typeof nodes)[number]> = {};
   nodes.forEach((x) => (by[x.id] = x));
@@ -93,10 +107,10 @@ export function SkillTree({ ids, opt = {} }: { ids: string[]; opt?: TreeOpts }) 
     dash: boolean;
   }[] = [];
   nodes.forEach((x) => {
-    const reqs = opt.reqs ? opt.reqs(x.id) : x.n.req || [];
+    const reqs = opt.reqs ? opt.reqs(x.id) : [...(x.n.req || []), ...(x.n.reqAny || [])];
     reqs.forEach((r) => {
       const p = by[String(r).split(':')[0]];
-      if (p) links.push({ a: p, b: x, ok: reqPass(String(r)), dash: !!x.n.ex });
+      if (p) links.push({ a: p, b: x, ok: reqPass(String(r)), dash: !!x.n.reqAny });
     });
   });
   const sel = S.treeSel && by[S.treeSel] ? S.treeSel : null;
@@ -120,7 +134,7 @@ export function SkillTree({ ids, opt = {} }: { ids: string[]; opt?: TreeOpts }) 
         <div className="overflow-x-auto rounded-print border-2 border-line bg-paper text-ink">
           <div
             className="relative"
-            style={{ height: H + 20, minWidth: Math.max(640, maxRow * 132) }}
+            style={{ height: H + 20, minWidth: Math.max(cols * 150, maxRow * 132) }}
           >
             <svg
               viewBox={`0 0 1000 ${H}`}
@@ -143,10 +157,10 @@ export function SkillTree({ ids, opt = {} }: { ids: string[]; opt?: TreeOpts }) 
             {tiers.map((t, i) => (
               <span
                 key={t}
-                className="absolute left-2 text-note font-bold text-ink-2"
+                className="absolute left-2 z-1 rounded-print bg-paper px-1 text-note font-bold text-ink-2"
                 style={{ top: TOP + i * RH - 24 }}
               >
-                {opt.tierName ? opt.tierName(t) : TIERN[t] || 'Nível ' + t}
+                {opt.tierName ? opt.tierName(t) : andar(ids, t)}
               </span>
             ))}
             {nodes.map((x) => {

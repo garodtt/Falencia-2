@@ -1009,6 +1009,12 @@ export const A = {
     save();
     render();
   },
+  // fecha o aviso de que as árvores mudaram e o ouro voltou
+  vistoDevolvido(): void {
+    delete M.devolvido;
+    save();
+    render();
+  },
   // devolve o último nível comprado de um nó, com o ouro de volta, para testar outro caminho
   sellNode(v = ''): void {
     const why = sellBlock(v);

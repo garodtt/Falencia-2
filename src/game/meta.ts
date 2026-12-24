@@ -1,10 +1,10 @@
 // Contas que dependem do que você comprou na loja do início: níveis das árvores, preços,
 // capacidades (baralho, Mochila, Bolsa) e usos das habilidades ativas.
-import { BOLSA, TP } from './data/base.ts';
-import { KSK, TSK, UPS } from './data/arvores.ts';
+import { BOLSA } from './data/base.ts';
+import { KSK, PTS_REI, PTS_REINO, PTS_TERR, TSK, UPS } from './data/arvores.ts';
 import { KINGS } from './data/reis.ts';
 import { M, R } from './state.ts';
-import type { SkillNode } from './types.ts';
+import type { FxKey, SkillNode } from './types.ts';
 
 export const NODE = (id: string): SkillNode => KSK[id] || TSK[id] || UPS[id];
 export const lvOf = (id: string) => (UPS[id] ? M.up[id] || 0 : M.ks[id] || 0);
@@ -17,23 +17,30 @@ export const reqName = (r: string) => {
   const [id, l] = r.split(':');
   return NODE(id).n + (+l > 1 ? ' Nv' + l : '');
 };
-// os preços das tabelas são multiplicados por 0,6 e arredondados de 5 em 5
-export const PRICE_MULT = 0.6;
+// os preços das tabelas são multiplicados por PRICE_MULT e arredondados de 5 em 5
+export const PRICE_MULT = 0.8;
 export const rp = (v: number) => Math.max(5, Math.round((v * PRICE_MULT) / 5) * 5);
 export const priceOf = (id: string) => {
   const n = NODE(id),
     l = lvOf(id);
-  if (TSK[id] && !n.p) return rp(TP[l]);
   return rp(Array.isArray(n.p) ? n.p[l] : n.p!);
 };
+// os nós da mesma árvore (o mesmo rei, o mesmo território ou o Reino)
+export const treeOf = (id: string): string[] => {
+  if (UPS[id]) return Object.keys(UPS);
+  if (KSK[id]) return Object.keys(KSK).filter((x) => KSK[x].k === KSK[id].k);
+  return Object.keys(TSK).filter((x) => TSK[x].c === TSK[id].c);
+};
+// pontos (níveis) gastos numa árvore, e quantos o andar deste nó pede
+export const treePts = (id: string) => treeOf(id).reduce((a, x) => a + lvOf(x), 0);
+export const tierPts = (id: string) =>
+  (UPS[id] ? PTS_REINO : KSK[id] ? PTS_REI : PTS_TERR)[NODE(id).tier || 1] || 0;
 export const reqOk = (id: string) => {
   const n = NODE(id);
-  if (TSK[id] && n.cap)
-    return (
-      Object.keys(TSK).filter((x) => TSK[x].c === n.c && !TSK[x].cap && (M.ks[x] || 0) >= 2)
-        .length >= 2
-    );
-  return !n.req || n.req.some(reqPass);
+  if (treePts(id) - lvOf(id) < tierPts(id)) return false;
+  if (n.req && !n.req.every(reqPass)) return false;
+  if (n.reqAny && !n.reqAny.some(reqPass)) return false;
+  return true;
 };
 // o nó final que bloqueia este (escolha 1 de 2), se você já comprou o outro
 export const exBy = (id: string): string | null => {
@@ -117,4 +124,28 @@ export const discMax = () => 2;
 export const mochUsed = () => M.cards.length - M.deck.length;
 export const stInc = (k: string, n = 1) => {
   M.st[k] = (M.st[k] || 0) + n;
+};
+
+// teto de cada efeito somado de todas as árvores (para não empilhar sem fim)
+export const FX_TETO: Partial<Record<FxKey, number>> = {
+  mao: 2,
+  desc: 2,
+  rvIni: 1,
+  perde: 2,
+  escudo: 2,
+  cura: 2,
+  cobreV: 3,
+};
+// soma de um efeito simples (fx) de tudo o que vale agora: Reino, árvore do rei atual e do
+// território dele. O valor de cada nó é o do nível comprado.
+export const fxSum = (k: FxKey) => {
+  let t = 0;
+  const add = (n: SkillNode, l: number) => {
+    const v = n.fx && n.fx[k];
+    if (v && l > 0) t += v[Math.min(l, v.length) - 1];
+  };
+  for (const id in UPS) add(UPS[id], M.up[id] || 0);
+  for (const id in KSK) add(KSK[id], ks(id));
+  for (const id in TSK) add(TSK[id], tl(id));
+  return Math.min(t, FX_TETO[k] ?? 99);
 };

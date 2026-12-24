@@ -1,6 +1,6 @@
 // A partida: começo (mão, monte, efeitos de árvore), cada rodada, a resolução (quem chegou mais
 // perto, cravar, roubar, eliminar) e o fim (recompensa, aposta, roubados, pacote).
-import { COR, PHASE, TRN, CN } from './data/base.ts';
+import { COR, PHASE, TRN, CN, TETO_CRAVA, TETO_PERTO } from './data/base.ts';
 import { CHAOS } from './data/caos.ts';
 import { IT, ib, ilv } from './data/itens.ts';
 import {
@@ -14,10 +14,11 @@ import {
   traits,
 } from './cards.ts';
 import { cmbActive, cmbOn } from './combos.ts';
-import { bolsaCap, deckLimit, ks, stInc, tl } from './meta.ts';
+import { bolsaCap, deckLimit, fxSum, ks, stInc, tl } from './meta.ts';
 import { bossLoot, misCheck, unlock } from './missoes.ts';
 import { pick, rnd, shuf, uid } from './rng.ts';
 import { bossRound, buildRival, nextChaos, rivalChoose } from './rival.ts';
+import { KINGS } from './data/reis.ts';
 import { combo, ctxNow, evalBoth, evalSide, pw, target } from './rules.ts';
 import { finishRun } from './run.ts';
 import { M, R, S, render, save, toast } from './state.ts';
@@ -31,7 +32,8 @@ export function startMatch() {
     (M.up.guerr ? 1 : 0) +
     (cmbOn('familia') ? 1 : 0) +
     (ks('mp_adubo') ? 1 : 0) +
-    (ks('do_juros') >= 3 && R.coins >= 20 ? 1 : 0);
+    (ks('do_juros') >= 3 && R.coins >= 20 ? 1 : 0) +
+    fxSum('mao');
   R.nextHand = 0;
   const d = shuf(R.deck.filter((g) => !g.out));
   R.hand = d.slice(0, hsize);
@@ -67,8 +69,23 @@ export function startMatch() {
   if (tl('g_selva'))
     for (let i = 0; i < 3; i++)
       R.hand.push({ ...mkCard(1 + rnd(20), 1, 0), uid: uid(), own: 1, mg: [], temp: 1 });
-  if (ks('qc_terr') && R.rv.hand.length > 4)
-    for (let i = 0; i < 2; i++) R.rv.grave.push(R.rv.hand.splice(rnd(R.rv.hand.length), 1)[0]);
+  {
+    // Terror e os nós de "o rival começa com N cartas a menos" (nunca abaixo de 4)
+    const n = (ks('qc_terr') ? 2 : 0) + fxSum('rvIni');
+    for (let i = 0; i < n && R.rv.hand.length > 4; i++)
+      R.rv.grave.push(R.rv.hand.splice(rnd(R.rv.hand.length), 1)[0]);
+  }
+  {
+    const cor = KINGS[M.rei!].cor;
+    for (let i = 0; i < fxSum('monte'); i++)
+      R.pile.splice(rnd(R.pile.length + 1), 0, {
+        ...mkCard(1 + rnd(20), cor, 0),
+        uid: uid(),
+        own: 1,
+        mg: [],
+        temp: 1,
+      });
+  }
   {
     const l = tl('g_raiz');
     for (let i = 0; i < l; i++)
@@ -99,7 +116,8 @@ export function startMatch() {
     (ks('mp_comp') >= 2 ? 1 : 0) +
     (ks('mp_adubo') >= 2 ? 1 : 0) +
     (tl('g_pvivo') ? 2 : 0) +
-    (M.up.guerr ? 1 : 0);
+    (M.up.guerr ? 1 : 0) +
+    fxSum('desc');
   R.rvEsc = false;
   R.forceNext = null;
   R.discUsed = 0;
@@ -289,6 +307,13 @@ export function resolve() {
 // tira n cartas da mão de um lado: 'steal' (roubo) ou 'elim' (eliminação), respeitando proteções
 export function take(side: 'me' | 'rv', n: number, mode: 'steal' | 'elim') {
   const hand = side === 'me' ? R.hand : R.rv.hand;
+  // teto da rodada: ao vencer, você tira no máximo TETO_CRAVA (cravando) ou TETO_PERTO cartas
+  if (side === 'rv' && R.teto != null) {
+    const ok = Math.max(0, Math.min(n, R.teto - (R.tirados || 0)));
+    if (ok < n) R.tetoBateu = true;
+    n = ok;
+    R.tirados = (R.tirados || 0) + n;
+  }
   if (side === 'rv' && mode === 'steal' && pw('guardioes')) return [];
   if (side === 'rv' && mode === 'elim' && n > 0 && pw('escudeiros') && !R.rvEsc) {
     R.rvEsc = true;
@@ -306,6 +331,17 @@ export function take(side: 'me' | 'rv', n: number, mode: 'steal' | 'elim') {
     n--;
     if (ks('qc_cranio') >= 3) R.coins++;
     R.log.unshift('Crânio Duro: você perdeu 1 carta a menos.');
+  }
+  if (
+    side === 'me' &&
+    mode === 'elim' &&
+    n > 0 &&
+    R.perto &&
+    (R.uses.fxPerde || 0) < fxSum('perde')
+  ) {
+    R.uses.fxPerde = (R.uses.fxPerde || 0) + 1;
+    n--;
+    R.log.unshift('Defesa: você perdeu 1 carta a menos.');
   }
   const pool = hand.filter(
     (g) =>
@@ -353,6 +389,25 @@ export function giveItem(who: 'me' | 'rv', why?: string) {
 }
 
 export function apply(win: Outcome['win'], exact: boolean, txt: string) {
+  // teto da rodada (só vale enquanto a rodada se resolve) e se o rival venceu por aproximação
+  R.teto =
+    win === 'me'
+      ? exact
+        ? TETO_CRAVA + (tl('a_const') ? 1 : 0)
+        : TETO_PERTO + (ks('qc_carn') ? 1 : 0)
+      : null;
+  R.tirados = 0;
+  R.tetoBateu = false;
+  R.perto = win === 'rv' && !exact;
+  try {
+    applyRound(win, exact, txt);
+  } finally {
+    R.teto = null;
+    R.perto = false;
+  }
+}
+
+function applyRound(win: Outcome['win'], exact: boolean, txt: string) {
   const myMargin = evalBoth().me.margin;
   const loseCards = (who: 'me' | 'rv') => {
     const played = who === 'me' ? R.play : R.rvPlay;
@@ -360,6 +415,13 @@ export function apply(win: Outcome['win'], exact: boolean, txt: string) {
     const grave = who === 'me' ? R.grave : R.rv.grave;
     const keep = played.filter((g) => hasM(g, 'teimoso') || (who === 'me' && R.use.amuleto));
     const gone = played.filter((g) => !keep.includes(g));
+    if (who === 'me' && gone.length && (R.uses.fxCura || 0) < fxSum('cura')) {
+      R.uses.fxCura = (R.uses.fxCura || 0) + 1;
+      const g = gone.reduce((a, b) => (b.v > a.v ? b : a));
+      gone.splice(gone.indexOf(g), 1);
+      keep.push(g);
+      R.log.unshift(`Defesa: o ${g.v} ${COR[g.c]} voltou para a mão.`);
+    }
     if (who === 'me' && (R.use.fuga || cmbOn('fedor'))) {
       let f = (R.use.fuga || 0) + (cmbOn('fedor') ? 1 : 0);
       for (const g of gone.slice())
@@ -458,11 +520,10 @@ export function apply(win: Outcome['win'], exact: boolean, txt: string) {
       const n =
         2 +
         (R.play.some((g) => hasM(g, 'ceifador')) ? 2 : 0) +
-        [0, 1, 1, 2][tl('a_frio')] +
-        (tl('v_sacr') ? 1 : 0) +
+        (tl('a_frio') >= 2 ? 1 : 0) +
+        (tl('v_sacr') >= 3 ? 1 : 0) +
         (R.gorj && (ks('do_prop') || tl('y_ouro') >= 3) ? 1 : 0) +
-        (ks('ov_foco') >= 2 ? 1 : 0) +
-        (ks('ov_foco') >= 3 && myMargin >= 2 ? 1 : 0) +
+        (ks('ov_garra') ? 1 : 0) +
         (ks('ov_clar') && R.use.peek ? 1 : 0) +
         (ks('ov_lente') && R.mon.ts.length >= 2 ? 1 : 0) +
         (tl('a_const') ? 1 : 0) +
@@ -475,7 +536,7 @@ export function apply(win: Outcome['win'], exact: boolean, txt: string) {
         const st = R.rvUse.escudo ? [] : steal('me', n);
         txt += `Você CRAVOU e roubou ${st.length} carta(s).`;
       }
-      const ex = (ks('qc_furia') >= 2 ? 1 : 0) + bonusEl();
+      const ex = (ks('qc_ira') ? 1 : 0) + bonusEl();
       if (ex && !R.rvUse.escudo) {
         const el = take('rv', ex, 'elim');
         R.rv.grave.push(...el);
@@ -493,9 +554,10 @@ export function apply(win: Outcome['win'], exact: boolean, txt: string) {
         R.coins += 2;
         txt += ' Propina: +2 cobres.';
       }
-      if (tl('a_frio') >= 2) {
-        R.coins += 2;
-        txt += ' Território Frio: +2 cobres.';
+      if (tl('a_frio')) {
+        const c = tl('a_frio') >= 3 ? 4 : 2;
+        R.coins += c;
+        txt += ` Território Frio: +${c} cobres.`;
       }
       if (ks('ov_foco') && myMargin >= 2 && R.rv.items.length && R.items.length < bolsaCap()) {
         R.items.push(R.rv.items.pop()!);
@@ -539,8 +601,8 @@ export function apply(win: Outcome['win'], exact: boolean, txt: string) {
       R.rv.grave.push(...el);
       if (el.length) txt += ' Marcar: o rival perdeu 1 carta.';
     }
-    if (tl('v_sacr') >= 3) R.coins++;
-    if (R.stun && ks('qc_furia') >= 3) R.coins += 2;
+    if (tl('v_sacr')) R.coins++;
+    R.coins += fxSum('cobreV');
     giveItem('me', 'vitória da rodada');
   } else if (win === 'rv') {
     R.streak = 0;
@@ -549,7 +611,12 @@ export function apply(win: Outcome['win'], exact: boolean, txt: string) {
     winnerExtras('rv');
     let lostN = R.play.length - R.play.filter((g) => R.hand.includes(g)).length;
     if (exact) {
-      const n = (pw('assassinos') ? 3 : 2) + (R.rvPlay.some((g) => hasM(g, 'ceifador')) ? 2 : 0);
+      let n = (pw('assassinos') ? 3 : 2) + (R.rvPlay.some((g) => hasM(g, 'ceifador')) ? 2 : 0);
+      if (!R.use.escudo && (R.uses.fxEsc || 0) < fxSum('escudo')) {
+        R.uses.fxEsc = (R.uses.fxEsc || 0) + 1;
+        n--;
+        txt += 'Defesa: o rival rouba 1 carta a menos. ';
+      }
       const st = R.use.escudo ? [] : steal('rv', n);
       lostN += st.length;
       R.lost += st.length;
@@ -689,6 +756,7 @@ export function apply(win: Outcome['win'], exact: boolean, txt: string) {
   }
   R.lastMySum = evalBoth().me.sum;
   R.lostPrev = win === 'rv';
+  if (R.tetoBateu) txt += ` (Teto da rodada: no máximo ${R.teto} cartas.)`;
   R.out = { win, exact, txt };
   R.ph = 'fim';
   R.next = R.forceNext || nextChaos();

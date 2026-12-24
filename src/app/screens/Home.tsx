@@ -9,7 +9,7 @@ import { KingPicker } from '../components/KingPicker.tsx';
 import { Xilo } from '../components/Xilo.tsx';
 import { OBJ } from '../components/Objetos.tsx';
 import { paperOf } from '../components/cards/cardBase.ts';
-import { LINK, STAMP, WRAP } from '../components/variants.ts';
+import { LINK, PAPER, STAMP, WRAP } from '../components/variants.ts';
 
 // Primeira vez: escolher o rei. Depois: a capa de cordel do rei e o balcão com os objetos.
 export function Home() {
@@ -63,6 +63,25 @@ export function Home() {
         >
           Pegar a estrada
         </button>
+        {M.devolvido ? (
+          <div
+            data-devolvido
+            className="grid gap-2 rounded-print border-2 border-line bg-paper p-3 text-small text-ink"
+          >
+            <b className="text-md">As árvores mudaram</b>
+            <span>
+              As árvores de rei e de território ficaram maiores e mais graduais. Tudo o que você
+              tinha comprado nelas voltou: {M.devolvido} de ouro. Monte de novo na Barraca do Reino.
+            </span>
+            <button
+              type="button"
+              className={`${PAPER} justify-self-start`}
+              onClick={() => A.vistoDevolvido()}
+            >
+              Entendi
+            </button>
+          </div>
+        ) : null}
         <p className="m-0 text-small">
           {M.best ? `Melhor run: ${M.best} partidas.` : 'Ainda nenhuma run.'}
           {M.conq ? ` Conquistas: ${M.conq}.` : ''}

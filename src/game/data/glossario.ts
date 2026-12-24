@@ -36,11 +36,19 @@ export const GLOSS: [string, string][] = [
     'Para onde vão as cartas eliminadas ou descartadas. Ele zera a cada partida: todas as cartas voltam.',
   ],
   ['Cravar', 'Acertar o valor do monstro (depois da margem). Rouba 2 cartas do rival.'],
+  [
+    'Teto da rodada',
+    'Numa rodada vencida você tira no máximo 3 cartas do rival se cravou e 2 se venceu por aproximação (roubo e eliminação somados, além das cartas que ele jogou). Bônus a mais não passam do teto.',
+  ],
+  [
+    'Andar',
+    'Cada árvore tem andares. Para abrir um andar é preciso ter gastado pontos naquela árvore; o que mais facilita cravar fica nos andares de baixo.',
+  ],
   ['Margem', 'Quanto sua soma pode errar e ainda contar como exata. ±1 com a cor do monstro.'],
   ['Caos', 'Uma regra extra que muda a rodada. Sempre anunciado uma rodada antes.'],
   [
     'Terras distantes',
     'As regiões depois da partida 20: Fronteira, Ermos e Abismo. A jornada termina no Trono, na partida 50, contra O Rei Falido.',
   ],
-  ['Território', 'A cor do seu rei. Tem uma árvore própria de habilidades.'],
+  ['Território', 'A cor do seu rei. Tem uma árvore própria de habilidades, com 5 andares.'],
 ];

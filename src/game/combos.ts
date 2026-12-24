@@ -18,28 +18,28 @@ const byColor = (d: Card[], c: number) => d.filter((g) => g.c === c).length;
 export const COMBOS: Record<string, Combo> = {
   bando_cor: {
     n: 'Bando da Cor',
-    p: 20,
-    c: '8+ goblins da mesma cor no baralho',
+    p: 80,
+    c: '12+ goblins da mesma cor no baralho',
     t: 'Margem ±1 contra monstros dessa cor.',
-    ok: (d) => [0, 1, 2, 3].some((c) => byColor(d, c) >= 8),
+    ok: (d) => [0, 1, 2, 3].some((c) => byColor(d, c) >= 12),
   },
   exercito: {
     n: 'Exército Puro',
-    p: 70,
+    p: 200,
     c: '20 goblins da mesma cor',
     t: 'Margem ±2 contra monstros dessa cor.',
     ok: (d) => [0, 1, 2, 3].some((c) => byColor(d, c) >= 20),
   },
   quatro: {
     n: 'Quatro Reinos',
-    p: 40,
+    p: 90,
     c: '4+ goblins de cada uma das 4 cores',
     t: '+1 descarte por partida.',
     ok: (d) => [0, 1, 2, 3].every((c) => byColor(d, c) >= 4),
   },
   gemeos: {
     n: 'Gêmeos',
-    p: 40,
+    p: 100,
     c: '4+ goblins com o mesmo número',
     t: 'Jogar 2 ou mais goblins de mesmo número juntos dá +2 na soma.',
     ok: (d) => {
@@ -50,28 +50,28 @@ export const COMBOS: Record<string, Combo> = {
   },
   pesados: {
     n: 'Pesos-pesados',
-    p: 50,
+    p: 110,
     c: '10+ goblins de 15 a 20',
     t: 'Vencer por aproximação com 2 ou mais goblins de 15 a 20 jogados elimina +1 carta.',
     ok: (d) => d.filter((g) => g.v >= 15).length >= 10,
   },
   miudos: {
     n: 'Miudeza',
-    p: 50,
+    p: 130,
     c: '10+ goblins de 1 a 6',
     t: 'Você pode jogar até 4 goblins por rodada.',
     ok: (d) => d.filter((g) => g.v <= 6).length >= 10,
   },
   elite: {
     n: 'Elite',
-    p: 60,
+    p: 120,
     c: '5+ goblins Raros ou melhores',
     t: 'Cravar com um goblin Raro ou melhor jogado rouba +1 carta.',
     ok: (d) => d.filter((g) => g.r >= 2).length >= 5,
   },
   familia: {
     n: 'Família Real',
-    p: 40,
+    p: 120,
     c: '4+ herdeiros do seu rei (cor e números da coroa)',
     t: '+1 carta na mão no começo de cada partida.',
     ok: (d) => {
@@ -81,14 +81,15 @@ export const COMBOS: Record<string, Combo> = {
   },
   fedor: {
     n: 'Fedor Coletivo',
-    p: 30,
+    p: 70,
     c: '6+ goblins Fedorentos',
     t: 'Ao perder a rodada, 1 goblin Fedorento jogado volta para a mão.',
     ok: (d) => d.filter((g) => traits(g) & CN).length >= 6,
   },
 };
 export const CMK = Object.keys(COMBOS);
-export const cmbSlots = () => 2 + (M.up.mesa || 0);
+// v16: começa com 1 combo ativo; a Mesa de Combos dá mais 1 por nível
+export const cmbSlots = () => 1 + (M.up.mesa || 0);
 export const cmbDeck = (): Card[] =>
   R && R.deck
     ? R.deck.filter((g) => !g.out)
@@ -96,7 +97,7 @@ export const cmbDeck = (): Card[] =>
 export const cmbActive = () => {
   const d = cmbDeck();
   const o: Record<string, number> = {};
-  M.cmbEq.forEach((k) => {
+  M.cmbEq.slice(0, cmbSlots()).forEach((k) => {
     if (COMBOS[k] && COMBOS[k].ok(d)) o[k] = 1;
   });
   return o;

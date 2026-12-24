@@ -1,5 +1,7 @@
 // Simulador de balanço: o robô joga N runs e mostra quantas partidas venceu em cada.
 //   npm run sim -- [rei 0-3] [none|rei|terr|tudoA|tudoB] [runs] [semente]
+// Variáveis: OURO=800 gasta esse ouro nas árvores (o nó mais barato primeiro), para medir a
+// progressão; SEMCMB, SEMKIT e SEMUPS tiram combos, itens do Arsenal e o Reino do tudoA/tudoB.
 import { motorNovo } from './motor.ts';
 import { jogar, seeded } from './robo.ts';
 import type { Opcoes } from './robo.ts';
