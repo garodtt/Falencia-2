@@ -188,14 +188,10 @@ export const ITEMS: Record<string, Item> = {
   luneta: {
     n: 'Luneta',
     w: 'D',
-    t: 'Espia o valor e a passiva do monstro.',
+    t: 'Espiar: mostra o valor e a passiva do monstro. Só na loja do caminho, até 3 por run.',
     p: 9,
     rare: 1,
-    lv: [
-      'Espia o valor e a passiva do monstro.',
-      'E revela o próximo Caos.',
-      'E tem 50% de chance de não sumir.',
-    ],
+    loja: 1,
     fam: 'Informação',
   },
   profecia: {
@@ -271,6 +267,7 @@ export const IT = (x: string): ItemView => {
     lvl: l,
   };
 };
-export const IK = Object.keys(ITEMS),
+// itens que podem ser sorteados (os de loja ficam de fora)
+export const IK = Object.keys(ITEMS).filter((k) => !ITEMS[k].loja),
   IKC = IK.filter((k) => !ITEMS[k].rare),
   IKR = IK.filter((k) => ITEMS[k].rare);

@@ -1,6 +1,6 @@
 // A run: começo, aposta antes de cada partida, trilha entre partidas (loja, evento,
 // acampamento), troca de cartas ganhas e o fim (ouro, folheto de cordel).
-import { COR, RAR } from './data/base.ts';
+import { COR, LUNETAS, RAR } from './data/base.ts';
 import { IT, ilv } from './data/itens.ts';
 import { MAG } from './data/magias.ts';
 import { KINGS, isQueen } from './data/reis.ts';
@@ -40,6 +40,7 @@ export function startRun() {
     mono: new Set(deck.map((g) => g.c)).size === 1,
     nextHand: 0,
     discTot: 0,
+    lunetas: 0,
   };
   setR(run as Run);
   S.scr = 'aposta';
@@ -81,6 +82,9 @@ export function mkShop() {
   }
   const ml = tl('y_merc');
   if (ml) its.unshift({ k: rollItem(ml === 1 ? 0 : ml === 2 ? 0.5 : 1), p: 0, free: 1 });
+  // a Luneta (espiar) só se compra aqui: uma por loja, até LUNETAS na run
+  if ((R.lunetas || 0) < LUNETAS)
+    its.push({ k: 'luneta', p: Math.max(1, Math.ceil(itemPrice('luneta') * disc)) });
   return { its, rem: Math.ceil(4 * Math.min(1, disc + 0.2)) };
 }
 

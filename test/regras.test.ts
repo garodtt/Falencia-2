@@ -2,12 +2,15 @@
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
 import { mkCard, traits } from '../src/game/cards.ts';
-import { CH, CN, MA, TR } from '../src/game/data/base.ts';
-import { A, spyLeft } from '../src/game/actions.ts';
+import { CH, CN, LUNETAS, MA, TR } from '../src/game/data/base.ts';
+import { motorNovo } from '../ferramentas/motor.ts';
+import { jogar, seeded } from '../ferramentas/robo.ts';
+import { A } from '../src/game/actions.ts';
+import { rollItem } from '../src/game/cards.ts';
 import { rp, priceOf, sellBlock } from '../src/game/meta.ts';
-import { buildRival, rivalChoose, rivalFor } from '../src/game/rival.ts';
+import { buildRival, rivalChoose, rivalEspia, rivalFor } from '../src/game/rival.ts';
 import { evalSide, options } from '../src/game/rules.ts';
-import { isStop } from '../src/game/run.ts';
+import { isStop, mkShop } from '../src/game/run.ts';
 import { M, R, S, fresh, freshFlow, setM, setR, setS } from '../src/game/state.ts';
 import type { Card, Run } from '../src/game/types.ts';
 
@@ -126,18 +129,34 @@ void test('preços da loja: tabela × 0,6, de 5 em 5', () => {
   assert.equal(priceOf('mochila'), 25);
 });
 
-void test('espiar o monstro: no máximo 2 vezes por partida (6 e depois 9 cobres)', () => {
-  runMin({ ph: 'dormindo', coins: 100, spyN: 0, chaos: null, log: [] });
-  A.spyPeek();
-  assert.equal(R.coins, 94);
-  R.use.peek = false; // rodada seguinte
-  A.spyPeek();
-  assert.equal(R.coins, 85);
-  assert.equal(spyLeft(), 0);
-  R.use.peek = false;
-  A.spyPeek();
-  assert.equal(R.coins, 85, 'a terceira espiada não acontece');
-  assert.equal(R.use.peek, false);
+void test('Luneta: nunca é sorteada; a loja do caminho oferece uma até 3 compradas na run', () => {
+  runMin({ n: 5, lunetas: 0 } as Partial<Run>);
+  for (let i = 0; i < 3000; i++) assert.notEqual(rollItem(i % 2), 'luneta');
+  assert.equal(mkShop().its.filter((x) => x.k === 'luneta').length, 1);
+  R.lunetas = LUNETAS;
+  assert.equal(mkShop().its.filter((x) => x.k === 'luneta').length, 0);
+});
+
+void test('rival sem a habilidade de espiar nunca espia', () => {
+  const [r0, d0] = [Math.random, Date.now];
+  Date.now = () => 0;
+  Math.random = seeded(7);
+  const orig = A.resolve.bind(A);
+  let vistas = 0;
+  A.resolve = () => {
+    if (R.rvUse.peek) {
+      vistas++;
+      assert.ok(rivalEspia(), `${R.rv.n} espiou sem ter a habilidade`);
+    }
+    orig();
+  };
+  try {
+    for (const K of [0, 1, 2, 3]) jogar(motorNovo(), { K, CFG: 'rei', N: 1, MAXN: 25 });
+  } finally {
+    A.resolve = orig;
+    [Math.random, Date.now] = [r0, d0];
+  }
+  assert.ok(vistas > 0, 'algum chefe com a habilidade espiou');
 });
 
 void test('rival que espia joga 1 goblin a menos, a Hidra também (cabeça de Gelo: até 2)', () => {

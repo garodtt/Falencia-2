@@ -37,7 +37,6 @@ export function startMatch() {
   R.hand = d.slice(0, hsize);
   R.pile = d.slice(hsize);
   R.grave = [];
-  R.spyN = 0;
   R.uses = {};
   R.cocoon = [];
   R.ritualBroken = 0;

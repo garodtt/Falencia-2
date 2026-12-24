@@ -30,7 +30,6 @@ export function versaoAntiga(random: () => number, n = 0): Adaptador {
     S: () => T.S as ReturnType<Adaptador['S']>,
     M: () => T.M as ReturnType<Adaptador['M']>,
     evalBoth: get('evalBoth'),
-    spyCost: get('spyCost'),
     maxPlay: get('maxPlay'),
     bolsaCap: get('bolsaCap'),
     deckLimit: get('deckLimit'),

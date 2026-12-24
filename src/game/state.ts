@@ -136,6 +136,10 @@ export function load(): Meta {
     m.kit = ['porrete', 'pe'];
   }
   if (!m.ars) m.ars = [];
+  // v15.1: a Luneta virou item só de loja; quem tinha no Arsenal ganha uma Armadilha no lugar
+  const semLuneta = (k: string) => (k.split(':')[0] === 'luneta' ? 'armadilha' : k);
+  m.ars = m.ars.map(semLuneta);
+  m.kit = (m.kit || []).map(semLuneta);
   if (m.cordeis)
     m.cordeis = m.cordeis.map((c) => {
       const old = c as typeof c & { p?: string };

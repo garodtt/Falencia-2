@@ -1,5 +1,4 @@
-import { A, spyCost, spyLeft } from '../../game/actions.ts';
-import { ESPIADAS } from '../../game/data/base.ts';
+import { ib } from '../../game/data/itens.ts';
 import { discMax, ks } from '../../game/meta.ts';
 import { evalBoth, maxPlay, minPlay } from '../../game/rules.ts';
 import { M, R } from '../../game/state.ts';
@@ -32,46 +31,21 @@ function Dica() {
   );
 }
 
-const chip =
-  'inline-flex min-h-8 items-center gap-1.5 rounded-print border-[1.5px] border-line bg-paper px-2.5 text-small font-bold text-ink disabled:opacity-40';
-
 // a faixa de recado do meio da mesa: o que fazer agora, quem está na frente, o resultado
 export function Hint() {
   if (R.ph === 'dormindo') {
     const spy = R.rvUse.peek ? (
-      <div className="flex flex-wrap items-center justify-center gap-2 rounded-print border-2 border-line bg-paper px-2.5 py-1 text-small text-ink">
+      <div
+        data-spy
+        className="flex flex-wrap items-center justify-center gap-2 rounded-print border-2 border-line bg-paper px-2.5 py-1 text-small text-ink"
+      >
         <span>
           <b>{R.rv.n} espiou o monstro</b>: joga 1 goblin a menos e pode errar a conta por até 2.
+          {!R.use.peek && R.items.some((k) => ib(k) === 'luneta')
+            ? ' Momento de usar a Luneta?'
+            : ''}
         </span>
-        {!R.use.peek && spyLeft() ? (
-          <button type="button" className={chip} disabled={R.coins < 2} onClick={() => A.spyPeek()}>
-            Espiar também · 2{' '}
-            <span className="font-normal">
-              ({spyLeft()} de {ESPIADAS})
-            </span>
-          </button>
-        ) : null}
       </div>
-    ) : !R.use.peek && R.chaos !== 'nevoa' ? (
-      spyLeft() ? (
-        <button
-          type="button"
-          data-spy
-          className={chip}
-          disabled={R.coins < spyCost()}
-          onClick={() => A.spyPeek()}
-          title={`Ver o valor do monstro antes de jogar. Só ${ESPIADAS} por partida, e a segunda sai mais cara.`}
-        >
-          Espiar o monstro por {spyCost()} cobres{' '}
-          <span className="font-normal">
-            ({spyLeft()} de {ESPIADAS})
-          </span>
-        </button>
-      ) : (
-        <span data-spy className="text-small text-ink-2">
-          Você já espiou {ESPIADAS} vezes nesta partida.
-        </span>
-      )
     ) : null;
     return (
       <>

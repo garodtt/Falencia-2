@@ -15,7 +15,6 @@ export interface Adaptador {
   S: () => Flow;
   M: () => Meta;
   evalBoth: () => { me: { dist: number }; rv: { dist: number } };
-  spyCost: () => number;
   maxPlay: () => number;
   bolsaCap: () => number;
   deckLimit: () => number;
@@ -243,8 +242,6 @@ export function jogar(G: Adaptador, o: Opcoes): Resultado {
       }
       if (S.scr === 'mesa') {
         if (R.ph === 'dormindo') {
-          if (R.rvUse.peek && !R.use.peek && R.coins >= 2) A.spyPeek();
-          else if (!R.use.peek && R.rv.boss && R.coins >= G.spyCost() + 12) A.spyPeek();
           for (const sk of [
             'a_lupa',
             'ov_prev',
@@ -297,9 +294,8 @@ export function jogar(G: Adaptador, o: Opcoes): Resultado {
           for (let i = R.items.length - 1; i >= 0; i--) {
             const b = G.ib(R.items[i]);
             if (
-              (b === 'luneta' && R.rvUse.peek && !R.use.peek) ||
+              (b === 'luneta' && (R.rvUse.peek || R.rv.boss) && !R.use.peek) ||
               ([
-                'luneta',
                 'pancada',
                 'mordaca',
                 'saco',

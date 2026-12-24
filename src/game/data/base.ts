@@ -52,7 +52,7 @@ export const PHASE = [
   [35, 32, 22, 9, 2],
   [20, 30, 30, 15, 5],
 ];
-export const ESPIADAS = 2; // vezes que dá para pagar para espiar o monstro em cada partida
+export const LUNETAS = 3; // Lunetas (o item de espiar) que dá para comprar na run toda
 export const BOLSA = [2, 4, 6, 8, 10]; // vagas de item por nível da Bolsa
 export const TP = [30, 60, 100]; // preço base dos níveis de território
 export const FORJA = [0, 30, 70]; // ouro para forjar o nível seguinte de um item

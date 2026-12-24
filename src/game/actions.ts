@@ -1,6 +1,6 @@
 // Tudo que o jogador pode fazer. A tela chama A.nome(valor); janelas guardam escolhas como
 // { a: 'nome', v: 'valor' } e a tela chama A[a](v). Cada ação muda o estado e chama render().
-import { COR, ESPIADAS, RAR, SACR, TRN, FORJA, CN, BA, CH, MA, OC, VE } from './data/base.ts';
+import { COR, RAR, SACR, TRN, FORJA, CN, BA, CH, MA, OC, VE } from './data/base.ts';
 import { CHAOS, CK } from './data/caos.ts';
 import { ITEMS, IT, ib, ilv } from './data/itens.ts';
 import { MAG, MK } from './data/magias.ts';
@@ -99,9 +99,6 @@ export const gorjMax = () => (ks('do_pech') ? 2 : 1),
   gorjVal = () =>
     (ks('do_prop') || tl('y_ouro') ? 2 : 1) +
     (R && R.gorjFree && !(R.gorj > 0) && tl('y_apos') >= 3 ? 1 : 0);
-export const spyCost = () => (R.rvUse.peek ? 2 : 6 + 3 * (R.spyN || 0));
-// quantas espiadas pagas ainda dá para comprar nesta partida
-export const spyLeft = () => Math.max(0, ESPIADAS - (R.spyN || 0));
 // goblins selecionados que contam no limite (o Fantasma não conta)
 export const selN = () =>
   S.sel.filter((id) => {
@@ -352,11 +349,8 @@ export const A = {
     }
     if (b === 'luneta') {
       R.use.peek = true;
-      if (l >= 2) {
-        R.forceNext = R.forceNext || nextChaos();
-        R.log.unshift(`Luneta: o próximo Caos será ${CHAOS[R.forceNext].n}.`);
-      }
-      consume(l >= 3 && Math.random() < 0.5);
+      stInc('esp');
+      consume();
     } else if (b === 'tambor') {
       R.use.tambor = l >= 2 ? 5 : 4;
       consume(l >= 3 && Math.random() < 0.5);
@@ -528,28 +522,6 @@ export const A = {
     R.use.delta += d;
     R.log.unshift(
       `Gorjeta: você pagou ${gorjCost()} cobre(s) e mudou sua soma em ${d > 0 ? '+' : ''}${d}.`,
-    );
-    render();
-  },
-  spyPeek(): void {
-    if (!R || R.ph !== 'dormindo' || R.use.peek || R.chaos === 'nevoa') return;
-    if (!spyLeft()) {
-      toast(`Você já espiou ${ESPIADAS} vezes nesta partida.`);
-      return;
-    }
-    const c = spyCost();
-    if (R.coins < c) {
-      toast(`Precisa de ${c} cobres.`);
-      return;
-    }
-    R.coins -= c;
-    R.use.peek = true;
-    R.spyN = (R.spyN || 0) + 1;
-    if (!R.rvUse.peek) stInc('esp');
-    R.log.unshift(
-      R.rvUse.peek
-        ? `Você pagou ${c} cobres e espiou o monstro também.`
-        : `Você pagou ${c} cobres e espiou o monstro.`,
     );
     render();
   },
@@ -952,6 +924,7 @@ export const A = {
     hooks.sfx('coin');
     R.coins -= s.p;
     R.items.push(s.k);
+    if (s.k === 'luneta') R.lunetas = (R.lunetas || 0) + 1;
     R.shop!.its.splice(+v, 1);
     render();
   },

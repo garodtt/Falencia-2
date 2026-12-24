@@ -50,6 +50,7 @@ export interface Item {
   fam?: string;
   rare?: number;
   temp?: number;
+  loja?: number; // só aparece na loja do caminho (não cai em vitória, baú, chefe nem Arsenal)
 }
 // item já resolvido com o nível (IT('porrete:2'))
 export interface ItemView extends Item {
@@ -249,7 +250,7 @@ export interface Run {
   grave: Card[];
   play: Card[];
   rvPlay: Card[];
-  spyN: number;
+  lunetas: number; // Lunetas compradas nesta run (máximo LUNETAS)
   uses: Record<string, number>;
   cocoon: Card[];
   cocoonEnd?: number;

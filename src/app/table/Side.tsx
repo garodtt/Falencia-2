@@ -5,6 +5,7 @@ import { CHAOS } from '../../game/data/caos.ts';
 import { KINGS } from '../../game/data/reis.ts';
 import { chT } from '../../game/match.ts';
 import { ks, tl, usesLeft, usesMax } from '../../game/meta.ts';
+import { rivalEspia } from '../../game/rival.ts';
 import { M, R } from '../../game/state.ts';
 import { Icon } from '../components/Icon.tsx';
 import { PAPER } from '../components/variants.ts';
@@ -101,6 +102,7 @@ export function Side() {
   const tags = [
     rv.boss ? (rv.final ? 'Chefe final' : 'Chefe') : '',
     R.stun ? 'atordoado' : '',
+    rivalEspia() ? 'espia o monstro' : '',
     rv.boss && rv.phase ? rv.phases![rv.phase - 1].n : '',
   ].filter(Boolean);
   return (

@@ -112,6 +112,9 @@ export function buildRival(n: number): Rival {
   };
 }
 
+// o rival tem a habilidade de espiar o monstro? (quem não tem nunca espia)
+export const rivalEspia = () => pw('cobrador') || pw('magocaos') || pw('hidra') || pw('olheiro');
+
 // ---------- chefes ----------
 
 export function bossGuess(guess: number) {
@@ -187,14 +190,6 @@ export function bossRound() {
     }
     R.log.unshift('Troca de Mãos: 2 cartas trocaram de lado.');
   }
-  if (
-    !R.rvUse.peek &&
-    R.chaos !== 'nevoa' &&
-    !R.intim &&
-    rv.strat !== 'cabecas' &&
-    Math.random() < (rv.strat === 'certeiro' ? 0.35 : 0.2)
-  )
-    R.rvUse.peek = true;
   if (rv.strat === 'cabecas') {
     R.head = ['Fogo', 'Gelo', 'Veneno'][R.round % 3];
     if (R.head === 'Gelo' && R.chaos !== 'nevoa') R.rvUse.peek = true;

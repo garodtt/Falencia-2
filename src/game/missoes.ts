@@ -1,5 +1,5 @@
 // Arsenal (itens permanentes), missões que dão itens e desafios que liberam Magias.
-import { IKC, IKR, IT } from './data/itens.ts';
+import { IKC, IKR, IT, ITEMS, ib } from './data/itens.ts';
 import { MAG } from './data/magias.ts';
 import { pick } from './rng.ts';
 import { bolsaCap } from './meta.ts';
@@ -74,7 +74,7 @@ export const MIS: Mission[] = [
   {
     id: 'm_espia',
     n: 'Curioso',
-    d: 'Pagar para espiar o monstro 5 vezes.',
+    d: 'Espiar o monstro com a Luneta 5 vezes.',
     it: 'sino',
     ok: () => (M.st.esp || 0) >= 5,
   },
@@ -166,7 +166,7 @@ export const MIS: Mission[] = [
     id: 'm_crav30',
     n: 'Mira de elite',
     d: 'Cravar 30 rodadas (somando todas as runs).',
-    it: 'luneta',
+    it: 'armadilha',
     ok: () => (M.st.crav || 0) >= 30,
   },
   {
@@ -224,6 +224,7 @@ export const kitCount = (k: string) => M.kit.filter((x) => x === k).length,
 
 // a Bolsa da próxima run só leva o que existe no Arsenal, até o tamanho da Bolsa
 export function cleanKit() {
+  M.ars = M.ars!.filter((k) => !ITEMS[ib(k)].loja);
   const left: Record<string, number> = {};
   M.ars!.forEach((k) => (left[k] = (left[k] || 0) + 1));
   M.kit = M.kit.filter((k) => left[k] > 0 && left[k]--).slice(0, bolsaCap());

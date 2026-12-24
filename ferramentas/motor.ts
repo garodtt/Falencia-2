@@ -1,5 +1,5 @@
 // Adaptador do robô para o motor novo (src/game). Roda no node e no navegador (sandbox).
-import { A, gorjCost, gorjMax, gorjVal, spyCost } from '../src/game/actions.ts';
+import { A, gorjCost, gorjMax, gorjVal } from '../src/game/actions.ts';
 import { mkCard } from '../src/game/cards.ts';
 import { CMK, COMBOS } from '../src/game/combos.ts';
 import { KSK, TSK, UPS } from '../src/game/data/arvores.ts';
@@ -23,7 +23,6 @@ export function motorNovo(): Adaptador {
     S: () => S,
     M: () => M,
     evalBoth,
-    spyCost,
     maxPlay,
     bolsaCap,
     deckLimit,

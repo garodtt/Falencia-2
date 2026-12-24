@@ -1,4 +1,5 @@
 import { A } from '../../game/actions.ts';
+import { LUNETAS } from '../../game/data/base.ts';
 import { bolsaCap } from '../../game/meta.ts';
 import { R } from '../../game/state.ts';
 import { BolsaRun } from '../components/BolsaRun.tsx';
@@ -21,6 +22,16 @@ export function RunShop() {
       </div>
       <p className="m-0 text-page-ink-2">
         Itens descartáveis: valem só nesta run. Os fortes ficam mais comuns conforme você avança.
+      </p>
+      <p data-lunetas className="m-0 text-small text-page-ink-2">
+        {(R.lunetas || 0) < LUNETAS ? (
+          <>
+            A <b className="text-page-ink">Luneta</b> (espiar o monstro) só se compra aqui, uma por
+            loja: {R.lunetas || 0} de {LUNETAS} compradas nesta run. Guarde para o momento crítico.
+          </>
+        ) : (
+          <>Você já comprou as {LUNETAS} Lunetas desta run.</>
+        )}
       </p>
       <div className="flex flex-wrap justify-center gap-6 rounded-print border-2 border-b-[14px] border-line border-b-table-frame bg-paper px-5 pt-5 text-ink [--cw:118px]">
         {s.its.length ? (
