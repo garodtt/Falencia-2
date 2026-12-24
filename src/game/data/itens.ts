@@ -247,10 +247,14 @@ export const ITEMS: Record<string, Item> = {
   reforco: {
     n: 'Reforços',
     w: 'P',
-    t: 'Antes da partida: começa com 15 cartas na mão (se tiver).',
+    t: 'Use antes da partida: ela começa com 15 cartas na mão em vez de 10.',
     p: 8,
     rare: 1,
-    lv: ['Antes da partida: começa com 15 cartas na mão (se tiver).', '17 cartas.', '20 cartas.'],
+    lv: [
+      'Use antes da partida: ela começa com 15 cartas na mão em vez de 10.',
+      'Use antes da partida: ela começa com 17 cartas na mão em vez de 10.',
+      'Use antes da partida: ela começa com 20 cartas na mão em vez de 10.',
+    ],
     fam: 'Run',
   },
 };

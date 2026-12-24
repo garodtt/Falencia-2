@@ -1,4 +1,5 @@
-import { A, spyCost } from '../../game/actions.ts';
+import { A, spyCost, spyLeft } from '../../game/actions.ts';
+import { ESPIADAS } from '../../game/data/base.ts';
 import { discMax, ks } from '../../game/meta.ts';
 import { evalBoth, maxPlay, minPlay } from '../../game/rules.ts';
 import { M, R } from '../../game/state.ts';
@@ -40,24 +41,37 @@ export function Hint() {
     const spy = R.rvUse.peek ? (
       <div className="flex flex-wrap items-center justify-center gap-2 rounded-print border-2 border-line bg-paper px-2.5 py-1 text-small text-ink">
         <span>
-          <b>{R.rv.n} espiou o monstro</b> e joga 1 goblin a menos.
+          <b>{R.rv.n} espiou o monstro</b>: joga 1 goblin a menos e pode errar a conta por até 2.
         </span>
-        {!R.use.peek ? (
+        {!R.use.peek && spyLeft() ? (
           <button type="button" className={chip} disabled={R.coins < 2} onClick={() => A.spyPeek()}>
-            Espiar também · 2
+            Espiar também · 2{' '}
+            <span className="font-normal">
+              ({spyLeft()} de {ESPIADAS})
+            </span>
           </button>
         ) : null}
       </div>
     ) : !R.use.peek && R.chaos !== 'nevoa' ? (
-      <button
-        type="button"
-        className={chip}
-        disabled={R.coins < spyCost()}
-        onClick={() => A.spyPeek()}
-        title="Ver o valor do monstro antes de jogar. Fica mais caro a cada uso na partida."
-      >
-        Espiar o monstro por {spyCost()} cobres
-      </button>
+      spyLeft() ? (
+        <button
+          type="button"
+          data-spy
+          className={chip}
+          disabled={R.coins < spyCost()}
+          onClick={() => A.spyPeek()}
+          title={`Ver o valor do monstro antes de jogar. Só ${ESPIADAS} por partida, e a segunda sai mais cara.`}
+        >
+          Espiar o monstro por {spyCost()} cobres{' '}
+          <span className="font-normal">
+            ({spyLeft()} de {ESPIADAS})
+          </span>
+        </button>
+      ) : (
+        <span data-spy className="text-small text-ink-2">
+          Você já espiou {ESPIADAS} vezes nesta partida.
+        </span>
+      )
     ) : null;
     return (
       <>

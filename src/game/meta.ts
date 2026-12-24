@@ -45,6 +45,37 @@ export const exBy = (id: string): string | null => {
 export const canBuy = (id: string) =>
   lvOf(id) < maxOf(id) && reqOk(id) && !exBy(id) && M.ouro >= priceOf(id);
 
+// muda o nível guardado de um nó (o Reino fica em M.up, rei e território em M.ks)
+const setLv = (id: string, l: number) => {
+  if (UPS[id]) M.up[id] = l;
+  else M.ks[id] = l;
+};
+// ouro que volta ao devolver o último nível comprado: o mesmo que ele custou
+export const refundOf = (id: string) => {
+  const l = lvOf(id);
+  if (!l) return 0;
+  setLv(id, l - 1);
+  const p = priceOf(id);
+  setLv(id, l);
+  return p;
+};
+// por que não dá para devolver um nível deste nó agora (null = dá)
+export const sellBlock = (id: string): string | null => {
+  const l = lvOf(id);
+  if (!l) return 'Nada comprado aqui.';
+  if (R) return 'Termine a run antes de devolver pontos.';
+  setLv(id, l - 1);
+  const all: Record<string, SkillNode> = { ...KSK, ...TSK, ...UPS };
+  const dep = Object.keys(all).find((x) => x !== id && lvOf(x) > 0 && !reqOk(x));
+  const mochOk = M.cards.length - M.deck.length <= mochCap();
+  const deckOk = M.deck.length <= deckLimit();
+  setLv(id, l);
+  if (dep) return `Antes, devolva ${all[dep].n}: ela depende desta.`;
+  if (!mochOk) return 'A Mochila ficaria pequena para os seus goblins. Venda alguns antes.';
+  if (!deckOk) return 'O baralho passaria do limite. Tire cartas dele antes.';
+  return null;
+};
+
 // nível de uma habilidade do rei atual (0 se for de outro rei)
 export const ks = (k: string) => (KSK[k] && KSK[k].k === M.rei ? M.ks[k] || 0 : 0);
 // nível de uma habilidade do território do rei atual

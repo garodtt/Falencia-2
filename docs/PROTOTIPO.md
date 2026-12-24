@@ -106,6 +106,17 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 | Rei Olho-de-Vidro    | Azul     | **Lente de Vidro:** margem ±1 sempre; ±2 com monstro Azul                                                                                                                     |
 | Rainha Dente-de-Ouro | Amarelo  | **Mercadora:** +2 moedas por partida vencida, 20% de desconto na loja do caminho e Gorjeta: depois da revelação, paga 2 moedas da run para mudar a soma em ±1 (1× por rodada) |
 
+## Mudanças da versão 15 (espiar, chefes que cravam, árvores e Bolsa)
+
+Primeira mudança de regra desde a versão 14: a partir daqui o `npm run paridade` (comparação com a versão 13) deixa de bater, como esperado, e o gabarito (`test/golden.json`) passa a valer.
+
+- **Espiar o monstro tem limite:** no máximo **2 espiadas pagas por partida** (6 e depois 9 cobres; 2 quando o rival espiou, e essa também conta). Antes dava para espiar toda rodada pagando cada vez mais, ou seja, comprar cravadas com cobre. O botão mostra quantas restam.
+- **Chefes que espiam cravavam demais.** Um rival que espia agora mira com erro de até 2 para cada lado (antes mirava no alvo exato) e joga 1 goblin a menos. A Hidra era exceção: espiava na cabeça de Gelo sem jogar menos, e espiava de novo pelo próprio poder, até sob a Névoa. Agora a cabeça de Gelo espia como os outros (Névoa bloqueia) e joga no máximo 2.
+- **Medição** (robô, 6 runs × 4 reis, árvores cheias): das rodadas que a Hidra vencia, 54% eram cravadas; agora 33%. Rei Lich 57% → 42%, Cobrador 53% → 27%, Javali 71% → 45%. O chefe continua vencendo rodadas; só não vence quase sempre cravando. Média de partidas vencidas (rei com a árvore do rei, 30 runs): 13,6/15,5/14,6/13,2 → 11,0/14,3/15,9/12,0.
+- **Árvores: devolver pontos.** Na loja do início, cada nó comprado tem **Devolver** (o último nível, com o ouro todo de volta) e cada árvore tem **Devolver todos os pontos**. Não deixa devolver o que outro nó comprado exige, nem encolher a Mochila ou o baralho abaixo do que você já tem; a Bolsa e os combos levados se ajustam ao novo limite.
+- **Descartar item da Bolsa:** na loja do caminho (e no acampamento, com a Bolsa cheia) aparece a sua Bolsa com **Descartar** em cada item, para abrir vaga e trocar.
+- **Reforços** explicado: "Use antes da partida: ela começa com 15 (17, 20) cartas na mão em vez de 10."
+
 ## Mudanças da versão 14.1 (fundo escuro com cordel)
 
 - O fundo marrom (kraft e madeira) saiu: as cartas e caixas de cordel agora ficam sobre o fundo escuro do jogo original. O padrão é **Ardósia** (cinza do jogo de mesa); no botão **Fundo** da barra de cima o jogador troca para **Feltro** (mesa verde, como a versão 12), **Noite** (azul-anil) ou **Kraft** (o marrom da versão 13). Fica salvo no navegador.
@@ -193,22 +204,22 @@ Esta página compara a versão 9 com a 10: o que era, como ficou e por quê. Ela
 
 ### Etapa 1 — Regras base, glossário e nomes
 
-| Tema                            | Antes (v9)                                      | Agora (v10)                                                                                                                   | Motivo                                                        |
-| ------------------------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| Moeda da run                    | "moedas da run"                                 | **Cobre** (cobres)                                                                                                            | Separar bem da moeda permanente (Ouro)                        |
-| Melhoria de moedas iniciais     | Carteira                                        | **Cofrinho**                                                                                                                  | Não confundir com a Bolsa                                     |
-| Juros (Dente)                   | Juros de Ouro                                   | Juros                                                                                                                         | Rende cobre, não ouro                                         |
-| Trilha amarela                  | Moeda da Sorte                                  | Cobre da Sorte                                                                                                                | Consistência                                                  |
-| Baralho                         | Fixo em 20                                      | 20, ou 22 com **Baralho maior** (Árvore do Reino, 70 ouro)                                                                    | Pedido: baralho expansível (testamos +4 e ficou forte demais) |
-| Roubados no fim da partida      | Entravam só se houvesse vaga; o resto se perdia | Com baralho cheio, aparece "Roubados sem espaço": trocar cada um por uma carta do baralho (que volta no fim da run) ou deixar | Escolha do jogador, nada some sem aviso                       |
-| Mão                             | Sem limite na partida (não documentado)         | Igual, agora explicado no glossário                                                                                           | Dúvida do jogador                                             |
-| Cemitério                       | Zera a cada partida (não documentado)           | Igual, agora explicado                                                                                                        | Dúvida do jogador                                             |
-| +1 descarte com 14 da mesma cor | Automático                                      | Só com a passiva **Afinidade de cor** (Reino Nv2, 50)                                                                         | Pedido: virar compra                                          |
-| Bolsa                           | 5 → 6 → 8 → 10                                  | **2** → 4 → 6 → 8 → 10 (4 níveis: 15/30/50/70 ouro); Dente-de-Ouro +2 vagas                                                   | Pedido: começar com 2; Dente valoriza itens                   |
-| Espiar o monstro                | Só quando o rival espiava, por 2                | Continua 2 quando o rival espia; em qualquer outra rodada, **6 cobres, +3 a cada vez na mesma partida**                       | Pedido: opção cara                                            |
-| Aposta                          | Texto curto                                     | Explicação com exemplo numérico na tela de aposta                                                                             | Pedido: explicar melhor                                       |
-| Ouro                            | Só o total no fim                               | Fim da run mostra a conta: sobra + Dente + vitórias×6 + chefes×20 + bônus                                                     | Pedido: detalhar ouro                                         |
-| Glossário                       | Não havia                                       | Botão "Glossário" no início, 16 termos                                                                                        | Sugestão minha: normalizar termos                             |
+| Tema                            | Antes (v9)                                      | Agora (v10)                                                                                                                      | Motivo                                                        |
+| ------------------------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Moeda da run                    | "moedas da run"                                 | **Cobre** (cobres)                                                                                                               | Separar bem da moeda permanente (Ouro)                        |
+| Melhoria de moedas iniciais     | Carteira                                        | **Cofrinho**                                                                                                                     | Não confundir com a Bolsa                                     |
+| Juros (Dente)                   | Juros de Ouro                                   | Juros                                                                                                                            | Rende cobre, não ouro                                         |
+| Trilha amarela                  | Moeda da Sorte                                  | Cobre da Sorte                                                                                                                   | Consistência                                                  |
+| Baralho                         | Fixo em 20                                      | 20, ou 22 com **Baralho maior** (Árvore do Reino, 70 ouro)                                                                       | Pedido: baralho expansível (testamos +4 e ficou forte demais) |
+| Roubados no fim da partida      | Entravam só se houvesse vaga; o resto se perdia | Com baralho cheio, aparece "Roubados sem espaço": trocar cada um por uma carta do baralho (que volta no fim da run) ou deixar    | Escolha do jogador, nada some sem aviso                       |
+| Mão                             | Sem limite na partida (não documentado)         | Igual, agora explicado no glossário                                                                                              | Dúvida do jogador                                             |
+| Cemitério                       | Zera a cada partida (não documentado)           | Igual, agora explicado                                                                                                           | Dúvida do jogador                                             |
+| +1 descarte com 14 da mesma cor | Automático                                      | Só com a passiva **Afinidade de cor** (Reino Nv2, 50)                                                                            | Pedido: virar compra                                          |
+| Bolsa                           | 5 → 6 → 8 → 10                                  | **2** → 4 → 6 → 8 → 10 (4 níveis: 15/30/50/70 ouro); Dente-de-Ouro +2 vagas                                                      | Pedido: começar com 2; Dente valoriza itens                   |
+| Espiar o monstro                | Só quando o rival espiava, por 2                | Continua 2 quando o rival espia; em qualquer outra rodada, **6 cobres, +3 a cada vez na mesma partida** (v15: até 2 por partida) | Pedido: opção cara                                            |
+| Aposta                          | Texto curto                                     | Explicação com exemplo numérico na tela de aposta                                                                                | Pedido: explicar melhor                                       |
+| Ouro                            | Só o total no fim                               | Fim da run mostra a conta: sobra + Dente + vitórias×6 + chefes×20 + bônus                                                        | Pedido: detalhar ouro                                         |
+| Glossário                       | Não havia                                       | Botão "Glossário" no início, 16 termos                                                                                           | Sugestão minha: normalizar termos                             |
 
 ### Etapa 2 — Itens viram coleção (Arsenal) e missões
 
@@ -499,7 +510,7 @@ O rival de cada partida é sorteado pela faixa: partidas 1–4 só nível 0; 5�
 | Chefe        | Goblins | Poder                                                                                           |
 | ------------ | ------- | ----------------------------------------------------------------------------------------------- |
 | O Cobrador   | 1 a 20  | toda rodada que você não vence, perde 1 moeda da run; espia o monstro em 1 de cada 4 rodadas.   |
-| A Hidra      | 1 a 20  | vê o monstro em 1 de cada 3 rodadas, mas joga no máximo 2 goblins; 1 carta a mais.              |
+| A Hidra      | 1 a 20  | cabeças em rodízio: Fogo (3 goblins, mira alto), Gelo (espia e joga até 2), Veneno (elimina 2). |
 | Mago do Caos | 1 a 20  | o próximo Caos é sempre ruim e ele espia o monstro metade das vezes.                            |
 | Rei Lich     | 1 a 20  | a cada 3 rodadas até 3 cartas do cemitério dele voltam; quando perde, metade das jogadas volta. |
 
@@ -618,7 +629,7 @@ Bolsa: 5 vagas (6 / 8 / 10 com "Bolsa maior"). Itens com níveis aparecem como *
 | Saco Furado       | Cartas         | ☾      | +2 descartes nesta partida.                                             | +3 descartes.            | +4 descartes.                                | 7     | Raro                          |
 | Pancada           | Rival          | ☾      | Nesta rodada o rival joga só 1 goblin.                                  | —                        | —                                            | 8     | Raro                          |
 | Mordaça           | Rival          | ☾      | Tira o poder do rival até o fim da partida.                             | —                        | —                                            | 8     | Raro                          |
-| Reforços          | Run            | P      | Antes da partida: começa com 15 cartas na mão (se tiver).               | 17 cartas.               | 20 cartas.                                   | 8     | Raro                          |
+| Reforços          | Run            | P      | Use antes da partida: ela começa com 15 cartas na mão em vez de 10.     | Começa com 17 cartas.    | Começa com 20 cartas.                        | 8     | Raro                          |
 
 ## Caos
 

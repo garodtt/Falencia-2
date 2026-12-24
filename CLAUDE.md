@@ -39,8 +39,9 @@ a mesa em vários momentos. Também vai para o ar, em `.../#/sandbox`.
 - **Paridade:** o motor novo foi conferido contra a versão 13 (o jogo num arquivo só, que ficou
   só no histórico do git, commit `c7286c8`): o mesmo robô, com o mesmo sorteio, joga as mesmas runs
   nos dois e as rodadas saem idênticas (`npm run paridade`). O gabarito (`test/golden.json`) guarda
-  esse resultado. Enquanto nenhuma regra mudar de propósito, `npm run paridade` continua igual;
-  depois da primeira mudança de regra ele deixa de valer (é esperado) e o gabarito manda.
+  esse resultado. A versão 15 foi a primeira a mudar regra de propósito (espiar com limite, rival
+  que espia mira com erro): desde então `npm run paridade` não bate mais (é esperado) e o gabarito
+  manda.
 - Só regenere o gabarito quando a mudança de regra for de propósito. Se `npm test` acusar
   diferença sem você ter mudado regra, é bug: conserte, não regenere.
 

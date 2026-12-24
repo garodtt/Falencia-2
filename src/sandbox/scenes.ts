@@ -69,6 +69,11 @@ export const CENAS: Cena[] = [
   { id: 'vitoria', nome: 'Partida vencida', chegou: () => !!R && S.scr === 'vitoria' },
   { id: 'trilha', nome: 'Trilha (bifurcação)', chegou: () => !!R && S.scr === 'trilha' },
   {
+    id: 'loja-caminho',
+    nome: 'Loja do caminho com a Bolsa',
+    chegou: () => !!R && S.scr === 'lojaRun' && R.items.length > 0,
+  },
+  {
     id: 'fim',
     nome: 'Fim da run (folheto)',
     chegou: () => !!R && S.scr === 'fim' && !(R.pendingNew || []).length,

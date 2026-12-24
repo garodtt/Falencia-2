@@ -90,6 +90,7 @@ Regra: **Magia** fica presa a um goblin e funciona sempre que ele é jogado, a r
 - A Bolsa começa com **5 vagas** e chega a **10** com uma melhoria geral comprada na loja do início.
 - Itens comuns aparecem com frequência (ao vencer rodadas, em eventos e na loja do caminho). Itens raros e fortes, que facilitam muito a vitória (como a Luneta), aparecem pouco; na loja do caminho, eles ficam mais frequentes conforme a run avança.
 - **Itens sem limite** são uma trilha da árvore do rei Amarelo (Dente-de-Ouro), comprada na loja do início.
+- **Descartar item:** fora da mesa (na loja do caminho e no acampamento com a Bolsa cheia) dá para jogar fora um item da Bolsa, para abrir vaga e trocar por outro.
 
 **Em aberto:** as habilidades do território valem com goblins de qualquer cor, ou só com os da cor do território?
 
@@ -104,6 +105,8 @@ Você perde a partida quando a mão esvazia, mesmo que ainda haja cartas no mont
 - **Magias:** ficam nos goblins a run inteira e voltam para a Galeria quando a run acaba.
 - **Habilidades do rei e do território:** cada uma é passiva (sempre), ou de uso 1 vez por rodada, ou 1 vez por partida.
 - **Monstros e Caos:** continuam como no original.
+- **Espiar o monstro:** com o monstro dormindo, você pode pagar cobres para ver o valor dele, **no máximo 2 vezes por partida** (6 e depois 9 cobres; 2 quando o rival espiou). Espiar ajuda, mas não compra a rodada.
+- **Rival que espia:** vê o monstro de longe. Joga 1 goblin a menos naquela rodada e ainda pode errar a conta por até 2 para cada lado, para que um chefe que espia vença às vezes, mas não crave sempre.
 
 **Em aberto:** quais Caos e regras de virada fazem sentido em partidas 1 contra 1.
 
@@ -195,6 +198,8 @@ A loja do início **não vende goblins, Magias nem pacotes**: eles só são ganh
 - Reis novos
 - Habilidades da árvore do rei e da árvore do território
 - Melhorias gerais (ex.: mais vagas na Mochila, Bolsa maior, chance de pacote em rivais comuns)
+
+- **Devolver pontos:** fora da run, qualquer nível comprado nas árvores pode ser devolvido com o ouro todo de volta (do último nível para o primeiro, e só se nada comprado depender dele). Serve para testar outros caminhos sem medo de errar.
 
 Na loja do início também dá para **sacrificar** goblins da Mochila em troca de ouro, e **fundir** goblins (veja Cartas, Magias e pacotes).
 
@@ -501,7 +506,7 @@ Bolsa: 5 vagas (6 / 8 / 10 com "Bolsa maior"). Itens com níveis aparecem como *
 | Saco Furado       | Cartas         | ☾      | +2 descartes nesta partida.                                             | +3 descartes.            | +4 descartes.                                | 7     | Raro                          |
 | Pancada           | Rival          | ☾      | Nesta rodada o rival joga só 1 goblin.                                  | —                        | —                                            | 8     | Raro                          |
 | Mordaça           | Rival          | ☾      | Tira o poder do rival até o fim da partida.                             | —                        | —                                            | 8     | Raro                          |
-| Reforços          | Run            | P      | Antes da partida: começa com 15 cartas na mão (se tiver).               | 17 cartas.               | 20 cartas.                                   | 8     | Raro                          |
+| Reforços          | Run            | P      | Use antes da partida: ela começa com 15 cartas na mão em vez de 10.     | Começa com 17 cartas.    | Começa com 20 cartas.                        | 8     | Raro                          |
 
 ## Caos
 

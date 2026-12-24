@@ -1,6 +1,7 @@
 import { A } from '../../game/actions.ts';
 import { bolsaCap } from '../../game/meta.ts';
 import { R } from '../../game/state.ts';
+import { BolsaRun } from '../components/BolsaRun.tsx';
 import { Coin } from '../components/Coin.tsx';
 import { Icon } from '../components/Icon.tsx';
 import { GobCard } from '../components/cards/GobCard.tsx';
@@ -50,6 +51,7 @@ export function RunShop() {
           <p className="pb-5 text-muted">Esgotado.</p>
         )}
       </div>
+      <BolsaRun />
       <details className={`${BOX} p-4`}>
         <summary className="cursor-pointer">
           <b>Tirar um goblin do baralho da run</b> · {s.rem} cobres{' '}

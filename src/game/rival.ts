@@ -210,25 +210,15 @@ export function bossRound() {
 // escolhe os goblins: chuta o alvo (ou sabe, se espiou) e testa todas as combinações
 export function rivalChoose() {
   const h = R.rv.hand;
-  let lim =
-    R.use.pancada || R.chaos === 'solitario' || R.stun
-      ? 1
-      : pw('hidra') && R.head === 'Gelo'
-        ? 2
-        : R.chaos === 'horda'
-          ? 4
-          : 3;
+  let lim = R.use.pancada || R.chaos === 'solitario' || R.stun ? 1 : R.chaos === 'horda' ? 4 : 3;
   if (R.use.rugido) lim = Math.min(lim, 2);
   lim = Math.max(1, lim);
-  const maxN = Math.min(
-      Math.max(1, lim - (R.rvUse.peek && R.chaos !== 'lua' && !pw('hidra') ? 1 : 0)),
-      h.length,
-    ),
+  const maxN = Math.min(Math.max(1, lim - (R.rvUse.peek && R.chaos !== 'lua' ? 1 : 0)), h.length),
     minN = Math.min(
       R.chaos === 'menor' ? 2 : pw('forca3') || (pw('hidra') && R.head === 'Fogo') ? 3 : 1,
       maxN,
     );
-  let guess = R.rvUse.peek ? baseTarget() : baseTarget() - R.mon.v + 22 + rnd(9) - 4;
+  let guess = R.rvUse.peek ? baseTarget() + rnd(5) - 2 : baseTarget() - R.mon.v + 22 + rnd(9) - 4;
   if (R.rv.boss && !R.rvUse.peek) guess = bossGuess(guess);
   if (R.chaos === 'faminto') guess += maxN + 2;
   const ctx = {

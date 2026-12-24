@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import { A } from '../../game/actions.ts';
 import { bolsaCap } from '../../game/meta.ts';
 import { R } from '../../game/state.ts';
+import { BolsaRun } from '../components/BolsaRun.tsx';
 import { Coin } from '../components/Coin.tsx';
 import { OBJ } from '../components/Objetos.tsx';
 import { H2, KICKER, WRAP } from '../components/variants.ts';
@@ -61,6 +62,11 @@ export function Camp() {
           </button>
         </div>
       </Scene>
+      {full ? (
+        <div className="mt-4">
+          <BolsaRun />
+        </div>
+      ) : null}
     </div>
   );
 }

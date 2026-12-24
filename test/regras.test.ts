@@ -3,11 +3,12 @@ import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
 import { mkCard, traits } from '../src/game/cards.ts';
 import { CH, CN, MA, TR } from '../src/game/data/base.ts';
-import { rp, priceOf } from '../src/game/meta.ts';
-import { buildRival, rivalFor } from '../src/game/rival.ts';
+import { A, spyLeft } from '../src/game/actions.ts';
+import { rp, priceOf, sellBlock } from '../src/game/meta.ts';
+import { buildRival, rivalChoose, rivalFor } from '../src/game/rival.ts';
 import { evalSide, options } from '../src/game/rules.ts';
 import { isStop } from '../src/game/run.ts';
-import { fresh, freshFlow, setM, setR, setS } from '../src/game/state.ts';
+import { M, R, S, fresh, freshFlow, setM, setR, setS } from '../src/game/state.ts';
 import type { Card, Run } from '../src/game/types.ts';
 
 beforeEach(() => {
@@ -22,7 +23,10 @@ const ctx = (T: number, ts: number[] = [], chaos: string | null = null) => ({
   chaos,
   minmax: false,
 });
-const gob = (v: number, c = 0, mg: string[] = []): Card => ({ ...mkCard(v, c, 0), mg });
+const gob = (v: number, c = 0, mg: string[] = []): Card => ({
+  ...mkCard(v, c, 0),
+  mg,
+});
 // uma run mínima, só com o que as contas leem
 const runMin = (p: Partial<Run> = {}) =>
   setR({
@@ -120,4 +124,69 @@ void test('preços da loja: tabela × 0,6, de 5 em 5', () => {
   assert.equal(rp(30), 20);
   assert.equal(rp(55), 35);
   assert.equal(priceOf('mochila'), 25);
+});
+
+void test('espiar o monstro: no máximo 2 vezes por partida (6 e depois 9 cobres)', () => {
+  runMin({ ph: 'dormindo', coins: 100, spyN: 0, chaos: null, log: [] });
+  A.spyPeek();
+  assert.equal(R.coins, 94);
+  R.use.peek = false; // rodada seguinte
+  A.spyPeek();
+  assert.equal(R.coins, 85);
+  assert.equal(spyLeft(), 0);
+  R.use.peek = false;
+  A.spyPeek();
+  assert.equal(R.coins, 85, 'a terceira espiada não acontece');
+  assert.equal(R.use.peek, false);
+});
+
+void test('rival que espia joga 1 goblin a menos, a Hidra também (cabeça de Gelo: até 2)', () => {
+  runMin({
+    ph: 'dormindo',
+    chaos: null,
+    head: 'Gelo',
+    mon: { v: 30, ts: [], curse: 0 },
+    rvUse: { delta: 0, escudo: false, peek: true },
+    rv: {
+      pows: ['hidra'],
+      boss: 2,
+      hand: [3, 7, 9, 11, 14, 18].map((v) => gob(v)),
+    },
+  } as unknown as Partial<Run>);
+  for (let i = 0; i < 20; i++) {
+    R.rv.hand.push(...R.rvPlay);
+    rivalChoose();
+    assert.ok(R.rvPlay.length <= 2, `jogou ${R.rvPlay.length}`);
+  }
+});
+
+void test('árvore: devolver um ponto devolve o ouro todo, mas não o que outro nó exige', () => {
+  M.ouro = 1000;
+  A.buyNode('mochila');
+  A.buyNode('mochila');
+  const gasto = 1000 - M.ouro;
+  A.sellNode('mochila');
+  A.sellNode('mochila');
+  assert.equal(M.ouro, 1000);
+  assert.equal(M.up.mochila, 0);
+  A.buyNode('mochila');
+  A.buyNode('mochila');
+  assert.equal(1000 - M.ouro, gasto);
+  A.buyNode('pacote'); // pede Mochila maior no Nv2
+  assert.equal(M.up.pacote, 1);
+  assert.match(sellBlock('mochila') || '', /Antes, devolva Pacote em rival comum/);
+  A.sellTree(['mochila', 'pacote'].join(','));
+  assert.equal(M.up.mochila, 0);
+  assert.equal(M.up.pacote, 0);
+  assert.equal(M.ouro, 1000);
+});
+
+void test('Bolsa: dá para descartar item fora da mesa, não durante a partida', () => {
+  runMin({ items: ['porrete', 'pe'] } as Partial<Run>);
+  S.scr = 'lojaRun';
+  A.dropIt('0');
+  assert.deepEqual(R.items, ['pe']);
+  S.scr = 'mesa';
+  A.dropIt('0');
+  assert.deepEqual(R.items, ['pe']);
 });

@@ -193,7 +193,6 @@ export function newRound() {
   }
   if ((pw('cobrador') && Math.random() < 0.25) || (pw('magocaos') && Math.random() < 0.35))
     R.rvUse.peek = true;
-  if (pw('hidra') && R.round % 3 === 1) R.rvUse.peek = true;
   if (pw('lichrei') && !(R.ritualBroken >= R.round) && R.round % 3 === 0 && R.rv.grave.length) {
     let c = 0;
     while (c < 2 && R.rv.grave.length) {

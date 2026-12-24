@@ -1,6 +1,6 @@
 // Tudo que o jogador pode fazer. A tela chama A.nome(valor); janelas guardam escolhas como
 // { a: 'nome', v: 'valor' } e a tela chama A[a](v). Cada ação muda o estado e chama render().
-import { COR, RAR, SACR, TRN, FORJA, CN, BA, CH, MA, OC, VE } from './data/base.ts';
+import { COR, ESPIADAS, RAR, SACR, TRN, FORJA, CN, BA, CH, MA, OC, VE } from './data/base.ts';
 import { CHAOS, CK } from './data/caos.ts';
 import { ITEMS, IT, ib, ilv } from './data/itens.ts';
 import { MAG, MK } from './data/magias.ts';
@@ -28,6 +28,8 @@ import {
   mochCap,
   mochUsed,
   priceOf,
+  refundOf,
+  sellBlock,
   stInc,
   tl,
   usesLeft,
@@ -98,6 +100,8 @@ export const gorjMax = () => (ks('do_pech') ? 2 : 1),
     (ks('do_prop') || tl('y_ouro') ? 2 : 1) +
     (R && R.gorjFree && !(R.gorj > 0) && tl('y_apos') >= 3 ? 1 : 0);
 export const spyCost = () => (R.rvUse.peek ? 2 : 6 + 3 * (R.spyN || 0));
+// quantas espiadas pagas ainda dá para comprar nesta partida
+export const spyLeft = () => Math.max(0, ESPIADAS - (R.spyN || 0));
 // goblins selecionados que contam no limite (o Fantasma não conta)
 export const selN = () =>
   S.sel.filter((id) => {
@@ -128,6 +132,11 @@ export function cleanEquip() {
     }
   }
   save();
+}
+// depois de devolver pontos: o que estava levado e passou do novo limite fica guardado
+function fitCaps() {
+  M.kit = M.kit.slice(0, bolsaCap());
+  M.cmbEq = M.cmbEq.slice(0, cmbSlots());
 }
 function showMapa() {
   const l = tl('a_mapa');
@@ -524,6 +533,10 @@ export const A = {
   },
   spyPeek(): void {
     if (!R || R.ph !== 'dormindo' || R.use.peek || R.chaos === 'nevoa') return;
+    if (!spyLeft()) {
+      toast(`Você já espiou ${ESPIADAS} vezes nesta partida.`);
+      return;
+    }
     const c = spyCost();
     if (R.coins < c) {
       toast(`Precisa de ${c} cobres.`);
@@ -531,10 +544,8 @@ export const A = {
     }
     R.coins -= c;
     R.use.peek = true;
-    if (!R.rvUse.peek) {
-      R.spyN = (R.spyN || 0) + 1;
-      stInc('esp');
-    }
+    R.spyN = (R.spyN || 0) + 1;
+    if (!R.rvUse.peek) stInc('esp');
     R.log.unshift(
       R.rvUse.peek
         ? `Você pagou ${c} cobres e espiou o monstro também.`
@@ -935,13 +946,20 @@ export const A = {
     const s = R.shop!.its[+v];
     if (!s || R.coins < s.p) return;
     if (R.items.length >= bolsaCap()) {
-      toast('Bolsa cheia.');
+      toast('Bolsa cheia. Descarte um item da Bolsa para abrir vaga.');
       return;
     }
     hooks.sfx('coin');
     R.coins -= s.p;
     R.items.push(s.k);
     R.shop!.its.splice(+v, 1);
+    render();
+  },
+  // joga fora um item da Bolsa (fora da partida), para abrir vaga para outro
+  dropIt(v = ''): void {
+    if (!R || S.scr === 'mesa' || !R.items[+v]) return;
+    const k = R.items.splice(+v, 1)[0];
+    toast(`${IT(k).n} ficou para trás.`);
     render();
   },
   remove(v = ''): void {
@@ -1016,6 +1034,46 @@ export const A = {
     if (UPS[v]) M.up[v] = (M.up[v] || 0) + 1;
     else M.ks[v] = (M.ks[v] || 0) + 1;
     save();
+    render();
+  },
+  // devolve o último nível comprado de um nó, com o ouro de volta, para testar outro caminho
+  sellNode(v = ''): void {
+    const why = sellBlock(v);
+    if (why) {
+      toast(why);
+      return;
+    }
+    M.ouro += refundOf(v);
+    if (UPS[v]) M.up[v] = (M.up[v] || 0) - 1;
+    else M.ks[v] = (M.ks[v] || 0) - 1;
+    fitCaps();
+    save();
+    render();
+  },
+  // devolve tudo o que dá numa árvore (os ids vêm separados por vírgula), dos galhos para a raiz
+  sellTree(v = ''): void {
+    if (R) {
+      toast('Termine a run antes de devolver pontos.');
+      return;
+    }
+    const ids = v.split(',').filter(Boolean);
+    let back = 0,
+      moved = true;
+    while (moved) {
+      moved = false;
+      for (const id of ids)
+        if (!sellBlock(id)) {
+          const r = refundOf(id);
+          back += r;
+          M.ouro += r;
+          if (UPS[id]) M.up[id] -= 1;
+          else M.ks[id] -= 1;
+          moved = true;
+        }
+    }
+    fitCaps();
+    save();
+    toast(back ? `${back} de ouro de volta.` : 'Nada para devolver nesta árvore.');
     render();
   },
   treeSel(v = ''): void {
