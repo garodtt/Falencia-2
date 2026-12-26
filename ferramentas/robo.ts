@@ -16,6 +16,9 @@ export interface Adaptador {
   M: () => Meta;
   evalBoth: () => { me: { dist: number }; rv: { dist: number } };
   maxPlay: () => number;
+  minPlay: () => number;
+  // o que os efeitos somam ou tiram da soma destes goblins (rival que mexe na sua soma, equipáveis)
+  ajusteSoma: (cards: Card[]) => number;
   bolsaCap: () => number;
   deckLimit: () => number;
   gorjMax: () => number;
@@ -24,7 +27,7 @@ export interface Adaptador {
   ib: (k: string) => string;
   ilv: (k: string) => number;
   itemW: (k: string) => string;
-  ITEMS: Record<string, { lv?: string[]; loja?: number }>;
+  ITEMS: Record<string, { lv?: string[]; loja?: number; chefe?: number }>;
   desbloqueado: (k: string) => boolean;
   equipSlots: () => number;
   mkCard: (v: number, c: number, r: number) => Card;
@@ -126,7 +129,7 @@ export function jogar(G: Adaptador, o: Opcoes): Resultado {
     if (['rei', 'tudoA', 'tudoB'].includes(CFG)) encher(kIds, G.KSK);
     if (['tudoA', 'tudoB'].includes(CFG)) {
       // tudo desbloqueado e a forja no nível 2
-      M.ars = Object.keys(G.ITEMS).filter((k) => !G.ITEMS[k].loja);
+      M.ars = Object.keys(G.ITEMS).filter((k) => !G.ITEMS[k].loja && !G.ITEMS[k].chefe);
       M.forja = Object.fromEntries(M.ars.filter((k) => G.ITEMS[k].lv).map((k) => [k, 2]));
       const d = M.deck.map((id) => M.cards.find((g) => g.id === id)!);
       M.cmb = {};
@@ -416,7 +419,7 @@ export function jogar(G: Adaptador, o: Opcoes): Resultado {
             }
             return tot / n;
           };
-          const mn = R.chaos === 'menor' ? Math.min(2, h.length) : 1,
+          const mn = Math.max(R.chaos === 'menor' ? Math.min(2, h.length) : 1, G.minPlay()),
             mxp = Math.min(G.maxPlay(), h.length);
           const val = (g: Card) =>
             (R.chaos === 'minmax' ? 21 - g.v : g.v) +
@@ -424,7 +427,7 @@ export function jogar(G: Adaptador, o: Opcoes): Resultado {
           let best: { sc: number; c: number[] } | null = null;
           const rec = (st: number, c: number[]) => {
             if (c.length >= mn) {
-              const sum = c.reduce((a, i) => a + val(h[i]), 0);
+              const sum = c.reduce((a, i) => a + val(h[i]), 0) + G.ajusteSoma(c.map((i) => h[i]));
               let sc: number;
               if (R.chaos === 'maior') sc = sum;
               else if (R.chaos === 'menor') sc = -sum;
@@ -592,6 +595,8 @@ export function jogar(G: Adaptador, o: Opcoes): Resultado {
         }
         runs.push(R.wins);
         trace.push(`fim n${R.n} v${R.wins} ouro${G.M().ouro}`);
+        // QUEM=1: diz quem encerrou a run (para medir quais rivais pesam demais)
+        if (process.env.QUEM) console.error(`QUEM\t${R.n}\t${R.rv.n}`);
         if (o.campanha) {
           const M = G.M();
           etapas.push({

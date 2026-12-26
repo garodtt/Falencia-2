@@ -36,11 +36,22 @@ import {
   tl,
   usesLeft,
 } from './meta.ts';
-import { disparar } from './efeitos.ts';
+import { calcular, disparar } from './efeitos.ts';
 import { copiaTemp, USAR } from './itensFx.ts';
+import './rivalFx.ts';
 import { unlock } from './missoes.ts';
 import { pick, rnd, shuf, uid } from './rng.ts';
-import { nextChaos, rivalChoose, rivalItems } from './rival.ts';
+import {
+  nextChaos,
+  rasteiraRival,
+  restaRival,
+  rivalChoose,
+  rivalCompra,
+  rivalItems,
+  saiDaDupla,
+  sinoRival,
+  valeDupla,
+} from './rival.ts';
 import { maxPlay, minPlay, pw } from './rules.ts';
 import {
   darItem,
@@ -351,6 +362,17 @@ export const A = {
           `Você usou ${it.n}${keep ? ' (e ele não sumiu)' : c > 1 ? ` (${c - 1} carga(s) restantes)` : ''}.`,
         );
     };
+    // v18: Monges, Pisadeira, Travesseiro de Pedra... e a Rasteira do rival
+    if (S.scr === 'mesa' && calcular('semItens', { lado: 'me' }, 0)) {
+      toast('Você não pode usar itens nesta rodada.');
+      return;
+    }
+    if (S.scr === 'mesa' && R.rv.items.some((x) => ib(x) === 'nao')) {
+      consume();
+      rasteiraRival(k);
+      render();
+      return;
+    }
     // itens novos (v17): o efeito está em itensFx.ts
     const novo = USAR[b];
     if (novo) {
@@ -368,6 +390,7 @@ export const A = {
     }
     if (b === 'luneta') {
       R.use.peek = true;
+      sinoRival();
       stInc('esp');
       consume();
     } else if (b === 'tambor') {
@@ -790,6 +813,7 @@ export const A = {
       R.log.unshift(`Feitiço da Bruxa: o monstro vale ${R.bruxa > 0 ? '+' : ''}${R.bruxa}.`);
     if (R.mon.curse) R.log.unshift(`Passiva do monstro: goblins com ${TRN[R.mon.curse]} valem 0.`);
     R.ph = 'acordado';
+    valeDupla();
     disparar('revelou', { lado: 'me' });
     rivalItems();
     render();
@@ -799,6 +823,10 @@ export const A = {
   },
   next(): void {
     if (!R.hand.length) return endMatch(false);
+    // v18: o chefe sem mão compra do monte; numa dupla, o outro segue sozinho
+    if (!R.rv.hand.length && restaRival()) rivalCompra(3, ': a mão tinha acabado');
+    if (!R.rv.hand.length) saiDaDupla();
+    else if (R.rv.par && !R.rv.par.hand.length) saiDaDupla();
     if (!R.rv.hand.length) return endMatch(true);
     newRound();
   },

@@ -58,7 +58,7 @@ function Played({
   hidden?: (g: Card) => boolean;
 }) {
   return (
-    <div className="flex min-h-[calc(var(--ch)*0.72)] justify-center [--cw:calc(var(--cw-board)*0.72)] *:not-first:-ml-[calc(var(--cw)*0.28)]">
+    <div className="flex min-h-[calc(var(--ch)*0.72)] justify-center [--cw:calc(var(--cw-board)*0.72)] *:not-first:-ml-[calc(var(--cw)*0.28)] max-sm:*:not-first:-ml-[calc(var(--cw)*0.45)]">
       {cards.map((g, i) =>
         hidden && hidden(g) ? (
           <CardBack key={g.uid} />
@@ -177,6 +177,26 @@ export function Board() {
         ) : (
           <Study />
         )}
+        {rv.par ? (
+          <div
+            data-parceiro-jogada
+            className="grid justify-items-start gap-1 max-sm:justify-items-center"
+          >
+            <span className="text-note font-bold text-page-ink-2">
+              {rv.par.n}
+              {awake
+                ? R.parPlay && R.parPlay.length
+                  ? ': não valeu'
+                  : ': não jogou'
+                : ': jogando junto'}
+            </span>
+            {awake && R.parPlay && R.parPlay.length ? (
+              <div className="opacity-60 [--cw-board:calc(var(--cw)*0.7)]">
+                <Played cards={R.parPlay} />
+              </div>
+            ) : null}
+          </div>
+        ) : null}
       </div>
     </div>
   );

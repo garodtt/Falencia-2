@@ -49,6 +49,19 @@ export const CENAS: Cena[] = [
     chegou: () => naMesa() && R.ph === 'dormindo' && !!R.rv.boss && R.round > 1,
   },
   {
+    id: 'chefe-monte',
+    nome: 'Chefe com monte, acordado',
+    cfg: 'tudoA',
+    chegou: () =>
+      naMesa() && R.ph === 'acordado' && !!R.rv.boss && !!R.rv.pile && R.rv.pile.length > 0,
+  },
+  {
+    id: 'dupla',
+    nome: 'Dupla de rivais, acordado',
+    cfg: 'tudoA',
+    chegou: () => naMesa() && R.ph === 'acordado' && !!R.rv.par && (R.parPlay || []).length > 0,
+  },
+  {
     id: 'mao-cheia',
     nome: 'Mão cheia (16+ cartas)',
     cfg: 'tudoA',

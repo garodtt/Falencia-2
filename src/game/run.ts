@@ -10,7 +10,7 @@ import { KSK, TSK, UPS } from './data/arvores.ts';
 import { bolsaCap, equipSlots, fxSum, ks, lvOf, mochCap, mochUsed, tl } from './meta.ts';
 import { cleanKit, misCheck } from './missoes.ts';
 import { pick, rnd, uid } from './rng.ts';
-import { buildRival, rivalFor } from './rival.ts';
+import { buildRival, rivalFor, sortearChefes } from './rival.ts';
 import { M, R, S, VERSAO, hooks, render, save, setR, toast } from './state.ts';
 import type { ResumoRun } from './state.ts';
 import type { Card, GoldParts, Modal, Run } from './types.ts';
@@ -77,6 +77,7 @@ export function startRun() {
     lunetas: 0,
     equip,
     fxRodada: [],
+    ordemChefes: sortearChefes(),
   };
   setR(run as Run);
   S.scr = 'aposta';

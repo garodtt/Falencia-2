@@ -54,6 +54,7 @@ export interface Item {
   tipo?: 'equip'; // equipável: fica a run toda numa vaga de equipável (sem tipo = vai para a Bolsa)
   cargas?: number[]; // usos por nível (sem = some no primeiro uso)
   maldito?: number; // amaldiçoado: forte, com o custo escrito no texto
+  chefe?: number; // v18: item só de chefe (o jogador nunca tem; não entra no Arsenal)
   // rare: 0/ausente = comum, 1 = raro, 2 = lendário
 }
 // item já resolvido com o nível (IT('porrete:2'))
@@ -93,6 +94,22 @@ export interface RivalDef {
   strat?: string;
   decks?: DeckVar[];
   phases?: BossPhase[];
+  // v18: jeito de jogar (veja ESTILOS em data/rivais.ts) e itens próprios dos chefes
+  estilo?: string;
+  itens?: string[];
+}
+// v18: o parceiro numa dupla de rivais (os dois jogam; vale quem chegar mais perto)
+export interface Parceiro {
+  n: string;
+  pow: string;
+  pows: string[];
+  tier?: number;
+  lo: number;
+  hi: number;
+  estilo?: string;
+  hand: Card[];
+  grave: Card[];
+  items: string[];
 }
 export interface Rival extends RivalDef {
   deckName?: string;
@@ -104,6 +121,8 @@ export interface Rival extends RivalDef {
   guard: boolean;
   phase: number;
   fx: Record<string, number>;
+  pile?: Card[]; // v18: monte dos chefes (compram durante a partida)
+  par?: Parceiro | null; // v18: dupla de rivais
 }
 // nó de árvore (melhoria do Reino, habilidade de rei ou de território)
 export interface SkillNode {
@@ -199,6 +218,7 @@ export interface RvUse {
   delta: number;
   escudo: boolean;
   peek: boolean;
+  grito?: number; // v18: o rival mudou o monstro com um item
 }
 export interface Outcome {
   win: 'me' | 'rv' | 'tie' | 'none';
@@ -292,6 +312,11 @@ export interface Run {
   ritualBroken: number;
   head: string | null;
   lastMySum: number;
+  minhasSomas?: number[]; // v18: suas últimas somas na partida (o rival leitor usa)
+  parPlay?: Card[]; // v18: o que o parceiro da dupla jogou
+  rvVi?: boolean; // v18: a Lanterna mostrou os itens do rival nesta partida
+  rvEscN?: number; // v18: eliminações que a Caipora já ignorou nesta partida
+  ordemChefes?: { b: number[]; c: number[] }; // v18: a ordem dos chefes desta run
   elimRv: number;
   lostPrev: boolean;
   study: { min: number; max: number } | null;

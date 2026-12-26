@@ -17,7 +17,16 @@ import { cmbActive, cmbOn } from './combos.ts';
 import { bolsaCap, deckLimit, fxSum, ks, stInc, tl } from './meta.ts';
 import { bossLoot, misCheck, unlock } from './missoes.ts';
 import { pick, rnd, shuf, uid } from './rng.ts';
-import { bossRound, buildRival, nextChaos, rivalChoose } from './rival.ts';
+import {
+  bossRound,
+  buildRival,
+  fimRodadaDupla,
+  itemRival,
+  nextChaos,
+  rivalChoose,
+  rivalPreItems,
+  valeDupla,
+} from './rival.ts';
 import { KINGS } from './data/reis.ts';
 import { ajustarResultado, calcular, disparar } from './efeitos.ts';
 import { combo, ctxNow, evalBoth, evalSide, pw, target } from './rules.ts';
@@ -122,6 +131,10 @@ export function startMatch() {
     fxSum('desc');
   R.disc = calcular('desc', { lado: 'me' }, R.disc);
   R.rvEsc = false;
+  R.rvEscN = 0;
+  R.minhasSomas = [];
+  R.parPlay = [];
+  R.rvVi = false;
   R.forceNext = null;
   R.discUsed = 0;
   R.round = 0;
@@ -166,8 +179,9 @@ export function newRound() {
     grito: 0,
     pancada: false,
   };
-  R.rvUse = { delta: 0, escudo: false, peek: false };
+  R.rvUse = { delta: 0, escudo: false, peek: false, grito: 0 };
   R.rvPlay = [];
+  R.parPlay = [];
   R.play = [];
   R.out = null;
   R.stun = M.rei === 0 && R.round % 3 === 0;
@@ -268,6 +282,7 @@ export function newRound() {
   if (pw('olheiro') && !R.rvUse.peek && R.chaos !== 'nevoa' && Math.random() < 0.25)
     R.rvUse.peek = true;
   bossRound();
+  rivalPreItems();
   if (R.stun) R.log.unshift('Atordoar: o rival está atordoado nesta rodada.');
   if (ks('ov_leit')) {
     rivalChoose();
@@ -283,6 +298,7 @@ export function newRound() {
 // ---------- resolver a rodada ----------
 
 export function resolve() {
+  valeDupla();
   const { me, rv } = evalBoth();
   let win: Outcome['win'],
     exact = false,
@@ -329,6 +345,12 @@ export function take(side: 'me' | 'rv', n: number, mode: 'steal' | 'elim') {
     R.tirados = (R.tirados || 0) + n;
   }
   if (side === 'rv' && mode === 'steal' && pw('guardioes')) return [];
+  // v18: Caipora e Comadre Fulozinha ignoram as 2 primeiras eliminações da partida
+  while (side === 'rv' && mode === 'elim' && n > 0 && pw('caipora') && (R.rvEscN || 0) < 2) {
+    R.rvEscN = (R.rvEscN || 0) + 1;
+    n--;
+    R.log.unshift(`Guardiã da Mata: a eliminação não atingiu ${R.rv.n}.`);
+  }
   if (side === 'rv' && mode === 'elim' && n > 0 && pw('escudeiros') && !R.rvEsc) {
     R.rvEsc = true;
     n--;
@@ -396,7 +418,7 @@ export function giveItem(who: 'me' | 'rv', why?: string) {
   const cap = who === 'me' ? bolsaCap() : 3;
   const arr = who === 'me' ? R.items : R.rv.items;
   if (arr.length < cap) {
-    const k = who === 'me' ? rollItem(0.1) : pick(['porrete', 'pe', 'ajuste', 'escudo']);
+    const k = who === 'me' ? rollItem(0.1) : itemRival(R.n, R.rv.itens);
     arr.push(k);
     if (who === 'me') R.log.unshift(`Você ganhou ${IT(k).n}${why ? ' (' + why + ')' : ''}.`);
   }
@@ -670,9 +692,12 @@ function applyRound(win: Outcome['win'], exact: boolean, txt: string) {
             'me',
             Math.max(
               0,
-              (pw('bando') || (pw('hidra') && (R.head === 'Veneno' || R.rv.fx.veneno)) ? 2 : 1) +
-                (R.rv.fx.execucao && R.coins === 0 ? 1 : 0) -
-                (R.play.some((g) => hasM(g, 'broquel')) ? 1 : 0),
+              calcular(
+                'elim',
+                { lado: 'rv' },
+                (pw('bando') || (pw('hidra') && (R.head === 'Veneno' || R.rv.fx.veneno)) ? 2 : 1) +
+                  (R.rv.fx.execucao && R.coins === 0 ? 1 : 0),
+              ) - (R.play.some((g) => hasM(g, 'broquel')) ? 1 : 0),
             ),
             'elim',
           );
@@ -713,8 +738,7 @@ function applyRound(win: Outcome['win'], exact: boolean, txt: string) {
         txt += ' Você recuperou 1 carta.';
       }
     }
-    if (R.rv.items.length < 3 && Math.random() < 0.5)
-      R.rv.items.push(pick(['porrete', 'pe', 'ajuste', 'escudo']));
+    if (R.rv.items.length < 3 && Math.random() < 0.5) R.rv.items.push(itemRival(R.n, R.rv.itens));
   } else if (R.aries) {
     R.aries = false;
     R.streak = 0;
@@ -778,6 +802,7 @@ function applyRound(win: Outcome['win'], exact: boolean, txt: string) {
     });
   }
   R.lastMySum = evalBoth().me.sum;
+  R.minhasSomas = (R.minhasSomas || []).concat(R.lastMySum).slice(-6);
   // efeitos com gatilho (equipáveis, Magias, Caos, rivais novos): ainda dentro do teto da rodada
   if (win === 'me' || win === 'rv') {
     const perdedor = win === 'me' ? 'rv' : 'me';
@@ -788,6 +813,7 @@ function applyRound(win: Outcome['win'], exact: boolean, txt: string) {
   disparar('fimRodada', { lado: 'me', exato: exact });
   R.lostPrev = win === 'rv';
   if (R.tetoBateu) txt += ` (Teto da rodada: no máximo ${R.teto} cartas.)`;
+  fimRodadaDupla();
   R.out = { win, exact, txt };
   R.ph = 'fim';
   R.next = R.forceNext || nextChaos();

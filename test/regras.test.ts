@@ -14,7 +14,19 @@ import { calcular, disparar, registrarFonte, tirarFonte } from '../src/game/efei
 import type { Efeito } from '../src/game/efeitos.ts';
 import { PRECO_V15 } from '../src/game/data/arvores-v15.ts';
 import { save } from '../src/game/state.ts';
-import { buildRival, rivalChoose, rivalEspia, rivalFor } from '../src/game/rival.ts';
+import {
+  alvosRival,
+  buildRival,
+  fimRodadaDupla,
+  rivalChoose,
+  rivalEspia,
+  rivalFor,
+  saiDaDupla,
+  sortearChefes,
+  valeDupla,
+} from '../src/game/rival.ts';
+import { BOSSB } from '../src/game/data/rivais.ts';
+import { minPlay } from '../src/game/rules.ts';
 import { evalSide, options } from '../src/game/rules.ts';
 import { cobrarDivida, darItem, goldOf, isStop, mkShop } from '../src/game/run.ts';
 import { ITENS_BASE } from '../src/game/data/itens.ts';
@@ -502,4 +514,140 @@ void test('Arsenal antigo: cópias repetidas viram ouro e o nível vai para a fo
   assert.equal(m.forja!.porrete, 2);
   assert.equal(m.ouro, 10);
   assert.deepEqual(m.kit, []);
+});
+
+void test('v18: a ordem dos chefes muda a cada run e o primeiro é sempre um dos leves', () => {
+  const leves = [
+    'Javali Coroado',
+    'Rainha das Aranhas',
+    'Saci Pererê',
+    'Iara',
+    'Caipora',
+    'Pisadeira',
+  ];
+  const vistos = new Set<string>();
+  for (let i = 0; i < 60; i++) {
+    runMin({ n: 5, ordemChefes: sortearChefes() } as Partial<Run>);
+    const b = rivalFor(5);
+    assert.ok(leves.includes(b.n), `${b.n} não é leve`);
+    vistos.add(rivalFor(15).n);
+  }
+  assert.ok(vistos.size > 5, 'a partida 15 varia entre muitos chefes');
+  assert.equal(BOSSB.length, 15);
+});
+
+void test('v18: chefe tem monte e compra 1 carta por rodada', () => {
+  runMin({ n: 5, ordemChefes: { b: [0], c: [0] } } as Partial<Run>);
+  const rv = buildRival(5);
+  assert.equal(rv.hand.length, 8);
+  assert.ok(rv.pile && rv.pile.length > 0);
+  assert.ok(rv.items.length >= 1);
+  assert.ok(!buildRival(3).pile, 'rival comum não tem monte');
+});
+
+void test('v18: na dupla vale a jogada mais perto; a outra vai para o cemitério do parceiro', () => {
+  runMin({ mon: { v: 20, ts: [], curse: 0 }, play: [gob(5)], log: [] } as unknown as Partial<Run>);
+  R.rv = {
+    n: 'A',
+    pow: '',
+    pows: [],
+    lo: 1,
+    hi: 20,
+    hand: [gob(1)],
+    grave: [],
+    items: [],
+    start: 2,
+    guard: false,
+    phase: 0,
+    fx: {},
+    par: { n: 'B', pow: '', pows: [], lo: 1, hi: 20, hand: [], grave: [], items: [] },
+  } as unknown as Run['rv'];
+  R.rvPlay = [gob(3)];
+  R.parPlay = [gob(19)];
+  valeDupla();
+  assert.equal(R.rv.n, 'B', 'B chegou mais perto (19 contra 3)');
+  assert.equal(R.rvPlay[0].v, 19);
+  fimRodadaDupla();
+  assert.equal(R.rv.par!.n, 'A');
+  assert.deepEqual(
+    R.rv.par!.grave.map((g) => g.v),
+    [3],
+  );
+  // B fica sem cartas: A segue sozinho
+  saiDaDupla();
+  assert.equal(R.rv.n, 'A');
+  assert.equal(R.rv.par, null);
+});
+
+void test('v18: o rival enxerga os monstros que faltam no monte (o da rodada entre eles)', () => {
+  runMin({
+    mon: { v: 33, ts: [], curse: 0 },
+    mons: newMonsters().slice(0, 5),
+  } as unknown as Partial<Run>);
+  const d = alvosRival();
+  assert.equal(d.length, 6);
+  assert.ok(d.includes(33));
+});
+
+void test('v18: Galos ficam com o empate; Iara obriga 2 goblins; Curupira vira o seu maior', () => {
+  runMin({ rv: { pows: ['galos'] } as unknown as Run['rv'] });
+  assert.equal(ajustarResultado({ win: 'tie', exact: false, txt: '' }).win, 'rv');
+  runMin({
+    hand: [gob(1), gob(2), gob(3)],
+    rv: { pows: ['iara'] } as unknown as Run['rv'],
+  } as Partial<Run>);
+  assert.equal(minPlay(), 2);
+  runMin({ rv: { pows: ['curupira'] } as unknown as Run['rv'] });
+  const e = evalSide([gob(18), gob(2)], [], ctx(5), 0, 'me');
+  assert.equal(e.sum, 3 + 2, 'o 18 vale 21 − 18 = 3');
+});
+
+void test('v18: a Rasteira do rival derruba o item que você ia usar', () => {
+  runMin({
+    ph: 'acordado',
+    items: ['porrete'],
+    log: [],
+    hand: [gob(4)],
+  } as unknown as Partial<Run>);
+  S.scr = 'mesa';
+  R.rv = {
+    n: 'Contrabandistas',
+    pows: [],
+    items: ['nao'],
+    hand: [],
+    grave: [],
+  } as unknown as Run['rv'];
+  A.item('0');
+  assert.equal(R.use.delta, 0, 'o Porrete não fez efeito');
+  assert.deepEqual(R.items, []);
+  assert.deepEqual(R.rv.items, []);
+});
+
+void test('v18: rivais com jeito de jogar escolhem uma jogada válida', () => {
+  Math.random = seeded(7);
+  runMin({
+    n: 12,
+    round: 2,
+    hand: [gob(5), gob(6), gob(7)],
+    mon: { v: 25, ts: [1], curse: 0 },
+    mons: newMonsters().slice(0, 10),
+    chaos: null,
+    minhasSomas: [24, 30],
+  } as unknown as Partial<Run>);
+  for (const estilo of ['cauteloso', 'agressivo', 'leitor', 'imitador', 'blefador', 'cacador']) {
+    R.rv = {
+      n: 'X',
+      pows: [],
+      tier: 2,
+      estilo,
+      lo: 1,
+      hi: 20,
+      items: [],
+      grave: [],
+      hand: [gob(4), gob(9), gob(12), gob(15), gob(20)],
+    } as unknown as Run['rv'];
+    rivalChoose();
+    assert.ok(R.rvPlay.length >= 1 && R.rvPlay.length <= 3, estilo);
+    assert.equal(R.rv.hand.length + R.rvPlay.length, 5);
+  }
 });

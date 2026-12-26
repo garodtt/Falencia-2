@@ -44,6 +44,7 @@ type Usar = (l: number, gastar: () => void) => boolean | void;
 export const USAR: Record<string, Usar> = {
   lanterna: (_l, gastar) => {
     const its = R.rv.items.map((k) => IT(k).n);
+    R.rvVi = true; // a tela passa a mostrar os itens do rival até o fim da partida
     toast(its.length ? `O rival tem: ${its.join(', ')}.` : 'O rival não tem itens.');
     log(`Lanterna dos Mortos: ${its.length ? its.join(', ') : 'o rival não tem itens'}.`);
     gastar();

@@ -2,19 +2,37 @@ import type { RivalDef } from '../types.ts';
 
 // rivais comuns: tier sobe com a partida
 export const RIV: RivalDef[] = [
-  { n: 'Goblins Comuns', lo: 1, hi: 20, pow: 'Sem poderes.', pows: [], tier: 0 },
+  { n: 'Goblins Comuns', estilo: 'simples', lo: 1, hi: 20, pow: 'Sem poderes.', pows: [], tier: 0 },
   {
     n: 'Ratos do Esgoto',
+    estilo: 'simples',
     lo: 1,
     hi: 10,
     pow: 'Ladrões: ao cravar, roubam também 1 item seu.',
     pows: ['ratos'],
     tier: 0,
   },
-  { n: 'Ogros da Ponte', lo: 11, hi: 20, pow: 'Brutos: só têm goblins altos.', pows: [], tier: 0 },
-  { n: 'Pivetes', lo: 1, hi: 8, pow: 'Miúdos: só têm goblins baixos.', pows: [], tier: 0 },
+  {
+    n: 'Ogros da Ponte',
+    estilo: 'simples',
+    lo: 11,
+    hi: 20,
+    pow: 'Brutos: só têm goblins altos.',
+    pows: [],
+    tier: 0,
+  },
+  {
+    n: 'Pivetes',
+    estilo: 'simples',
+    lo: 1,
+    hi: 8,
+    pow: 'Miúdos: só têm goblins baixos.',
+    pows: [],
+    tier: 0,
+  },
   {
     n: 'Lesmas do Brejo',
+    estilo: 'simples',
     lo: 1,
     hi: 20,
     pow: 'Lentas: começam com 2 cartas a menos.',
@@ -24,6 +42,7 @@ export const RIV: RivalDef[] = [
   },
   {
     n: 'Bruxa do Pântano',
+    estilo: 'blefador',
     lo: 1,
     hi: 20,
     pow: 'Feitiço: o monstro muda ±3 na revelação.',
@@ -32,6 +51,7 @@ export const RIV: RivalDef[] = [
   },
   {
     n: 'Coveiro Torto',
+    estilo: 'cauteloso',
     lo: 1,
     hi: 20,
     pow: 'Brotar: quando tem menos cartas, recupera 1 do cemitério.',
@@ -40,6 +60,7 @@ export const RIV: RivalDef[] = [
   },
   {
     n: 'Bandoleiros',
+    estilo: 'agressivo',
     lo: 4,
     hi: 17,
     pow: 'Fúria: ao vencer por aproximação, eliminam 2 cartas.',
@@ -48,6 +69,7 @@ export const RIV: RivalDef[] = [
   },
   {
     n: 'Escudeiros',
+    estilo: 'cauteloso',
     lo: 1,
     hi: 20,
     pow: 'Escudo: a 1ª eliminação que você faria em cada partida não os atinge.',
@@ -56,6 +78,7 @@ export const RIV: RivalDef[] = [
   },
   {
     n: 'Mercadores',
+    estilo: 'leitor',
     lo: 1,
     hi: 20,
     pow: 'Comércio: começam com 2 itens a mais e usam até 2 por rodada.',
@@ -64,6 +87,7 @@ export const RIV: RivalDef[] = [
   },
   {
     n: 'Xamãs',
+    estilo: 'blefador',
     lo: 1,
     hi: 20,
     pow: 'Transe: com Caos na mesa, os goblins deles valem +1.',
@@ -72,6 +96,7 @@ export const RIV: RivalDef[] = [
   },
   {
     n: 'Trolls da Caverna',
+    estilo: 'cauteloso',
     lo: 5,
     hi: 18,
     pow: 'Faro: margem ±1 com qualquer monstro.',
@@ -80,6 +105,7 @@ export const RIV: RivalDef[] = [
   },
   {
     n: 'Saqueadores',
+    estilo: 'agressivo',
     lo: 1,
     hi: 20,
     pow: 'Saque: ao vencer por aproximação, roubam 1 carta em vez de eliminar.',
@@ -88,6 +114,7 @@ export const RIV: RivalDef[] = [
   },
   {
     n: 'Necromantes',
+    estilo: 'cauteloso',
     lo: 1,
     hi: 20,
     pow: 'Morte-vida: quando perdem, metade das cartas jogadas volta para a mão deles.',
@@ -96,6 +123,7 @@ export const RIV: RivalDef[] = [
   },
   {
     n: 'Assassinos',
+    estilo: 'cacador',
     lo: 3,
     hi: 18,
     pow: 'Lâmina: ao cravar, roubam 3 cartas.',
@@ -104,6 +132,7 @@ export const RIV: RivalDef[] = [
   },
   {
     n: 'Guardiões de Pedra',
+    estilo: 'cauteloso',
     lo: 1,
     hi: 20,
     pow: 'Pedra: as cartas deles não podem ser roubadas; cravar elimina 2.',
@@ -112,6 +141,7 @@ export const RIV: RivalDef[] = [
   },
   {
     n: 'Feiticeiras',
+    estilo: 'leitor',
     lo: 1,
     hi: 20,
     pow: 'Sina: o próximo Caos é sempre um dos piores para você.',
@@ -120,6 +150,7 @@ export const RIV: RivalDef[] = [
   },
   {
     n: 'Gigantes da Colina',
+    estilo: 'agressivo',
     lo: 14,
     hi: 20,
     pow: 'Colossos: goblins altos e margem ±1 sempre.',
@@ -129,6 +160,7 @@ export const RIV: RivalDef[] = [
   },
   {
     n: 'Cavaleiros Sombrios',
+    estilo: 'cacador',
     lo: 4,
     hi: 20,
     pow: 'Ordem: ao cravar roubam 3; a 1ª eliminação de cada partida não os atinge.',
@@ -137,6 +169,7 @@ export const RIV: RivalDef[] = [
   },
   {
     n: 'Horda Goblin',
+    estilo: 'agressivo',
     lo: 1,
     hi: 20,
     pow: 'Multidão: 3 cartas a mais e eliminam 2 ao vencer por aproximação.',
@@ -146,6 +179,7 @@ export const RIV: RivalDef[] = [
   },
   {
     n: 'Conselho das Bruxas',
+    estilo: 'leitor',
     lo: 1,
     hi: 20,
     pow: 'Coven: o monstro muda ±3 e o próximo Caos é sempre ruim.',
@@ -154,10 +188,84 @@ export const RIV: RivalDef[] = [
   },
   {
     n: 'Vampiros',
+    estilo: 'imitador',
     lo: 1,
     hi: 20,
     pow: 'Sede: metade das cartas que perdem volta, e a aproximação rouba em vez de eliminar.',
     pows: ['necro', 'saqueadores'],
+    tier: 3,
+  },
+  // v18: rivais novos (folclore e místico)
+  {
+    n: 'Sapos do Charco',
+    estilo: 'simples',
+    lo: 1,
+    hi: 16,
+    pow: 'Língua: quando vencem por aproximação, puxam 1 goblin que você jogou para a mão deles.',
+    pows: ['sapos'],
+    tier: 0,
+  },
+  {
+    n: 'Galos de Briga',
+    estilo: 'agressivo',
+    lo: 3,
+    hi: 20,
+    pow: 'Esporão: os empates são deles.',
+    pows: ['galos'],
+    tier: 1,
+  },
+  {
+    n: 'Bufões da Feira',
+    estilo: 'blefador',
+    lo: 1,
+    hi: 20,
+    pow: 'Pegadinha: nas rodadas pares, na revelação, trocam 1 goblin que você jogou por 1 aleatório da sua mão.',
+    pows: ['bufoes'],
+    tier: 1,
+  },
+  {
+    n: 'Mendigos da Romaria',
+    estilo: 'cauteloso',
+    lo: 1,
+    hi: 20,
+    pow: 'Esmola: toda rodada que perdem, você dá 1 cobre a eles.',
+    pows: ['mendigos'],
+    tier: 1,
+  },
+  {
+    n: 'Contrabandistas',
+    estilo: 'leitor',
+    lo: 2,
+    hi: 19,
+    pow: 'Olho na Bolsa: sabem os seus itens e, se você tiver algum, começam com uma Rasteira para derrubar o primeiro que você usar.',
+    pows: ['contrabando'],
+    tier: 1,
+  },
+  {
+    n: 'Caçadores de Recompensa',
+    estilo: 'cacador',
+    lo: 1,
+    hi: 20,
+    pow: 'Recompensa: espiam o monstro 1 em cada 3 rodadas e, ao cravar, levam 3 cobres seus.',
+    pows: ['cacadores'],
+    tier: 2,
+  },
+  {
+    n: 'Dragõezinhos',
+    estilo: 'agressivo',
+    lo: 5,
+    hi: 20,
+    pow: 'Bafo Quente: cada goblin Vermelho deles vale +2.',
+    pows: ['drago'],
+    tier: 2,
+  },
+  {
+    n: 'Visagens',
+    estilo: 'blefador',
+    lo: 1,
+    hi: 20,
+    pow: 'Assombração: contra elas, a sua margem não vale (só cravando ou chegando mais perto).',
+    pows: ['visagem'],
     tier: 3,
   },
 ];
@@ -165,6 +273,7 @@ export const RIV: RivalDef[] = [
 export const BOSSB: RivalDef[] = [
   {
     n: 'Javali Coroado',
+    estilo: 'agressivo',
     lo: 3,
     hi: 20,
     pow: 'Chefe: investe com goblins altos. Quando perder metade das cartas, entra em fúria.',
@@ -187,6 +296,7 @@ export const BOSSB: RivalDef[] = [
   },
   {
     n: 'Rainha das Aranhas',
+    estilo: 'leitor',
     lo: 1,
     hi: 20,
     pow: 'Chefe: a teia deixa você jogar no máximo 2 goblins. Na metade da partida, ela começa a prender cartas em casulos.',
@@ -208,6 +318,7 @@ export const BOSSB: RivalDef[] = [
   },
   {
     n: 'Golem de Pedra',
+    estilo: 'cauteloso',
     lo: 6,
     hi: 20,
     pow: 'Chefe: não perde cartas nas 3 primeiras rodadas. Quando rachar, desmorona em cima de você.',
@@ -230,6 +341,7 @@ export const BOSSB: RivalDef[] = [
   },
   {
     n: 'Rei Rato',
+    estilo: 'imitador',
     lo: 1,
     hi: 14,
     pow: 'Chefe: começa com 5 itens, usa 2 por rodada e rouba 1 item seu quando vence a rodada. Na metade, faz bagunça.',
@@ -251,6 +363,7 @@ export const BOSSB: RivalDef[] = [
   },
   {
     n: 'Ogro Chefe',
+    estilo: 'agressivo',
     lo: 12,
     hi: 20,
     pow: 'Chefe: goblins altos e elimina 2 ao vencer por aproximação. Na metade, começa a pisotear.',
@@ -270,11 +383,197 @@ export const BOSSB: RivalDef[] = [
       },
     ],
   },
+  // v18: chefes novos
+  {
+    n: 'Saci Pererê',
+    estilo: 'blefador',
+    lo: 1,
+    hi: 20,
+    pow: 'Chefe: a cada rodada, um redemoinho troca 1 goblin da sua mão por 1 do seu monte. Na metade, o gorro rouba 1 item seu sempre que ele vence.',
+    pows: ['saci'],
+    boss: 1,
+    itens: ['cachimbo', 'gorro'],
+    decks: [
+      { d: 'Redemoinho', lo: 1, hi: 20, cw: [3, 1, 1, 1] },
+      { d: 'Cachimbo', lo: 4, hi: 16 },
+    ],
+    phases: [
+      {
+        at: 0.5,
+        n: 'Gorro Vermelho',
+        t: 'quando vence a rodada, rouba 1 item seu',
+        add: ['gorro'],
+      },
+    ],
+  },
+  {
+    n: 'Curupira',
+    estilo: 'leitor',
+    lo: 1,
+    hi: 20,
+    pow: 'Chefe: Pés Virados: o maior goblin que você joga vale 21 menos o número dele. Na metade, o assobio só deixa você jogar 2 goblins.',
+    pows: ['curupira'],
+    boss: 1,
+    itens: ['cipo'],
+    decks: [
+      { d: 'Mata Fechada', lo: 1, hi: 20, cw: [1, 3, 1, 1] },
+      { d: 'Trilha Falsa', lo: 5, hi: 15 },
+    ],
+    phases: [
+      { at: 0.5, n: 'Assobio da Mata', t: 'você joga no máximo 2 goblins', add: ['assobio'] },
+    ],
+  },
+  {
+    n: 'Mula sem Cabeça',
+    estilo: 'agressivo',
+    lo: 6,
+    hi: 20,
+    pow: 'Chefe: Labareda: quando vence a rodada, queima 1 carta aleatória da sua mão. Na metade, dispara.',
+    pows: ['mula'],
+    boss: 1,
+    itens: ['brasa'],
+    decks: [
+      { d: 'Brasa', lo: 8, hi: 20, cw: [3, 1, 1, 1] },
+      { d: 'Cinza', lo: 1, hi: 14 },
+    ],
+    phases: [
+      {
+        at: 0.5,
+        n: 'Disparada',
+        t: 'margem ±1 sempre e joga sempre 3 goblins',
+        add: ['trolls', 'forca3'],
+      },
+    ],
+  },
+  {
+    n: 'Boto Cor-de-Rosa',
+    estilo: 'imitador',
+    lo: 1,
+    hi: 20,
+    pow: 'Chefe: Sedução: quando vence a rodada, 1 goblin que você jogou passa para a mão dele. Na lua cheia, fica certeiro com monstro Azul.',
+    pows: ['boto'],
+    boss: 1,
+    itens: ['perfume'],
+    decks: [
+      { d: 'Rio', lo: 1, hi: 20, cw: [1, 1, 3, 1] },
+      { d: 'Baile', lo: 6, hi: 18 },
+    ],
+    phases: [{ at: 0.5, n: 'Lua Cheia', t: 'margem ±2 com monstro Azul', add: ['luaazul'] }],
+  },
+  {
+    n: 'Iara',
+    estilo: 'cauteloso',
+    lo: 1,
+    hi: 20,
+    pow: 'Chefe: Canto: você tem que jogar pelo menos 2 goblins. Na metade, quem perde a rodada para ela se afoga.',
+    pows: ['iara'],
+    boss: 1,
+    itens: ['pente'],
+    decks: [
+      { d: 'Remanso', lo: 1, hi: 20, cw: [1, 1, 3, 1] },
+      { d: 'Cachoeira', lo: 8, hi: 20 },
+    ],
+    phases: [
+      {
+        at: 0.5,
+        n: 'Afogar',
+        t: 'quando você perde a rodada, perde 1 carta a mais',
+        add: ['afogar'],
+      },
+    ],
+  },
+  {
+    n: 'Caipora',
+    estilo: 'cacador',
+    lo: 1,
+    hi: 20,
+    pow: 'Chefe: Guardiã da Mata: as 2 primeiras eliminações de cada partida não a atingem. Na metade, monta no caititu e compra mais.',
+    pows: ['caipora'],
+    boss: 1,
+    itens: ['fumo'],
+    decks: [
+      { d: 'Mata', lo: 1, hi: 20, cw: [1, 3, 1, 1] },
+      { d: 'Caititu', lo: 6, hi: 20 },
+    ],
+    phases: [{ at: 0.5, n: 'Montaria', t: 'compra 2 cartas do monte por rodada', add: ['monte2'] }],
+  },
+  {
+    n: 'Pisadeira',
+    estilo: 'cauteloso',
+    lo: 1,
+    hi: 20,
+    pow: 'Chefe: Peso no Peito: você começa a partida com 2 cartas a menos. Na metade, o sono pesado não deixa você usar itens nas rodadas ímpares.',
+    pows: ['pisadeira'],
+    boss: 1,
+    itens: ['travesseiro'],
+    decks: [
+      { d: 'Telhado', lo: 1, hi: 20 },
+      { d: 'Unhas', lo: 10, hi: 20, cw: [1, 1, 1, 3] },
+    ],
+    phases: [
+      { at: 0.5, n: 'Sono Pesado', t: 'você não usa itens nas rodadas ímpares', add: ['sono'] },
+    ],
+  },
+  {
+    n: 'Corpo-Seco',
+    estilo: 'leitor',
+    lo: 1,
+    hi: 20,
+    pow: 'Chefe: a terra rejeita: metade das cartas que ele perde volta, e seus goblins Verdes valem 2 a menos. Na metade, puxa cartas do seu cemitério.',
+    pows: ['necro', 'corposeco'],
+    boss: 1,
+    itens: ['ossos'],
+    decks: [
+      { d: 'Cova', lo: 1, hi: 20, cw: [1, 3, 1, 1] },
+      { d: 'Ossada', lo: 4, hi: 16 },
+    ],
+    phases: [
+      {
+        at: 0.5,
+        n: 'Raiz Morta',
+        t: 'a cada 2 rodadas, 1 carta do seu cemitério vai para a mão dele',
+        add: ['raizmorta'],
+      },
+    ],
+  },
+  {
+    n: 'Mapinguari',
+    estilo: 'agressivo',
+    lo: 8,
+    hi: 20,
+    pow: 'Chefe: Fedor: seus goblins Fedorentos valem 0 e os dele valem +2. Na metade, a boca na barriga devora mais.',
+    pows: ['mapinguari'],
+    boss: 1,
+    itens: ['garra'],
+    decks: [
+      { d: 'Selva', lo: 10, hi: 20, cw: [1, 3, 1, 1] },
+      { d: 'Toca', lo: 1, hi: 20 },
+    ],
+    phases: [
+      { at: 0.5, n: 'Boca na Barriga', t: 'elimina 2 ao vencer por aproximação', add: ['bando'] },
+    ],
+  },
+  {
+    n: 'Cabra-Cabriola',
+    estilo: 'cacador',
+    lo: 1,
+    hi: 20,
+    pow: 'Chefe: Faro: espia o monstro nas rodadas pares e, ao cravar, rouba 1 carta a mais. Na metade, engole tudo o que crava.',
+    pows: ['cabra'],
+    boss: 1,
+    itens: ['chocalho'],
+    decks: [
+      { d: 'Curral', lo: 1, hi: 20 },
+      { d: 'Chifres', lo: 9, hi: 20, cw: [3, 1, 1, 1] },
+    ],
+    phases: [{ at: 0.5, n: 'Engolir', t: 'ao cravar, rouba 2 cartas a mais', add: ['engolir'] }],
+  },
 ];
 // chefes complexos (partidas 10, 20, 30...)
 export const BOSSC: RivalDef[] = [
   {
     n: 'O Cobrador',
+    estilo: 'leitor',
     lo: 1,
     hi: 20,
     pow: 'Chefe complexo: toda rodada que você não vence, perde 1 cobre. Ele aperta a cobrança em 3 fases.',
@@ -303,6 +602,7 @@ export const BOSSC: RivalDef[] = [
   },
   {
     n: 'A Hidra',
+    estilo: 'agressivo',
     lo: 1,
     hi: 20,
     pow: 'Chefe complexo: três cabeças se revezam a cada rodada (Fogo, Gelo e Veneno). Na metade, duas atacam juntas.',
@@ -325,6 +625,7 @@ export const BOSSC: RivalDef[] = [
   },
   {
     n: 'Mago do Caos',
+    estilo: 'blefador',
     lo: 1,
     hi: 20,
     pow: 'Chefe complexo: o próximo Caos é sempre Pesado e ele espia o monstro em cerca de 1 de cada 3 rodadas. Ele reescreve as regras em 3 fases.',
@@ -353,6 +654,7 @@ export const BOSSC: RivalDef[] = [
   },
   {
     n: 'Rei Lich',
+    estilo: 'cauteloso',
     lo: 1,
     hi: 20,
     pow: 'Chefe complexo: quando perde, metade das cartas jogadas volta. Na metade da partida começa um ritual que você só interrompe cravando.',
@@ -372,10 +674,155 @@ export const BOSSC: RivalDef[] = [
       },
     ],
   },
+  // v18: chefes complexos novos
+  {
+    n: 'Boitatá',
+    estilo: 'agressivo',
+    lo: 1,
+    hi: 20,
+    pow: 'Chefe complexo: Olhos de Fogo: espia o monstro 1 em cada 3 rodadas e, ao cravar, queima 2 cartas da sua mão. A cobra de fogo cresce em 3 fases.',
+    pows: ['boitata'],
+    boss: 2,
+    itens: ['tocha'],
+    decks: [
+      { d: 'Queimada', lo: 1, hi: 20, cw: [3, 1, 1, 1] },
+      { d: 'Fogo-Fátuo', lo: 5, hi: 20 },
+    ],
+    phases: [
+      { at: 0.6, n: 'Cobra de Fogo', t: 'seus goblins Vermelhos valem 0', add: ['fogoverm'] },
+      {
+        at: 0.3,
+        n: 'Incêndio',
+        t: 'quando você perde a rodada, perde 1 carta a mais',
+        add: ['afogar'],
+      },
+    ],
+  },
+  {
+    n: 'A Cuca',
+    estilo: 'blefador',
+    lo: 1,
+    hi: 20,
+    pow: 'Chefe complexo: Feitiço: o monstro muda ±3 na revelação e o próximo Caos é sempre Pesado. Ela mexe o caldeirão em 3 fases.',
+    pows: ['bruxa', 'feiticeiras'],
+    boss: 2,
+    itens: ['colher'],
+    decks: [
+      { d: 'Gruta', lo: 1, hi: 20, cw: [1, 3, 1, 1] },
+      { d: 'Poções', lo: 3, hi: 17 },
+    ],
+    phases: [
+      {
+        at: 0.6,
+        n: 'Caldeirão',
+        t: 'a cada 2 rodadas, 1 goblin da sua mão vai para o caldeirão',
+        add: ['caldeirao'],
+      },
+      { at: 0.3, n: 'Dorme Nenê', t: 'você não usa itens nas rodadas ímpares', add: ['sono'] },
+    ],
+  },
+  {
+    n: 'Lobisomem',
+    estilo: 'agressivo',
+    lo: 4,
+    hi: 20,
+    pow: 'Chefe complexo: Lua: nas rodadas múltiplas de 3 vira lobo, joga até 4 goblins e elimina 2 ao vencer por aproximação. A fera acorda em 3 fases.',
+    pows: ['lobisomem'],
+    boss: 2,
+    itens: ['presa'],
+    decks: [
+      { d: 'Encruzilhada', lo: 6, hi: 20 },
+      { d: 'Mata Escura', lo: 1, hi: 20, cw: [1, 1, 3, 1] },
+    ],
+    phases: [
+      {
+        at: 0.6,
+        n: 'Sangue',
+        t: 'quando vence a rodada, recupera 1 carta do cemitério',
+        add: ['sangue'],
+      },
+      { at: 0.3, n: 'Lua Cheia', t: 'vira lobo em toda rodada', add: ['luacheia'] },
+    ],
+  },
+  {
+    n: 'Matinta Perera',
+    estilo: 'leitor',
+    lo: 1,
+    hi: 20,
+    pow: 'Chefe complexo: Assobio: toda rodada você paga 1 cobre de fumo; sem cobre, ela espia o monstro. O agouro piora em 3 fases.',
+    pows: ['matinta'],
+    boss: 2,
+    itens: ['fumo'],
+    decks: [
+      { d: 'Terreiro', lo: 1, hi: 20 },
+      { d: 'Coruja', lo: 4, hi: 18, cw: [1, 1, 3, 1] },
+    ],
+    phases: [
+      {
+        at: 0.6,
+        n: 'Agouro',
+        t: 'quando você perde uma rodada, ela também leva 1 item seu',
+        fx: 'penhora',
+      },
+      { at: 0.3, n: 'Visita', t: 'a cada 2 rodadas, 2 cartas trocam de mão', fx: 'troca' },
+    ],
+  },
+  {
+    n: 'Cabeça de Cuia',
+    estilo: 'imitador',
+    lo: 1,
+    hi: 20,
+    pow: 'Chefe complexo: Correnteza: no começo de cada rodada, 1 carta aleatória da sua mão troca com 1 da dele. O rio sobe em 3 fases.',
+    pows: ['cuia'],
+    boss: 2,
+    itens: ['cuia'],
+    decks: [
+      { d: 'Margem', lo: 1, hi: 20, cw: [1, 1, 3, 1] },
+      { d: 'Correnteza', lo: 7, hi: 20 },
+    ],
+    phases: [
+      {
+        at: 0.6,
+        n: 'Cheia',
+        t: 'ninguém crava: acertar o alvo vale como aproximação',
+        add: ['semcrava'],
+      },
+      {
+        at: 0.3,
+        n: 'Enchente',
+        t: 'quando você perde a rodada, perde 1 carta a mais',
+        add: ['afogar'],
+      },
+    ],
+  },
+  {
+    n: 'Comadre Fulozinha',
+    estilo: 'cauteloso',
+    lo: 1,
+    hi: 20,
+    pow: 'Chefe complexo: Tranças: você joga exatamente 2 goblins (se tiver). A mata se fecha em 3 fases.',
+    pows: ['fulozinha'],
+    boss: 2,
+    itens: ['cipo'],
+    decks: [
+      { d: 'Cipoal', lo: 1, hi: 20, cw: [1, 3, 1, 1] },
+      { d: 'Flores', lo: 4, hi: 16 },
+    ],
+    phases: [
+      { at: 0.6, n: 'Assovio', t: 'o próximo Caos é sempre Pesado', add: ['feiticeiras'] },
+      {
+        at: 0.3,
+        n: 'Mata Fechada',
+        t: 'as 2 primeiras eliminações não a atingem',
+        add: ['caipora'],
+      },
+    ],
+  },
 ];
 // o chefe final, na partida 50
 export const FINAL: RivalDef = {
   n: 'O Rei Falido',
+  estilo: 'leitor',
   lo: 1,
   hi: 20,
   pow: 'Chefe final: o dono das Terras distantes. Margem ±1 sempre, o próximo Caos é sempre Pesado e metade das cartas que perde volta. Vencê-lo conclui a jornada.',
@@ -405,6 +852,20 @@ export const FINAL: RivalDef = {
     },
   ],
 };
+// jeitos de jogar dos rivais (aparece na tela, embaixo do nome)
+export const ESTILOS: Record<string, { n: string; t: string }> = {
+  simples: { n: 'Novato', t: 'chuta o meio e erra bastante a conta.' },
+  cauteloso: { n: 'Cauteloso', t: 'mira no mais provável e guarda cartas quando está na frente.' },
+  agressivo: { n: 'Agressivo', t: 'joga muitas cartas e vai atrás da cravada.' },
+  leitor: {
+    n: 'Leitor',
+    t: 'lembra as suas somas da partida e joga para chegar mais perto que você.',
+  },
+  imitador: { n: 'Imitador', t: 'joga colado na sua última soma.' },
+  blefador: { n: 'Blefador', t: 'imprevisível: às vezes mira longe de propósito.' },
+  cacador: { n: 'Caçador', t: 'quando consegue espiar o monstro, vai na cravada.' },
+};
+
 // poderes de veterano (rivais comuns da partida 25 em diante)
 export const EXTRA: Record<string, string> = {
   bruxa: 'o monstro muda ±3',

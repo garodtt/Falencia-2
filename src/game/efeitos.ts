@@ -11,6 +11,8 @@
 // - para mexer em cartas use as funções do motor (take, steal, compras do monte...), para o efeito
 //   respeitar teto da rodada, imunidades e o histórico.
 
+import type { Card } from './types.ts';
+
 export type Lado = 'me' | 'rv';
 
 // momentos em que um efeito pode agir
@@ -35,6 +37,8 @@ export type Calculo =
   | 'desc' // descartes por partida
   | 'rvMaxJogar' // goblins que o rival pode jogar (Apito)
   | 'rvMinJogar' // goblins que o rival tem que jogar (Corda)
+  | 'minJogar' // goblins que o jogador tem que jogar (Iara)
+  | 'semItens' // 1 = o jogador não pode usar itens agora (Monges, Pisadeira)
   | 'bolsa' // vagas da Bolsa
   | 'perde'; // usos por partida de "perder 1 carta a menos quando o rival chega mais perto"
 
@@ -42,6 +46,7 @@ export interface Contexto {
   lado: Lado; // de quem é a vez do efeito (quem venceu, quem soma...)
   exato?: boolean; // a rodada foi cravada
   venceu?: boolean; // fimPartida: o jogador venceu
+  cartas?: Card[]; // soma: os goblins que este lado está jogando (ou testando)
 }
 
 // o resultado da rodada antes de aplicar (quem venceu, se cravou e o texto)

@@ -5,6 +5,8 @@ import { CHAOS } from '../../game/data/caos.ts';
 import { KINGS } from '../../game/data/reis.ts';
 import { chT } from '../../game/match.ts';
 import { ks, tl, usesLeft, usesMax } from '../../game/meta.ts';
+import { IT } from '../../game/data/itens.ts';
+import { ESTILOS } from '../../game/data/rivais.ts';
 import { rivalEspia } from '../../game/rival.ts';
 import { M, R } from '../../game/state.ts';
 import { Icon } from '../components/Icon.tsx';
@@ -108,8 +110,15 @@ export function Side() {
   return (
     <aside className="grid content-start gap-3">
       <div className={`${BOXK} ${rv.boss ? 'print bg-boss-paper' : 'bg-paper'}`}>
-        <span className="text-small font-bold text-ink-2">Rival</span>
+        <span className="text-small font-bold text-ink-2">
+          {rv.par ? 'Dupla de rivais: vale quem chegar mais perto' : 'Rival'}
+        </span>
         <span className="text-2xl leading-tight font-black">{rv.n}</span>
+        {rv.estilo && ESTILOS[rv.estilo] ? (
+          <span data-estilo={rv.estilo} className="text-small text-ink-2">
+            <b>{ESTILOS[rv.estilo].n}:</b> {ESTILOS[rv.estilo].t}
+          </span>
+        ) : null}
         {tags.length || R.head || (R.cocoon && R.cocoon.length) ? (
           <div className="flex flex-wrap gap-1">
             {tags.map((t) => (
@@ -138,10 +147,33 @@ export function Side() {
         </span>
         <div className="flex flex-wrap gap-3">
           <Stat icon="cards" label="Mão" v={rv.hand.length} />
+          {rv.pile ? <Stat icon="deck" label="Monte" v={rv.pile.length} /> : null}
           <Stat icon="grave" label="Cemitério" v={rv.grave.length} />
           <Stat icon="bag" label="Itens" v={rv.items.length} />
         </div>
+        {R.rvVi && rv.items.length ? (
+          <span data-rv-itens className="text-small">
+            Itens (Lanterna): {rv.items.map((k) => IT(k).n).join(', ')}
+          </span>
+        ) : null}
       </div>
+      {rv.par ? (
+        <div data-parceiro className={`${BOXK} bg-paper`}>
+          <span className="text-small font-bold text-ink-2">Parceiro</span>
+          <span className="text-xl leading-tight font-black">{rv.par.n}</span>
+          {rv.par.estilo && ESTILOS[rv.par.estilo] ? (
+            <span className="text-small text-ink-2">
+              <b>{ESTILOS[rv.par.estilo].n}:</b> {ESTILOS[rv.par.estilo].t}
+            </span>
+          ) : null}
+          <span className="text-small">{rv.par.pow}</span>
+          <div className="flex flex-wrap gap-3">
+            <Stat icon="cards" label="Mão" v={rv.par.hand.length} />
+            <Stat icon="grave" label="Cemitério" v={rv.par.grave.length} />
+            <Stat icon="bag" label="Itens" v={rv.par.items.length} />
+          </div>
+        </div>
+      ) : null}
       <div className={`${BOXK} ${R.chaos ? 'print bg-chaos-paper' : 'bg-paper'}`}>
         <span className="flex items-center gap-1 text-small font-bold text-ink-2">
           <Icon name="bolt" /> Caos da rodada

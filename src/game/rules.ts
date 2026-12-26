@@ -25,7 +25,12 @@ export const maxPlay = () => {
   if (R.chaos === 'solitario') m = 1;
   return Math.max(1, calcular('maxJogar', { lado: 'me' }, m));
 };
-export const minPlay = () => (R.chaos === 'menor' ? Math.min(2, R.hand.length) : 1);
+export const minPlay = () =>
+  Math.min(
+    R.hand.length,
+    maxPlay(),
+    Math.max(R.chaos === 'menor' ? 2 : 1, calcular('minJogar', { lado: 'me' }, 1)),
+  );
 
 export function baseTarget() {
   let t = R.mon.v;
@@ -40,6 +45,7 @@ export function target() {
       (R.mutAdj || 0) +
       (R.bruxa || 0) +
       R.use.grito +
+      (R.rvUse.grito || 0) +
       (R.chaos === 'faminto' && R.ph !== 'dormindo' ? R.play.length + R.rvPlay.length : 0),
   );
 }
@@ -196,7 +202,7 @@ export function evalSide(
     s += delta;
     if (side === 'me' && cmbOn('gemeos') && new Set(cards.map((g) => g.v)).size < cards.length)
       s += 2;
-    s = calcular('soma', { lado: side }, s);
+    s = calcular('soma', { lado: side, cartas: cards }, s);
     const sc = score(s);
     if (!best || sc < best.sc) best = { sc, s, xs };
   }

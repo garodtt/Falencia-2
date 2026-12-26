@@ -33,6 +33,13 @@ export const ICONS: Record<string, ReactElement> = {
     </>
   ),
   // o resto
+  // monte: uma pilha de cartas viradas
+  deck: (
+    <>
+      <rect x="5" y="9" width="14" height="11" rx="2" />
+      <path d="M7 6h10M9 3h6" />
+    </>
+  ),
   cards: (
     <>
       <rect x="4" y="6" width="11" height="15" rx="2" />

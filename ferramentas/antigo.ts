@@ -31,6 +31,8 @@ export function versaoAntiga(random: () => number, n = 0): Adaptador {
     M: () => T.M as ReturnType<Adaptador['M']>,
     evalBoth: get('evalBoth'),
     maxPlay: get('maxPlay'),
+    ajusteSoma: () => 0,
+    minPlay: () => 1, // na versão 13 o mínimo vinha só do Caos (a conta do robô já cobre)
     bolsaCap: get('bolsaCap'),
     deckLimit: get('deckLimit'),
     gorjMax: get('gorjMax'),
@@ -40,7 +42,7 @@ export function versaoAntiga(random: () => number, n = 0): Adaptador {
     ilv: get('ilv'),
     itemW: (k) => get<(k: string) => { w: string }>('IT')(k).w,
     // a versão 13 não tinha equipáveis nem Arsenal de desbloqueados
-    ITEMS: get<Record<string, { lv?: string[]; loja?: number }>>('ITEMS'),
+    ITEMS: get<Record<string, { lv?: string[]; loja?: number; chefe?: number }>>('ITEMS'),
     desbloqueado: () => true,
     equipSlots: () => 0,
     mkCard: get('mkCard'),
