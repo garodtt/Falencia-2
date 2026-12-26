@@ -14,8 +14,8 @@ Queremos **diversidade e dificuldade**, e rivais que pareçam uma pessoa jogando
 
 1. Rivais e chefes — **decidido** (abaixo)
 2. Itens — **decidido**
-3. Magias — em conversa
-4. Caos
+3. Magias — **decidido**
+4. Caos — em conversa
 5. Aprendizado pelo desbloqueio e galeria de conquistas
 6. Árvores maiores e mais complexas
 
@@ -55,3 +55,19 @@ Queremos **diversidade e dificuldade**, e rivais que pareçam uma pessoa jogando
   Regra completa em `REGRAS.md`, seção "Arsenal: a coleção de itens".
 - **Nota Promissória:** 10 cobres agora, 15 na próxima loja. Se faltar, o agiota leva o item mais
   caro da Bolsa; sem item, leva 1 goblin do baralho até o fim da run.
+
+## Bloco 3: Magias (decidido em 25/12/2026)
+
+- **Quantidade:** o máximo possível, por volta de **100 Magias**, sem duas que façam quase o mesmo.
+- **Tipos novos de efeito:** gatilho, crescimento, transformação, pares e grupos, mão e monte,
+  contra o rival, informação, amaldiçoadas e lendárias únicas (exemplos da proposta valem).
+- **Amaldiçoadas:** sim.
+- **Crescem durante a run:** sim.
+- **Magias grandes (2 slots):** sim.
+- **Nível de Magia juntando cópias iguais:** sim.
+- **Trocar Magia durante a run:** sim, num evento novo da trilha, a **Barraca da Bruxa**, onde dá
+  para fazer as trocas.
+- **Goblins Básicos continuam sem slot:** a primeira Magia só entra quando o jogador acha um goblin
+  melhor. Isso vira um momento de aprendizado (bloco 5).
+- **Magias de + e − que já existem:** ficam algumas, para ensinar; as muito redundantes mudam
+  (Faísca e Sombra quase repetem Força e Leveza).
