@@ -36,7 +36,10 @@ balanço, bots, save da run), itens, rivais e chefes, Caos, Magias, aprendizado 
   crescimento, amaldiçoadas, lendárias únicas e a Barraca da Bruxa na trilha.
 - Etapa 5 (aprendizado e Galeria de Conquistas) — **feita** (26/12/2026, versão 21): 123
   conquistas, bestiário, cartões "Novo!", manual do Escrivão, 5 temas e 7 versos de carta.
-- Etapa 6 (árvores) — próxima.
+- Etapa 6 (árvores) — **feita** (26/12/2026, versão 22): árvores de rei com 45 habilidades,
+  território com 40 e Reino com 42, em 4 ramos com nome; maestria para os andares do rei;
+  escolhas exclusivas, habilidades-chave, ativas novas e tela nova (aproximar, arrastar, resumo).
+- Documento completo do roteiro — feito ao fim das etapas (artefato de documento).
 
 1. Rivais e chefes — **decidido** (abaixo)
 2. Itens — **decidido**

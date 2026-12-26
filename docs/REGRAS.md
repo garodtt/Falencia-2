@@ -288,7 +288,8 @@ A loja do início **não vende goblins, Magias nem pacotes**: eles só são ganh
 - Habilidades da árvore do rei e da árvore do território
 - Melhorias gerais (ex.: mais vagas na Mochila, Bolsa maior, chance de pacote em rivais comuns)
 
-- **Árvores em andares (v16):** cada árvore tem andares. Um andar só abre depois de gastar um mínimo de pontos naquela mesma árvore e de ter os nós que ele pede. O que mais facilita cravar (roubar cartas a mais, ver o monstro, margem) fica nos andares de baixo e custa mais. Ataque de um lado, defesa do outro. Tabelas completas em `PROTOTIPO.md`.
+- **Árvores grandes (v22):** 40 a 50 habilidades em cada árvore (rei, território e Reino), em 4 ramos com nome e identidade e 8 andares. Escolhas exclusivas no meio da árvore do rei, habilidades-chave com desvantagem, mais habilidades ativas e ligação com equipáveis, Magias, Caos, rivais e bestiário.
+- **Como se sobe:** só na árvore do rei, a **maestria** (partidas jogadas com aquele rei) abre os andares; o ouro compra as habilidades. Território e Reino continuam só com ouro, com andares abertos por pontos gastos na árvore. A árvore do território vale só para o rei daquela cor. Devolver pontos é de graça. Tabelas completas em `PROTOTIPO.md`.
 - **Devolver pontos:** fora da run, qualquer nível comprado nas árvores pode ser devolvido com o ouro todo de volta (do último nível para o primeiro, e só se nada comprado depender dele). Serve para testar outros caminhos sem medo de errar.
 
 Na loja do início também dá para **sacrificar** goblins da Mochila em troca de ouro, e **fundir** goblins (veja Cartas, Magias e pacotes).
