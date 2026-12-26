@@ -141,5 +141,6 @@ balanço, bots, save da run), itens, rivais e chefes, Caos, Magias, aprendizado 
 - **Exportar e importar o save** por arquivo, contra limpeza de cache. Entra na etapa 0.
 - **Proposto:** save na nuvem com Firebase (entrada automática sem cadastro, login Google
   opcional para outro aparelho) e registro anônimo das runs para ver onde as pessoas empacam e
-  calibrar o jogador médio dos bots. Opcional: gravações de tela com PostHog. Com aviso de coleta
-  e opção de desligar (LGPD). Depende de o Gabriel criar o projeto no Firebase.
+  calibrar o jogador médio dos bots. Com aviso de coleta e opção de desligar (LGPD).
+- **Decidido:** Firebase, **só o registro das runs** (sem gravação de tela). O Gabriel está criando
+  o projeto (passo a passo enviado em 25/12/2026); falta a configuração (`firebaseConfig`).

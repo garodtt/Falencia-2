@@ -12,6 +12,7 @@ import { TooltipProvider } from '../app/components/tooltip/Tooltip.tsx';
 import { INK, MAGIC, PAPER, STAMP } from '../app/components/variants.ts';
 import type { Card } from '../game/types.ts';
 import { CENAS } from './scenes.ts';
+import { SaveArquivo } from '../app/components/SaveArquivo.tsx';
 import { TemaMenu } from '../app/components/TemaMenu.tsx';
 
 // cartas fixas (não sorteiam): uma de cada raridade e território, com Magias variadas
@@ -167,6 +168,7 @@ export function Sandbox() {
         </Sec>
 
         <Sec id="pecas" title="Peças">
+          <SaveArquivo />
           <div className="flex flex-wrap gap-2">
             <button type="button" className={STAMP}>
               Carimbo

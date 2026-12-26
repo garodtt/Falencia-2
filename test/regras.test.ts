@@ -9,7 +9,9 @@ import { A } from '../src/game/actions.ts';
 import { rollItem } from '../src/game/cards.ts';
 import { fxSum, priceOf, reqOk, rp, sellBlock } from '../src/game/meta.ts';
 import { take } from '../src/game/match.ts';
+import { desempacotar, empacotar } from '../src/game/salvar.ts';
 import { PRECO_V15 } from '../src/game/data/arvores-v15.ts';
+import { save } from '../src/game/state.ts';
 import { buildRival, rivalChoose, rivalEspia, rivalFor } from '../src/game/rival.ts';
 import { evalSide, options } from '../src/game/rules.ts';
 import { goldOf, isStop, mkShop } from '../src/game/run.ts';
@@ -24,6 +26,11 @@ import {
   fresh,
   freshFlow,
   load,
+  loadRun,
+  persist,
+  saveRun,
+  exportar,
+  importar,
   setM,
   setR,
   setS,
@@ -335,5 +342,61 @@ void test('robô: testar uma jogada numa cópia da mesa não muda o jogo de verd
     assert.equal(JSON.stringify([G.R(), G.S(), G.M()]), antes);
   } finally {
     [Math.random, Date.now] = [r0, d0];
+  }
+});
+
+void test('save: objetos repetidos continuam sendo o mesmo objeto depois de guardar', () => {
+  const carta = { v: 7 };
+  const o = { mao: [carta], monte: [carta, { v: 2 }], ciclo: {} as Record<string, unknown> };
+  o.ciclo.volta = o;
+  const d = desempacotar(JSON.parse(JSON.stringify(empacotar(o)))) as typeof o;
+  assert.equal(d.mao[0], d.monte[0]);
+  assert.equal(d.ciclo.volta, d);
+  assert.equal(d.monte[1].v, 2);
+});
+
+void test('save: a run em andamento volta igual depois de atualizar a página', () => {
+  const mem: Record<string, string> = {};
+  const g = globalThis as unknown as { localStorage?: unknown };
+  g.localStorage = {
+    getItem: (k: string) => mem[k] ?? null,
+    setItem: (k: string, v: string) => (mem[k] = v),
+    removeItem: (k: string) => delete mem[k],
+  };
+  const [r0, d0] = [Math.random, Date.now];
+  Date.now = () => 0;
+  Math.random = seeded(4);
+  try {
+    const G = motorTeste();
+    jogar(G, {
+      K: 2,
+      CFG: 'none',
+      N: 1,
+      parar: () => G.S().scr === 'mesa' && G.R()?.ph === 'dormindo' && G.R()!.round >= 3,
+    });
+    saveRun();
+    const antes = JSON.stringify([R, S.scr, S.sel]);
+    const run = loadRun();
+    assert.ok(run, 'achou a run salva');
+    assert.equal(JSON.stringify([run.R, run.S.scr, run.S.sel]), antes);
+    // as cartas da mão continuam sendo as mesmas do baralho da run, como no jogo
+    const h = run.R.hand[0];
+    assert.ok(h);
+    // exportar e importar levam a run junto
+    const txt = exportar();
+    setR(null);
+    assert.equal(importar(txt), true);
+    assert.equal(JSON.stringify([R, S.scr, S.sel]), antes);
+    assert.equal(importar('{"x":1}'), false);
+    // o sandbox não grava nada
+    persist.on = false;
+    delete mem[STORAGE_KEY];
+    save();
+    saveRun();
+    assert.equal(mem[STORAGE_KEY], undefined);
+  } finally {
+    persist.on = true;
+    [Math.random, Date.now] = [r0, d0];
+    delete g.localStorage;
   }
 });

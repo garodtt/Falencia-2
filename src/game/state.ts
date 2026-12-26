@@ -4,9 +4,14 @@
 // S: o fluxo de telas (tela atual, janela aberta, seleção da mão). Não vai para o localStorage.
 import { UPS } from './data/arvores.ts';
 import { PRECO_V15 } from './data/arvores-v15.ts';
+import { desempacotar, empacotar } from './salvar.ts';
 import type { Flow, Meta, Run } from './types.ts';
 
 export const STORAGE_KEY = 'falencia-roguelike-v2';
+// a run em andamento, guardada a cada jogada para continuar depois de atualizar a página.
+// Mudou o formato da run (campos novos em Run ou Flow)? Suba RUN_V: a run salva antes é descartada.
+export const RUN_KEY = 'falencia-run';
+export const RUN_V = 1;
 // versão das árvores de rei e território: quando muda, o que foi comprado volta em ouro
 export const ARVORES = 16;
 
@@ -74,7 +79,10 @@ export const hooks: { render: () => void; sfx: (kind: string) => void } = {
   render: () => {},
   sfx: () => {},
 };
-export const render = () => hooks.render();
+export const render = () => {
+  hooks.render();
+  saveRun();
+};
 
 let toastId = 0;
 // recado rápido no rodapé; a tela some com ele sozinha depois de alguns segundos
@@ -98,20 +106,76 @@ const store = (): Storage | null => {
   }
 };
 
+// o sandbox monta estados de mentira: com persist.on = false nada é gravado (sem apagar o save)
+export const persist = { on: true };
+
 export function save() {
+  if (!persist.on) return;
   try {
     store()?.setItem(STORAGE_KEY, JSON.stringify(M));
   } catch {}
+}
+
+// grava a run atual (ou apaga, se não houver). Com uma janela esperando resposta de um item
+// (modalAfter é uma função) não grava: fica valendo a última jogada completa.
+export function saveRun() {
+  const st = persist.on ? store() : null;
+  if (!st) return;
+  try {
+    if (!R) st.removeItem(RUN_KEY);
+    else if (!S.modalAfter) st.setItem(RUN_KEY, JSON.stringify(pacoteRun()));
+  } catch {}
+}
+const pacoteRun = () => ({
+  v: RUN_V,
+  R: empacotar({ ...R, log: R.log.slice(0, 40) }),
+  S: empacotar({ ...S, modalAfter: null, toast: null }),
+});
+// a run salva, se houver e for do formato atual
+export function loadRun(): { R: Run; S: Flow } | null {
+  try {
+    return abrirRun(JSON.parse(store()?.getItem(RUN_KEY) || 'null'));
+  } catch {
+    return null;
+  }
+}
+function abrirRun(p: unknown): { R: Run; S: Flow } | null {
+  const o = p as { v?: number; R?: unknown; S?: unknown } | null;
+  if (!o || o.v !== RUN_V || !o.R) return null;
+  return {
+    R: desempacotar(o.R) as Run,
+    S: { ...freshFlow(), ...(desempacotar(o.S) as Flow), modalAfter: null },
+  };
+}
+
+// o progresso inteiro num texto (para baixar em arquivo) e de volta
+export function exportar(): string {
+  return JSON.stringify({ jogo: 'falencia-roguelike', v: 1, M, run: R ? pacoteRun() : null });
+}
+export function importar(txt: string): boolean {
+  try {
+    const o = JSON.parse(txt) as { jogo?: string; M?: Meta; run?: unknown };
+    if (o.jogo !== 'falencia-roguelike' || !o.M) return false;
+    setM(load(JSON.stringify(o.M)));
+    const run = abrirRun(o.run);
+    setR(run ? run.R : null);
+    setS(run ? run.S : freshFlow());
+    save();
+    saveRun();
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 // cores de papel do v13 (os folhetos antigos guardavam a cor em hex)
 const OLD_PAPER = ['#e8957f', '#a9c97f', '#8fb3d6', '#ecc75a'];
 
 // lê o que estiver salvo e completa o que faltar (saves de versões antigas)
-export function load(): Meta {
+export function load(raw: string | null = store()?.getItem(STORAGE_KEY) ?? null): Meta {
   let m: Meta;
   try {
-    m = JSON.parse(store()?.getItem(STORAGE_KEY) || 'null') || fresh();
+    m = JSON.parse(raw || 'null') || fresh();
   } catch {
     m = fresh();
   }
