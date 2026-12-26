@@ -18,11 +18,13 @@
 //   marg1   margem ±1 na 1ª rodada de cada partida
 //   monte   goblins da cor do rei a mais no monte (só na partida)
 import type { SkillNode } from '../types.ts';
+import { KSK2, TSK2, UPS2 } from './arvores2.ts';
+import { textosNo } from './arvoreTpl.ts';
 
 // pontos gastos na mesma árvore para abrir cada andar (índice = andar)
 export const PTS_REI = [0, 0, 3, 7, 12, 18, 24];
-export const PTS_TERR = [0, 0, 2, 5, 9, 14];
-export const PTS_REINO = [0, 0, 2, 5, 9, 14];
+export const PTS_TERR = [0, 0, 2, 5, 9, 14, 20, 27, 35]; // v22: até o andar 8
+export const PTS_REINO = [0, 0, 2, 5, 9, 14, 20, 27, 35];
 
 export const UPS: Record<string, SkillNode> = {
   mochila: {
@@ -1597,3 +1599,28 @@ export const TSK: Record<string, SkillNode> = {
     ex: 'ty',
   },
 };
+
+// v22: as árvores crescem para 40 a 50 habilidades cada (data/arvores2.ts); o texto de cada nível
+// dos nós novos sai do modelo de efeito
+for (const [alvo, novos] of [
+  [KSK, KSK2],
+  [TSK, TSK2],
+  [UPS, UPS2],
+] as const)
+  for (const [id, n] of Object.entries(novos))
+    alvo[id] = { ...n, lv: n.lv || textosNo(n.ef as never) };
+
+// v22: ramos de cada árvore (colunas), com nome; a cor da tela vem do índice
+export const RAMOS: Record<string, string[]> = {
+  k0: ['Brutamontes', 'Atordoador', 'Cabeçada', 'Couraça'],
+  k1: ['Raízes', 'Compostagem', 'Esporos', 'Casca'],
+  k2: ['Olho no Cobre', 'Leitura', 'Mira', 'Cautela'],
+  k3: ['Juros', 'Suborno', 'Pé-de-Meia', 'Seguro'],
+  c0: ['Golpe', 'Chama', 'Couro', 'Guerra'],
+  c1: ['Brotos', 'Folhagem', 'Raiz', 'Mata'],
+  c2: ['Maré', 'Estudo', 'Gelo', 'Porto'],
+  c3: ['Cobre', 'Mercado', 'Cofre', 'Negócios'],
+  r: ['Baralho', 'Itens', 'Defesa', 'Magias e Caos'],
+};
+// v22: maestria: partidas jogadas com o rei para abrir cada andar da árvore dele
+export const XP_REI = [0, 0, 6, 15, 30, 50, 75, 105, 140];

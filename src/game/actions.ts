@@ -42,6 +42,8 @@ import { copiaTemp, USAR } from './itensFx.ts';
 import './rivalFx.ts';
 import './caosFx.ts';
 import './magiaFx.ts';
+import './arvoreFx.ts';
+import { ATIVAS } from './arvoreFx.ts';
 import { conta, itemUsado, magiaEquipada, novo, recorde, versoLiberado } from './conquistas.ts';
 import { unlock } from './missoes.ts';
 import { pick, rnd, shuf, uid } from './rng.ts';
@@ -589,7 +591,16 @@ export const A = {
     const gastar = () => {
       R.uses[v] = (R.uses[v] || 0) + 1;
     };
-    const nm = (KSK[v] || TSK[v]).n;
+    const nm = (KSK[v] || TSK[v] || UPS[v]).n;
+    // v22: ativas novas das árvores (modelo 'ativa')
+    const ea = (KSK[v] || TSK[v] || UPS[v]).ef?.find((x) => x[0] === 'ativa');
+    if (ea) {
+      if (!ATIVAS[String(ea[1])](nm)) return toast('Não dá para usar agora.');
+      gastar();
+      R.log.unshift(`Você usou ${nm}.`);
+      render();
+      return;
+    }
     if ((v === 'a_lupa' || v === 'ov_prev') && R.chaos === 'nevoa') {
       toast('A Névoa do Pântano não deixa ver o monstro.');
       return;

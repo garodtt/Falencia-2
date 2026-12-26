@@ -2,7 +2,8 @@
 // capacidades (baralho, Mochila, Bolsa) e usos das habilidades ativas.
 import { BOLSA } from './data/base.ts';
 import { calcular } from './efeitos.ts';
-import { KSK, PTS_REI, PTS_REINO, PTS_TERR, TSK, UPS } from './data/arvores.ts';
+import { KSK, PTS_REINO, PTS_TERR, TSK, UPS, XP_REI } from './data/arvores.ts';
+import { nv } from './data/arvoreTpl.ts';
 import { KINGS } from './data/reis.ts';
 import { M, R } from './state.ts';
 import type { FxKey, SkillNode } from './types.ts';
@@ -35,10 +36,16 @@ export const treeOf = (id: string): string[] => {
 // pontos (níveis) gastos numa árvore, e quantos o andar deste nó pede
 export const treePts = (id: string) => treeOf(id).reduce((a, x) => a + lvOf(x), 0);
 export const tierPts = (id: string) =>
-  (UPS[id] ? PTS_REINO : KSK[id] ? PTS_REI : PTS_TERR)[NODE(id).tier || 1] || 0;
+  KSK[id] ? 0 : (UPS[id] ? PTS_REINO : PTS_TERR)[NODE(id).tier || 1] || 0;
+// v22: maestria do rei (partidas jogadas com ele) e a que o andar do nó pede
+export const xpRei = (k: number) => (M.xp && M.xp[k]) || 0;
+export const xpPede = (id: string) => (KSK[id] ? XP_REI[NODE(id).tier || 1] || 0 : 0);
 export const reqOk = (id: string) => {
   const n = NODE(id);
-  if (treePts(id) - lvOf(id) < tierPts(id)) return false;
+  // árvore de rei: a maestria abre os andares; território e Reino: pontos gastos na árvore
+  if (KSK[id]) {
+    if (xpRei(KSK[id].k!) < xpPede(id)) return false;
+  } else if (treePts(id) - lvOf(id) < tierPts(id)) return false;
   if (n.req && !n.req.every(reqPass)) return false;
   if (n.reqAny && !n.reqAny.some(reqPass)) return false;
   return true;
@@ -90,8 +97,17 @@ export const ks = (k: string) => (KSK[k] && KSK[k].k === M.rei ? M.ks[k] || 0 : 
 export const tl = (k: string) =>
   TSK[k] && M.rei != null && TSK[k].c === KINGS[M.rei].cor ? M.ks[k] || 0 : 0;
 
+// v22: ativa nova (modelo 'ativa' em `ef`): usos por partida pelo nível
+const usosEf = (k: string) => {
+  const n = KSK[k] || TSK[k] || UPS[k];
+  const e = n && n.ef && n.ef.find((x) => x[0] === 'ativa');
+  if (!e) return 0;
+  const l = UPS[k] ? M.up[k] || 0 : KSK[k] ? ks(k) : tl(k);
+  return l ? nv(e[2], l - 1) : 0;
+};
 export const usesMax = (k: string) =>
-  !(KSK[k] ? ks(k) : tl(k))
+  usosEf(k) ||
+  (!(KSK[k] ? ks(k) : tl(k))
     ? 0
     : k === 'a_lupa'
       ? tl(k)
@@ -107,7 +123,7 @@ export const usesMax = (k: string) =>
               ? ks(k) >= 2
                 ? 2
                 : 1
-              : 1;
+              : 1);
 export const usesLeft = (k: string) => (R && R.uses ? usesMax(k) - (R.uses[k] || 0) : 0);
 
 export const deckLimit = () => 20 + 2 * ((M && M.up && M.up.baralho) || 0);

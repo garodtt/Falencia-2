@@ -13,6 +13,8 @@ import { desempacotar, empacotar } from '../src/game/salvar.ts';
 import { calcular, disparar, registrarFonte, tirarFonte } from '../src/game/efeitos.ts';
 import type { Efeito } from '../src/game/efeitos.ts';
 import { PRECO_V15 } from '../src/game/data/arvores-v15.ts';
+import { KSK, TSK, UPS } from '../src/game/data/arvores.ts';
+import { refazerArvores } from '../src/game/arvoreFx.ts';
 import { save } from '../src/game/state.ts';
 import {
   alvosRival,
@@ -160,7 +162,11 @@ void test('chefes: a cada 5 partidas; complexo a cada 10; o Rei Falido na 50', (
 
 void test('rival da partida 1 tem 7 cartas; da 21 em diante ganha margem ±1', () => {
   assert.equal(buildRival(1).hand.length, 7);
-  assert.ok(!buildRival(19).pows.includes('trolls'));
+  // (os Trolls da Caverna têm a margem como poder próprio; a região é que dá a todos)
+  let r19 = buildRival(19);
+  while (r19.n === 'Trolls da Caverna' || (r19.par && r19.par.n === 'Trolls da Caverna'))
+    r19 = buildRival(19);
+  assert.ok(!r19.pows.includes('trolls'));
   assert.ok(buildRival(22).pows.includes('trolls'));
   assert.ok(buildRival(17).pows.includes('escudeiros'));
 });
@@ -185,19 +191,20 @@ void test('preços da loja: tabela × 0,8, de 5 em 5', () => {
   assert.equal(priceOf('mochila'), 30);
 });
 
-void test('árvore: cada andar pede pontos gastos na mesma árvore, além do nó de cima', () => {
+void test('árvore: o andar da árvore do rei abre com a maestria; território e Reino, com pontos', () => {
   M.rei = 0;
   M.ouro = 5000;
-  assert.equal(reqOk('qc_furia'), false);
+  M.xp = { 0: 0 };
   A.buyNode('qc_brigao');
-  A.buyNode('qc_brigao');
-  assert.equal(reqOk('qc_furia'), false, '2 pontos ainda não abrem o andar 2');
-  A.buyNode('mp_raiz'); // ponto de outra árvore não conta
-  assert.equal(reqOk('qc_furia'), false);
-  A.buyNode('qc_cranio');
-  assert.equal(reqOk('qc_furia'), true);
+  assert.equal(reqOk('qc_furia'), false, 'sem maestria o andar 2 não abre');
+  M.xp = { 0: 6 };
+  assert.equal(reqOk('qc_furia'), true, 'maestria 6 abre o andar 2');
   assert.equal(reqOk('qc_fome'), false, 'Fome de Briga pede Couro de Javali');
-  assert.equal(reqOk('qc_carn'), false, 'o final pede 24 pontos');
+  assert.equal(reqOk('qc_carn'), false, 'o final pede maestria 75');
+  M.xp = { 0: 140 };
+  assert.equal(reqOk('qc_lenda'), false, 'andar 8 aberto, mas pede o nó de cima');
+  // território continua com pontos
+  assert.equal(reqOk('v_recr'), false);
 });
 
 void test('teto: ao cravar você tira no máximo 3 cartas do rival; por aproximação, 2', () => {
@@ -811,4 +818,47 @@ void test('v21: o bestiário anota o rival e o cartão Novo! aparece uma vez só
   S.novo = null;
   novo('chefe');
   assert.equal(S.novo, null);
+});
+
+void test('v22: árvores com 40 a 50 habilidades, ramos, escolhas no meio e habilidades-chave', () => {
+  for (let k = 0; k < 4; k++) {
+    const n = Object.values(KSK).filter((x) => x.k === k);
+    assert.ok(n.length >= 40 && n.length <= 50, `rei ${k}: ${n.length}`);
+    assert.ok(
+      n.some((x) => x.chave && (x.lv || []).some((t) => t.includes('Custo'))),
+      'chave com custo',
+    );
+    assert.ok(
+      n.some((x) => x.ex && (x.tier || 0) < 6),
+      'escolha exclusiva no meio',
+    );
+    assert.ok(n.filter((x) => x.act).length >= 3, 'ativas');
+    const t = Object.values(TSK).filter((x) => x.c === k);
+    assert.ok(t.length >= 40 && t.length <= 50, `território ${k}: ${t.length}`);
+  }
+  const r = Object.keys(UPS).length;
+  assert.ok(r >= 40 && r <= 50, `Reino: ${r}`);
+});
+
+void test('v22: habilidade nova: Punho Fechado soma no goblin Vermelho jogado sozinho', () => {
+  M.rei = 0;
+  M.ks = { qc_punho: 2 };
+  runMin({ round: 2 } as Partial<Run>);
+  refazerArvores();
+  assert.equal(evalSide([gob(7, 0)], [], ctx(30), 0, 'me').sum, 7 + 2);
+  assert.equal(
+    evalSide([gob(7, 0), gob(5, 1)], [], ctx(30), 0, 'me').sum,
+    12,
+    'acompanhado não vale',
+  );
+  M.ks = {};
+  refazerArvores();
+});
+
+void test('v22: cada partida jogada com o rei dá 1 de maestria', () => {
+  M.rei = 1;
+  M.xp = { 1: 3 };
+  runMin({ rv: { n: 'X', pows: [], boss: 0 } as unknown as Run['rv'] } as Partial<Run>);
+  disparar('fimPartida', { lado: 'me', venceu: false });
+  assert.equal(M.xp[1], 4);
 });

@@ -7,7 +7,7 @@ import { IT } from './data/itens.ts';
 import { MAG } from './data/magias.ts';
 import { hasM, rollItem } from './cards.ts';
 import type { Contexto, Efeito, Lado } from './efeitos.ts';
-import { registrarFonte } from './efeitos.ts';
+import { calcular, registrarFonte } from './efeitos.ts';
 import { conta } from './conquistas.ts';
 import { darItem } from './run.ts';
 import { rnd } from './rng.ts';
@@ -24,6 +24,7 @@ const jogo = () => R.play || [];
 const cresce = (g: Card, k: string, d: number, max: number) => {
   g.cresce = g.cresce || {};
   const antes = g.cresce[k] || 0;
+  d = calcular('cresce', { lado: 'me' }, d);
   g.cresce[k] = max ? Math.min(max, antes + d) : antes + d;
   if (g.cresce[k] !== antes) conta('cresc');
   return g.cresce[k] !== antes;

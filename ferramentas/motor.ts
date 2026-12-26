@@ -5,7 +5,7 @@ import { CMK, COMBOS } from '../src/game/combos.ts';
 import { KSK, TSK, UPS } from '../src/game/data/arvores.ts';
 import { IT, ITEMS, ib, ilv } from '../src/game/data/itens.ts';
 import { KINGS } from '../src/game/data/reis.ts';
-import { bolsaCap, canBuy, deckLimit, equipSlots, priceOf } from '../src/game/meta.ts';
+import { bolsaCap, canBuy, deckLimit, equipSlots, priceOf, usesLeft } from '../src/game/meta.ts';
 import { calcular } from '../src/game/efeitos.ts';
 import { resetUid } from '../src/game/rng.ts';
 import { evalBoth, maxPlay, minPlay } from '../src/game/rules.ts';
@@ -89,6 +89,11 @@ export function motorNovo(): Adaptador {
     maxPlay,
     minPlay,
     precoBruxa,
+    ativasNovas: () =>
+      [...Object.keys(KSK), ...Object.keys(TSK), ...Object.keys(UPS)].filter(
+        (id) =>
+          (KSK[id] || TSK[id] || UPS[id]).ef?.some((e) => e[0] === 'ativa') && usesLeft(id) > 0,
+      ),
     ajusteSoma: (cards) => calcular('soma', { lado: 'me', cartas: cards }, 0),
     bolsaCap,
     deckLimit,

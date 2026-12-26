@@ -12,6 +12,8 @@ import { cleanKit, misCheck } from './missoes.ts';
 import { pick, rnd, uid } from './rng.ts';
 import { buildRival, rivalFor, sortearChefes } from './rival.ts';
 import { conta, itemUsado, novo, recorde } from './conquistas.ts';
+import { efValor } from './arvoreFx.ts';
+import { calcular } from './efeitos.ts';
 import { M, R, S, VERSAO, hooks, render, save, setR, toast } from './state.ts';
 import type { ResumoRun } from './state.ts';
 import type { Card, GoldParts, Modal, Run } from './types.ts';
@@ -62,7 +64,12 @@ export function startRun() {
   const ini: string[] = [];
   for (let i = 0; i < (M.up.bolsaIni || 0) && ini.length < bolsaCap(); i++)
     ini.push(rollItem(0.15, true));
-  const equip = M.kit.map((k) => ((M.forja || {})[k] > 1 ? `${k}:${M.forja![k]}` : k));
+  // v22: o Ferreiro (árvores) faz os equipáveis começarem 1 nível acima
+  const mais = efValor('equipNivel') ? 1 : 0;
+  const equip = M.kit.map((k) => {
+    const l = Math.min(((M.forja || {})[k] || 1) + mais, (ITEMS[k].lv || [k]).length);
+    return l > 1 ? `${k}:${l}` : k;
+  });
   // o resto da run (rival, aposta, mão...) entra em prepMatch e startMatch
   const run: Partial<Run> = {
     n: 1,
@@ -152,7 +159,10 @@ export function mkShop() {
   const nI = 4 + (M.up.merc ? 1 : 0) + (ks('do_mercd') ? 2 : 0);
   for (let i = 0; i < nI; i++) {
     const k = rollItem(i === 0 && ks('do_mercd') ? 1 : rareP);
-    its.push({ k, p: Math.max(1, Math.ceil(itemPrice(k) * disc)) });
+    its.push({
+      k,
+      p: Math.max(1, calcular('precoLoja', { lado: 'me' }, Math.ceil(itemPrice(k) * disc))),
+    });
   }
   const ml = tl('y_merc');
   if (ml) its.unshift({ k: rollItem(ml === 1 ? 0 : ml === 2 ? 0.5 : 1), p: 0, free: 1 });
@@ -210,8 +220,11 @@ export function goldOf(): { parts: GoldParts; gain: number } {
     w: 6 * R.wins,
     b: 20 * R.bosses,
     m: Math.round((0.1 * (M.up.tesouro || 0) + (tl('y_cofre') ? 0.5 : 0)) * 100),
+    h: calcular('ouroFim', { lado: 'me' }, 0),
   };
-  const gain = Math.round((parts.v + parts.c + parts.d + parts.w + parts.b) * (1 + parts.m / 100));
+  const gain = Math.round(
+    (parts.v + parts.c + parts.d + parts.w + parts.b + (parts.h || 0)) * (1 + parts.m / 100),
+  );
   return { parts, gain };
 }
 
@@ -314,7 +327,7 @@ export function barraca() {
   }
   return { of, feitas: 0 };
 }
-export const precoBruxa = (k: string) => 6 + 4 * MAG[k].r;
+export const precoBruxa = (k: string) => calcular('precoBruxa', { lado: 'me' }, 6 + 4 * MAG[k].r);
 
 // ---------- o folheto de cordel do fim da run ----------
 

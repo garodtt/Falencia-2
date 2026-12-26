@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { A, gorjCost, gorjMax, gorjVal } from '../../game/actions.ts';
-import { KSK, TSK } from '../../game/data/arvores.ts';
+import { KSK, TSK, UPS } from '../../game/data/arvores.ts';
 import { CHAOS } from '../../game/data/caos.ts';
 import { KINGS } from '../../game/data/reis.ts';
 import { chT } from '../../game/match.ts';
@@ -36,6 +36,9 @@ function Skills() {
   const act = [
     ...Object.keys(KSK).filter((x) => KSK[x].act && ks(x)),
     ...ACTIVE_T.filter((x) => tl(x)),
+    // v22: ativas novas do território e do Reino
+    ...Object.keys(TSK).filter((x) => TSK[x].ef && TSK[x].act && !ACTIVE_T.includes(x) && tl(x)),
+    ...Object.keys(UPS).filter((x) => UPS[x].act && M.up[x]),
   ];
   const pas = [
     ...Object.keys(KSK)
@@ -89,7 +92,7 @@ function Skills() {
               onClick={() => A.skill(x)}
             >
               <Icon name="spark" />
-              {(KSK[x] || TSK[x]).n} {usesLeft(x)}/{usesMax(x)}
+              {(KSK[x] || TSK[x] || UPS[x]).n} {usesLeft(x)}/{usesMax(x)}
             </button>
           ))}
         </div>

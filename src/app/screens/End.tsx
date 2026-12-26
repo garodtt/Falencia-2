@@ -22,6 +22,7 @@ export function End() {
           [gp.d, 'Bônus da Dente-de-Ouro'],
           [gp.w, `Vitórias (${R.wins} × 6)`],
           [gp.b, `Chefes (${R.bosses} × 20)`],
+          [gp.h || 0, 'Habilidades das árvores'],
         ] as [number, string][]
       ).filter((x) => x[0])
     : [];

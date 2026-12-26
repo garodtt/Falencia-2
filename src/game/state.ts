@@ -2,7 +2,7 @@
 // M: meta (Mochila, ouro, árvores...), fica no localStorage entre as runs.
 // R: a run em andamento. É null fora de uma run (no balcão); quem roda nessa hora checa `R &&`.
 // S: o fluxo de telas (tela atual, janela aberta, seleção da mão). Não vai para o localStorage.
-import { UPS } from './data/arvores.ts';
+import { KSK, UPS, XP_REI } from './data/arvores.ts';
 import { PRECO_V15 } from './data/arvores-v15.ts';
 import { desempacotar, empacotar } from './salvar.ts';
 import type { Flow, Meta, Run } from './types.ts';
@@ -233,6 +233,25 @@ export function load(raw: string | null = store()?.getItem(STORAGE_KEY) ?? null)
     m.forja = forja;
     m.kit = [];
     m.arsV = 2;
+  }
+  // v22: maestria. Quem já jogava ganha a maestria dos andares que já tinha comprado, e mais 3
+  // partidas por run jogada para cada rei liberado.
+  if (!m.xpV) {
+    m.xp = m.xp || {};
+    for (const k of m.reis || []) {
+      const top = Math.max(
+        0,
+        ...Object.keys(m.ks || {})
+          .filter((id) => KSK[id] && KSK[id].k === k && (m.ks[id] || 0) > 0)
+          .map((id) => KSK[id].tier || 1),
+      );
+      m.xp[k] = Math.max(
+        m.xp[k] || 0,
+        XP_REI[top] || 0,
+        Math.floor((3 * (m.runs || 0)) / Math.max(1, m.reis.length)),
+      );
+    }
+    m.xpV = 1;
   }
   // v16: árvores de rei e território novas; tudo o que foi comprado nelas volta em ouro
   if ((m.arv || 0) < ARVORES) {

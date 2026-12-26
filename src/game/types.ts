@@ -156,6 +156,8 @@ export interface SkillNode {
   k?: number; // rei (habilidades de rei)
   c?: number; // cor (habilidades de território)
   fx?: NodeFx; // efeitos simples (data/arvores.ts explica cada um)
+  ef?: [string, ...(number | number[] | string)[]][]; // v22: modelos de efeito (data/arvoreTpl.ts)
+  chave?: number; // v22: habilidade-chave (forte, com desvantagem)
 }
 
 export type FxKey =
@@ -216,6 +218,8 @@ export interface Meta {
   mv?: Record<string, number>; // Magias já equipadas
   vistos?: Record<string, number>; // cartões "Novo!" já vistos
   verso?: string; // verso de carta escolhido
+  xp?: Record<number, number>; // v22: maestria (partidas jogadas com cada rei)
+  xpV?: number;
   som?: boolean;
   cordeis?: Cordel[];
 }
@@ -281,6 +285,7 @@ export interface GoldParts {
   w: number;
   b: number;
   m: number;
+  h?: number; // v22: habilidades das árvores (ouro por partida vencida)
 }
 
 export interface Run {

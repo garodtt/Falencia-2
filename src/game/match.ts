@@ -31,6 +31,7 @@ import {
 import { KINGS } from './data/reis.ts';
 import { ajustarResultado, calcular, disparar } from './efeitos.ts';
 import { conta, encontro, facanha, novo } from './conquistas.ts';
+import { efValor } from './arvoreFx.ts';
 import { combo, ctxNow, evalBoth, evalSide, pw, target } from './rules.ts';
 import { finishRun } from './run.ts';
 import { M, R, S, render, save, toast } from './state.ts';
@@ -845,12 +846,19 @@ function proximoCaos() {
   const forcado = R.forceNext;
   R.forceNext = null;
   R.next = forcado || nextChaos();
-  if (!forcado && R.n >= 4 && !pw('feiticeiras') && !pw('magocaos') && Math.random() < 0.25) {
+  const escolhe = efValor('escolheCaos') > 0; // v22: habilidade das árvores
+  if (
+    !forcado &&
+    R.n >= 4 &&
+    !pw('feiticeiras') &&
+    !pw('magocaos') &&
+    Math.random() < (escolhe ? 0.4 : 0.25)
+  ) {
     let b = nextChaos();
     for (let i = 0; b === R.next && i < 5; i++) b = nextChaos();
     if (b !== R.next) {
       const op = [R.next, b];
-      if (R.rv.hand.length > R.hand.length) {
+      if (R.rv.hand.length > R.hand.length && !escolhe) {
         R.next = CHAOS[op[1]].tier > CHAOS[op[0]].tier ? op[1] : op[0];
         R.log.unshift(
           `Saíram 2 Caos e ${R.rv.n}, na frente nas cartas, escolheu: ${CHAOS[R.next].n}.`,

@@ -20,6 +20,7 @@ export interface Adaptador {
   // o que os efeitos somam ou tiram da soma destes goblins (rival que mexe na sua soma, equipáveis)
   ajusteSoma: (cards: Card[]) => number;
   precoBruxa: (k: string) => number;
+  ativasNovas: () => string[]; // v22: ativas das árvores com uso sobrando
   bolsaCap: () => number;
   deckLimit: () => number;
   gorjMax: () => number;
@@ -272,6 +273,8 @@ export function jogar(G: Adaptador, o: Opcoes): Resultado {
       }
       if (S.scr === 'mesa') {
         if (R.ph === 'dormindo') {
+          // v22: ativas novas das árvores: usa metade das vezes
+          for (const id of G.ativasNovas()) if (Math.random() < 0.5) A.skill(id);
           for (const sk of [
             'a_lupa',
             'ov_prev',

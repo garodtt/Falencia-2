@@ -41,6 +41,10 @@ export type Calculo =
   | 'rvMinJogar' // goblins que o rival tem que jogar (Corda)
   | 'minJogar' // goblins que o jogador tem que jogar (Iara)
   | 'descRodada' // descartes que valem nesta rodada (Mão Leve, Peia)
+  | 'ouroFim' // v22: ouro a mais no fim da run (habilidades)
+  | 'precoBruxa' // v22: preço de uma Magia na Barraca da Bruxa
+  | 'precoLoja' // v22: preço de um item na loja do caminho
+  | 'cresce' // v22: quanto uma Magia que cresce cresce de uma vez
   | 'alvo' // o valor do monstro antes de itens e passivas (Caos de monstro)
   | 'semItens' // 1 = o jogador não pode usar itens agora (Monges, Pisadeira)
   | 'bolsa' // vagas da Bolsa
@@ -106,9 +110,11 @@ export function ajustarResultado(r: Resultado): Resultado {
 export function calcular(k: Calculo, c: Contexto, base: number): number {
   if (!fontes.length) return base;
   let v = base;
-  for (const e of ativos()) {
-    const f = e.calc?.[k];
-    if (f) v = f(c, v);
-  }
+  // sem montar lista nova: este cálculo roda milhares de vezes por rodada
+  for (const fonte of fontes)
+    for (const e of fonte()) {
+      const f = e.calc && e.calc[k];
+      if (f) v = f(c, v);
+    }
   return v;
 }

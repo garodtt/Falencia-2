@@ -165,6 +165,11 @@ const CONQUISTAS: Efeito = {
       if (R.coins >= 100) feito('banco');
     },
     fimPartida: (c) => {
+      // v22: maestria: cada partida jogada com o rei conta para abrir os andares da árvore dele
+      if (M.rei != null) {
+        M.xp = M.xp || {};
+        M.xp[M.rei] = (M.xp[M.rei] || 0) + 1;
+      }
       if (!c.venceu) return;
       conta('part');
       if (M.rei != null) conta(`part_${M.rei}`);

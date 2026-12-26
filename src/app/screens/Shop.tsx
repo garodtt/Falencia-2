@@ -1,9 +1,10 @@
 import { Tabs } from 'radix-ui';
 import { A } from '../../game/actions.ts';
-import { KSK, TSK, UPS } from '../../game/data/arvores.ts';
+import { KSK, RAMOS, TSK, UPS } from '../../game/data/arvores.ts';
 import { COR } from '../../game/data/base.ts';
 import { KINGS } from '../../game/data/reis.ts';
 import { CMK, COMBOS, cmbActive, cmbSlots } from '../../game/combos.ts';
+import { xpRei } from '../../game/meta.ts';
 import { M, S } from '../../game/state.ts';
 import { KingPicker } from '../components/KingPicker.tsx';
 import { SkillTree } from '../components/SkillTree.tsx';
@@ -140,22 +141,25 @@ export function Shop() {
             <b>{k.hab}</b> (base): {k.txt}
           </p>
           <p className="m-0 text-small text-page-ink-2">
-            Ataque à esquerda, defesa à direita. Cada andar pede pontos gastos nesta árvore; o que
-            mais facilita cravar fica lá embaixo.
+            Quatro ramos, com nome e cor. Cada andar desta árvore abre com a maestria do rei: as
+            partidas jogadas com ele (você tem {xpRei(M.rei!)}). O ouro compra as habilidades.
           </p>
-          <SkillTree ids={Object.keys(KSK).filter((x) => KSK[x].k === M.rei)} />
+          <SkillTree
+            ids={Object.keys(KSK).filter((x) => KSK[x].k === M.rei)}
+            opt={{ ramos: RAMOS['k' + M.rei] }}
+          />
         </Tabs.Content>
         <Tabs.Content value="terr" className="grid gap-2">
           <p className="m-0 text-small text-page-ink-2">
             Valem quando você joga com um rei do território {COR[k.cor]}.
           </p>
-          <SkillTree ids={terr} />
+          <SkillTree ids={terr} opt={{ ramos: RAMOS['c' + k.cor] }} />
         </Tabs.Content>
         <Tabs.Content value="reino" className="grid gap-2">
           <p className="m-0 text-small text-page-ink-2">
             Melhorias gerais que valem para qualquer rei.
           </p>
-          <SkillTree ids={Object.keys(UPS)} />
+          <SkillTree ids={Object.keys(UPS)} opt={{ ramos: RAMOS.r }} />
         </Tabs.Content>
         <Tabs.Content value="combos">
           <Combos />
