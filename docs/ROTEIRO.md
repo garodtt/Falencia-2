@@ -12,12 +12,17 @@ Queremos **diversidade e dificuldade**, e rivais que pareçam uma pessoa jogando
 
 ## Blocos
 
+Implementação liberada (25/12/2026) na ordem: etapa 0 (base: efeitos com gatilhos, comando de
+balanço, bots, save da run), itens, rivais e chefes, Caos, Magias, aprendizado e conquistas,
+árvores. No fim, um **documento completo** com tudo o que entrou, para ler de forma ampla.
+
 1. Rivais e chefes — **decidido** (abaixo)
 2. Itens — **decidido**
 3. Magias — **decidido**
 4. Caos — **decidido**
 5. Aprendizado pelo desbloqueio e galeria de conquistas — **decidido**
 6. Árvores maiores e mais complexas — **decidido**
+7. Save e dados de quem joga — em conversa
 
 ## Bloco 1: rivais e chefes (decidido em 25/12/2026)
 
@@ -128,3 +133,13 @@ Queremos **diversidade e dificuldade**, e rivais que pareçam uma pessoa jogando
 - **Árvore do território:** continua valendo só para o rei daquela cor.
 - **Tela nova** para árvores grandes: aproximar e arrastar, ramos com cor e nome, resumo do que
   já foi montado.
+
+## Bloco 7: save e dados de quem joga (em conversa, 25/12/2026)
+
+- **Continuar de onde parou:** a run em andamento passa a ser salva no navegador a cada jogada
+  (atualizar a página não perde mais a run). Entra na etapa 0.
+- **Exportar e importar o save** por arquivo, contra limpeza de cache. Entra na etapa 0.
+- **Proposto:** save na nuvem com Firebase (entrada automática sem cadastro, login Google
+  opcional para outro aparelho) e registro anônimo das runs para ver onde as pessoas empacam e
+  calibrar o jogador médio dos bots. Opcional: gravações de tela com PostHog. Com aviso de coleta
+  e opção de desligar (LGPD). Depende de o Gabriel criar o projeto no Firebase.
