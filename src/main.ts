@@ -21,3 +21,5 @@ else {
 }
 aplicarTema(temaAtual());
 mountApp();
+// save na nuvem e registro das runs: carregado depois, para não atrasar a abertura
+if (!isSandbox()) void import('./app/nuvem.ts').then((m) => m.ligarNuvem());

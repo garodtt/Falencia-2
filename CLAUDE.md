@@ -70,6 +70,16 @@ docs/          regras e o que o jogo implementa
   cada render). Medir posição com `querySelector` é permitido; mudar a tela por ele, não.
 - Tudo que sorteia passa por `Math.random` (`game/rng.ts`): os testes trocam por um sorteio fixo.
   Não use outro gerador nem mude a ordem dos sorteios sem querer (quebra o gabarito).
+- **Efeitos com gatilho** (`game/efeitos.ts`): conteúdo novo (equipáveis, Magias, Caos, rivais,
+  habilidades) entra como `Efeito` com `quando` (inicioPartida, inicioRodada, revelou, venceu,
+  cravou, perdeu, fimRodada, fimPartida) e/ou `calc` (soma, margem, roubo, elim, maxJogar, mao,
+  desc), vindo de uma fonte registrada com `registrarFonte`. Não espalhe `if` novo pelo motor.
+  `calc` tem que ser puro (o robô e a IA calculam a soma milhares de vezes).
+- **Save:** `M` vai para o localStorage a cada `save()`; a run (`R` e `S`) a cada `render()`
+  (`saveRun`, com `salvar.ts` guardando objetos repetidos uma vez só). Mudou o formato de `Run` ou
+  `Flow`? Suba `RUN_V` em `state.ts`. O sandbox não grava nada (`persist.on = false`).
+- **Nuvem** (`app/nuvem.ts`, carregado sob demanda; `docs/FIREBASE.md`): o motor só avisa pelos
+  ganchos `hooks.salvou` e `hooks.fimRun`. Nada de Firebase em `src/game/`.
 
 ## Tela: só React
 

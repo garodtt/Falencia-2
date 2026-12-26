@@ -75,9 +75,37 @@ export const setM = (v: Meta) => {
   };
 
 // a tela se pendura aqui; sem tela (testes, simulador) nada acontece
-export const hooks: { render: () => void; sfx: (kind: string) => void } = {
+// versão do jogo que vai junto no registro das runs (para comparar antes e depois de mudanças)
+export const VERSAO = '16.2';
+
+// Resumo de uma run que acabou, para o registro anônimo das runs (a tela manda para a nuvem)
+export interface ResumoRun {
+  versao: string;
+  rei: number;
+  venceuJornada: boolean;
+  partidasVencidas: number;
+  ultimaPartida: number;
+  chefes: number;
+  ouroGanho: number;
+  perdeuPara: string | null;
+  baralho: number;
+  pontosRei: number;
+  pontosTerritorio: number;
+  pontosReino: number;
+  combos: string[];
+  runsAntes: number;
+}
+
+export const hooks: {
+  render: () => void;
+  sfx: (kind: string) => void;
+  salvou: () => void; // o save local mudou (a tela agenda o envio para a nuvem)
+  fimRun: (r: ResumoRun) => void; // uma run acabou (a tela registra, se o jogador deixou)
+} = {
   render: () => {},
   sfx: () => {},
+  salvou: () => {},
+  fimRun: () => {},
 };
 export const render = () => {
   hooks.render();
@@ -113,6 +141,7 @@ export function save() {
   if (!persist.on) return;
   try {
     store()?.setItem(STORAGE_KEY, JSON.stringify(M));
+    hooks.salvou();
   } catch {}
 }
 
@@ -122,8 +151,12 @@ export function saveRun() {
   const st = persist.on ? store() : null;
   if (!st) return;
   try {
-    if (!R) st.removeItem(RUN_KEY);
-    else if (!S.modalAfter) st.setItem(RUN_KEY, JSON.stringify(pacoteRun()));
+    if (!R) {
+      if (st.getItem(RUN_KEY) == null) return;
+      st.removeItem(RUN_KEY);
+    } else if (!S.modalAfter) st.setItem(RUN_KEY, JSON.stringify(pacoteRun()));
+    else return;
+    hooks.salvou();
   } catch {}
 }
 const pacoteRun = () => ({

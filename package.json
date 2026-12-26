@@ -18,6 +18,7 @@
     "@fontsource/alegreya": "^5.3.1",
     "@fontsource/alegreya-sc": "^5.3.1",
     "@radix-ui/colors": "^3.0.0",
+    "firebase": "^13.5.1",
     "radix-ui": "^1.8.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

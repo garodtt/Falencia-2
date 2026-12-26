@@ -9,6 +9,8 @@ import { KingPicker } from '../components/KingPicker.tsx';
 import { Xilo } from '../components/Xilo.tsx';
 import { OBJ } from '../components/Objetos.tsx';
 import { paperOf } from '../components/cards/cardBase.ts';
+import { AvisoDados } from '../components/AvisoDados.tsx';
+import { ContaNuvem } from '../components/ContaNuvem.tsx';
 import { SaveArquivo } from '../components/SaveArquivo.tsx';
 import { LINK, PAPER, STAMP, WRAP } from '../components/variants.ts';
 
@@ -83,6 +85,8 @@ export function Home() {
             </button>
           </div>
         ) : null}
+        <AvisoDados />
+        <ContaNuvem />
         <SaveArquivo />
         <p className="m-0 text-small">
           {M.best ? `Melhor run: ${M.best} partidas.` : 'Ainda nenhuma run.'}

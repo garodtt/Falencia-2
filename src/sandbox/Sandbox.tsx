@@ -12,6 +12,8 @@ import { TooltipProvider } from '../app/components/tooltip/Tooltip.tsx';
 import { INK, MAGIC, PAPER, STAMP } from '../app/components/variants.ts';
 import type { Card } from '../game/types.ts';
 import { CENAS } from './scenes.ts';
+import { AvisoDados } from '../app/components/AvisoDados.tsx';
+import { ContaNuvem } from '../app/components/ContaNuvem.tsx';
 import { SaveArquivo } from '../app/components/SaveArquivo.tsx';
 import { TemaMenu } from '../app/components/TemaMenu.tsx';
 
@@ -169,6 +171,8 @@ export function Sandbox() {
 
         <Sec id="pecas" title="Peças">
           <SaveArquivo />
+          <ContaNuvem />
+          <AvisoDados />
           <div className="flex flex-wrap gap-2">
             <button type="button" className={STAMP}>
               Carimbo

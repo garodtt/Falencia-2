@@ -6,11 +6,13 @@ import { MAG } from './data/magias.ts';
 import { KINGS, isQueen } from './data/reis.ts';
 import { deckOf, newMonsters, rollItem, slotsOf } from './cards.ts';
 import { mkPack } from './match.ts';
-import { bolsaCap, fxSum, ks, mochCap, mochUsed, tl } from './meta.ts';
+import { KSK, TSK, UPS } from './data/arvores.ts';
+import { bolsaCap, fxSum, ks, lvOf, mochCap, mochUsed, tl } from './meta.ts';
 import { cleanKit, misCheck } from './missoes.ts';
 import { pick, rnd, uid } from './rng.ts';
 import { buildRival, rivalFor } from './rival.ts';
-import { M, R, S, render, save, setR, toast } from './state.ts';
+import { M, R, S, VERSAO, hooks, render, save, setR, toast } from './state.ts';
+import type { ResumoRun } from './state.ts';
 import type { Card, GoldParts, Modal, Run } from './types.ts';
 
 export function startRun() {
@@ -144,6 +146,28 @@ export function goldOf(): { parts: GoldParts; gain: number } {
   return { parts, gain };
 }
 
+// o que vai para o registro anônimo das runs
+function resumoRun(gain: number): ResumoRun {
+  const soma = (ids: string[]) => ids.reduce((a, id) => a + lvOf(id), 0);
+  const cor = KINGS[M.rei!].cor;
+  return {
+    versao: VERSAO,
+    rei: M.rei!,
+    venceuJornada: !!R.victory,
+    partidasVencidas: R.wins,
+    ultimaPartida: R.n,
+    chefes: R.bosses,
+    ouroGanho: gain,
+    perdeuPara: R.victory ? null : R.rv?.n || null,
+    baralho: R.deck.length,
+    pontosRei: soma(Object.keys(KSK).filter((x) => KSK[x].k === M.rei)),
+    pontosTerritorio: soma(Object.keys(TSK).filter((x) => TSK[x].c === cor)),
+    pontosReino: soma(Object.keys(UPS)),
+    combos: M.cmbEq.slice(),
+    runsAntes: M.runs || 0,
+  };
+}
+
 export function finishRun() {
   const { parts, gain } = goldOf();
   R.goldParts = parts;
@@ -151,6 +175,7 @@ export function finishRun() {
   M.best = Math.max(M.best, R.wins);
   R.gain = gain;
   misCheck({});
+  hooks.fimRun(resumoRun(gain));
   R.pendingNew = R.won.slice();
   R.won = [];
   placeNew();
