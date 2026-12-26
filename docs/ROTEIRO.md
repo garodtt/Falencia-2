@@ -17,7 +17,7 @@ Queremos **diversidade e dificuldade**, e rivais que pareçam uma pessoa jogando
 3. Magias — **decidido**
 4. Caos — **decidido**
 5. Aprendizado pelo desbloqueio e galeria de conquistas — **decidido**
-6. Árvores maiores e mais complexas — em conversa
+6. Árvores maiores e mais complexas — **decidido**
 
 ## Bloco 1: rivais e chefes (decidido em 25/12/2026)
 
@@ -112,3 +112,19 @@ Queremos **diversidade e dificuldade**, e rivais que pareçam uma pessoa jogando
 - **Quantidade:** cerca de **120 conquistas** (nem tudo é liberado por missão).
 - **Escrivão:** a dica aparece na primeira vez que cada coisa acontece, e todas as notas ficam
   guardadas para reler, como um grande **manual do jogo**.
+
+## Bloco 6: árvores (decidido em 25/12/2026)
+
+- **Tamanho:** **40 a 50 habilidades em cada árvore** (rei, território e Reino).
+- **Ramos de verdade** com identidade (ex.: Quebra-Crânio com Brutamontes, Atordoador e Couraça).
+- **Escolhas exclusivas no meio da árvore,** não só no final.
+- **Habilidades-chave com desvantagem:** sim.
+- **Mais habilidades ativas** e menos "+1 em alguma coisa".
+- **Ligação com todos os sistemas novos:** equipáveis, Magias, Caos, rivais e bestiário.
+- **Como se sobe:** só nas **árvores de rei**, a **maestria** (experiência por partidas jogadas
+  com aquele rei) abre os andares e o ouro compra as habilidades. Território e Reino continuam só
+  com ouro.
+- **Devolver pontos:** continua de graça.
+- **Árvore do território:** continua valendo só para o rei daquela cor.
+- **Tela nova** para árvores grandes: aproximar e arrastar, ramos com cor e nome, resumo do que
+  já foi montado.
