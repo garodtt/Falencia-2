@@ -22,7 +22,11 @@ balanço, bots, save da run), itens, rivais e chefes, Caos, Magias, aprendizado 
   balanço (`npm run balanco`), run salva no navegador, save na nuvem e
   registro das runs (Firebase). No primeiro balanço rápido o iniciante empaca com Olho-de-Vidro e
   Dente-de-Ouro (1,2 vitória nas runs 1–5): fica para o ajuste de dificuldade das próximas etapas.
-- Etapa 1 (itens) — próxima.
+- Etapa 1 (itens) — **feita, primeira leva** (26/12/2026, versão 17): Arsenal como coleção de
+  desbloqueados, forja por nível, equipáveis com vagas, cargas, amaldiçoados, lendários, Nota
+  Promissória com agiota e 45 itens novos (76 no total). Faltam: a segunda leva até ~100, os itens
+  próprios dos chefes e o rival usando itens do catálogo novo (entram com a Etapa 2).
+- Etapa 2 (rivais e chefes) — próxima.
 
 1. Rivais e chefes — **decidido** (abaixo)
 2. Itens — **decidido**

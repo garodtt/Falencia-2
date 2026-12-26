@@ -198,7 +198,8 @@ A evolução acontece em três camadas:
 
 ## Arsenal: a coleção de itens
 
-> **Regra decidida no bloco 2 (25/12/2026), a implementar.** Substitui o Arsenal da versão 10 a 16,
+> **Regra decidida no bloco 2 (25/12/2026), implementada na versão 17** (números em
+> [PROTOTIPO.md](PROTOTIPO.md#mudanças-da-versão-17-itens-arsenal-como-coleção-equipáveis-cargas-malditos-e-lendários)). Substitui o Arsenal da versão 10 a 16,
 > em que os itens da coleção iam de graça para a Bolsa no começo de toda run.
 
 ### O que é

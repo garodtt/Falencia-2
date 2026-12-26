@@ -106,6 +106,103 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 | Rei Olho-de-Vidro    | Azul     | **Lente de Vidro:** margem ±1 sempre; ±2 com monstro Azul                                                                                                                     |
 | Rainha Dente-de-Ouro | Amarelo  | **Mercadora:** +2 moedas por partida vencida, 20% de desconto na loja do caminho e Gorjeta: depois da revelação, paga 2 moedas da run para mudar a soma em ±1 (1× por rodada) |
 
+## Mudanças da versão 17 (itens: Arsenal como coleção, equipáveis, cargas, malditos e lendários)
+
+Etapa 1 do [roteiro](ROTEIRO.md) (bloco 2, itens). A regra completa do Arsenal está em
+[REGRAS.md](REGRAS.md#arsenal-a-coleção-de-itens).
+
+- **Arsenal vira coleção de desbloqueados.** Só itens desbloqueados aparecem nas lojas, baús,
+  recompensas e eventos. Começam desbloqueados 16 itens básicos (Porrete, Pé de Cabra, Ajuste
+  Fino, Grito de Guerra, Escudo de Panela, Chapéu Pontudo, Monóculo Polido, Nariz de Ferro, Pomada
+  de Pereba, Poção Maluca, Machucado, Saco de Moedas, Espelho de Bolso, Funda, Apito e Bornal).
+  Missões e chefes desbloqueiam o resto: chefe libera um item bloqueado ao acaso (lendário só de
+  chefe complexo); sem nada para liberar, sobe 1 nível de forja; com tudo forjado, +20 de ouro.
+- **A Bolsa começa vazia.** Os consumíveis do Arsenal não vão mais de graça para a run (fica só o
+  item sorteado de "Bolsa inicial", sem equipáveis).
+- **Equipáveis** (tipo novo): ficam numa área própria da mesa ("Equipados"), valem a run toda e
+  não gastam. 1 vaga; o nó novo **Cinto de Ferramentas** (árvore do Reino, andar 2, depois de
+  Bolsa maior; 80/160/260 de ouro) dá até mais 3. Você escolhe na tela do Arsenal quais levar.
+  Achou um equipável com as vagas cheias: escolhe qual sai (o que sai continua no Arsenal).
+- **Itens com cargas:** servem 2 ou 3 vezes; o número aparece no item e na Bolsa.
+- **Amaldiçoados** (custo escrito no item) e **lendários** (3% dos sorteios, borda dourada).
+- **Forja:** agora guarda o nível do item (`M.forja`). Consumível forjado aparece nas runs já no
+  nível forjado; equipável forjado começa a run no nível forjado.
+- **Nota Promissória:** +10 cobres agora, 15 na próxima loja. Faltando cobre, o agiota leva o item
+  mais caro da Bolsa ou, sem item, 1 goblin do baralho até o fim da run.
+- **Save antigo:** cópias repetidas no Arsenal viram 10 de ouro cada; o maior nível vira forja; o
+  kit de começo é zerado (equipáveis são escolhidos de novo). `RUN_V` = 2.
+- **Motor:** os itens novos são efeitos com gatilho (`src/game/itensFx.ts`): `USAR` (uso na mão),
+  efeitos da rodada (`R.fxRodada`), equipáveis por nível e reações. Novos cálculos em
+  `efeitos.ts`: `rvMaxJogar`, `rvMinJogar`, `bolsa`, `perde` e o ajuste de `resultado`.
+- **Robô:** leva os melhores equipáveis desbloqueados e usa os itens novos (contra chefe sempre,
+  fora dele às vezes). Na configuração "tudo" ele tem todos os itens com forja no nível 2.
+- **Balanço rápido** (`npm run balanco`, médias de vitórias nas runs 1–5 / 6–10): iniciante 3,2 /
+  2,8 / 2,0 / 2,4 nos quatro reis (antes 1,2 no Olho-de-Vidro e na Dente-de-Ouro; a meta de 2,5
+  ainda falha nesses dois, fica para a etapa dos rivais); reis equilibrados (1,49×); experiente >
+  médio > iniciante.
+
+### Itens novos (45; 76 no total)
+
+**Consumível**
+
+- **Lanterna dos Mortos**: Mostra os itens que o rival tem.
+- **Búzios**: Mostra 3 números possíveis do monstro; um deles é o certo.
+- **Espelho de Bolso** (básico): Mostra 1 goblin aleatório da mão do rival.
+- **Almanaque do Tempo**: Mostra qual será o Caos da próxima rodada.
+- **Apito** (básico): Nesta rodada o rival joga 1 goblin a menos.
+- **Corda**: Nesta rodada o rival tem que jogar pelo menos 3 goblins (se tiver).
+- **Espantalho**: Nesta rodada o rival não crava: se ele acertar o alvo, vale como aproximação.
+- **Moeda de Duas Caras**: Joga a moeda. Cara: se você vencer esta rodada, conta como cravada. Coroa: você perde a rodada.
+- **Rede de Pesca**: Se você vencer esta rodada, 1 goblin que o rival jogou vem para a sua mão.
+- **Gaiola**: Prende 1 goblin aleatório da mão do rival por 2 rodadas.
+- **Boneco de Barro**: Faz uma cópia de um goblin da sua mão, que some no fim da partida.
+- **Garrafada**: 2 cartas aleatórias do seu cemitério voltam para a mão.
+- **Sal Grosso**: Nesta rodada a maldição do monstro não vale.
+- **Ferradura**: Mostra 2 monstros: você escolhe qual fica nesta rodada.
+- **Patuá**: Reação: quando sair um Caos pesado, ele é cancelado e o Patuá some.
+- **Fita da Sorte**: Sorteia 2 Caos para a próxima rodada e você escolhe qual vale.
+- **Vela Preta**: O rival perde 1 item aleatório.
+- **Mandinga**: Até o fim da partida, o próximo item de soma que o rival usar vale ao contrário.
+- **Nota Promissória**: Ganha 10 cobres agora e paga 15 na próxima loja. Se faltar, o agiota leva o item mais caro da Bolsa ou, sem item, 1 goblin do seu baralho até o fim da run.
+- **Cofre Furado**: A aposta desta partida vale o dobro, para ganhar e para perder.
+
+**Com cargas**
+
+- **Funda** (básico) (3 cargas): +1 na sua soma. Serve 3 vezes.
+- **Sinete do Reino** (2 cargas): +1 ou −1 na sua soma, você escolhe. Serve 2 vezes.
+- **Cantil** (3 cargas): Compra 1 carta do monte. Serve 3 vezes.
+- **Lupa Rachada** (2 cargas): Mostra 1 goblin que o rival vai jogar nesta rodada. Serve 2 vezes.
+- **Pólvora** (2 cargas): Se você vencer esta rodada por aproximação, elimina 1 carta a mais (dentro do teto). Serve 2 vezes.
+
+**Equipável**
+
+- **Bornal** (básico): +1 descarte por partida.
+- **Botas de Ferro**: Quando você joga 3 goblins ou mais, +1 na sua soma.
+- **Lenço do Reino**: Cada goblin da cor do seu rei que você joga vale +1.
+- **Ferradura na Porta**: A 1ª rodada que você perde em cada partida não tira suas cartas jogadas.
+- **Luva da Sorte**: Quando você joga 1 goblin só, sua margem é ±1.
+- **Cofrinho de Barro**: +1 cobre a cada rodada vencida.
+- **Bússola Torta**: No começo de cada rodada, diz se o monstro é 25 ou mais, ou menos de 25.
+- **Corvo de Estimação**: Quando você crava, também rouba 1 item do rival.
+- **Talismã de Osso**: 1× por partida, quando o rival vence por aproximação, você perde 1 carta a menos.
+- **Sacola Remendada**: +1 vaga na Bolsa.
+- **Anel do Monte**: Começa cada partida com 1 carta a mais na mão.
+
+**Amaldiçoado**
+
+- **Dente de Lobisomem**: +2 na sua soma em toda rodada. Custo: quando você perde a rodada, perde 1 carta a mais da mão.
+- **Moeda Maldita**: +3 cobres a cada rodada vencida. Custo: começa cada partida com 1 carta a menos.
+- **Olho Gordo**: Você vê o monstro na 1ª rodada de cada partida. Custo: quando o rival crava, rouba 1 carta a mais.
+- **Caveira Risonha**: O rival perde 2 cartas aleatórias da mão (precisa de 2 na sua). Custo: você perde 1 também.
+- **Pacto de Sangue**: Se você vencer esta rodada por aproximação, ela vira cravada. Custo: você perde 2 cartas aleatórias da mão agora.
+
+**Lendário**
+
+- **Trevo de Quatro Folhas**: Sua margem é sempre pelo menos ±1.
+- **Caneco do Rei**: Toda rodada que você vence, compra 1 carta do monte.
+- **Peixeira Encantada**: Cravar rouba 1 carta a mais e dá +3 cobres.
+- **Livro de Capa Preta**: Sua soma desta rodada vira exatamente o alvo.
+
 ## Mudanças da versão 16.1 (jogadores simulados e campanha)
 
 Pedido: simular como uma pessoa jogaria, com um bot inteligente.
@@ -696,7 +793,7 @@ Não implementadas da Galeria do documento: Duas Cores e Traço Extra (precisam 
 
 ## Itens
 
-Bolsa: 5 vagas (6 / 8 / 10 com "Bolsa maior"). Itens com níveis aparecem como **II** e **III**: Nv2 é raro antes da partida 10; entre 10 e 19 metade sai Nv2 e 15% Nv3; depois da 20 quase todos são Nv2 ou Nv3. Cada nível acima do 1 custa +50% na loja. ☾ = monstro dormindo, ☀ = monstro acordado, ⚠ = reação (age sozinho), P = antes da partida.
+Esta tabela traz os itens até a versão 16; os da versão 17 (equipáveis, cargas, amaldiçoados e lendários) estão em [Mudanças da versão 17](#mudanças-da-versão-17-itens-arsenal-como-coleção-equipáveis-cargas-malditos-e-lendários). Bolsa: 5 vagas (6 / 8 / 10 com "Bolsa maior"). Equipáveis: 1 vaga (até 4 com "Cinto de Ferramentas"). Itens com níveis aparecem como **II** e **III**: Nv2 é raro antes da partida 10; entre 10 e 19 metade sai Nv2 e 15% Nv3; depois da 20 quase todos são Nv2 ou Nv3. Cada nível acima do 1 custa +50% na loja. ☾ = monstro dormindo, ☀ = monstro acordado, ⚠ = reação (age sozinho), P = antes da partida.
 
 | Item              | Família        | Quando | Nv1                                                                                  | Nv2                   | Nv3                                          | Preço | Tipo                          |
 | ----------------- | -------------- | ------ | ------------------------------------------------------------------------------------ | --------------------- | -------------------------------------------- | ----- | ----------------------------- |
