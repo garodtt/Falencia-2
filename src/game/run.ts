@@ -11,6 +11,7 @@ import { bolsaCap, equipSlots, fxSum, ks, lvOf, mochCap, mochUsed, tl } from './
 import { cleanKit, misCheck } from './missoes.ts';
 import { pick, rnd, uid } from './rng.ts';
 import { buildRival, rivalFor, sortearChefes } from './rival.ts';
+import { conta, itemUsado, novo, recorde } from './conquistas.ts';
 import { M, R, S, VERSAO, hooks, render, save, setR, toast } from './state.ts';
 import type { ResumoRun } from './state.ts';
 import type { Card, GoldParts, Modal, Run } from './types.ts';
@@ -18,9 +19,11 @@ import type { Card, GoldParts, Modal, Run } from './types.ts';
 // entrega um item ganho: equipável vai para uma vaga (com as vagas cheias, abre a troca); os
 // outros vão para a Bolsa, se couber
 export function darItem(k: string): 'bolsa' | 'equip' | 'troca' | 'cheia' {
+  novo(ehEquip(k) ? 'equip' : 'item');
   if (ehEquip(k)) {
     if (R.equip.length < equipSlots()) {
       R.equip.push(k);
+      itemUsado(k);
       return 'equip';
     }
     R.equipNovo = k;
@@ -45,6 +48,7 @@ export function darItem(k: string): 'bolsa' | 'equip' | 'troca' | 'cheia' {
 }
 
 export function startRun() {
+  if (M.runs >= 1) novo('galeria');
   const deck = deckOf();
   if (deck.length < 10) {
     toast('Monte um baralho com pelo menos 10 goblins na Mochila.');
@@ -239,6 +243,9 @@ export function finishRun() {
   M.ouro += gain;
   M.best = Math.max(M.best, R.wins);
   R.gain = gain;
+  if (M.rei != null) recorde(`best_${M.rei}`, R.wins);
+  conta('ouro', gain);
+  novo('fimrun');
   misCheck({});
   hooks.fimRun(resumoRun(gain));
   R.pendingNew = R.won.slice();

@@ -6,6 +6,8 @@ import { KINGS, isQueen } from '../../game/data/reis.ts';
 import { MK } from '../../game/data/magias.ts';
 import { deckLimit } from '../../game/meta.ts';
 import { MIS } from '../../game/missoes.ts';
+import { CONQ } from '../../game/data/conquistas.ts';
+import { feita } from '../../game/conquistas.ts';
 import { M, S } from '../../game/state.ts';
 import { KingPicker } from '../components/KingPicker.tsx';
 import { Xilo } from '../components/Xilo.tsx';
@@ -34,6 +36,12 @@ export function Home() {
       'livro',
       'Livro de Magias',
       `${MK.filter((x) => M.gal[x]).length} de ${MK.length} descobertas`,
+    ],
+    [
+      'conquistas',
+      'medalha',
+      'Galeria de Conquistas',
+      `${CONQ.filter((c) => feita(c.id)).length} de ${CONQ.length} conquistas, bestiário e manual`,
     ],
   ];
   return (

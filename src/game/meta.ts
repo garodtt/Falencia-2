@@ -129,8 +129,11 @@ export const bolsaCap = () => {
 export const equipSlots = () => 1 + (M.up.r_cinto || 0);
 export const discMax = () => 2;
 export const mochUsed = () => M.cards.length - M.deck.length;
+// quem quiser saber quando um contador muda (a Galeria de Conquistas) liga aqui
+export const aoContar: { f?: () => void } = {};
 export const stInc = (k: string, n = 1) => {
   M.st[k] = (M.st[k] || 0) + n;
+  if (aoContar.f) aoContar.f();
 };
 
 // teto de cada efeito somado de todas as árvores (para não empilhar sem fim)

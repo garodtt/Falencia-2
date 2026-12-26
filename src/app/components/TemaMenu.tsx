@@ -1,5 +1,6 @@
 import { DropdownMenu } from 'radix-ui';
 import { useState } from 'react';
+import { comoLiberar, temaLiberado } from '../../game/conquistas.ts';
 import { TEMAS, aplicarTema, temaAtual } from '../tema.ts';
 import type { Tema } from '../tema.ts';
 import { Icon } from './Icon.tsx';
@@ -29,9 +30,13 @@ export function TemaMenu({ className }: { className: string }) {
               <DropdownMenu.RadioItem
                 key={id}
                 value={id}
-                className="flex cursor-pointer items-center gap-2 rounded-print px-2 py-1.5 text-small font-bold outline-none data-highlighted:bg-paper-2 data-[state=checked]:text-stamp"
+                disabled={!temaLiberado(id)}
+                title={temaLiberado(id) ? undefined : `Trancado. ${comoLiberar('tema', id)}`}
+                className="flex cursor-pointer items-center gap-2 rounded-print px-2 py-1.5 text-small font-bold outline-none data-highlighted:bg-paper-2 data-[state=checked]:text-stamp data-disabled:cursor-not-allowed data-disabled:opacity-50"
               >
-                <span className="w-3">{tema === id ? '✓' : ''}</span>
+                <span className="w-3">
+                  {tema === id ? '✓' : temaLiberado(id) ? '' : <Icon name="lock" />}
+                </span>
                 {nome}
               </DropdownMenu.RadioItem>
             ))}

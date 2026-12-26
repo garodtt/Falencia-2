@@ -38,6 +38,14 @@ export const OBJ: Record<string, ReactElement> = {
       <path d="M22 50 q10 -4 20 0" stroke={P} strokeWidth="2" fill="none" />
     </svg>
   ),
+  // v21: Galeria de Conquistas
+  medalha: (
+    <svg viewBox="0 0 64 64" aria-hidden="true" className="h-full w-full">
+      <path d="M20 4h10l4 18h-8zM44 4h-10l-4 18h8z" fill="currentColor" />
+      <circle cx="32" cy="40" r="18" fill="currentColor" />
+      <path d="M32 28l4 8l9 1l-7 6l2 9l-8-5l-8 5l2-9l-7-6l9-1z" fill={P} />
+    </svg>
+  ),
   livro: (
     <svg viewBox="0 0 64 64" aria-hidden="true" className="h-full w-full">
       <path d="M6 14 Q20 8 32 16 Q44 8 58 14 V54 Q44 48 32 56 Q20 48 6 54Z" fill="currentColor" />

@@ -8,6 +8,7 @@ import { MAG } from './data/magias.ts';
 import { hasM, rollItem } from './cards.ts';
 import type { Contexto, Efeito, Lado } from './efeitos.ts';
 import { registrarFonte } from './efeitos.ts';
+import { conta } from './conquistas.ts';
 import { darItem } from './run.ts';
 import { rnd } from './rng.ts';
 import { R } from './state.ts';
@@ -24,6 +25,7 @@ const cresce = (g: Card, k: string, d: number, max: number) => {
   g.cresce = g.cresce || {};
   const antes = g.cresce[k] || 0;
   g.cresce[k] = max ? Math.min(max, antes + d) : antes + d;
+  if (g.cresce[k] !== antes) conta('cresc');
   return g.cresce[k] !== antes;
 };
 // valor "de rodada" do Dado Viciado: o mesmo durante a rodada inteira (o cálculo tem que ser puro)

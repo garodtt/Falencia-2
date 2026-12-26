@@ -30,6 +30,7 @@ import {
 } from './rival.ts';
 import { KINGS } from './data/reis.ts';
 import { ajustarResultado, calcular, disparar } from './efeitos.ts';
+import { conta, encontro, facanha, novo } from './conquistas.ts';
 import { combo, ctxNow, evalBoth, evalSide, pw, target } from './rules.ts';
 import { finishRun } from './run.ts';
 import { M, R, S, render, save, toast } from './state.ts';
@@ -159,6 +160,7 @@ export function startMatch() {
   R.log = [`Partida ${R.n}: ${R.rv.n}. ${R.rv.pow}`];
   S.scr = 'mesa';
   disparar('inicioPartida', { lado: 'me' });
+  encontro(); // v21: o bestiário anota o rival
   newRound();
 }
 
@@ -399,12 +401,14 @@ export function take(side: 'me' | 'rv', n: number, mode: 'steal' | 'elim') {
         if (mine) R.guard = true;
         else R.rvGuard = true;
         R.log.unshift('Guarda-costas: a eliminação foi ignorada.');
+        facanha('escudo');
         continue;
       }
       // v20: Muralha (Magia grande) ignora as 2 primeiras eliminações da partida
       if (mine && (R.uses.muralha || 0) < 2 && hand.some((g) => hasM(g, 'muralha'))) {
         R.uses.muralha = (R.uses.muralha || 0) + 1;
         R.log.unshift('Muralha: a eliminação foi ignorada.');
+        facanha('escudo');
         continue;
       }
     }
@@ -412,6 +416,7 @@ export function take(side: 'me' | 'rv', n: number, mode: 'steal' | 'elim') {
     if (side === 'me' && mode === 'elim' && (R.uses.v_cica || 0) < tl('v_cica')) {
       R.uses.v_cica = (R.uses.v_cica || 0) + 1;
       R.log.unshift(`Pele Grossa: o ${g.v} ${COR[g.c]} ficou na mão.`);
+      facanha('escudo');
       continue;
     }
     hand.splice(hand.indexOf(g), 1);
@@ -423,6 +428,7 @@ export function take(side: 'me' | 'rv', n: number, mode: 'steal' | 'elim') {
     R.elimRv = (R.elimRv || 0) + out.length;
     if (ks('qc_sang') >= 2 && b > 0) R.disc += b;
   }
+  if (side === 'rv' && mode === 'elim' && out.length) conta('elim', out.length);
   return out;
 }
 
@@ -862,6 +868,7 @@ function proximoCaos() {
           })),
           note: 'Você não está atrás nas cartas, então a escolha é sua.',
         };
+        novo('escolhacaos');
       }
     }
   }

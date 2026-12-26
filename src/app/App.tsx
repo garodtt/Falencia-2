@@ -5,11 +5,13 @@ import type { Screen } from '../game/types.ts';
 import { TooltipProvider } from './components/tooltip/Tooltip.tsx';
 import { FxLayer } from './overlays/FxLayer.tsx';
 import { Modal } from './overlays/Modal.tsx';
+import { NovoCard } from './overlays/NovoCard.tsx';
 import { Toast } from './overlays/Toast.tsx';
 import { Arsenal } from './screens/Arsenal.tsx';
 import { Bet } from './screens/Bet.tsx';
 import { Camp } from './screens/Camp.tsx';
 import { Collection } from './screens/Collection.tsx';
+import { Conquests } from './screens/Conquests.tsx';
 import { End } from './screens/End.tsx';
 import { Event } from './screens/Event.tsx';
 import { Gallery } from './screens/Gallery.tsx';
@@ -40,6 +42,7 @@ const SCREENS: Record<Screen, () => ReactElement> = {
   lojaRun: RunShop,
   evento: Event,
   descanso: Camp,
+  conquistas: Conquests,
   bruxa: Witch,
   fim: End,
 };
@@ -64,6 +67,7 @@ export function App() {
       </div>
       <Modal />
       <Toast />
+      <NovoCard />
       <FxLayer />
     </TooltipProvider>
   );

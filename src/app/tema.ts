@@ -5,6 +5,12 @@ export const TEMAS = [
   ['feltro', 'Feltro'],
   ['noite', 'Noite'],
   ['kraft', 'Kraft (versão 13)'],
+  // v21: liberados na Galeria de Conquistas
+  ['couro', 'Couro'],
+  ['mata', 'Mata'],
+  ['sangue', 'Sangue'],
+  ['rio', 'Rio'],
+  ['sertao', 'Sertão'],
 ] as const;
 export type Tema = (typeof TEMAS)[number][0];
 const KEY = 'falencia-tema';

@@ -4,6 +4,8 @@ import { ICONS, Icon } from '../app/components/Icon.tsx';
 import { Coin } from '../app/components/Coin.tsx';
 import { Xilo } from '../app/components/Xilo.tsx';
 import { CardBack } from '../app/components/cards/CardBack.tsx';
+import { NovoCard } from '../app/overlays/NovoCard.tsx';
+import { VERSOS } from '../game/data/conquistas.ts';
 import { GobCard } from '../app/components/cards/GobCard.tsx';
 import { MonsterCard } from '../app/components/cards/MonsterCard.tsx';
 import { ChaosCard, ItemCard, MagicCard } from '../app/components/cards/TextCard.tsx';
@@ -128,6 +130,9 @@ export function Sandbox() {
             <MonsterCard m={{ v: 34, ts: [2, 0], curse: 0 }} awake target={44} />
             <MonsterCard m={{ v: 22, ts: [1], curse: 0 }} awake target={19} />
             <CardBack />
+            {Object.keys(VERSOS).map((v) => (
+              <CardBack key={v} verso={v} />
+            ))}
             <ItemCard k="porrete:2" />
             <ItemCard k="luneta" />
             <ItemCard k="funda:1:3" />
@@ -179,6 +184,7 @@ export function Sandbox() {
         <Sec id="pecas" title="Peças">
           <ContaNuvem />
           <AvisoDados />
+          <NovoCard id="caos" solto />
           <div className="flex flex-wrap gap-2">
             <button type="button" className={STAMP}>
               Carimbo

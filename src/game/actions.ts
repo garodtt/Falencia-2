@@ -42,6 +42,7 @@ import { copiaTemp, USAR } from './itensFx.ts';
 import './rivalFx.ts';
 import './caosFx.ts';
 import './magiaFx.ts';
+import { conta, itemUsado, magiaEquipada, novo, recorde, versoLiberado } from './conquistas.ts';
 import { unlock } from './missoes.ts';
 import { pick, rnd, shuf, uid } from './rng.ts';
 import {
@@ -359,6 +360,7 @@ export const A = {
     if (it.w === 'P' && S.scr !== 'aposta') return;
     const consume = (keep?: boolean) => {
       stInc('itens');
+      itemUsado(k);
       // item com cargas: gasta uma carga e só some quando acabar
       const c = icg(k);
       if (c > 1 && !keep) R.items[+v] = `${b}:${l}:${c - 1}`;
@@ -776,6 +778,7 @@ export const A = {
   // v19: escolha entre 2 Caos para a próxima rodada
   escolheCaos(v = ''): void {
     if (CHAOS[v]) R.next = v;
+    conta('caosEsc');
     S.modal = null;
     render();
   },
@@ -911,6 +914,7 @@ export const A = {
       S.pending = null;
       S.modal = null;
       toast(`${MAG[k].n} subiu para o nível ${['', 'I', 'II', 'III'][x.mgLv[k]]}.`);
+      magiaEquipada(k, x.mgLv[k]);
       render();
       return;
     }
@@ -918,6 +922,7 @@ export const A = {
       x.mg.push(k);
       S.pending = null;
       S.modal = null;
+      magiaEquipada(k);
       toast(`${MAG[k].n} equipada.`);
       render();
       return;
@@ -940,6 +945,7 @@ export const A = {
     const x = R.deck.find((c) => c.uid === u)!;
     const saiu = x.mg![+i];
     x.mg![+i] = p.k;
+    magiaEquipada(p.k);
     if (x.mgLv) delete x.mgLv[saiu];
     // Magia grande que não cabe: sai também outra Magia do goblin
     while (slotsUsados(x.mg) > slotsOf(x) && x.mg!.length > 1) {
@@ -1010,6 +1016,7 @@ export const A = {
   node(v = ''): void {
     R.trail = (R.trail || []).concat(v);
     if (v === 'loja') {
+      novo('item');
       R.shop = mkShop();
       S.scr = 'lojaRun';
     } else if (v === 'evento') {
@@ -1018,6 +1025,7 @@ export const A = {
     } else if (v === 'descanso') {
       S.scr = 'descanso';
     } else if (v === 'bruxa') {
+      novo('bruxa');
       R.barraca = barraca();
       S.scr = 'bruxa';
     } else toBet();
@@ -1025,6 +1033,18 @@ export const A = {
   },
   toBet(): void {
     toBet();
+  },
+  // v21: verso de carta escolhido na Galeria de Conquistas
+  verso(v = ''): void {
+    if (!versoLiberado(v)) return;
+    M.verso = v;
+    save();
+    render();
+  },
+  // v21: fecha o cartão "Novo!"
+  fecharNovo(): void {
+    S.novo = null;
+    render();
   },
   // v20: Barraca da Bruxa: comprar uma Magia (vai para o equipar de sempre)
   bruxaCompra(v = ''): void {
@@ -1036,6 +1056,7 @@ export const A = {
     R.coins -= p;
     b.of.splice(+v, 1);
     b.feitas++;
+    conta('bruxa');
     S.pending = { kind: 'm', k };
     S.modal = equipRunModal(k);
     render();
@@ -1080,6 +1101,8 @@ export const A = {
     }
     b.of.splice(+o, 1);
     b.feitas++;
+    conta('bruxa');
+    magiaEquipada(k);
     S.modal = null;
     toast(`${MAG[saiu].n} ficou com a Bruxa; ${MAG[k].n} entrou no lugar.`);
     render();
@@ -1176,6 +1199,11 @@ export const A = {
     M.ouro -= priceOf(v);
     if (UPS[v]) M.up[v] = (M.up[v] || 0) + 1;
     else M.ks[v] = (M.ks[v] || 0) + 1;
+    // o maior número de pontos que você já teve montado (comprar e devolver não conta de novo)
+    recorde(
+      'arv',
+      [...Object.values(M.up), ...Object.values(M.ks)].reduce((a, b) => a + (b || 0), 0),
+    );
     save();
     render();
   },
@@ -1290,6 +1318,7 @@ export const A = {
     }
     M.ouro -= c;
     f[b] = l + 1;
+    conta('forja');
     save();
     toast(`${IT(`${b}:${l + 1}`).n} forjado.`);
     render();

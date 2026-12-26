@@ -28,6 +28,15 @@ import {
 import { BOSSB, BOSSC } from '../src/game/data/rivais.ts';
 import { CHAOS, CK, caosDoChefe } from '../src/game/data/caos.ts';
 import { MAG, MK } from '../src/game/data/magias.ts';
+import { CONQ } from '../src/game/data/conquistas.ts';
+import {
+  conta,
+  encontro,
+  feita,
+  novo,
+  temaLiberado,
+  versoLiberado,
+} from '../src/game/conquistas.ts';
 import { slotsUsados } from '../src/game/cards.ts';
 import { baseTarget } from '../src/game/rules.ts';
 import { nextChaos2 } from '../src/game/rival.ts';
@@ -767,4 +776,39 @@ void test('v20: Barraca da Bruxa vende Magia e no máximo 2 negócios', () => {
   const c = R.coins;
   A.bruxaCompra('0');
   assert.equal(R.coins, c, 'terceiro negócio não vale');
+});
+
+void test('v21: cerca de 120 conquistas, com ouro, temas e versos de recompensa', () => {
+  assert.ok(CONQ.length >= 120, `${CONQ.length}`);
+  assert.equal(new Set(CONQ.map((c) => c.id)).size, CONQ.length);
+  assert.ok(CONQ.some((c) => c.rec.tema) && CONQ.some((c) => c.rec.verso));
+});
+
+void test('v21: conquista feita dá a recompensa; tema trancado até a conquista dele', () => {
+  M.st = {};
+  M.cq = {};
+  const o = M.ouro;
+  conta('part');
+  assert.ok(feita('part_1'));
+  assert.equal(M.ouro, o + 10);
+  assert.equal(temaLiberado('couro'), false);
+  conta('part', 49);
+  assert.ok(feita('part_3'));
+  assert.equal(temaLiberado('couro'), true);
+  assert.equal(temaLiberado('feltro'), true, 'os temas antigos são livres');
+  assert.equal(versoLiberado('f'), true);
+});
+
+void test('v21: o bestiário anota o rival e o cartão Novo! aparece uma vez só', () => {
+  M.bst = {};
+  M.vistos = {};
+  runMin({
+    rv: { n: 'Saci Pererê', boss: 1, pows: [], items: [] } as unknown as Run['rv'],
+  } as Partial<Run>);
+  encontro();
+  assert.equal(M.bst['Saci Pererê'].vezes, 1);
+  assert.equal(S.novo, 'chefe');
+  S.novo = null;
+  novo('chefe');
+  assert.equal(S.novo, null);
 });

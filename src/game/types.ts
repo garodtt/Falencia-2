@@ -209,8 +209,24 @@ export interface Meta {
   cmb: Record<string, number>;
   cmbEq: string[];
   conq?: number;
+  // v21: Galeria de Conquistas
+  cq?: Record<string, number>; // conquistas feitas
+  bst?: Record<string, Bestia>; // bestiário
+  cv?: Record<string, number>; // Caos já vistos
+  mv?: Record<string, number>; // Magias já equipadas
+  vistos?: Record<string, number>; // cartões "Novo!" já vistos
+  verso?: string; // verso de carta escolhido
   som?: boolean;
   cordeis?: Cordel[];
+}
+
+// v21: o que o bestiário sabe de um rival
+export interface Bestia {
+  vezes: number; // partidas contra ele
+  vit: number; // vitórias sobre ele
+  itens: string[]; // itens que você viu ele usar
+  caos: string[]; // Caos próprios que você enfrentou
+  fases: string[]; // fases que você viu
 }
 
 // ---------- run e partida ----------
@@ -328,6 +344,11 @@ export interface Run {
   head: string | null;
   lastMySum: number;
   barraca?: { of: string[]; feitas: number }; // v20: Barraca da Bruxa
+  // v21: contas das façanhas (Galeria de Conquistas)
+  seqCrav?: number;
+  minMao?: number;
+  rodPerdidas?: number;
+  duplaInicio?: boolean;
   minhasSomas?: number[]; // v18: suas últimas somas na partida (o rival leitor usa)
   parPlay?: Card[]; // v18: o que o parceiro da dupla jogou
   rvVi?: boolean; // v18: a Lanterna mostrou os itens do rival nesta partida
@@ -395,6 +416,7 @@ export type Screen =
   | 'evento'
   | 'descanso'
   | 'bruxa'
+  | 'conquistas'
   | 'fim';
 
 // Uma escolha de janela: botão (label) ou carta clicável (card / mag). Ao clicar, a tela chama
@@ -434,6 +456,7 @@ export interface Flow {
   multi: boolean;
   pack: Pack | null;
   pending: { kind: 'g'; g: Card } | { kind: 'm'; k: string } | null;
+  novo?: string | null; // v21: cartão "Novo!" aberto (id em data/novos.ts)
   starter: { packs: Card[][]; i: number; open: boolean } | null;
   treeSel: string | null;
   shopTab: 'reis' | 'rei' | 'terr' | 'reino' | 'combos';

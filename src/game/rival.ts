@@ -7,6 +7,7 @@ import { BOSSB, BOSSC, EXTRA, FINAL, RIV } from './data/rivais.ts';
 import { mkCard, rollMagia } from './cards.ts';
 import { ks } from './meta.ts';
 import { calcular } from './efeitos.ts';
+import { faseDoRival, itemDoRival } from './conquistas.ts';
 import { pick, rnd, shuf, uid } from './rng.ts';
 import { baseTarget, ctxNow, evalBoth, evalSide, marginOf, pw } from './rules.ts';
 import { R, toastQuiet } from './state.ts';
@@ -279,6 +280,7 @@ export function bossRound() {
     });
     if (nx.fx) rv.fx[nx.fx] = R.round;
     R.log.unshift(`${rv.n} mudou de fase: ${nx.n}! Agora ${nx.t}.`);
+    faseDoRival(rv.n, nx.n);
     toastQuiet(`${rv.n}: ${nx.n}! ${nx.t[0].toUpperCase() + nx.t.slice(1)}.`);
     if (nx.fx === 'casulo') {
       R.cocoon = shuf(R.hand).slice(0, Math.min(2, R.hand.length - 1));
@@ -630,6 +632,7 @@ function situacao() {
 
 function usou(k: string, extra = '') {
   R.log.unshift(`${R.rv.n} usou ${IT(k).n}${extra}.`);
+  itemDoRival(R.rv.n, k); // o bestiário anota
 }
 
 // o jogador derrubou o item do rival (Rasteira) ou a Mandinga virou o item contra ele?

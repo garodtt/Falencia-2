@@ -34,6 +34,12 @@
 @import '@radix-ui/colors/slate-dark.css';
 @import '@radix-ui/colors/jade-dark.css';
 @import '@radix-ui/colors/iris-dark.css';
+/* v21: temas liberados na Galeria de Conquistas */
+@import '@radix-ui/colors/bronze-dark.css';
+@import '@radix-ui/colors/crimson-dark.css';
+@import '@radix-ui/colors/olive-dark.css';
+@import '@radix-ui/colors/cyan-dark.css';
+@import '@radix-ui/colors/gold-dark.css';
 
 @theme static {
   /* o fundo e a mesa (o tema troca estes; ver [data-tema] no fim do arquivo) */
@@ -335,4 +341,79 @@
   --color-line: var(--sand-12);
   --color-good: var(--grass-11);
   color-scheme: light;
+}
+/* v21: couro curtido (Vitorioso III) */
+[data-tema='couro'] {
+  --color-page: var(--bronze-1);
+  --color-page-ink: var(--bronze-12);
+  --color-page-ink-2: var(--bronze-11);
+  --color-page-line: var(--bronze-6);
+  --color-top: var(--bronze-2);
+  --color-table: var(--bronze-3);
+  --color-table-2: var(--bronze-4);
+  --color-table-frame: var(--bronze-7);
+  --color-back: var(--bronze-8);
+  --color-surface: var(--bronze-3);
+  --color-surface-2: var(--bronze-4);
+  --color-line: var(--bronze-6);
+}
+/* v21: mata fechada (Estrada IV) */
+[data-tema='mata'] {
+  --color-page: var(--olive-1);
+  --color-page-ink: var(--olive-12);
+  --color-page-ink-2: var(--olive-11);
+  --color-page-line: var(--olive-6);
+  --color-top: var(--olive-2);
+  --color-table: var(--olive-3);
+  --color-table-2: var(--olive-4);
+  --color-table-frame: var(--olive-7);
+  --color-back: var(--olive-8);
+  --color-surface: var(--olive-3);
+  --color-surface-2: var(--olive-4);
+  --color-line: var(--olive-6);
+}
+/* v21: o vermelho do Rei Falido (Fim da Falência) */
+[data-tema='sangue'] {
+  --color-page: var(--crimson-1);
+  --color-page-ink: var(--crimson-12);
+  --color-page-ink-2: var(--crimson-11);
+  --color-page-line: var(--crimson-6);
+  --color-top: var(--crimson-2);
+  --color-table: var(--crimson-3);
+  --color-table-2: var(--crimson-4);
+  --color-table-frame: var(--crimson-7);
+  --color-back: var(--crimson-8);
+  --color-surface: var(--crimson-3);
+  --color-surface-2: var(--crimson-4);
+  --color-line: var(--crimson-6);
+}
+/* v21: água de rio (Bestas Antigas II) */
+[data-tema='rio'] {
+  --color-page: var(--cyan-1);
+  --color-page-ink: var(--cyan-12);
+  --color-page-ink-2: var(--cyan-11);
+  --color-page-line: var(--cyan-6);
+  --color-top: var(--cyan-2);
+  --color-table: var(--cyan-3);
+  --color-table-2: var(--cyan-4);
+  --color-table-frame: var(--cyan-7);
+  --color-back: var(--cyan-8);
+  --color-surface: var(--cyan-3);
+  --color-surface-2: var(--cyan-4);
+  --color-line: var(--cyan-6);
+}
+/* v21: sol do sertão (Tesouro do Reino III) */
+[data-tema='sertao'] {
+  --color-page: var(--gold-1);
+  --color-page-ink: var(--gold-12);
+  --color-page-ink-2: var(--gold-11);
+  --color-page-line: var(--gold-6);
+  --color-top: var(--gold-2);
+  --color-table: var(--gold-3);
+  --color-table-2: var(--gold-4);
+  --color-table-frame: var(--gold-7);
+  --color-back: var(--gold-8);
+  --color-surface: var(--gold-3);
+  --color-surface-2: var(--gold-4);
+  --color-line: var(--gold-6);
 }
