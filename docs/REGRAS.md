@@ -387,6 +387,13 @@ Todo pacote traz 3 opções e você escolhe 1. O tipo é sorteado: só goblins, 
 - **Barraca da Bruxa:** parada da trilha para comprar Magias ou trocar uma Magia sua por outra.
 - **Goblins Básicos continuam sem slot:** a primeira Magia só entra quando você acha um goblin melhor.
 
+## Galeria de Conquistas (versão 21)
+
+- O jogo vai abrindo: cada coisa nova aparece quando o jogador precisa dela, com um cartão "Novo!" curto (boa prática, não regra).
+- A run começa com tudo (rivais, Caos e Magias); os itens seguem o Arsenal.
+- O que ainda não foi liberado fica à vista, trancado, com "como liberar".
+- A Galeria reúne as conquistas (cerca de 120), o bestiário (que se completa jogando), o manual do Escrivão e as recompensas (temas de fundo e versos de carta).
+
 ## Galeria de Magias
 
 Todas as Magias que podem ir nos slots dos goblins. Uma Magia funciona sempre que o goblin dela é jogado, a run inteira. Você coleciona cópias na Galeria e pode equipar cópias iguais em vários goblins do mesmo baralho. Magias só vêm de pacotes e desafios; as marcadas como Desafio só aparecem em pacotes depois de liberadas. Nomes, raridades e desafios são sugestão.

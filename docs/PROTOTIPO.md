@@ -106,6 +106,17 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 | Rei Olho-de-Vidro    | Azul     | **Lente de Vidro:** margem ±1 sempre; ±2 com monstro Azul                                                                                                                     |
 | Rainha Dente-de-Ouro | Amarelo  | **Mercadora:** +2 moedas por partida vencida, 20% de desconto na loja do caminho e Gorjeta: depois da revelação, paga 2 moedas da run para mudar a soma em ±1 (1× por rodada) |
 
+## Mudanças da versão 21 (aprendizado e Galeria de Conquistas)
+
+Etapa 5 do [roteiro](ROTEIRO.md) (bloco 5).
+
+- **Galeria de Conquistas** (objeto novo no balcão): 123 conquistas em 10 categorias (Partidas, Runs, Rivais, Itens, Caos, Magias, Progresso, Reis e Façanhas), com progresso, filtro e o que cada uma dá (ouro, tema de fundo ou verso de carta). As conquistas leem contadores em `M.st` (`src/game/conquistas.ts`, lista em `src/game/data/conquistas.ts`).
+- **Bestiário:** cada rival enfrentado entra na ficha (jeito de jogar, poder, números, partidas e vitórias); a ficha anota os itens que você viu ele usar, as fases que viu e os Caos próprios que enfrentou. Quem você ainda não enfrentou aparece trancado, com quando aparece.
+- **Cartões "Novo!":** na primeira vez de cada coisa (Caos, item, Magia, chefe, fim da primeira run, combo, equipável, Barraca da Bruxa, dupla, Dois Caos, escolha do Caos, complexo, Galeria) aparece um cartão no canto, que não trava o jogo. Os cartões e as dicas do Escrivão ficam no **Manual do Escrivão**, dentro da Galeria.
+- **Recompensas visuais:** 5 temas de fundo novos (Couro, Mata, Sangue, Rio, Sertão) e 7 versos de carta (Estrelas, Alvo, Losangos, Sol do Sertão, Ondas, Xilogravura, Coroa). Os 4 temas antigos e o verso F continuam livres; os trancados aparecem com "como liberar" no menu Fundo e na Galeria.
+- **Itens e Magias:** a aba Itens e Magias da Galeria junta as missões do Arsenal e os desafios das Magias.
+- "Ter pontos montados nas árvores" conta o maior número de pontos que você já teve ao mesmo tempo (comprar e devolver não conta de novo).
+
 ## Mudanças da versão 20 (Magias: 100, grandes, níveis, crescimento e Barraca da Bruxa)
 
 Etapa 4 do [roteiro](ROTEIRO.md) (bloco 3). A lista completa está em [Magias](#magias).

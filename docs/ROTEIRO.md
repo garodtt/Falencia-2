@@ -34,7 +34,9 @@ balanço, bots, save da run), itens, rivais e chefes, Caos, Magias, aprendizado 
   100 Caos de chefe complexo (10 cada), escolha entre 2 Caos e Dois Caos ao mesmo tempo.
 - Etapa 4 (Magias) — **feita** (26/12/2026, versão 20): 100 Magias, grandes, nível por cópias,
   crescimento, amaldiçoadas, lendárias únicas e a Barraca da Bruxa na trilha.
-- Etapa 5 (aprendizado e Galeria de Conquistas) — próxima.
+- Etapa 5 (aprendizado e Galeria de Conquistas) — **feita** (26/12/2026, versão 21): 123
+  conquistas, bestiário, cartões "Novo!", manual do Escrivão, 5 temas e 7 versos de carta.
+- Etapa 6 (árvores) — próxima.
 
 1. Rivais e chefes — **decidido** (abaixo)
 2. Itens — **decidido**
