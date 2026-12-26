@@ -8,6 +8,7 @@ import { ks, tl, usesLeft, usesMax } from '../../game/meta.ts';
 import { IT } from '../../game/data/itens.ts';
 import { ESTILOS } from '../../game/data/rivais.ts';
 import { rivalEspia } from '../../game/rival.ts';
+import { discTotal } from '../../game/rules.ts';
 import { M, R } from '../../game/state.ts';
 import { Icon } from '../components/Icon.tsx';
 import { PAPER } from '../components/variants.ts';
@@ -184,6 +185,14 @@ export function Side() {
         <span className="text-small">
           {R.chaos ? chT(R.chaos) : 'A primeira rodada é sempre limpa.'}
         </span>
+        {R.chaos2 ? (
+          <span data-caos2 className="text-small">
+            <b>E também {CHAOS[R.chaos2].n}:</b> {chT(R.chaos2)}
+          </span>
+        ) : null}
+        {R.chaos && CHAOS[R.chaos].chefe ? (
+          <span className="text-note text-ink-2">Caos próprio de {CHAOS[R.chaos].chefe}.</span>
+        ) : null}
         {R.next ? (
           <span className="text-small text-ink-2">
             Próximo: <b>{CHAOS[R.next].n}</b>
@@ -196,7 +205,11 @@ export function Side() {
           <Stat icon="cards" label="Mão" v={R.hand.length} />
           <Stat icon="list" label="Monte" v={R.pile.length} />
           <Stat icon="grave" label="Cemitério" v={R.grave.length} />
-          <Stat icon="rotate" label="Descartes" v={`${R.disc - R.discUsed}/${R.disc}`} />
+          <Stat
+            icon="rotate"
+            label="Descartes"
+            v={`${Math.max(0, discTotal() - R.discUsed)}/${discTotal()}`}
+          />
         </div>
         <Skills />
       </div>

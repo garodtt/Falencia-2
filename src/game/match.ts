@@ -23,6 +23,7 @@ import {
   fimRodadaDupla,
   itemRival,
   nextChaos,
+  nextChaos2,
   rivalChoose,
   rivalPreItems,
   valeDupla,
@@ -143,6 +144,8 @@ export function startMatch() {
   R.lost = 0;
   R.lostRival = 0;
   R.chaos = null;
+  R.chaos2 = null;
+  R.next2 = null;
   R.next = null;
   R.guard = false;
   R.rvGuard = false;
@@ -165,6 +168,9 @@ export function newRound() {
   R.bussola = null;
   R.chaos = R.next;
   R.next = null;
+  R.chaos2 = R.next2 || null;
+  R.next2 = null;
+  R.mon2 = 0;
   if (!R.mons.length) R.mons = newMonsters();
   R.mon = R.mons.pop()!;
   R.ph = 'dormindo';
@@ -816,10 +822,44 @@ function applyRound(win: Outcome['win'], exact: boolean, txt: string) {
   fimRodadaDupla();
   R.out = { win, exact, txt };
   R.ph = 'fim';
-  R.next = R.forceNext || nextChaos();
-  R.forceNext = null;
   R.log.unshift(txt);
+  proximoCaos();
   render();
+}
+
+// v19: às vezes saem 2 Caos e alguém escolhe a próxima rodada: você, ou o rival quando ele está
+// na frente nas cartas (ele fica com o mais pesado). Com Dois Caos, sai também o segundo.
+function proximoCaos() {
+  const forcado = R.forceNext;
+  R.forceNext = null;
+  R.next = forcado || nextChaos();
+  if (!forcado && R.n >= 4 && !pw('feiticeiras') && !pw('magocaos') && Math.random() < 0.25) {
+    let b = nextChaos();
+    for (let i = 0; b === R.next && i < 5; i++) b = nextChaos();
+    if (b !== R.next) {
+      const op = [R.next, b];
+      if (R.rv.hand.length > R.hand.length) {
+        R.next = CHAOS[op[1]].tier > CHAOS[op[0]].tier ? op[1] : op[0];
+        R.log.unshift(
+          `Saíram 2 Caos e ${R.rv.n}, na frente nas cartas, escolheu: ${CHAOS[R.next].n}.`,
+        );
+      } else {
+        S.modal = {
+          kind: 'escolha',
+          t: 'Saíram 2 Caos: qual vale na próxima rodada?',
+          choices: op.map((c) => ({
+            a: 'escolheCaos',
+            v: c,
+            label: CHAOS[c].n,
+            sub: CHAOS[c].t,
+            tone: 'ghost' as const,
+          })),
+          note: 'Você não está atrás nas cartas, então a escolha é sua.',
+        };
+      }
+    }
+  }
+  R.next2 = nextChaos2(R.next);
 }
 
 // ---------- fim da partida ----------

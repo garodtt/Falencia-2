@@ -32,11 +32,15 @@ export const minPlay = () =>
     Math.max(R.chaos === 'menor' ? 2 : 1, calcular('minJogar', { lado: 'me' }, 1)),
   );
 
+// v19: descartes da partida, com o que o Caos da rodada soma ou tira
+export const discTotal = () => calcular('descRodada', { lado: 'me' }, R.disc);
+
 export function baseTarget() {
   let t = R.mon.v;
   if (R.chaos === 'gigante') t += 10;
   if (R.chaos === 'anao') t = Math.max(1, t - 6);
-  return t;
+  // v19: Caos que mexem no monstro (Monstro Âncora, Dois Monstros...)
+  return Math.max(1, calcular('alvo', { lado: 'me' }, t));
 }
 export function target() {
   return Math.max(
@@ -125,7 +129,7 @@ export function marginOf(cards: Card[], ctx: Ctx, side: 'me' | 'rv') {
       else if (cmbOn('bando_cor') && cnt[t] >= 12) m = Math.max(m, 1);
     });
   }
-  m = calcular('margem', { lado: side }, m);
+  m = calcular('margem', { lado: side, cartas: cards }, m);
   return m;
 }
 

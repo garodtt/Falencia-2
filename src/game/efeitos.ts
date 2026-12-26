@@ -38,6 +38,8 @@ export type Calculo =
   | 'rvMaxJogar' // goblins que o rival pode jogar (Apito)
   | 'rvMinJogar' // goblins que o rival tem que jogar (Corda)
   | 'minJogar' // goblins que o jogador tem que jogar (Iara)
+  | 'descRodada' // descartes que valem nesta rodada (Mão Leve, Peia)
+  | 'alvo' // o valor do monstro antes de itens e passivas (Caos de monstro)
   | 'semItens' // 1 = o jogador não pode usar itens agora (Monges, Pisadeira)
   | 'bolsa' // vagas da Bolsa
   | 'perde'; // usos por partida de "perder 1 carta a menos quando o rival chega mais perto"
@@ -59,7 +61,7 @@ export interface Resultado {
 export interface Efeito {
   id: string;
   nome: string; // aparece no histórico quando o efeito age
-  dono: Lado; // a quem pertence (o jogador ou o rival)
+  dono: Lado | 'mesa'; // a quem pertence (o jogador, o rival ou a mesa, no caso dos Caos)
   quando?: Partial<Record<Gancho, (c: Contexto) => void>>;
   calc?: Partial<Record<Calculo, (c: Contexto, base: number) => number>>;
   // muda o resultado da rodada antes de ele ser aplicado (Moeda de Duas Caras, Espantalho...)

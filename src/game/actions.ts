@@ -39,6 +39,7 @@ import {
 import { calcular, disparar } from './efeitos.ts';
 import { copiaTemp, USAR } from './itensFx.ts';
 import './rivalFx.ts';
+import './caosFx.ts';
 import { unlock } from './missoes.ts';
 import { pick, rnd, shuf, uid } from './rng.ts';
 import {
@@ -52,7 +53,7 @@ import {
   sinoRival,
   valeDupla,
 } from './rival.ts';
-import { maxPlay, minPlay, pw } from './rules.ts';
+import { discTotal, maxPlay, minPlay, pw } from './rules.ts';
 import {
   darItem,
   doEvent,
@@ -305,7 +306,7 @@ export const A = {
   },
   discard(): void {
     const n = S.sel.length;
-    if (!n || n > discMax() || R.discUsed >= R.disc || R.pile.length < n) return;
+    if (!n || n > discMax() || R.discUsed >= discTotal() || R.pile.length < n) return;
     hooks.sfx('play');
     const out = S.sel.map((id) => {
       const i = R.hand.findIndex((g) => g.uid === id);
@@ -767,6 +768,12 @@ export const A = {
     doneModal();
   },
   // Fita da Sorte: o Caos escolhido vale na próxima rodada
+  // v19: escolha entre 2 Caos para a próxima rodada
+  escolheCaos(v = ''): void {
+    if (CHAOS[v]) R.next = v;
+    S.modal = null;
+    render();
+  },
   fita(v = ''): void {
     R.forceNext = v;
     R.log.unshift(`Fita da Sorte: o próximo Caos será ${CHAOS[v].n}.`);

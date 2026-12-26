@@ -25,7 +25,10 @@ import {
   sortearChefes,
   valeDupla,
 } from '../src/game/rival.ts';
-import { BOSSB } from '../src/game/data/rivais.ts';
+import { BOSSB, BOSSC } from '../src/game/data/rivais.ts';
+import { CHAOS, CK, caosDoChefe } from '../src/game/data/caos.ts';
+import { baseTarget } from '../src/game/rules.ts';
+import { nextChaos2 } from '../src/game/rival.ts';
 import { minPlay } from '../src/game/rules.ts';
 import { evalSide, options } from '../src/game/rules.ts';
 import { cobrarDivida, darItem, goldOf, isStop, mkShop } from '../src/game/run.ts';
@@ -650,4 +653,50 @@ void test('v18: rivais com jeito de jogar escolhem uma jogada válida', () => {
     assert.ok(R.rvPlay.length >= 1 && R.rvPlay.length <= 3, estilo);
     assert.equal(R.rv.hand.length + R.rvPlay.length, 5);
   }
+});
+
+void test('v19: Caos comuns na proporção 40/20/20/20 e 10 Caos próprios por chefe complexo', () => {
+  const f = (x: string) => CK.filter((k) => CHAOS[k].f === x).length;
+  const tot = CK.length;
+  assert.ok(tot >= 50, `${tot} Caos comuns`);
+  assert.ok(f('Dinâmica') / tot >= 0.36, 'Dinâmica perto de 40%');
+  for (const x of ['Monstro', 'Disputa', 'Espólio']) assert.ok(f(x) / tot >= 0.17, x);
+  for (const b of BOSSC) {
+    const own = caosDoChefe(b.n);
+    assert.ok(own.length >= 10, `${b.n}: ${own.length}`);
+    assert.equal(new Set(own.map((k) => CHAOS[k].n)).size, own.length, `${b.n}: nomes repetidos`);
+  }
+});
+
+void test('v19: Monstro Âncora fixa o alvo em 25; Dois Caos sorteia um segundo Caos diferente', () => {
+  runMin({ chaos: 'ancora', mon: { v: 37, ts: [], curse: 0 } } as unknown as Partial<Run>);
+  assert.equal(baseTarget(), 25);
+  runMin({
+    chaos: 'ancora',
+    rv: { pows: ['doisCaos'], n: 'X' } as unknown as Run['rv'],
+  } as Partial<Run>);
+  for (let i = 0; i < 50; i++) {
+    const k = nextChaos2('ancora')!;
+    assert.ok(k && k !== 'ancora' && CHAOS[k].fx, k);
+  }
+  runMin({ rv: { pows: [], n: 'X' } as unknown as Run['rv'] });
+  assert.equal(nextChaos2('ancora'), null, 'sem a habilidade, um Caos só');
+});
+
+void test('v19: Estouro: quem passa de 30 perde', () => {
+  runMin({
+    chaos: 'estouro',
+    mon: { v: 31, ts: [], curse: 0 },
+    play: [gob(20), gob(12)],
+    rvPlay: [gob(15), gob(10)],
+  } as unknown as Partial<Run>);
+  const r = ajustarResultado({ win: 'me', exact: false, txt: '' });
+  assert.equal(r.win, 'rv');
+});
+
+void test('v19: Caos de chefe: Juros cobra 1 cobre no começo da rodada', () => {
+  const k = caosDoChefe('O Cobrador').find((x) => CHAOS[x].n === 'Juros')!;
+  runMin({ chaos: k, coins: 5, log: [], hand: [gob(3)] } as unknown as Partial<Run>);
+  disparar('inicioRodada', { lado: 'me' });
+  assert.equal(R.coins, 4);
 });

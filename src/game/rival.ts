@@ -1,7 +1,7 @@
 // O rival: quem aparece em cada partida, o baralho dele, como escolhe a jogada e usa itens, e as
 // fases e estratégias dos chefes. Também sorteia o Caos da próxima rodada.
 import { COR, GENTLE, SLOTS, regiao } from './data/base.ts';
-import { BADCH, CHAOS, CK } from './data/caos.ts';
+import { BADCH, CHAOS, CK, CK_FX, caosDoChefe } from './data/caos.ts';
 import { IT, ITEMS, ib, ilv } from './data/itens.ts';
 import { BOSSB, BOSSC, EXTRA, FINAL, RIV } from './data/rivais.ts';
 import { mkCard, rollMagia } from './cards.ts';
@@ -14,11 +14,24 @@ import type { Card, Parceiro, Rival, RivalDef } from './types.ts';
 
 export function nextChaos(): string {
   if (R && R.rv && R.rv.fx && R.rv.fx.inversao && R.round % 2 === 1) return 'inverso';
+  // v19: chefe complexo tira metade dos Caos da lista dele
+  if (R && R.rv && R.rv.boss === 2 && Math.random() < 0.5) {
+    const own = caosDoChefe(R.rv.n);
+    if (own.length) return pick(own);
+  }
   if (R && (pw('feiticeiras') || pw('magocaos'))) return pick(BADCH);
   const n = R ? R.n : 1;
   if (n <= 3) return pick(GENTLE);
   const mx = n <= 5 ? 1 : n <= 14 ? 2 : 3;
   return pick(CK.filter((k) => CHAOS[k].tier <= mx));
+}
+
+// v19: o segundo Caos (rivais com Dois Caos e as regiões finais): só dos que são efeitos
+export function nextChaos2(primeiro: string | null): string | null {
+  if (!R || !R.rv || !pw('doisCaos')) return null;
+  const own = R.rv.boss === 2 ? caosDoChefe(R.rv.n) : [];
+  const pool = CK_FX.concat(own).filter((k) => k !== primeiro && CHAOS[k].tier <= 2);
+  return pick(pool);
 }
 
 // quem é o rival da partida n (chefe a cada 5, chefe complexo a cada 10, o Rei Falido na 50).
@@ -147,6 +160,7 @@ export function buildRival(n: number): Rival {
     if (n >= 31) add('assassinos', 'rouba 3 ao cravar');
     if (n >= 36) add('feiticeiras', 'o próximo Caos é sempre Pesado');
     if (n >= 41) add('olheiro', 'espia o monstro em 1 de cada 4 rodadas');
+    if (n >= 46) add('doisCaos', 'valem 2 Caos em cada rodada');
   }
   // v18: dupla de rivais (da partida 6 em diante, 1 em cada 5 partidas comuns)
   const dupla = !t.boss && n >= 6 && Math.random() < 0.2;
@@ -218,7 +232,10 @@ export function rivalCompra(n: number, porque: string) {
 export const rivalEspia = () =>
   ['cobrador', 'magocaos', 'hidra', 'olheiro', 'cacadores', 'cabra', 'boitata', 'matinta'].some(
     (k) => pw(k),
-  ) || R.rv.items.some((k) => ['fumo', 'chocalho'].includes(ib(k)));
+  ) ||
+  !!R.rv.fx.espiaItem ||
+  R.rv.items.some((k) => ['fumo', 'chocalho'].includes(ib(k))) ||
+  [R.chaos, R.chaos2].some((k) => !!k && CHAOS[k] && CHAOS[k].p === 'espia');
 
 // ---------- chefes ----------
 
@@ -633,6 +650,7 @@ function barrado(k: string): number {
 // depois da revelação o rival usa itens de soma ou de monstro se eles virarem a rodada a favor
 // dele (o agressivo e o caçador também gastam para cravar) e, perdendo, o Escudo de Panela
 export function rivalItems() {
+  if (calcular('semItens', { lado: 'rv' }, 0)) return;
   if (
     R.stun ||
     (R.use.rugido && ks('qc_rugido') >= 2) ||
@@ -731,8 +749,8 @@ function itensNovato() {
 
 // v18: itens que o rival usa com o monstro dormindo, no começo da rodada
 const PRE: Record<string, (est: string) => boolean> = {
-  fumo: (est) => espia(est),
-  chocalho: (est) => espia(est),
+  fumo: (est) => espia(est, true),
+  chocalho: (est) => espia(est, true),
   apito: () => rodada('rv_apito', 0.3),
   cipo: () => rodada('rv_cipo', 0.4),
   espantalho: () => rodada('rv_espantalho', R.exacts ? 0.5 : 0.2),
@@ -784,10 +802,11 @@ const PRE: Record<string, (est: string) => boolean> = {
   garrafada: () => recupera(),
   ossos: () => recupera(),
 };
-function espia(est: string) {
+function espia(est: string, item = false) {
   if (R.rvUse.peek || R.chaos === 'nevoa') return false;
   if (Math.random() > (est === 'cacador' ? 0.8 : 0.35)) return false;
   R.rvUse.peek = true;
+  if (item) R.rv.fx.espiaItem = 1; // a tela segue mostrando que ele espia
   return true;
 }
 function rodada(id: string, p: number) {
@@ -804,7 +823,8 @@ function recupera() {
 
 export function rivalPreItems() {
   // novato só usa item de soma, depois da revelação
-  if (R.stun || !R.rv.items.length || novato(R.rv)) return;
+  if (R.stun || !R.rv.items.length || novato(R.rv) || calcular('semItens', { lado: 'rv' }, 0))
+    return;
   const est = R.rv.estilo || 'cauteloso';
   const vezes = pw('mercadores') ? 2 : 1;
   let usados = 0;

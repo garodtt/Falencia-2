@@ -152,6 +152,12 @@ export function Table() {
             title={chT(R.chaos)}
           >
             <Icon name="bolt" /> Caos: <b>{CHAOS[R.chaos].n}</b> · {chT(R.chaos)}
+            {R.chaos2 ? (
+              <>
+                {' '}
+                + <b>{CHAOS[R.chaos2].n}</b> · {chT(R.chaos2)}
+              </>
+            ) : null}
           </span>
         ) : null}
         <Board />

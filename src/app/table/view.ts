@@ -1,7 +1,7 @@
 // Leituras do estado usadas por vários pedaços da mesa.
 import { selN } from '../../game/actions.ts';
 import { discMax } from '../../game/meta.ts';
-import { maxPlay, minPlay } from '../../game/rules.ts';
+import { discTotal, maxPlay, minPlay } from '../../game/rules.ts';
 import { R, S } from '../../game/state.ts';
 
 // soma crua da seleção (antes de jogar)
@@ -17,6 +17,6 @@ export const canPlay = () =>
 export const canDiscard = () => {
   const n = S.sel.length;
   return (
-    R.ph === 'dormindo' && n > 0 && n <= discMax() && R.discUsed < R.disc && R.pile.length >= n
+    R.ph === 'dormindo' && n > 0 && n <= discMax() && R.discUsed < discTotal() && R.pile.length >= n
   );
 };

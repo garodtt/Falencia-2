@@ -66,6 +66,10 @@ export interface Chaos {
   f: string;
   tier: number;
   t: string;
+  fx?: number; // v19: efeito com gatilho (caosFx.ts); pode ser o segundo Caos
+  chefe?: string; // v19: Caos próprio deste chefe complexo
+  p?: string; // v19: o efeito (PRIM) de um Caos de chefe
+  a?: number[];
 }
 export interface DeckVar {
   d: string;
@@ -332,6 +336,10 @@ export interface Run {
   lost: number;
   lostRival: number;
   chaos: string | null;
+  chaos2?: string | null; // v19: segundo Caos ao mesmo tempo (rivais com Dois Caos, regiões finais)
+  next2?: string | null;
+  caosCor?: number; // v19: a cor sorteada por alguns Caos
+  mon2?: number; // v19: o segundo monstro do Caos Dois Monstros
   next: string | null;
   guard: boolean;
   rvGuard: boolean;
