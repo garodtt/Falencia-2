@@ -106,6 +106,15 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 | Rei Olho-de-Vidro    | Azul     | **Lente de Vidro:** margem ±1 sempre; ±2 com monstro Azul                                                                                                                     |
 | Rainha Dente-de-Ouro | Amarelo  | **Mercadora:** +2 moedas por partida vencida, 20% de desconto na loja do caminho e Gorjeta: depois da revelação, paga 2 moedas da run para mudar a soma em ±1 (1× por rodada) |
 
+## Mudanças da versão 19 (Caos: Dinâmica, escolha entre 2, Dois Caos e Caos de chefe)
+
+Etapa 3 do [roteiro](ROTEIRO.md) (bloco 4). A lista completa está em [Caos](#caos).
+
+- **52 Caos comuns** (26 novos), na proporção 40/20/20/20: Dinâmica 20 (Troca-Troca, Dupla Obrigatória, Mão do Destino, Números Repetidos, Pedágio, Bandeira Única, Pressa, Silêncio no Covil, Cor Proibida, Roleta...), Monstro 11 (Dois Monstros, Monstro Âncora, Espelhado, Crescente, Redondo), Disputa 10 (Estouro, Ímpar Manda, Pouco é Muito) e Espólio 11 (Aposta Dobrada, Cemitério Agitado, Gorjeta do Covil).
+- **100 Caos de chefe complexo** (10 por chefe), montados de 28 efeitos com nome e números próprios de cada chefe.
+- **Escolha entre 2 Caos** e **Dois Caos ao mesmo tempo** (regras em [Caos](#caos)).
+- **Motor:** os Caos novos são efeitos com gatilho (`src/game/caosFx.ts`); cálculos novos `alvo` (o monstro antes de itens e passivas) e `descRodada` (descartes da rodada); a margem recebe os goblins jogados.
+
 ## Mudanças da versão 18 (rivais e chefes: jeito de jogar, itens escondidos, monte e dupla)
 
 Etapa 2 do [roteiro](ROTEIRO.md) (bloco 1). Os números e as listas completas estão em [Rivais](#rivais).
@@ -901,35 +910,88 @@ Esta tabela traz os itens até a versão 16; os da versão 17 (equipáveis, carg
 
 ## Caos
 
-25 Caos em 4 famílias (Monstro, Disputa, Goblins e Espólio), pensados para a caçada ao monstro. A partir da 2ª rodada de cada partida, sai 1 Caos por rodada. Quanto mais longe na run, mais pesados ficam os Caos possíveis: Nas partidas 1 a 3 só saem 6 Leves que não punem (Lua Cheia, Tesouro no Covil, Mercado Ambulante, Festa do Território, Horda e Trégua); até a partida 5, todos os Leves; Médios a partir da partida 6 e Pesados a partir da 15. Feiticeiras, Conselho das Bruxas e Mago do Caos sempre puxam um Pesado. Suborno e o item Selo Real cancelam o Caos da rodada; a Bola de Cristal escolhe o próximo.
+52 Caos comuns em 4 famílias (v19): **Dinâmica** (muda o jeito de jogar, cerca de 40%), **Monstro**, **Disputa** e **Espólio** (cerca de 20% cada; os antigos de Goblins viraram Dinâmica). A partir da 2ª rodada de cada partida sai 1 Caos por rodada: partidas 1–3 só os gentis (Lua Cheia, Tesouro, Mercado, Festa, Horda, Trégua); 4–5 só leves; 6–14 até médios; 15+ todos. Feiticeiras, Conselho, Mago do Caos e a região da partida 36 puxam sempre um pesado.
 
-| Caos                       | Família | Peso   | Aparece a partir de | Efeito                                                                                            |
-| -------------------------- | ------- | ------ | ------------------- | ------------------------------------------------------------------------------------------------- |
-| Queda de Braço             | Disputa | Leve   | Partida 1           | Vence a maior soma. Ninguém crava.                                                                |
-| Esconde-Esconde            | Disputa | Leve   | Partida 1           | Vence a menor soma. Jogue pelo menos 2 goblins. Ninguém crava.                                    |
-| Fuga do Covil              | Disputa | Pesado | Partida 15          | Vence quem ficar mais longe do monstro. Ninguém crava.                                            |
-| Areia Movediça             | Disputa | Pesado | Partida 15          | Somas de 20 a 30 afundam e perdem.                                                                |
-| Lama Grudenta              | Disputa | Pesado | Partida 15          | Somas de 20 a 30 contam 3 mais longe do monstro.                                                  |
-| Duelo de Espelhos          | Disputa | Pesado | Partida 15          | Somas iguais: ninguém vence.                                                                      |
-| Caça ao Líder              | Disputa | Pesado | Partida 15          | Quem começou a rodada com mais cartas não tem margem e perde os empates.                          |
-| Mercado Ambulante          | Espólio | Leve   | Partida 1           | No fim da rodada, os dois ganham 1 item.                                                          |
-| Tesouro no Covil           | Espólio | Leve   | Partida 1           | Se você vencer a rodada, ganha 3 moedas da run.                                                   |
-| Trégua                     | Espólio | Leve   | Partida 1           | Ninguém rouba nem elimina cartas da mão; só as cartas jogadas pelo perdedor vão para o cemitério. |
-| Banquete dos Vencedores    | Espólio | Médio  | Partida 5           | As cartas que o perdedor jogou vão para a mão do vencedor.                                        |
-| Cobrador de Impostos       | Espólio | Médio  | Partida 5           | Quem perde a rodada paga 2 moedas da run (se você vencer, recebe 2).                              |
-| Noite de Saque             | Espólio | Médio  | Partida 5           | Vencer por aproximação rouba 1 carta em vez de eliminar.                                          |
-| Peste Goblin               | Espólio | Pesado | Partida 15          | Quem perder a rodada perde 1 carta a mais da mão.                                                 |
-| Festa do Território        | Goblins | Leve   | Partida 1           | Goblins da cor sorteada valem +3 nesta rodada.                                                    |
-| Horda                      | Goblins | Leve   | Partida 1           | Cada lado pode jogar até 4 goblins.                                                               |
-| Mundo de Cabeça para Baixo | Goblins | Médio  | Partida 5           | Os goblins valem 21 − o número impresso.                                                          |
-| Tropa Unida                | Goblins | Médio  | Partida 5           | Cada goblin vale +2 se outro da mesma cor for jogado junto.                                       |
-| Duelo Solitário            | Goblins | Médio  | Partida 5           | Cada lado joga só 1 goblin.                                                                       |
-| Monstro Sonolento          | Monstro | Leve   | Partida 1           | O monstro vale −6 (mínimo 1).                                                                     |
-| Monstro Enfurecido         | Monstro | Leve   | Partida 1           | O monstro vale +10.                                                                               |
-| Lua Cheia                  | Monstro | Leve   | Partida 1           | A lua ilumina o covil: você vê o valor do monstro antes de jogar.                                 |
-| Monstro Inquieto           | Monstro | Médio  | Partida 5           | Na revelação, o monstro muda +5 ou −5 (sorteio).                                                  |
-| Monstro Faminto            | Monstro | Médio  | Partida 5           | O monstro vale +1 para cada goblin jogado na mesa, dos dois lados.                                |
-| Névoa do Pântano           | Monstro | Médio  | Partida 5           | Ninguém pode espiar o monstro nesta rodada.                                                       |
+- **Escolher entre 2 (v19):** da partida 4 em diante, em 1 de cada 4 rodadas saem 2 Caos para a próxima. Se o rival tem mais cartas na mão que você, ele escolhe (fica com o mais pesado); senão, você escolhe numa janela.
+- **Dois Caos ao mesmo tempo (v19):** rivais com a habilidade Dois Caos (Xamãs, Conselho das Bruxas, Visagens, Mago do Caos e a Cuca) e todos os rivais da partida 46 em diante. O segundo Caos sai só dos que são efeitos novos (marcados como "novo") e nunca é pesado.
+- **Caos de chefe complexo (v19):** cada complexo tem 10 Caos só dele; metade dos Caos das partidas contra ele sai dessa lista.
+- **Previsão:** só com o Almanaque do Tempo (consumível) e a Fita da Sorte (escolhe entre 2).
+
+**Dinâmica** (20):
+
+- **Mundo de Cabeça para Baixo** (médio): Os goblins valem 21 − o número impresso.
+- **Festa do Território** (leve): Goblins da cor sorteada valem +3 nesta rodada.
+- **Tropa Unida** (médio): Cada goblin vale +2 se outro da mesma cor for jogado junto.
+- **Duelo Solitário** (médio): Cada lado joga só 1 goblin.
+- **Horda** (leve): Cada lado pode jogar até 4 goblins.
+- **Troca-Troca** (médio, novo): No começo da rodada, cada lado passa 2 cartas aleatórias da mão para o outro.
+- **Dupla Obrigatória** (leve, novo): Cada lado joga exatamente 2 goblins.
+- **Mão Leve** (leve, novo): Você tem 2 descartes a mais nesta rodada.
+- **Monte Generoso** (leve, novo): No começo da rodada, você compra 2 cartas do monte; o rival compra 2 do monte dele ou recupera 2 do cemitério.
+- **Mão do Destino** (médio, novo): Na revelação, 1 goblin aleatório da mão de cada lado entra na jogada.
+- **Números Repetidos** (médio, novo): Goblins com o mesmo número dos dois lados se anulam: valem 0.
+- **Pedágio** (médio, novo): Cada goblin jogado além do primeiro custa 1 cobre (sem cobre, você joga só 1).
+- **Bandeira Única** (médio, novo): Na jogada de cada lado, goblins que não são da cor mais jogada valem metade.
+- **Pressa** (médio, novo): Depois da revelação ninguém usa itens.
+- **Silêncio no Covil** (pesado, novo): Ninguém usa itens nesta rodada.
+- **Pés no Chão** (leve, novo): Goblins acima de 15 valem 15.
+- **Gigantes da Mesa** (leve, novo): Goblins abaixo de 6 valem 6.
+- **Cor Proibida** (médio, novo): Uma cor sorteada vale 0 nesta rodada, para os dois lados.
+- **Último Goblin** (leve, novo): O menor goblin de cada jogada vale o dobro.
+- **Roleta** (médio, novo): Na revelação, cada lado ganha de +1 a +6 na soma (sorteio).
+
+**Monstro** (11):
+
+- **Monstro Sonolento** (leve): O monstro vale −6 (mínimo 1).
+- **Monstro Enfurecido** (leve): O monstro vale +10.
+- **Lua Cheia** (leve): A lua ilumina o covil: você vê o valor do monstro antes de jogar.
+- **Monstro Inquieto** (médio): Na revelação, o monstro muda +5 ou −5 (sorteio).
+- **Monstro Faminto** (médio): O monstro vale +1 para cada goblin jogado na mesa, dos dois lados.
+- **Névoa do Pântano** (médio): Ninguém pode espiar o monstro nesta rodada.
+- **Dois Monstros** (médio, novo): Sai um segundo monstro: o alvo é a média dos dois.
+- **Monstro Âncora** (leve, novo): O alvo é sempre 25.
+- **Monstro Espelhado** (médio, novo): O alvo vira 50 menos o monstro.
+- **Monstro Crescente** (médio, novo): O monstro vale +2 para cada rodada da partida.
+- **Monstro Redondo** (leve, novo): O alvo vai para a dezena mais próxima.
+
+**Disputa** (10):
+
+- **Queda de Braço** (leve): Vence a maior soma. Ninguém crava.
+- **Esconde-Esconde** (leve): Vence a menor soma. Jogue pelo menos 2 goblins. Ninguém crava.
+- **Fuga do Covil** (pesado): Vence quem ficar mais longe do monstro. Ninguém crava.
+- **Areia Movediça** (pesado): Somas de 20 a 30 afundam e perdem.
+- **Lama Grudenta** (pesado): Somas de 20 a 30 contam 3 mais longe do monstro.
+- **Duelo de Espelhos** (pesado): Somas iguais: ninguém vence.
+- **Caça ao Líder** (pesado): Quem começou a rodada com mais cartas não tem margem e perde os empates.
+- **Estouro** (pesado, novo): Soma acima de 30 estoura e perde (os dois estouram: empate).
+- **Ímpar Manda** (médio, novo): Somas pares contam 2 mais longe do monstro.
+- **Pouco é Muito** (médio, novo): Quem jogar menos goblins tem margem ±2 e vence os empates.
+
+**Espólio** (10):
+
+- **Banquete dos Vencedores** (médio): As cartas que o perdedor jogou vão para a mão do vencedor.
+- **Mercado Ambulante** (leve): No fim da rodada, os dois ganham 1 item.
+- **Tesouro no Covil** (leve): Se você vencer a rodada, ganha 3 cobres.
+- **Cobrador de Impostos** (médio): Quem perde a rodada paga 2 cobres (se você vencer, recebe 2).
+- **Noite de Saque** (médio): Vencer por aproximação rouba 1 carta em vez de eliminar.
+- **Trégua** (leve): Ninguém rouba nem elimina cartas da mão; só as cartas jogadas pelo perdedor vão para o cemitério.
+- **Peste Goblin** (pesado): Quem perder a rodada perde 1 carta a mais da mão.
+- **Aposta Dobrada** (pesado, novo): Quem vencer a rodada elimina ou rouba o dobro.
+- **Cemitério Agitado** (leve, novo): Quem perder a rodada recupera 1 carta do próprio cemitério.
+- **Gorjeta do Covil** (leve, novo): Cravar dá 5 cobres; vencer por aproximação dá 1.
+
+**Caos próprios dos chefes complexos** (10 cada):
+
+- **O Cobrador:** Juros (No começo da rodada, você paga 1 cobre; sem cobre, perde 1 carta da mão); Penhora (No começo da rodada, você perde 1 item aleatório da Bolsa); Multa (Quando você perde a rodada, perde 1 carta a mais); Cobrança (Os empates são do chefe); Fiador (No começo da rodada, o chefe recupera 1 carta(s) do cemitério); Duplicata (Ao cravar, o chefe rouba 1 carta a mais); Carnê (Você joga no máximo 2 goblins); Leilão (Seus goblins Amarelos valem 0); Calote (Você não crava: acertar o alvo vale como aproximação); Protesto (Você não usa itens nesta rodada).
+- **A Hidra:** Cabeça de Fogo (Goblins Vermelhos do chefe valem +2); Cabeça de Gelo (Seus goblins acima de 12 valem 12); Cabeça de Veneno (Ao vencer por aproximação, o chefe elimina 1 carta a mais); Regeneração (No começo da rodada, o chefe recupera 2 carta(s) do cemitério); Sete Bocas (O chefe pode jogar até 4 goblins); Sangue Ácido (No começo da rodada, 1 carta aleatória da sua mão vai para o cemitério); Escamas (O chefe tem margem ±1); Bote (O chefe espia o monstro); Pântano Fundo (O monstro vale +5); Hálito (Seus goblins abaixo de 5 valem 0).
+- **Mago do Caos:** Ilusão (Na revelação, o monstro muda de −4 a +4 (sorteio)); Espelho Mágico (Seus goblins valem 21 menos o número impresso); Feitiço Errante (Na revelação, a sua soma muda de −3 a +3 (sorteio)); Portal (No começo da rodada, 2 carta(s) aleatória(s) trocam entre as mãos); Contrafeitiço (Você não usa itens nesta rodada); Alquimia (Seus goblins Verdes valem 0); Runa Fixa (O alvo é sempre 30); Paradoxo (Suas somas pares contam 2 mais longe do monstro); Encanto (Você joga pelo menos 3 goblins); Tempestade Arcana (No começo da rodada, 1 carta aleatória da sua mão vai para o cemitério).
+- **Rei Lich:** Exército Morto (No começo da rodada, o chefe recupera 2 carta(s) do cemitério); Toque Gélido (Seus goblins acima de 14 valem 14); Coroa Fria (O chefe tem margem ±2); Cripta (Quando você perde a rodada, perde 1 carta a mais); Ceifa (Ao vencer por aproximação, o chefe elimina 1 carta a mais); Terra Morta (Seus goblins Verdes valem 0); Alma Presa (No começo da rodada, você perde 1 item aleatório da Bolsa); Sussurro (O chefe espia o monstro); Noite Eterna (Você não crava: acertar o alvo vale como aproximação); Filactério (Quando o chefe vence a rodada, recupera 1 carta do cemitério).
+- **Boitatá:** Queimada (No começo da rodada, 1 carta aleatória da sua mão vai para o cemitério); Brasa Viva (Goblins Vermelhos do chefe valem +3); Fumaça (Na revelação, o monstro muda de −3 a +3 (sorteio)); Labareda (Ao vencer por aproximação, o chefe elimina 1 carta a mais); Olhar de Fogo (O chefe espia o monstro); Mato Seco (Seus goblins Verdes valem 0); Fogo-Fátuo (Na revelação, a sua soma muda de −2 a +2 (sorteio)); Cinza (Seus goblins abaixo de 4 valem 0); Rastro Quente (O monstro vale +4); Coivara (Quando você perde a rodada, perde 1 carta a mais).
+- **A Cuca:** Sono (Você não usa itens nesta rodada); Caldo Grosso (No começo da rodada, 1 carta aleatória da sua mão vai para o cemitério); Pesadelo (Na revelação, a sua soma muda de −3 a +3 (sorteio)); Feitiço da Gruta (Na revelação, o monstro muda de −3 a +3 (sorteio)); Cabeça de Jacaré (Ao cravar, o chefe rouba 1 carta a mais); Poção Verde (Seus goblins Verdes valem 0); Virou Sapo (Seus goblins acima de 10 valem 10); Vassoura (No começo da rodada, 1 carta(s) aleatória(s) trocam entre as mãos); Gaiola (Você joga no máximo 2 goblins); Canção de Ninar (Você não descarta nesta rodada).
+- **Lobisomem:** Uivo (Você joga pelo menos 2 goblins); Garras (Ao vencer por aproximação, o chefe elimina 1 carta a mais); Faro de Lobo (O chefe espia o monstro); Mordida (Quando você perde a rodada, perde 1 carta a mais); Lua Nova (O monstro vale +6); Matilha (O chefe pode jogar até 4 goblins); Pelagem Grossa (O chefe tem margem ±1); Encruzilhada (No começo da rodada, 1 carta(s) aleatória(s) trocam entre as mãos); Fome (Quando o chefe vence a rodada, recupera 1 carta do cemitério); Sétimo Filho (Goblins Azuis do chefe valem +2).
+- **Matinta Perera:** Fumo (No começo da rodada, você paga 1 cobre; sem cobre, perde 1 carta da mão); Agouro (No começo da rodada, você perde 1 item aleatório da Bolsa); Assovio Agudo (Você não usa itens nesta rodada); Coruja (O chefe espia o monstro); Visita (No começo da rodada, 2 carta(s) aleatória(s) trocam entre as mãos); Promessa (Os empates são do chefe); Mau-Olhado (Na revelação, a sua soma muda de −2 a +2 (sorteio)); Sombra (Seus goblins Azuis valem 0); Noite Fechada (Você não crava: acertar o alvo vale como aproximação); Quebranto (Seus goblins abaixo de 5 valem 0).
+- **Cabeça de Cuia:** Correnteza (No começo da rodada, 1 carta(s) aleatória(s) trocam entre as mãos); Cheia (Você não crava: acertar o alvo vale como aproximação); Rede de Pesca (Você joga no máximo 2 goblins); Remanso (O alvo é sempre 20); Piracema (No começo da rodada, o chefe recupera 1 carta(s) do cemitério); Afogado (Quando você perde a rodada, perde 1 carta a mais); Barranco (Seus goblins acima de 13 valem 13); Cuia Cheia (Goblins Azuis do chefe valem +2); Lodo (Suas somas pares contam 2 mais longe do monstro); Lua do Rio (O chefe tem margem ±1).
+- **Comadre Fulozinha:** Cipó (Você joga no máximo 2 goblins); Mel (No começo da rodada, você paga 1 cobre; sem cobre, perde 1 carta da mão); Assovio da Mata (Você não usa itens nesta rodada); Mata Fechada (Seus goblins abaixo de 4 valem 0); Flor do Mato (Goblins Verdes do chefe valem +2); Peia (Você não descarta nesta rodada); Rastro Perdido (Na revelação, o monstro muda de −3 a +3 (sorteio)); Sopro (No começo da rodada, 1 carta aleatória da sua mão vai para o cemitério); Guardiã (No começo da rodada, o chefe recupera 1 carta(s) do cemitério); Caçador Perdido (Os empates são do chefe).
 
 ## Monstros
 

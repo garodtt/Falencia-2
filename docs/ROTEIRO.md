@@ -30,7 +30,9 @@ balanço, bots, save da run), itens, rivais e chefes, Caos, Magias, aprendizado 
   complexos; jeito de jogar e leitura dos monstros que faltam; itens escondidos do catálogo e itens
   próprios dos chefes; monte dos chefes; dupla de rivais; ordem dos chefes sorteada por run.
   Os Caos próprios dos complexos (10 cada) entram na Etapa 3.
-- Etapa 3 (Caos) — próxima.
+- Etapa 3 (Caos) — **feita** (26/12/2026, versão 19): 52 Caos comuns na proporção 40/20/20/20,
+  100 Caos de chefe complexo (10 cada), escolha entre 2 Caos e Dois Caos ao mesmo tempo.
+- Etapa 4 (Magias) — próxima.
 
 1. Rivais e chefes — **decidido** (abaixo)
 2. Itens — **decidido**

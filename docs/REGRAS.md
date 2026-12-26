@@ -600,34 +600,13 @@ Bolsa: 5 vagas (6 / 8 / 10 com "Bolsa maior"). Itens com níveis aparecem como *
 
 ## Caos
 
-25 Caos em 4 famílias (Monstro, Disputa, Goblins e Espólio), pensados para a caçada ao monstro. A partir da 2ª rodada de cada partida, sai 1 Caos por rodada. Quanto mais longe na run, mais pesados ficam os Caos possíveis: Nas partidas 1 a 3 só saem 6 Leves que não punem (Lua Cheia, Tesouro no Covil, Mercado Ambulante, Festa do Território, Horda e Trégua); até a partida 5, todos os Leves; Médios a partir da partida 6 e Pesados a partir da 15. Feiticeiras, Conselho das Bruxas e Mago do Caos sempre puxam um Pesado. Suborno e o item Selo Real cancelam o Caos da rodada; a Bola de Cristal escolhe o próximo.
+Implementado na versão 19 (lista completa em [PROTOTIPO.md](PROTOTIPO.md#caos)).
 
-| Caos                       | Família | Peso   | Aparece a partir de | Efeito                                                                                            |
-| -------------------------- | ------- | ------ | ------------------- | ------------------------------------------------------------------------------------------------- |
-| Queda de Braço             | Disputa | Leve   | Partida 1           | Vence a maior soma. Ninguém crava.                                                                |
-| Esconde-Esconde            | Disputa | Leve   | Partida 1           | Vence a menor soma. Jogue pelo menos 2 goblins. Ninguém crava.                                    |
-| Fuga do Covil              | Disputa | Pesado | Partida 15          | Vence quem ficar mais longe do monstro. Ninguém crava.                                            |
-| Areia Movediça             | Disputa | Pesado | Partida 15          | Somas de 20 a 30 afundam e perdem.                                                                |
-| Lama Grudenta              | Disputa | Pesado | Partida 15          | Somas de 20 a 30 contam 3 mais longe do monstro.                                                  |
-| Duelo de Espelhos          | Disputa | Pesado | Partida 15          | Somas iguais: ninguém vence.                                                                      |
-| Caça ao Líder              | Disputa | Pesado | Partida 15          | Quem começou a rodada com mais cartas não tem margem e perde os empates.                          |
-| Mercado Ambulante          | Espólio | Leve   | Partida 1           | No fim da rodada, os dois ganham 1 item.                                                          |
-| Tesouro no Covil           | Espólio | Leve   | Partida 1           | Se você vencer a rodada, ganha 3 moedas da run.                                                   |
-| Trégua                     | Espólio | Leve   | Partida 1           | Ninguém rouba nem elimina cartas da mão; só as cartas jogadas pelo perdedor vão para o cemitério. |
-| Banquete dos Vencedores    | Espólio | Médio  | Partida 5           | As cartas que o perdedor jogou vão para a mão do vencedor.                                        |
-| Cobrador de Impostos       | Espólio | Médio  | Partida 5           | Quem perde a rodada paga 2 moedas da run (se você vencer, recebe 2).                              |
-| Noite de Saque             | Espólio | Médio  | Partida 5           | Vencer por aproximação rouba 1 carta em vez de eliminar.                                          |
-| Peste Goblin               | Espólio | Pesado | Partida 15          | Quem perder a rodada perde 1 carta a mais da mão.                                                 |
-| Festa do Território        | Goblins | Leve   | Partida 1           | Goblins da cor sorteada valem +3 nesta rodada.                                                    |
-| Horda                      | Goblins | Leve   | Partida 1           | Cada lado pode jogar até 4 goblins.                                                               |
-| Mundo de Cabeça para Baixo | Goblins | Médio  | Partida 5           | Os goblins valem 21 − o número impresso.                                                          |
-| Tropa Unida                | Goblins | Médio  | Partida 5           | Cada goblin vale +2 se outro da mesma cor for jogado junto.                                       |
-| Duelo Solitário            | Goblins | Médio  | Partida 5           | Cada lado joga só 1 goblin.                                                                       |
-| Monstro Sonolento          | Monstro | Leve   | Partida 1           | O monstro vale −6 (mínimo 1).                                                                     |
-| Monstro Enfurecido         | Monstro | Leve   | Partida 1           | O monstro vale +10.                                                                               |
-| Lua Cheia                  | Monstro | Leve   | Partida 1           | A lua ilumina o covil: você vê o valor do monstro antes de jogar.                                 |
-| Monstro Inquieto           | Monstro | Médio  | Partida 5           | Na revelação, o monstro muda +5 ou −5 (sorteio).                                                  |
-| Monstro Faminto            | Monstro | Médio  | Partida 5           | O monstro vale +1 para cada goblin jogado na mesa, dos dois lados.                                |
-| Névoa do Pântano           | Monstro | Médio  | Partida 5           | Ninguém pode espiar o monstro nesta rodada.                                                       |
-
-O jogo físico original tinha 22 Caos pensados para mesa com vários jogadores; no roguelike eles foram trocados por esta tabela, feita para o duelo contra um rival.
+- **Uma camada só:** 1 Caos por rodada, a partir da 2ª rodada de cada partida (nada de clima da partida separado).
+- **Famílias:** Dinâmica (muda o jeito de jogar, cerca de 40%), Monstro, Disputa e Espólio (cerca de 20% cada).
+- **Peso:** Leve, Médio e Pesado. Nas partidas 1 a 3 só saem Leves que não punem; até a 5, todos os Leves; Médios a partir da 6 e Pesados a partir da 15.
+- **Escolher entre 2:** às vezes saem 2 Caos para a próxima rodada; você escolhe, ou o rival escolhe quando estiver na frente nas cartas.
+- **Dois Caos ao mesmo tempo:** habilidade de alguns rivais e de todos os rivais das últimas regiões.
+- **Caos de chefe complexo:** cada chefe complexo tem pelo menos 10 Caos só dele e também usa os comuns.
+- **Previsão do próximo Caos:** só por item consumível (Almanaque do Tempo, Fita da Sorte).
+- Suborno e o Selo Real cancelam o Caos da rodada; a Bola de Cristal escolhe o próximo.
