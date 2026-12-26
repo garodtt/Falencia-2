@@ -1,0 +1,39 @@
+# Roteiro da próxima fase
+
+Feito por blocos. Em cada bloco: proposta com listas e perguntas, o Gabriel aprova ou corta, aí
+implementa e mede com os 3 bots (iniciante, médio, experiente). Este arquivo guarda o que foi
+decidido em cada bloco.
+
+## Objetivo geral
+
+O jogo está repetitivo e fácil: as 50 partidas parecem a mesma coisa e chegar à 50 só leva tempo.
+Uma run até a 50 tem que ser demorada porque exige estratégia, não porque cada partida é longa.
+Queremos **diversidade e dificuldade**, e rivais que pareçam uma pessoa jogando, não um bot.
+
+## Blocos
+
+1. Rivais e chefes — **decidido** (abaixo)
+2. Itens — em conversa
+3. Magias
+4. Caos
+5. Aprendizado pelo desbloqueio e galeria de conquistas
+6. Árvores maiores e mais complexas
+
+## Bloco 1: rivais e chefes (decidido em 25/12/2026)
+
+- **Quantidade:** 30 rivais comuns, 15 chefes e 10 chefes complexos (hoje: 22, 5 e 4).
+- **Inteligência:** todos mais espertos e estratégicos. O jogador tem que sentir que joga contra
+  uma pessoa: rivais com jeito de jogar (cauteloso, agressivo, blefador, imitador, caçador de
+  cravada...), que reagem ao que você faz, e mais mecânicas e adversidades para atrapalhar.
+- **Tema:** mistura de criaturas inventadas e místicas com elementos do folclore brasileiro. O jogo
+  não é sobre folclore: quanto mais místico melhor, puxando coisas brasileiras quando couber.
+- **Monte próprio:** chefes e chefes complexos têm monte (compram cartas durante a partida).
+  Rivais comuns não precisam: ficam com a mão, mas mais espertos e com mais mecânicas.
+- **Itens do rival:** usam itens de verdade, **escondidos** (você não sabe quais são). Entram um
+  item para o jogador espiar os itens do rival e rivais que espiam os itens do jogador.
+- **Dupla de rivais:** sim, partidas com 2 rivais, lembrando o jogo de mesa original.
+- **Ideias que já estavam na proposta e seguem valendo:** rivais comuns como Galos de Briga,
+  Mendigos da Feira, Sapos do Charco, Contrabandistas, Monges Silenciosos, Bufões, Domadores de
+  Lobo, Alquimistas, Caçadores de Recompensa, Dragõezinhos e Espectros; chefes como Saci,
+  Curupira, Mula sem Cabeça e Boto; complexos como Boitatá, Cuca e Lobisomem. A lista completa
+  sai na implementação.
