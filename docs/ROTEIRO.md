@@ -13,7 +13,7 @@ Queremos **diversidade e dificuldade**, e rivais que pareçam uma pessoa jogando
 ## Blocos
 
 1. Rivais e chefes — **decidido** (abaixo)
-2. Itens — em conversa
+2. Itens — decidido em parte (faltam o Arsenal e a Nota Promissória)
 3. Magias
 4. Caos
 5. Aprendizado pelo desbloqueio e galeria de conquistas
@@ -37,3 +37,16 @@ Queremos **diversidade e dificuldade**, e rivais que pareçam uma pessoa jogando
   Lobo, Alquimistas, Caçadores de Recompensa, Dragõezinhos e Espectros; chefes como Saci,
   Curupira, Mula sem Cabeça e Boto; complexos como Boitatá, Cuca e Lobisomem. A lista completa
   sai na implementação.
+
+## Bloco 2: itens (em conversa, 25/12/2026)
+
+- **Equipáveis:** sim. Ficam numa **área própria**, separada da Bolsa, e com melhorias que dão
+  mais vagas de equipável.
+- **Amaldiçoados** (fortes com um custo): sim.
+- **Lendários** (terceira raridade, rara, muda a run): sim.
+- **Com cargas** (usar 2 ou 3 vezes): sim.
+- **Quantidade:** cerca de **100 itens**, desde que nenhum repita ou faça quase o mesmo que outro.
+- **Rival:** usa o mesmo catálogo do jogador; chefes e chefes complexos podem ter itens só deles.
+- **Lista:** os exemplos da proposta seguem valendo e podem entrar mais itens.
+- **Em aberto:** o que fazer com o Arsenal; o que acontece com a Nota Promissória se faltar
+  dinheiro na loja seguinte.
