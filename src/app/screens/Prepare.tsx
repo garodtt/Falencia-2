@@ -1,7 +1,7 @@
 import { A } from '../../game/actions.ts';
 import { IT } from '../../game/data/itens.ts';
 import { deckOf, slotsOf } from '../../game/cards.ts';
-import { bolsaCap } from '../../game/meta.ts';
+import { equipSlots } from '../../game/meta.ts';
 import { cleanKit } from '../../game/missoes.ts';
 import { M } from '../../game/state.ts';
 import { BackHead } from '../components/BackHead.tsx';
@@ -74,7 +74,7 @@ export function Prepare() {
       <div className={`${BOX} grid gap-1.5 p-3`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <b className="flex items-center gap-2">
-            <Icon name="bag" /> Bolsa da run: {M.kit.length}/{bolsaCap()}
+            <Icon name="bag" /> Equipáveis da run: {M.kit.length}/{equipSlots()}
           </b>
           <button
             type="button"
@@ -96,7 +96,7 @@ export function Prepare() {
                   </span>
                 </Tooltip>
               ))
-            : 'Nenhum item escolhido.'}
+            : 'Nenhum equipável escolhido.'}
         </span>
       </div>
       <p className="m-0">

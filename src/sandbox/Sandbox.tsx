@@ -130,6 +130,10 @@ export function Sandbox() {
             <CardBack />
             <ItemCard k="porrete:2" />
             <ItemCard k="luneta" />
+            <ItemCard k="funda:1:3" />
+            <ItemCard k="lenco:2" />
+            <ItemCard k="dente" />
+            <ItemCard k="peixeira" />
             <div
               data-sandbox-item-tip
               className="w-[260px] rounded-print border-2 border-line bg-paper text-small text-ink"

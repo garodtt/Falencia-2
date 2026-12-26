@@ -94,7 +94,11 @@ export function montarCena(c: Cena): boolean {
         MAXN: 30,
         parar: () => (ok = ok || c.chegou()),
       });
-      if (ok) return true;
+      if (ok) {
+        // o recado do começo do jogo cobriria a mesa na foto
+        S.toast = null;
+        return true;
+      }
     }
     return false;
   } finally {

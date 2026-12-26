@@ -1,6 +1,6 @@
 import { A } from '../../game/actions.ts';
 import { CHAOS } from '../../game/data/caos.ts';
-import { IT } from '../../game/data/itens.ts';
+import { IT, ib, icg } from '../../game/data/itens.ts';
 import { chT } from '../../game/match.ts';
 import { bolsaCap } from '../../game/meta.ts';
 import { R, S } from '../../game/state.ts';
@@ -85,6 +85,7 @@ function Bolsa() {
               >
                 <Icon name={whenIcon(it.w)} />
                 {it.n}
+                {icg(k) ? <span className="font-normal">({icg(k)})</span> : null}
               </button>
             </Tooltip>
           );
@@ -92,6 +93,25 @@ function Bolsa() {
       ) : (
         <span className="text-small text-page-ink-2">vazia</span>
       )}
+      {R.equip.length ? (
+        <span data-equipados className="inline-flex flex-wrap items-center gap-1.5">
+          <span className="ml-2 text-small font-bold text-page-ink">Equipados</span>
+          {R.equip.map((k, i) => (
+            <Tooltip key={i} content={() => <ItemTip k={k} />}>
+              <span
+                tabIndex={0}
+                data-equip={k}
+                className={`inline-flex min-h-8 items-center gap-1 print rounded-print border-2 border-dashed border-line bg-paper px-2 text-small font-bold text-ink ${IT(k).rare === 2 ? 'outline-2 outline-gold' : IT(k).maldito ? 'outline-2 outline-stamp' : ''}`}
+              >
+                {IT(k).n}
+                {ib(k) === 'bussola' && R.bussola ? (
+                  <span className="font-normal">: {R.bussola}</span>
+                ) : null}
+              </span>
+            </Tooltip>
+          ))}
+        </span>
+      ) : null}
     </div>
   );
 }

@@ -1,19 +1,48 @@
 // A run: começo, aposta antes de cada partida, trilha entre partidas (loja, evento,
 // acampamento), troca de cartas ganhas e o fim (ouro, folheto de cordel).
 import { COR, LUNETAS, OURO_COBRE_MAX, RAR } from './data/base.ts';
-import { IT, ilv } from './data/itens.ts';
+import { IT, ITEMS, ehEquip, ib, ilv, itemTxt } from './data/itens.ts';
 import { MAG } from './data/magias.ts';
 import { KINGS, isQueen } from './data/reis.ts';
 import { deckOf, newMonsters, rollItem, slotsOf } from './cards.ts';
 import { mkPack } from './match.ts';
 import { KSK, TSK, UPS } from './data/arvores.ts';
-import { bolsaCap, fxSum, ks, lvOf, mochCap, mochUsed, tl } from './meta.ts';
+import { bolsaCap, equipSlots, fxSum, ks, lvOf, mochCap, mochUsed, tl } from './meta.ts';
 import { cleanKit, misCheck } from './missoes.ts';
 import { pick, rnd, uid } from './rng.ts';
 import { buildRival, rivalFor } from './rival.ts';
 import { M, R, S, VERSAO, hooks, render, save, setR, toast } from './state.ts';
 import type { ResumoRun } from './state.ts';
 import type { Card, GoldParts, Modal, Run } from './types.ts';
+
+// entrega um item ganho: equipável vai para uma vaga (com as vagas cheias, abre a troca); os
+// outros vão para a Bolsa, se couber
+export function darItem(k: string): 'bolsa' | 'equip' | 'troca' | 'cheia' {
+  if (ehEquip(k)) {
+    if (R.equip.length < equipSlots()) {
+      R.equip.push(k);
+      return 'equip';
+    }
+    R.equipNovo = k;
+    S.modal = {
+      kind: 'escolha',
+      t: 'Vagas de equipável cheias',
+      text: [`${IT(k).n}: ${itemTxt(k)}`, 'Qual equipável sai para ele entrar?'],
+      choices: [
+        ...R.equip.map((x, i) => ({
+          a: 'trocaEquip' as const,
+          v: String(i),
+          label: `Tirar ${IT(x).n}`,
+        })),
+        { a: 'trocaEquip' as const, v: 'nao', label: `Deixar ${IT(k).n}`, tone: 'ghost' as const },
+      ],
+    };
+    return 'troca';
+  }
+  if (R.items.length >= bolsaCap()) return 'cheia';
+  R.items.push(k);
+  return 'bolsa';
+}
 
 export function startRun() {
   const deck = deckOf();
@@ -24,9 +53,12 @@ export function startRun() {
   M.runs++;
   save();
   cleanKit();
-  const ini = M.kit.slice(0, bolsaCap());
+  // v17: a Bolsa começa vazia (só os itens da Bolsa de viagem); os equipáveis escolhidos no Arsenal
+  // vão para as vagas, no nível da forja
+  const ini: string[] = [];
   for (let i = 0; i < (M.up.bolsaIni || 0) && ini.length < bolsaCap(); i++)
-    ini.push(rollItem(0.15));
+    ini.push(rollItem(0.15, true));
+  const equip = M.kit.map((k) => ((M.forja || {})[k] > 1 ? `${k}:${M.forja![k]}` : k));
   // o resto da run (rival, aposta, mão...) entra em prepMatch e startMatch
   const run: Partial<Run> = {
     n: 1,
@@ -43,6 +75,8 @@ export function startRun() {
     nextHand: 0,
     discTot: 0,
     lunetas: 0,
+    equip,
+    fxRodada: [],
   };
   setR(run as Run);
   S.scr = 'aposta';
@@ -72,7 +106,40 @@ export function toBet() {
 }
 
 export const itemPrice = (k: string) => Math.ceil(IT(k).p * (1 + 0.5 * (ilv(k) - 1)));
+// Nota Promissória: na loja, o agiota cobra antes de tudo. Faltando cobre, leva o item mais caro da
+// Bolsa; sem item, 1 goblin do baralho até o fim da run.
+export function cobrarDivida(): string | null {
+  const d = R.divida || 0;
+  if (!d) return null;
+  R.divida = 0;
+  if (R.coins >= d) {
+    R.coins -= d;
+    return `O agiota cobrou a Nota Promissória: −${d} cobres.`;
+  }
+  R.coins = 0;
+  if (R.items.length) {
+    let i = 0;
+    R.items.forEach((x, j) => {
+      if ((ITEMS[ib(x)]?.p || 0) > (ITEMS[ib(R.items[i])]?.p || 0)) i = j;
+    });
+    const k = R.items.splice(i, 1)[0];
+    return `Faltou cobre para a Nota Promissória: o agiota levou ${IT(k).n}.`;
+  }
+  const pool = R.deck.filter((g) => !g.out);
+  if (pool.length > 10) {
+    const g = pick(pool);
+    g.out = true;
+    return `Faltou cobre para a Nota Promissória: o agiota levou o ${g.v} ${COR[g.c]} até o fim da run.`;
+  }
+  return 'Faltou cobre para a Nota Promissória, mas o agiota não achou nada para levar.';
+}
+
 export function mkShop() {
+  const divida = cobrarDivida();
+  if (divida) {
+    R.log.unshift(divida);
+    toast(divida);
+  }
   const disc =
     (M.rei === 3 ? 0.8 : 1) * (1 - 0.1 * (M.up.desconto || 0)) * (tl('y_contra') ? 0.6 : 1);
   const rareP = Math.min(0.75, 0.1 + 0.02 * R.n + (M.up.merc ? 0.25 : 0));
@@ -110,11 +177,8 @@ export function doEvent() {
     return 'Ladrões na estrada, mas você correu mais rápido.';
   }
   if (e === 3) {
-    if (R.items.length < bolsaCap()) {
-      const k = rollItem(0.25);
-      R.items.push(k);
-      return `Baú abandonado: ${IT(k).n}.`;
-    }
+    const k = rollItem(0.25);
+    if (darItem(k) !== 'cheia') return `Baú abandonado: ${IT(k).n}.`;
     R.coins += 3;
     return 'Baú abandonado com 3 cobres.';
   }

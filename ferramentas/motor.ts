@@ -1,11 +1,11 @@
 // Adaptador do robô para o motor novo (src/game). Roda no node e no navegador (sandbox).
 import { A, gorjCost, gorjMax, gorjVal } from '../src/game/actions.ts';
-import { mkCard } from '../src/game/cards.ts';
+import { desbloqueado, mkCard } from '../src/game/cards.ts';
 import { CMK, COMBOS } from '../src/game/combos.ts';
 import { KSK, TSK, UPS } from '../src/game/data/arvores.ts';
-import { IT, ib, ilv } from '../src/game/data/itens.ts';
+import { IT, ITEMS, ib, ilv } from '../src/game/data/itens.ts';
 import { KINGS } from '../src/game/data/reis.ts';
-import { bolsaCap, canBuy, deckLimit, priceOf } from '../src/game/meta.ts';
+import { bolsaCap, canBuy, deckLimit, equipSlots, priceOf } from '../src/game/meta.ts';
 import { resetUid } from '../src/game/rng.ts';
 import { evalBoth, maxPlay } from '../src/game/rules.ts';
 import { M, R, S, fresh, freshFlow, setM, setR, setS } from '../src/game/state.ts';
@@ -93,6 +93,9 @@ export function motorNovo(): Adaptador {
     ib,
     ilv,
     itemW: (k) => IT(k).w,
+    ITEMS,
+    desbloqueado,
+    equipSlots,
     mkCard,
     KINGS,
     KSK,

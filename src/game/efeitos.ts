@@ -32,12 +32,23 @@ export type Calculo =
   | 'elim' // cartas eliminadas ao vencer por aproximação (antes do teto)
   | 'maxJogar' // goblins que o jogador pode jogar
   | 'mao' // cartas na mão no começo da partida
-  | 'desc'; // descartes por partida
+  | 'desc' // descartes por partida
+  | 'rvMaxJogar' // goblins que o rival pode jogar (Apito)
+  | 'rvMinJogar' // goblins que o rival tem que jogar (Corda)
+  | 'bolsa' // vagas da Bolsa
+  | 'perde'; // usos por partida de "perder 1 carta a menos quando o rival chega mais perto"
 
 export interface Contexto {
   lado: Lado; // de quem é a vez do efeito (quem venceu, quem soma...)
   exato?: boolean; // a rodada foi cravada
   venceu?: boolean; // fimPartida: o jogador venceu
+}
+
+// o resultado da rodada antes de aplicar (quem venceu, se cravou e o texto)
+export interface Resultado {
+  win: 'me' | 'rv' | 'tie' | 'none';
+  exact: boolean;
+  txt: string;
 }
 
 export interface Efeito {
@@ -46,6 +57,8 @@ export interface Efeito {
   dono: Lado; // a quem pertence (o jogador ou o rival)
   quando?: Partial<Record<Gancho, (c: Contexto) => void>>;
   calc?: Partial<Record<Calculo, (c: Contexto, base: number) => number>>;
+  // muda o resultado da rodada antes de ele ser aplicado (Moeda de Duas Caras, Espantalho...)
+  resultado?: (r: Resultado) => Resultado;
 }
 
 type Fonte = () => Efeito[];
@@ -71,6 +84,13 @@ export function ativos(): Efeito[] {
 export function disparar(g: Gancho, c: Contexto) {
   if (!fontes.length) return;
   for (const e of ativos()) e.quando?.[g]?.(c);
+}
+
+// passa o resultado da rodada pelos efeitos que podem mudá-lo
+export function ajustarResultado(r: Resultado): Resultado {
+  if (!fontes.length) return r;
+  for (const e of ativos()) if (e.resultado) r = e.resultado(r);
+  return r;
 }
 
 // passa um valor por todos os efeitos que o ajustam, em ordem

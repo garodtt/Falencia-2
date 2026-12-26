@@ -1,8 +1,9 @@
 // Arsenal (itens permanentes), missões que dão itens e desafios que liberam Magias.
-import { IKC, IKR, IT, ITEMS, ib } from './data/itens.ts';
+import { IK, IT, ITEMS, ehEquip, ib } from './data/itens.ts';
+import { desbloqueado } from './cards.ts';
 import { MAG } from './data/magias.ts';
 import { pick } from './rng.ts';
-import { bolsaCap } from './meta.ts';
+import { equipSlots } from './meta.ts';
 import { M, R, save, toastQuiet } from './state.ts';
 
 // o que aconteceu agora (fim de rodada/partida), para conferir as missões
@@ -195,14 +196,14 @@ export function misCheck(e: MisEvent = {}) {
     } catch {}
     if (ok) {
       M.mis[m.id] = 1;
-      M.ars!.push(m.it);
+      desbloquear(m.it);
       got.push(m);
     }
   }
   if (got.length) {
     save();
     toastQuiet(
-      `Missão cumprida: ${got.map((m) => m.n).join(', ')}! ${got.map((m) => IT(m.it).n).join(', ')} ${got.length > 1 ? 'foram' : 'foi'} para o Arsenal.`,
+      `Missão cumprida: ${got.map((m) => m.n).join(', ')}! ${got.map((m) => IT(m.it).n).join(', ')} ${got.length > 1 ? 'entraram' : 'entrou'} no jogo: agora aparece${got.length > 1 ? 'm' : ''} nas lojas e baús.`,
     );
     if (R) R.misDone = (R.misDone || []).concat(got.map((m) => m.id));
   }
@@ -219,23 +220,39 @@ export function unlock(k: string) {
   toastQuiet(`Desafio cumprido! Magia ${MAG[k].n} liberada e adicionada à Galeria.`);
 }
 
-export const kitCount = (k: string) => M.kit.filter((x) => x === k).length,
-  arsCount = (k: string) => M.ars!.filter((x) => x === k).length;
-
-// a Bolsa da próxima run só leva o que existe no Arsenal, até o tamanho da Bolsa
-export function cleanKit() {
-  M.ars = M.ars!.filter((k) => !ITEMS[ib(k)].loja);
-  const left: Record<string, number> = {};
-  M.ars!.forEach((k) => (left[k] = (left[k] || 0) + 1));
-  M.kit = M.kit.filter((k) => left[k] > 0 && left[k]--).slice(0, bolsaCap());
+// desbloqueia um item no Arsenal: ele passa a aparecer nas lojas, baús e recompensas. Se já estava
+// desbloqueado, vira progresso de forja (um nível a mais) ou, no máximo, 20 de ouro.
+export function desbloquear(k: string) {
+  if (!desbloqueado(k)) {
+    M.ars!.push(k);
+    return 'novo';
+  }
+  const max = ITEMS[k].lv?.length || 1;
+  const f = (M.forja ||= {});
+  if ((f[k] || 1) < max) {
+    f[k] = (f[k] || 1) + 1;
+    return 'forja';
+  }
+  M.ouro += 20;
+  return 'ouro';
 }
 
-// espólio do chefe: 35% de chance (garantido no chefe complexo) de um item permanente
+// as vagas de equipável da próxima run só levam equipáveis desbloqueados, um de cada
+export function cleanKit() {
+  M.ars = [...new Set(M.ars!.map(ib))].filter((k) => ITEMS[k] && !ITEMS[k].loja);
+  M.kit = [...new Set(M.kit.map(ib))]
+    .filter((k) => ehEquip(k) && desbloqueado(k))
+    .slice(0, equipSlots());
+}
+
+// espólio do chefe: 35% de chance (garantido no chefe complexo) de desbloquear um item novo; se
+// não houver mais nenhum bloqueado, um nível de forja num item já desbloqueado
 export function bossLoot() {
   if (!R.rv.boss) return null;
   const p = R.rv.boss === 2 ? 1 : 0.35;
   if (Math.random() >= p) return null;
-  const k = Math.random() < (R.rv.boss === 2 ? 0.3 : 0) ? pick(IKR) : pick(IKC);
-  M.ars!.push(k);
+  const bloq = IK.filter((k) => !desbloqueado(k) && (R.rv.boss === 2 || ITEMS[k].rare !== 2));
+  const k = bloq.length ? pick(bloq) : pick(IK.filter(desbloqueado));
+  desbloquear(k);
   return k;
 }

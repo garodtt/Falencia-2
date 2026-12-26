@@ -75,6 +75,15 @@ export const UPS: Record<string, SkillNode> = {
     col: 1,
     req: ['bolsa:2'],
   },
+  r_cinto: {
+    n: 'Cinto de Ferramentas',
+    t: 'Vagas de equipável: 1 → 2 → 3 → 4',
+    max: 3,
+    p: [80, 160, 260],
+    tier: 2,
+    col: 1,
+    req: ['bolsa'],
+  },
   r_couro: {
     n: 'Couraça do Reino',
     tp: 'Por partida',

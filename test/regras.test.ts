@@ -16,7 +16,10 @@ import { PRECO_V15 } from '../src/game/data/arvores-v15.ts';
 import { save } from '../src/game/state.ts';
 import { buildRival, rivalChoose, rivalEspia, rivalFor } from '../src/game/rival.ts';
 import { evalSide, options } from '../src/game/rules.ts';
-import { goldOf, isStop, mkShop } from '../src/game/run.ts';
+import { cobrarDivida, darItem, goldOf, isStop, mkShop } from '../src/game/run.ts';
+import { ITENS_BASE } from '../src/game/data/itens.ts';
+import { comNivel } from '../src/game/cards.ts';
+import { ajustarResultado } from '../src/game/efeitos.ts';
 import { newMonsters } from '../src/game/cards.ts';
 import { motorNovo as motorTeste } from '../ferramentas/motor.ts';
 import {
@@ -429,4 +432,74 @@ void test('efeitos com gatilho: uma fonte registrada ajusta valores e age nos mo
     tirarFonte(fonte);
   }
   assert.equal(calcular('soma', { lado: 'me' }, 10), 10);
+});
+
+void test('Arsenal: só itens desbloqueados aparecem nos sorteios; a forja garante o nível', () => {
+  M.ars = [];
+  M.forja = {};
+  for (let i = 0; i < 2000; i++) {
+    const k = rollItem(0.5).split(':')[0];
+    assert.ok(ITENS_BASE.includes(k), `${k} não está desbloqueado`);
+  }
+  M.ars = ['rede'];
+  let viu = false;
+  for (let i = 0; i < 3000 && !viu; i++) viu = rollItem(1).startsWith('rede');
+  assert.ok(viu, 'depois de desbloquear, a Rede de Pesca aparece');
+  M.forja = { porrete: 3 };
+  assert.equal(comNivel('porrete'), 'porrete:3');
+  assert.equal(comNivel('funda'), 'funda:1:3', 'item de cargas leva as cargas');
+});
+
+void test('item com cargas gasta uma carga por uso e some na última', () => {
+  runMin({ ph: 'acordado', items: ['funda:1:2'], log: [] } as Partial<Run>);
+  A.item('0');
+  assert.equal(R.use.delta, 1);
+  assert.deepEqual(R.items, ['funda:1:1']);
+  A.item('0');
+  assert.equal(R.use.delta, 2);
+  assert.deepEqual(R.items, []);
+});
+
+void test('equipáveis: valem pelo efeito e, com as vagas cheias, o novo abre a troca', () => {
+  M.up.r_cinto = 0;
+  runMin({ equip: ['bornal'], items: [], log: [] } as unknown as Partial<Run>);
+  assert.equal(calcular('desc', { lado: 'me' }, 2), 3, 'Bornal: +1 descarte');
+  assert.equal(darItem('trevo'), 'troca');
+  assert.ok(S.modal);
+  A.trocaEquip('0');
+  assert.deepEqual(R.equip, ['trevo']);
+  assert.equal(calcular('margem', { lado: 'me' }, 0), 1, 'Trevo: margem ±1');
+  M.up.r_cinto = 1;
+  assert.equal(darItem('bornal'), 'equip');
+  assert.deepEqual(R.equip, ['trevo', 'bornal']);
+});
+
+void test('Espantalho: o rival acerta o alvo mas não crava', () => {
+  runMin({ fxRodada: ['espantalho'], items: [] } as unknown as Partial<Run>);
+  const r = ajustarResultado({ win: 'rv', exact: true, txt: '' });
+  assert.equal(r.win, 'rv');
+  assert.equal(r.exact, false);
+});
+
+void test('Nota Promissória: sem cobre na loja, o agiota leva o item mais caro da Bolsa', () => {
+  runMin({ coins: 4, divida: 15, items: ['porrete', 'rede'], log: [] } as unknown as Partial<Run>);
+  const msg = cobrarDivida();
+  assert.match(msg || '', /agiota levou Rede de Pesca/);
+  assert.deepEqual(R.items, ['porrete']);
+  assert.equal(R.coins, 0);
+  assert.equal(R.divida, 0);
+});
+
+void test('Arsenal antigo: cópias repetidas viram ouro e o nível vai para a forja', () => {
+  const salvo = JSON.stringify({
+    ...fresh(),
+    ouro: 0,
+    ars: ['porrete', 'porrete:2', 'grito'],
+    kit: ['grito'],
+  });
+  const m = load(salvo);
+  assert.deepEqual(m.ars, ['porrete', 'grito']);
+  assert.equal(m.forja!.porrete, 2);
+  assert.equal(m.ouro, 10);
+  assert.deepEqual(m.kit, []);
 });

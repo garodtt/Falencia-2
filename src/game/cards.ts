@@ -1,6 +1,6 @@
 // Goblins, monstros e sorteios de carta, Magia e item.
 import { CURSE, SLOTS, TR, TRAITS, XTR } from './data/base.ts';
-import { IKC, IKR, ITEMS } from './data/itens.ts';
+import { IK, ITEMS, ITENS_BASE, LEND_P } from './data/itens.ts';
 import { MAG, MK } from './data/magias.ts';
 import { KINGS } from './data/reis.ts';
 import { pick, rnd, shuf, uid } from './rng.ts';
@@ -56,14 +56,39 @@ export function rollMagia(r: number) {
   return pick(pool);
 }
 // item com nível conforme a partida (os fortes ficam comuns mais para a frente)
-export function rollItem(rareP: number) {
-  const k = Math.random() < rareP ? pick(IKR) : pick(IKC);
-  if (!ITEMS[k].lv) return k;
-  const n = R ? R.n : 1,
-    x = Math.random();
-  const l =
-    n < 10 ? (x < 0.15 ? 2 : 1) : n < 20 ? (x < 0.5 ? 2 : x < 0.65 ? 3 : 1) : x < 0.45 ? 3 : 2;
-  return l > 1 ? k + ':' + l : k;
+// o item já entrou no jogo para este jogador? (os básicos e os que o Arsenal desbloqueou)
+export const desbloqueado = (k: string) => ITENS_BASE.includes(k) || (M.ars || []).includes(k);
+
+// sorteia um item para o jogador: só entre os desbloqueados; raro com chance `rareP`; lendário
+// com chance LEND_P. A forja do Arsenal garante o nível mínimo. Com `semEquip`, só itens da Bolsa.
+export function rollItem(rareP: number, semEquip = false) {
+  const pool = (r: number) =>
+    IK.filter(
+      (k) =>
+        (ITEMS[k].rare || 0) === r && desbloqueado(k) && !(semEquip && ITEMS[k].tipo === 'equip'),
+    );
+  const lend = pool(2),
+    raros = pool(1),
+    comuns = pool(0);
+  let k: string;
+  if (lend.length && Math.random() < LEND_P) k = pick(lend);
+  else if (raros.length && Math.random() < rareP) k = pick(raros);
+  else k = pick(comuns.length ? comuns : raros);
+  return comNivel(k);
+}
+
+// a chave do item com o nível sorteado (e com as cargas, se tiver)
+export function comNivel(k: string) {
+  const it = ITEMS[k];
+  let l = 1;
+  if (it.lv) {
+    const n = R ? R.n : 1,
+      x = Math.random();
+    l = n < 10 ? (x < 0.15 ? 2 : 1) : n < 20 ? (x < 0.5 ? 2 : x < 0.65 ? 3 : 1) : x < 0.45 ? 3 : 2;
+    l = Math.min(it.lv.length, Math.max(l, (M.forja || {})[k] || 1));
+  }
+  const c = it.cargas ? it.cargas[Math.min(l, it.cargas.length) - 1] : 0;
+  return c ? `${k}:${l}:${c}` : l > 1 ? `${k}:${l}` : k;
 }
 
 // o monte de monstros: um de cada valor, de 10 a 40, embaralhados

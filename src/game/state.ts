@@ -11,7 +11,7 @@ export const STORAGE_KEY = 'falencia-roguelike-v2';
 // a run em andamento, guardada a cada jogada para continuar depois de atualizar a página.
 // Mudou o formato da run (campos novos em Run ou Flow)? Suba RUN_V: a run salva antes é descartada.
 export const RUN_KEY = 'falencia-run';
-export const RUN_V = 1;
+export const RUN_V = 2;
 // versão das árvores de rei e território: quando muda, o que foi comprado volta em ouro
 export const ARVORES = 16;
 
@@ -216,11 +216,24 @@ export function load(raw: string | null = store()?.getItem(STORAGE_KEY) ?? null)
   const mm = m as unknown as Record<string, unknown>;
   for (const k in f) if (mm[k] == null) mm[k] = f[k];
   for (const k in fresh().up) if (m.up[k] == null) m.up[k] = 0;
-  if (m.started && !m.ars) {
-    m.ars = ['porrete', 'pe'];
-    m.kit = ['porrete', 'pe'];
-  }
+  if (m.started && !m.ars) m.ars = [];
   if (!m.ars) m.ars = [];
+  // v17: o Arsenal vira a coleção de desbloqueados (um de cada, o nível vai para a forja); cópias
+  // repetidas viram 10 de ouro cada; a Bolsa não leva mais itens do Arsenal (só equipáveis)
+  if ((m.arsV || 0) < 2) {
+    const forja: Record<string, number> = { ...m.forja };
+    const um = new Set<string>();
+    for (const x of m.ars) {
+      const [k, l] = String(x).split(':');
+      if (um.has(k)) m.ouro += 10;
+      um.add(k);
+      if (+l > (forja[k] || 1)) forja[k] = +l;
+    }
+    m.ars = [...um];
+    m.forja = forja;
+    m.kit = [];
+    m.arsV = 2;
+  }
   // v16: árvores de rei e território novas; tudo o que foi comprado nelas volta em ouro
   if ((m.arv || 0) < ARVORES) {
     let back = 0;

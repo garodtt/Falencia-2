@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import { RAR } from '../../../game/data/base.ts';
 import { CHAOS } from '../../../game/data/caos.ts';
-import { IT, itemTxt } from '../../../game/data/itens.ts';
+import { IT, icg, itemTxt } from '../../../game/data/itens.ts';
 import { MAG } from '../../../game/data/magias.ts';
 import { Icon } from '../Icon.tsx';
 import { CARD, rarOf } from './cardBase.ts';
@@ -44,7 +44,7 @@ function TextCard({
           '--ring': ring ? '2px' : '0px',
         } as CSSProperties
       }
-      className={`${CARD} flex flex-col gap-[3%] overflow-hidden border-2 border-ink p-[7%] text-left text-ink shadow-[0_0_0_var(--ring)_var(--rc)] ${onClick ? 'cursor-pointer' : ''} ${sel ? 'outline-3 outline-offset-2 outline-stamp' : ''} ${className}`}
+      className={`${CARD} flex flex-col gap-[3%] overflow-hidden border-2 border-ink p-[calc(var(--cw)*0.07)] text-left text-ink shadow-[0_0_0_var(--ring)_var(--rc)] ${onClick ? 'cursor-pointer' : ''} ${sel ? 'outline-3 outline-offset-2 outline-stamp' : ''} ${className}`}
     >
       <i className="flex items-center gap-1 text-[max(9px,calc(var(--cw)*0.085))] leading-tight font-bold text-ink-2 not-italic">
         <Icon name={icon} className="size-[1.2em]" />
@@ -67,6 +67,20 @@ export const whenOf = (w: string) =>
 export const whenIcon = (w: string) =>
   w === 'D' ? 'moon' : w === 'A' ? 'sun' : w === 'R' ? 'alert' : 'flag';
 
+// o selo do item: quando usa (ou Equipável), cargas, amaldiçoado e raridade
+export function itemSelo(k: string) {
+  const it = IT(k);
+  const c = icg(k) || (it.cargas ? it.cargas[0] : 0);
+  return [
+    it.tipo === 'equip' ? 'Equipável' : whenOf(it.w),
+    c ? `${c} cargas` : '',
+    it.maldito ? 'amaldiçoado' : '',
+    it.rare === 2 ? 'lendário' : it.rare ? 'raro' : '',
+  ]
+    .filter(Boolean)
+    .join(' · ');
+}
+
 export function ItemCard({
   k,
   onClick,
@@ -80,11 +94,17 @@ export function ItemCard({
   return (
     <TextCard
       paper="var(--color-item-paper)"
-      icon={whenIcon(it.w)}
-      kicker={whenOf(it.w) + (it.rare ? ' · raro' : '')}
+      icon={it.tipo === 'equip' ? 'bag' : whenIcon(it.w)}
+      kicker={itemSelo(k)}
       title={it.n}
       text={itemTxt(k)}
-      ring={it.rare ? 'var(--color-stamp)' : undefined}
+      ring={
+        it.rare === 2
+          ? 'var(--color-gold)'
+          : it.rare || it.maldito
+            ? 'var(--color-stamp)'
+            : undefined
+      }
       onClick={onClick}
       className={className}
     />

@@ -39,6 +39,10 @@ export function versaoAntiga(random: () => number, n = 0): Adaptador {
     ib: get('ib'),
     ilv: get('ilv'),
     itemW: (k) => get<(k: string) => { w: string }>('IT')(k).w,
+    // a versão 13 não tinha equipáveis nem Arsenal de desbloqueados
+    ITEMS: get<Record<string, { lv?: string[]; loja?: number }>>('ITEMS'),
+    desbloqueado: () => true,
+    equipSlots: () => 0,
     mkCard: get('mkCard'),
     KINGS: get('KINGS'),
     KSK: get('KSK'),

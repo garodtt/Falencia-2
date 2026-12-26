@@ -24,6 +24,9 @@ export interface Adaptador {
   ib: (k: string) => string;
   ilv: (k: string) => number;
   itemW: (k: string) => string;
+  ITEMS: Record<string, { lv?: string[]; loja?: number }>;
+  desbloqueado: (k: string) => boolean;
+  equipSlots: () => number;
   mkCard: (v: number, c: number, r: number) => Card;
   KINGS: { cor: number }[];
   KSK: Record<string, SkillNode>;
@@ -73,27 +76,21 @@ export interface Opcoes {
 }
 
 const rnd = (n: number) => Math.floor(Math.random() * n);
-const PREF = [
-  'porrete',
-  'ajuste',
-  'pe',
-  'luneta',
-  'escudo',
-  'amuleto',
-  'grito',
-  'selo',
-  'monoculo',
-  'pomada',
-  'chapeu',
-  'nariz',
-  'machucado',
-  'pocao',
-  'tambor',
-  'pancada',
-  'mordaca',
-  'saco',
-  'reforco',
-  'sacomoedas',
+const EQUIP_PREF = [
+  'trevo',
+  'peixeira',
+  'caneco',
+  'anel',
+  'lenco',
+  'ferraporta',
+  'talisma',
+  'botas',
+  'luva',
+  'bornal',
+  'cofrinho',
+  'sacola',
+  'corvo',
+  'bussola',
 ];
 
 export function jogar(G: Adaptador, o: Opcoes): Resultado {
@@ -104,12 +101,8 @@ export function jogar(G: Adaptador, o: Opcoes): Resultado {
   const etapas: Etapa[] = [];
   const runs: number[] = [];
   const trace: string[] = [];
-  const kitPick = (a: string[]) =>
-    a.slice().sort((x, y) => {
-      const px = PREF.indexOf(G.ib(x)),
-        py = PREF.indexOf(G.ib(y));
-      return (px < 0 ? 99 : px) - (py < 0 ? 99 : py) || G.ilv(y) - G.ilv(x);
-    });
+  // os equipáveis que o robô leva: os desbloqueados, na ordem de preferência, até as vagas
+  const equipPick = () => EQUIP_PREF.filter((k) => G.desbloqueado(k)).slice(0, G.equipSlots());
   const setCfg = () => {
     const M = G.M();
     M.ks = {};
@@ -132,20 +125,9 @@ export function jogar(G: Adaptador, o: Opcoes): Resultado {
     };
     if (['rei', 'tudoA', 'tudoB'].includes(CFG)) encher(kIds, G.KSK);
     if (['tudoA', 'tudoB'].includes(CFG)) {
-      M.ars = [
-        'porrete',
-        'porrete:2',
-        'pe:2',
-        'ajuste:2',
-        'ajuste',
-        'grito',
-        'escudo',
-        'amuleto',
-        'luneta',
-        'selo',
-        'monoculo',
-        'pomada',
-      ];
+      // tudo desbloqueado e a forja no nível 2
+      M.ars = Object.keys(G.ITEMS).filter((k) => !G.ITEMS[k].loja);
+      M.forja = Object.fromEntries(M.ars.filter((k) => G.ITEMS[k].lv).map((k) => [k, 2]));
       const d = M.deck.map((id) => M.cards.find((g) => g.id === id)!);
       M.cmb = {};
       M.cmbEq = [];
@@ -157,7 +139,7 @@ export function jogar(G: Adaptador, o: Opcoes): Resultado {
             M.cmbEq.push(k);
           });
     }
-    M.kit = process.env.SEMKIT ? [] : kitPick(M.ars || []);
+    M.kit = process.env.SEMKIT ? [] : equipPick();
     if (process.env.OURO && G.comprar) G.comprar(+process.env.OURO);
     if (['terr', 'tudoA', 'tudoB'].includes(CFG)) {
       encher(tIds, G.TSK);
@@ -241,7 +223,7 @@ export function jogar(G: Adaptador, o: Opcoes): Resultado {
       M0.rei = K;
       if (!M0.reis.includes(K)) M0.reis.push(K);
       comprou = G.comprar ? G.comprar() : [];
-      M0.kit = kitPick(M0.ars || []).slice(0, G.bolsaCap());
+      M0.kit = equipPick();
     } else setCfg();
     A.prep();
     A.close();
@@ -351,7 +333,26 @@ export function jogar(G: Adaptador, o: Opcoes): Resultado {
                 'bandeira',
                 'selo',
               ].includes(b) &&
-                Math.random() < 0.35)
+                Math.random() < 0.35) ||
+              // itens novos (v17): contra chefe, ou de vez em quando
+              ([
+                'apito',
+                'espantalho',
+                'cantil',
+                'garrafada',
+                'caveira',
+                'velapreta',
+                'gaiola',
+                'polvora',
+                'lupa',
+                'almanaque',
+                'fita',
+                'sal',
+                'buzios',
+                'espelho',
+                'lanterna',
+              ].includes(b) &&
+                (R.rv.boss || Math.random() < 0.3))
             )
               usarItem(i);
           }
@@ -486,11 +487,15 @@ export function jogar(G: Adaptador, o: Opcoes): Resultado {
                   'amuleto',
                   'fuga',
                   'isca',
+                  'funda',
+                  'sinete',
+                  'livro',
+                  'rede',
                 ].includes(G.ib(k)) &&
                 (() => {
                   const b = G.ib(k);
-                  if (b === 'porrete' || b === 'pe') {
-                    const d = (b === 'pe' ? -1 : 1) * (G.ilv(k) + 1);
+                  if (b === 'porrete' || b === 'pe' || b === 'funda') {
+                    const d = b === 'funda' ? 1 : (b === 'pe' ? -1 : 1) * (G.ilv(k) + 1);
                     R.use.delta += d;
                     const x = G.evalBoth().me.dist < e.me.dist;
                     R.use.delta -= d;

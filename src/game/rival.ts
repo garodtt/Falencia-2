@@ -6,6 +6,7 @@ import { IT, ib } from './data/itens.ts';
 import { BOSSB, BOSSC, EXTRA, FINAL, RIV } from './data/rivais.ts';
 import { mkCard, rollMagia } from './cards.ts';
 import { ks } from './meta.ts';
+import { calcular } from './efeitos.ts';
 import { pick, rnd, shuf, uid } from './rng.ts';
 import { baseTarget, evalBoth, evalSide, pw } from './rules.ts';
 import { R, toastQuiet } from './state.ts';
@@ -210,10 +211,14 @@ export function rivalChoose() {
   const h = R.rv.hand;
   let lim = R.use.pancada || R.chaos === 'solitario' || R.stun ? 1 : R.chaos === 'horda' ? 4 : 3;
   if (R.use.rugido) lim = Math.min(lim, 2);
-  lim = Math.max(1, lim);
+  lim = Math.max(1, calcular('rvMaxJogar', { lado: 'rv' }, lim));
   const maxN = Math.min(Math.max(1, lim - (R.rvUse.peek && R.chaos !== 'lua' ? 1 : 0)), h.length),
     minN = Math.min(
-      R.chaos === 'menor' ? 2 : pw('forca3') || (pw('hidra') && R.head === 'Fogo') ? 3 : 1,
+      calcular(
+        'rvMinJogar',
+        { lado: 'rv' },
+        R.chaos === 'menor' ? 2 : pw('forca3') || (pw('hidra') && R.head === 'Fogo') ? 3 : 1,
+      ),
       maxN,
     );
   // v16: rivais de regiões mais fundas e chefes erram menos o palpite e jogam com menos ruído
@@ -297,6 +302,12 @@ export function rivalItems() {
       R.items.splice(ni, 1);
       R.log.unshift(`Rasteira: você derrubou o ${IT(k).n} do rival.`);
       continue;
+    }
+    if (R.mandinga) {
+      // Mandinga: o item do rival vale ao contrário
+      R.mandinga = false;
+      bestDelta = -bestDelta;
+      R.log.unshift(`Mandinga: o ${IT(k).n} do rival virou contra ele.`);
     }
     R.rvUse.delta = cur + bestDelta;
     R.log.unshift(`${R.rv.n} usou ${IT(k).n} (${bestDelta > 0 ? '+' : ''}${bestDelta}).`);

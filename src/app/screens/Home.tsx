@@ -1,5 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { A } from '../../game/actions.ts';
+import { desbloqueado } from '../../game/cards.ts';
+import { IK } from '../../game/data/itens.ts';
 import { KINGS, isQueen } from '../../game/data/reis.ts';
 import { MK } from '../../game/data/magias.ts';
 import { deckLimit } from '../../game/meta.ts';
@@ -25,7 +27,7 @@ export function Home() {
       'arsenal',
       'armas',
       'Arsenal',
-      `${M.ars!.length} itens, ${MIS.filter((m) => M.mis[m.id]).length} de ${MIS.length} missões`,
+      `${IK.filter(desbloqueado).length} de ${IK.length} itens, ${MIS.filter((m) => M.mis[m.id]).length} de ${MIS.length} missões`,
     ],
     [
       'galeria',

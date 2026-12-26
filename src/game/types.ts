@@ -51,6 +51,10 @@ export interface Item {
   rare?: number;
   temp?: number;
   loja?: number; // só aparece na loja do caminho (não cai em vitória, baú, chefe nem Arsenal)
+  tipo?: 'equip'; // equipável: fica a run toda numa vaga de equipável (sem tipo = vai para a Bolsa)
+  cargas?: number[]; // usos por nível (sem = some no primeiro uso)
+  maldito?: number; // amaldiçoado: forte, com o custo escrito no texto
+  // rare: 0/ausente = comum, 1 = raro, 2 = lendário
 }
 // item já resolvido com o nível (IT('porrete:2'))
 export interface ItemView extends Item {
@@ -162,7 +166,9 @@ export interface Meta {
   clean: number;
   started: boolean;
   ks: Record<string, number>;
-  ars: string[] | null;
+  ars: string[] | null; // itens desbloqueados (além dos básicos), um de cada
+  forja?: Record<string, number>; // nível forjado de cada item desbloqueado
+  arsV?: number; // versão do Arsenal (2 = coleção de desbloqueados)
   kit: string[];
   mis: Record<string, number>;
   st: Record<string, number>;
@@ -267,6 +273,15 @@ export interface Run {
   play: Card[];
   rvPlay: Card[];
   lunetas: number; // Lunetas compradas nesta run (máximo LUNETAS)
+  equip: string[]; // equipáveis ativos na run ('chave:nível')
+  equipNovo?: string | null; // equipável achado com as vagas cheias, esperando a troca
+  fxRodada: string[]; // itens usados nesta rodada que ainda vão agir (efeitos com gatilho)
+  divida?: number; // Nota Promissória: cobres a pagar na próxima loja
+  presos?: { g: Card; ate: number }[]; // goblins do rival presos (Gaiola) até a rodada `ate`
+  mandinga?: boolean; // o próximo item de soma do rival vale ao contrário
+  cofre?: boolean; // Cofre Furado: a aposta desta partida vale o dobro
+  ferra?: Monster[] | null; // Ferradura: os dois monstros para escolher
+  bussola?: string | null; // Bússola Torta: a faixa do monstro nesta rodada
   teto?: number | null; // teto de cartas tiradas do rival na rodada que está se resolvendo
   tirados?: number; // quantas já saíram nessa rodada
   tetoBateu?: boolean; // algum bônus foi cortado pelo teto

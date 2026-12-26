@@ -2,12 +2,13 @@
 // { a: 'nome', v: 'valor' } e a tela chama A[a](v). Cada ação muda o estado e chama render().
 import { COR, RAR, SACR, TRN, FORJA, CN, BA, CH, MA, OC, VE } from './data/base.ts';
 import { CHAOS, CK } from './data/caos.ts';
-import { ITEMS, IT, ib, ilv } from './data/itens.ts';
+import { ITEMS, IT, ehEquip, ib, icg, ilv } from './data/itens.ts';
 import { MAG, MK } from './data/magias.ts';
 import { KINGS } from './data/reis.ts';
 import { KSK, TSK, UPS } from './data/arvores.ts';
 import {
   deckOf,
+  desbloqueado,
   extraTrait,
   hasM,
   mkCard,
@@ -22,6 +23,7 @@ import { endMatch, newRound, resolve, startMatch } from './match.ts';
 import {
   bolsaCap,
   canBuy,
+  equipSlots,
   deckLimit,
   discMax,
   ks,
@@ -35,11 +37,13 @@ import {
   usesLeft,
 } from './meta.ts';
 import { disparar } from './efeitos.ts';
-import { arsCount, kitCount, unlock } from './missoes.ts';
+import { copiaTemp, USAR } from './itensFx.ts';
+import { unlock } from './missoes.ts';
 import { pick, rnd, shuf, uid } from './rng.ts';
 import { nextChaos, rivalChoose, rivalItems } from './rival.ts';
 import { maxPlay, minPlay, pw } from './rules.ts';
 import {
+  darItem,
   doEvent,
   equipRunModal,
   finishRun,
@@ -228,13 +232,15 @@ export const A = {
       M.deck = M.cards.map((g) => g.id);
       M.started = true;
       S.starter = null;
-      M.ars = [pick(['porrete', 'pe', 'ajuste']), pick(['grito', 'pocao', 'pomada', 'escudo'])];
-      M.kit = M.ars.slice();
+      M.ars = [];
+      M.forja = {};
+      M.arsV = 2;
+      M.kit = ['bornal'];
       M.mis = {};
       M.st = {};
       S.scr = 'inicio';
       toast(
-        `Seus 20 goblins formam o primeiro baralho, e ${M.ars.map((k) => IT(k).n).join(' e ')} foram para o Arsenal.`,
+        'Seus 20 goblins formam o primeiro baralho. O Bornal vai na vaga de equipável; os outros itens você acha pelo caminho.',
       );
     }
     save();
@@ -336,9 +342,21 @@ export const A = {
     if (it.w === 'P' && S.scr !== 'aposta') return;
     const consume = (keep?: boolean) => {
       stInc('itens');
-      if (!keep) R.items.splice(+v, 1);
-      if (R.log) R.log.unshift(`Você usou ${it.n}${keep ? ' (e ele não sumiu)' : ''}.`);
+      // item com cargas: gasta uma carga e só some quando acabar
+      const c = icg(k);
+      if (c > 1 && !keep) R.items[+v] = `${b}:${l}:${c - 1}`;
+      else if (!keep) R.items.splice(+v, 1);
+      if (R.log)
+        R.log.unshift(
+          `Você usou ${it.n}${keep ? ' (e ele não sumiu)' : c > 1 ? ` (${c - 1} carga(s) restantes)` : ''}.`,
+        );
     };
+    // itens novos (v17): o efeito está em itensFx.ts
+    const novo = USAR[b];
+    if (novo) {
+      if (novo(l, consume) !== false) render();
+      return;
+    }
     const need = (tr: number, nm: string) => {
       const c = R.play.filter((g) => traits(g) & tr).length;
       if (!c) toast(`Você não jogou goblin com ${nm}.`);
@@ -710,6 +728,37 @@ export const A = {
     R.use.delta += +v;
     doneModal();
   },
+  // Boneco de Barro: copia o goblin escolhido
+  boneco(v = ''): void {
+    copiaTemp(v);
+    doneModal();
+  },
+  // Ferradura: o monstro escolhido fica, o outro volta para o monte de monstros
+  ferra(v = ''): void {
+    if (!R.ferra) return;
+    const [a, b] = R.ferra;
+    R.mon = v === '1' ? b : a;
+    R.mons.push(v === '1' ? a : b);
+    R.ferra = null;
+    R.log.unshift(`Ferradura: o monstro ${R.mon.v} ficou.`);
+    doneModal();
+  },
+  // Fita da Sorte: o Caos escolhido vale na próxima rodada
+  fita(v = ''): void {
+    R.forceNext = v;
+    R.log.unshift(`Fita da Sorte: o próximo Caos será ${CHAOS[v].n}.`);
+    doneModal();
+  },
+  // vagas de equipável cheias: troca um equipável pelo novo (ou deixa o novo para trás)
+  trocaEquip(v = ''): void {
+    const k = R.equipNovo;
+    if (k && v !== 'nao' && R.equip[+v]) {
+      R.log.unshift(`Você trocou ${IT(R.equip[+v]).n} por ${IT(k).n}.`);
+      R.equip[+v] = k;
+    }
+    R.equipNovo = null;
+    doneModal();
+  },
   grito(v = ''): void {
     R.use.grito += +v;
     doneModal();
@@ -919,13 +968,13 @@ export const A = {
   buyIt(v = ''): void {
     const s = R.shop!.its[+v];
     if (!s || R.coins < s.p) return;
-    if (R.items.length >= bolsaCap()) {
+    if (!ehEquip(s.k) && R.items.length >= bolsaCap()) {
       toast('Bolsa cheia. Descarte um item da Bolsa para abrir vaga.');
       return;
     }
     hooks.sfx('coin');
     R.coins -= s.p;
-    R.items.push(s.k);
+    darItem(s.k);
     if (s.k === 'luneta') R.lunetas = (R.lunetas || 0) + 1;
     R.shop!.its.splice(+v, 1);
     render();
@@ -948,7 +997,7 @@ export const A = {
   },
   rest(v = ''): void {
     if (v === 'item') {
-      if (R.items.length < bolsaCap()) R.items.push(rollItem(0.15));
+      darItem(rollItem(0.15));
       R.coins += 2;
     }
     if (v === 'coins') R.coins += 6;
@@ -1090,12 +1139,15 @@ export const A = {
   },
 
   // ----- Arsenal -----
+  // escolhe um equipável desbloqueado para começar a próxima run
   kitAdd(v = ''): void {
-    if (M.kit.length >= bolsaCap()) {
-      toast(`A Bolsa só leva ${bolsaCap()} itens. Melhore a Bolsa na loja do Reino.`);
+    if (!ehEquip(v) || !desbloqueado(v) || M.kit.includes(v)) return;
+    if (M.kit.length >= equipSlots()) {
+      toast(
+        `Você tem ${equipSlots()} vaga(s) de equipável. O Cinto de Ferramentas, na árvore do Reino, dá mais.`,
+      );
       return;
     }
-    if (kitCount(v) >= arsCount(v)) return;
     M.kit.push(v);
     save();
     render();
@@ -1106,23 +1158,21 @@ export const A = {
     save();
     render();
   },
+  // forja: o item passa a aparecer (ou, se equipável, a começar a run) um nível acima
   forja(v = ''): void {
-    const i = M.ars!.indexOf(v);
-    const b = ib(v),
-      l = ilv(v);
-    if (i < 0 || !ITEMS[b].lv || l >= 3) return;
+    const b = ib(v);
+    const f = (M.forja ||= {});
+    const l = f[b] || 1;
+    if (!desbloqueado(b) || !ITEMS[b].lv || l >= ITEMS[b].lv!.length) return;
     const c = FORJA[l];
     if (M.ouro < c) {
       toast(`A forja custa ${c} ouro.`);
       return;
     }
     M.ouro -= c;
-    const nk = b + ':' + (l + 1);
-    M.ars![i] = nk;
-    const j = M.kit.indexOf(v);
-    if (j >= 0) M.kit[j] = nk;
+    f[b] = l + 1;
     save();
-    toast(`${IT(nk).n} forjado.`);
+    toast(`${IT(`${b}:${l + 1}`).n} forjado.`);
     render();
   },
 

@@ -19,7 +19,7 @@ import { bossLoot, misCheck, unlock } from './missoes.ts';
 import { pick, rnd, shuf, uid } from './rng.ts';
 import { bossRound, buildRival, nextChaos, rivalChoose } from './rival.ts';
 import { KINGS } from './data/reis.ts';
-import { calcular, disparar } from './efeitos.ts';
+import { ajustarResultado, calcular, disparar } from './efeitos.ts';
 import { combo, ctxNow, evalBoth, evalSide, pw, target } from './rules.ts';
 import { finishRun } from './run.ts';
 import { M, R, S, render, save, toast } from './state.ts';
@@ -134,6 +134,12 @@ export function startMatch() {
   R.guard = false;
   R.rvGuard = false;
   R.silenced = false;
+  // itens da partida anterior que ficaram pendurados
+  R.fxRodada = [];
+  R.presos = [];
+  R.mandinga = false;
+  R.cofre = false;
+  R.ferra = null;
   R.log = [`Partida ${R.n}: ${R.rv.n}. ${R.rv.pow}`];
   S.scr = 'mesa';
   disparar('inicioPartida', { lado: 'me' });
@@ -142,6 +148,8 @@ export function startMatch() {
 
 export function newRound() {
   R.round++;
+  R.fxRodada = []; // itens usados na rodada anterior deixam de agir
+  R.bussola = null;
   R.chaos = R.next;
   R.next = null;
   if (!R.mons.length) R.mons = newMonsters();
@@ -306,6 +314,7 @@ export function resolve() {
   } else if (win === 'tie' && ks('qc_ferro') >= 2) {
     R.aries = true;
   }
+  ({ win, exact, txt } = ajustarResultado({ win, exact, txt }));
   apply(win, exact, txt);
 }
 
@@ -342,7 +351,7 @@ export function take(side: 'me' | 'rv', n: number, mode: 'steal' | 'elim') {
     mode === 'elim' &&
     n > 0 &&
     R.perto &&
-    (R.uses.fxPerde || 0) < fxSum('perde')
+    (R.uses.fxPerde || 0) < calcular('perde', { lado: 'me' }, fxSum('perde'))
   ) {
     R.uses.fxPerde = (R.uses.fxPerde || 0) + 1;
     n--;
@@ -621,7 +630,11 @@ function applyRound(win: Outcome['win'], exact: boolean, txt: string) {
     winnerExtras('rv');
     let lostN = R.play.length - R.play.filter((g) => R.hand.includes(g)).length;
     if (exact) {
-      let n = (pw('assassinos') ? 3 : 2) + (R.rvPlay.some((g) => hasM(g, 'ceifador')) ? 2 : 0);
+      let n = calcular(
+        'roubo',
+        { lado: 'rv', exato: true },
+        (pw('assassinos') ? 3 : 2) + (R.rvPlay.some((g) => hasM(g, 'ceifador')) ? 2 : 0),
+      );
       if (!R.use.escudo && (R.uses.fxEsc || 0) < fxSum('escudo')) {
         R.uses.fxEsc = (R.uses.fxEsc || 0) + 1;
         n--;
@@ -817,10 +830,14 @@ export function endMatch(won: boolean) {
     if (ok) {
       if (nC) stInc('apost');
       pay += R.bet.v * 2 + R.bet.v + nC + (ks('do_comp') >= 2 ? R.bet.v : 0);
+      if (R.cofre) {
+        pay += R.bet.v * 2;
+        msg.push(`Cofre Furado: +${R.bet.v * 2} a mais.`);
+      }
       msg.push(`Aposta ganha: +${R.bet.v * 2 + nC} além da aposta devolvida.`);
     } else {
-      pay -= nC;
-      msg.push(`Aposta perdida: −${R.bet.v + nC}.`);
+      pay -= nC + (R.cofre ? R.bet.v : 0);
+      msg.push(`Aposta perdida: −${R.bet.v + nC + (R.cofre ? R.bet.v : 0)}.`);
     }
   }
   R.coins = Math.max(0, R.coins + pay);

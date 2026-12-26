@@ -1,6 +1,7 @@
 // Contas que dependem do que você comprou na loja do início: níveis das árvores, preços,
 // capacidades (baralho, Mochila, Bolsa) e usos das habilidades ativas.
 import { BOLSA } from './data/base.ts';
+import { calcular } from './efeitos.ts';
 import { KSK, PTS_REI, PTS_REINO, PTS_TERR, TSK, UPS } from './data/arvores.ts';
 import { KINGS } from './data/reis.ts';
 import { M, R } from './state.ts';
@@ -115,11 +116,17 @@ export const bolsaCap = () => {
   const b = ks('do_bolsa');
   return b >= 3
     ? 99
-    : BOLSA[M.up.bolsa] +
-        (M.rei === 3 ? 2 : 0) +
-        (b === 1 ? 2 : b === 2 ? 5 : 0) +
-        (tl('y_contra') ? 2 : 0);
+    : calcular(
+        'bolsa',
+        { lado: 'me' },
+        BOLSA[M.up.bolsa] +
+          (M.rei === 3 ? 2 : 0) +
+          (b === 1 ? 2 : b === 2 ? 5 : 0) +
+          (tl('y_contra') ? 2 : 0),
+      );
 };
+// vagas de equipável: 1, mais 1 por nível do Cinto de Ferramentas (árvore do Reino), até 4
+export const equipSlots = () => 1 + (M.up.r_cinto || 0);
 export const discMax = () => 2;
 export const mochUsed = () => M.cards.length - M.deck.length;
 export const stInc = (k: string, n = 1) => {
