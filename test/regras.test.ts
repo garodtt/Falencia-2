@@ -197,11 +197,11 @@ void test('árvore: o andar da árvore do rei abre com a maestria; território e
   M.xp = { 0: 0 };
   A.buyNode('qc_brigao');
   assert.equal(reqOk('qc_furia'), false, 'sem maestria o andar 2 não abre');
-  M.xp = { 0: 6 };
-  assert.equal(reqOk('qc_furia'), true, 'maestria 6 abre o andar 2');
+  M.xp = { 0: 10 };
+  assert.equal(reqOk('qc_furia'), true, 'maestria 10 abre o andar 2');
   assert.equal(reqOk('qc_fome'), false, 'Fome de Briga pede Couro de Javali');
-  assert.equal(reqOk('qc_carn'), false, 'o final pede maestria 75');
-  M.xp = { 0: 140 };
+  assert.equal(reqOk('qc_carn'), false, 'o final pede maestria 90');
+  M.xp = { 0: 160 };
   assert.equal(reqOk('qc_lenda'), false, 'andar 8 aberto, mas pede o nó de cima');
   // território continua com pontos
   assert.equal(reqOk('v_recr'), false);

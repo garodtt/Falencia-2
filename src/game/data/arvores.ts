@@ -1623,4 +1623,4 @@ export const RAMOS: Record<string, string[]> = {
   r: ['Baralho', 'Itens', 'Defesa', 'Magias e Caos'],
 };
 // v22: maestria: partidas jogadas com o rei para abrir cada andar da árvore dele
-export const XP_REI = [0, 0, 6, 15, 30, 50, 75, 105, 140];
+export const XP_REI = [0, 0, 10, 22, 40, 62, 90, 120, 160];

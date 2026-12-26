@@ -91,7 +91,7 @@ export const KSK2: Record<string, SkillNode> = {
     tier: 2,
     col: 1,
     req: ['qc_couro'],
-    ef: [['rvMaxAtras']],
+    ef: [['rvItens', [1]]],
   },
   qc_ecorugido: {
     k: 0,
@@ -114,7 +114,7 @@ export const KSK2: Record<string, SkillNode> = {
     tier: 4,
     col: 1,
     req: ['qc_dupla'],
-    ef: [['rvItens', [1]]],
+    ef: [['rvMaxAtras']],
   },
   qc_estrategia: {
     k: 0,
@@ -343,7 +343,7 @@ export const KSK2: Record<string, SkillNode> = {
     tier: 2,
     col: 0,
     req: ['mp_raiz'],
-    ef: [['compra', [5, 4]]],
+    ef: [['compra', [6, 5]]],
   },
   mp_seivabruta: {
     k: 1,
@@ -402,7 +402,7 @@ export const KSK2: Record<string, SkillNode> = {
     req: ['mp_micelio'],
     chave: 1,
     ef: [
-      ['compra', [2]],
+      ['compra', [3]],
       ['rvMais', [2]],
     ],
   },
