@@ -1,7 +1,7 @@
 // Save na nuvem e registro anônimo das runs, no Firebase (plano grátis).
 //
 // - Todo jogador entra sozinho, sem cadastro (login anônimo). O progresso (o mesmo texto do
-//   "Baixar meu progresso") fica em saves/{uid} e é enviado alguns segundos depois de cada mudança.
+//   a run em andamento) fica em saves/{uid} e é enviado alguns segundos depois de cada mudança.
 // - "Entrar com Google" liga a conta anônima ao Google; em outro aparelho, entrar com a mesma
 //   conta traz o progresso de lá.
 // - O registro das runs (runs/) só é enviado se o jogador deixou (aviso no balcão).

@@ -7,7 +7,7 @@ avisa pelos ganchos `hooks.salvou` (o save mudou) e `hooks.fimRun` (uma run acab
 ## Como funciona
 
 - **Entrada automática:** todo jogador entra sozinho, sem cadastro (login anônimo do Firebase).
-- **Save:** o progresso inteiro (o mesmo texto do "Baixar meu progresso", com a run em andamento)
+- **Save:** o progresso inteiro (com a run em andamento)
   vai para `saves/{uid}` 15 segundos depois da última mudança, e na hora em que a aba é escondida.
   Ao entrar, o jogo compara a hora do save local com a da nuvem e fica com o mais novo.
 - **Outro aparelho:** "Entrar com Google" liga a conta anônima a uma conta Google. Em outro

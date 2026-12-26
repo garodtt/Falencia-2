@@ -57,7 +57,6 @@ import {
   freshFlow,
   fresh,
   hooks,
-  importar,
   render,
   save,
   setM,
@@ -1011,10 +1010,6 @@ export const A = {
     else M.ks[v] = (M.ks[v] || 0) + 1;
     save();
     render();
-  },
-  // carrega o progresso de um arquivo baixado antes (Baixar meu progresso)
-  importar(v = ''): void {
-    toast(importar(v) ? 'Progresso carregado.' : 'Esse arquivo não é um progresso do Falência.');
   },
   // fecha o aviso de que as árvores mudaram e o ouro voltou
   vistoDevolvido(): void {

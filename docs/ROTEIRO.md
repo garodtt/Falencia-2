@@ -19,7 +19,7 @@ balanço, bots, save da run), itens, rivais e chefes, Caos, Magias, aprendizado 
 **Andamento**
 
 - Etapa 0 (base) — **feita** (25/12/2026): efeitos com gatilho (`src/game/efeitos.ts`), régua de
-  balanço (`npm run balanco`), run salva no navegador, progresso em arquivo, save na nuvem e
+  balanço (`npm run balanco`), run salva no navegador, save na nuvem e
   registro das runs (Firebase). No primeiro balanço rápido o iniciante empaca com Olho-de-Vidro e
   Dente-de-Ouro (1,2 vitória nas runs 1–5): fica para o ajuste de dificuldade das próximas etapas.
 - Etapa 1 (itens) — próxima.
@@ -146,7 +146,6 @@ balanço, bots, save da run), itens, rivais e chefes, Caos, Magias, aprendizado 
 
 - **Continuar de onde parou:** a run em andamento passa a ser salva no navegador a cada jogada
   (atualizar a página não perde mais a run). Entra na etapa 0.
-- **Exportar e importar o save** por arquivo, contra limpeza de cache. Entra na etapa 0.
 - **Proposto:** save na nuvem com Firebase (entrada automática sem cadastro, login Google
   opcional para outro aparelho) e registro anônimo das runs para ver onde as pessoas empacam e
   calibrar o jogador médio dos bots. Com aviso de coleta e opção de desligar (LGPD).

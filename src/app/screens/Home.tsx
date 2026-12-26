@@ -11,7 +11,6 @@ import { OBJ } from '../components/Objetos.tsx';
 import { paperOf } from '../components/cards/cardBase.ts';
 import { AvisoDados } from '../components/AvisoDados.tsx';
 import { ContaNuvem } from '../components/ContaNuvem.tsx';
-import { SaveArquivo } from '../components/SaveArquivo.tsx';
 import { LINK, PAPER, STAMP, WRAP } from '../components/variants.ts';
 
 // Primeira vez: escolher o rei. Depois: a capa de cordel do rei e o balcão com os objetos.
@@ -87,7 +86,6 @@ export function Home() {
         ) : null}
         <AvisoDados />
         <ContaNuvem />
-        <SaveArquivo />
         <p className="m-0 text-small">
           {M.best ? `Melhor run: ${M.best} partidas.` : 'Ainda nenhuma run.'}
           {M.conq ? ` Conquistas: ${M.conq}.` : ''}

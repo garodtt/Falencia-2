@@ -181,7 +181,7 @@ function abrirRun(p: unknown): { R: Run; S: Flow } | null {
   };
 }
 
-// o progresso inteiro num texto (para baixar em arquivo) e de volta
+// o progresso inteiro num texto (é o que vai para a nuvem) e de volta
 export function exportar(): string {
   return JSON.stringify({ jogo: 'falencia-roguelike', v: 1, M, run: R ? pacoteRun() : null });
 }
