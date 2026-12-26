@@ -377,6 +377,16 @@ Todo pacote traz 3 opções e você escolhe 1. O tipo é sorteado: só goblins, 
 
 **Em aberto:** se a raridade das Magias segue a mesma tabela, e se o chefe garante pelo menos 1 opção Rara ou melhor.
 
+## Magias (versão 20)
+
+- Cerca de **100 Magias**, sem duas que façam quase o mesmo (lista em [PROTOTIPO.md](PROTOTIPO.md#magias)).
+- **Tipos:** gatilho, crescimento, transformação, pares e grupos, mão e monte, contra o rival, informação, amaldiçoadas e lendárias únicas.
+- **Magias grandes** ocupam 2 slots.
+- **Nível:** Magia igual no mesmo goblin sobe de nível (até III) em vez de ocupar outro slot (só as marcadas "sobe de nível").
+- **Crescem durante a run:** o goblin guarda o crescimento até o fim da run.
+- **Barraca da Bruxa:** parada da trilha para comprar Magias ou trocar uma Magia sua por outra.
+- **Goblins Básicos continuam sem slot:** a primeira Magia só entra quando você acha um goblin melhor.
+
 ## Galeria de Magias
 
 Todas as Magias que podem ir nos slots dos goblins. Uma Magia funciona sempre que o goblin dela é jogado, a run inteira. Você coleciona cópias na Galeria e pode equipar cópias iguais em vários goblins do mesmo baralho. Magias só vêm de pacotes e desafios; as marcadas como Desafio só aparecem em pacotes depois de liberadas. Nomes, raridades e desafios são sugestão.

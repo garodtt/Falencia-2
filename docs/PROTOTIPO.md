@@ -106,6 +106,16 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 | Rei Olho-de-Vidro    | Azul     | **Lente de Vidro:** margem ±1 sempre; ±2 com monstro Azul                                                                                                                     |
 | Rainha Dente-de-Ouro | Amarelo  | **Mercadora:** +2 moedas por partida vencida, 20% de desconto na loja do caminho e Gorjeta: depois da revelação, paga 2 moedas da run para mudar a soma em ±1 (1× por rodada) |
 
+## Mudanças da versão 20 (Magias: 100, grandes, níveis, crescimento e Barraca da Bruxa)
+
+Etapa 4 do [roteiro](ROTEIRO.md) (bloco 3). A lista completa está em [Magias](#magias).
+
+- **100 Magias** (59 novas), sem duas que façam quase o mesmo; Faísca e Sombra mudaram (Faísca: +3 na 1ª rodada da partida; Sombra: −3 com alvo acima de 30).
+- **Tipos novos:** crescimento (Crescente, Fome de Monstro, Veterano, Semente, Gigante Adormecido), transformação (Espelho Quebrado, Do Avesso, Dado Viciado, Metamorfo, Colosso), pares e grupos, mão e monte, contra o rival, informação (Vidente, Sonar, Olho de Lince, Rastreador, Vigia), amaldiçoadas (Pacto de Sangue, Ganância, Frágil, Egoísta, Barulhento) e lendárias únicas (Coroa do Rei, Fênix, Toque de Midas, Gigante Adormecido, Colosso).
+- **Grandes (2 slots)**, **nível por cópias** (até III) e **Barraca da Bruxa** na trilha.
+- **Motor:** as Magias novas são efeitos com gatilho (`src/game/magiaFx.ts`); ganchos novos `jogou` (antes de o rival escolher) e `descartou`.
+- **Robô:** na Barraca da Bruxa compra a primeira Magia que dá para pagar sobrando 10 cobres.
+
 ## Mudanças da versão 19 (Caos: Dinâmica, escolha entre 2, Dois Caos e Caos de chefe)
 
 Etapa 3 do [roteiro](ROTEIRO.md) (bloco 4). A lista completa está em [Caos](#caos).
@@ -850,25 +860,140 @@ O rival de cada partida é sorteado pela faixa: partidas 1–4 só nível 0; 5�
 
 ## Magias
 
-| Raridade | Magias                                                                                                                                                                                                                                                                     |
-| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Básica   | Força (+2), Leveza (−2)                                                                                                                                                                                                                                                    |
-| Escassa  | Faro (margem ±1), Casca Grossa (não é eliminado), Bolso Fundo (não é roubado), Raiz (descartado volta ao fundo do monte), Mercenário (+2 moedas por partida vencida)                                                                                                       |
-| Rara     | Ajustável (±2), Solitário (dobra sozinho), Bando (+1 por goblin da mesma cor junto), Guarda-costas (anula a 1ª eliminação da partida), Peso Morto (rival −2), Ladino (rouba item ao cravar), Espinho (quem roubar perde 1 carta), Sortudo (25% de item ao vencer a rodada) |
-| Épica    | Gêmeo (±10), Espelho (21 − número), Mira (margem ±2), Teimoso (volta para a mão se perder), Anular (zera números iguais), Ressurreição (1 carta do cemitério volta ao vencer a rodada)                                                                                     |
-| Lendária | Camaleão (6 características), Ceifador (+2 cartas ao cravar), Coringa\*, Mira Perfeita\*, Arco-íris\*, Imortal\*, Praga\*                                                                                                                                                  |
+100 Magias (v20). Tipos: valor e gatilho, **crescimento** (o goblin guarda o quanto cresceu durante a run), **transformação**, **pares e grupos**, **mão e monte**, **contra o rival**, **informação** (dicas no histórico), **amaldiçoadas** (fortes, com custo) e **lendárias únicas** (só uma de cada por run). **Magias grandes** ocupam 2 slots. Magias marcadas "sobe de nível" juntam cópias iguais no mesmo goblin: a segunda cópia vira nível II e a terceira nível III, sem ocupar slot. Goblins Básicos continuam sem slot. Na **Barraca da Bruxa** (parada nova da trilha) dá para comprar Magias (6 + 4 por raridade, em cobres) ou trocar uma Magia sua por uma das 3 à venda; até 2 negócios por visita.
 
-\* Liberadas por desafio (dão 1 cópia na hora e passam a aparecer em pacotes):
+**Magias de antes da v20** (41):
 
-| Magia         | Desafio                                                                  |
-| ------------- | ------------------------------------------------------------------------ |
-| Coringa       | Cravar 3 rodadas seguidas                                                |
-| Mira Perfeita | Vencer uma partida de 3 ou mais rodadas cravando todas                   |
-| Arco-íris     | Vencer 5 partidas numa run com baralho de uma cor só                     |
-| Imortal       | Vencer 10 partidas (somando todas as runs) sem perder carta para o rival |
-| Praga         | Derrotar O Cobrador                                                      |
+- **Força** (Básica, sobe de nível): Sempre: este goblin vale +2 (soma com outras Magias e bônus). Nível II: +4; III: +6.
+- **Leveza** (Básica, sobe de nível): Sempre: este goblin vale −2 (pode ficar negativo). Nível II: −4; III: −6.
+- **Faísca** (Básica): Quando jogado na 1ª rodada da partida: vale +3.
+- **Sombra** (Básica): Quando jogado: vale −3 se o alvo estiver acima de 30.
+- **Faro** (Escassa): Quando jogado: sua margem fica ±1 contra qualquer monstro, de qualquer cor.
+- **Casca Grossa** (Escassa): Na mão: não pode ser escolhido quando você perde cartas por eliminação (pode ser roubado).
+- **Bolso Fundo** (Escassa): Na mão: não pode ser roubado quando o rival crava (pode ser eliminado).
+- **Raiz** (Escassa): Ao ser descartado: vai para o fundo do monte em vez do cemitério.
+- **Mercenário** (Escassa): No baralho da run: cada partida vencida dá +2 cobres por goblin com Mercenário.
+- **Tocha** (Escassa): Quando jogado: vale +2 se o monstro for da cor deste goblin.
+- **Pavio Curto** (Escassa): Quando jogado: vale +3 se você perdeu a rodada anterior.
+- **Eco** (Escassa): Ao ser descartado: você compra 1 carta a mais do monte.
+- **Ajustável** (Rara): Quando jogado: vale de 2 a menos até 2 a mais; o jogo escolhe o valor que deixa você mais perto.
+- **Solitário** (Rara): Quando jogado sozinho (só ele na rodada): vale o dobro, depois das outras Magias.
+- **Bando** (Rara): Quando jogado: +1 para cada outro goblin da mesma cor jogado junto.
+- **Guarda-costas** (Rara): Na mão: a 1ª eliminação de carta sua na partida é ignorada (uma vez por partida).
+- **Peso Morto** (Rara): Quando jogado: a soma do rival nesta rodada ganha −2.
+- **Ladino** (Rara): Quando você crava com ele jogado: rouba também 1 item do rival, se houver vaga na Bolsa.
+- **Espinho** (Rara): Se for roubado pelo rival: o rival perde 1 carta aleatória da mão.
+- **Sortudo** (Rara): Quando você vence a rodada com ele jogado: 25% de chance de ganhar 1 item descartável.
+- **Cofrinho de Goblin** (Rara): Quando você crava com ele jogado: +3 cobres.
+- **Broquel** (Rara): Quando você perde a rodada com ele jogado: perde 1 carta a menos da mão (as jogadas ainda vão para o cemitério).
+- **Par Perfeito** (Rara): Quando jogado junto com outro goblin do mesmo número: vale +3.
+- **Gêmeo** (Épica): Quando jogado: também pode valer o número +10 (se for até 10) ou −10 (se for 11+); o jogo escolhe o melhor.
+- **Espelho** (Épica): Quando jogado: também pode valer 21 − o número dele; o jogo escolhe o melhor.
+- **Mira** (Épica): Quando jogado: sua margem fica ±2 contra qualquer monstro.
+- **Teimoso** (Épica): Quando você perde a rodada com ele jogado: ele volta para a mão em vez do cemitério.
+- **Anular** (Épica): Quando jogado: se o rival jogou um goblin com o mesmo número, os dois valem 0.
+- **Ressurreição** (Épica): Quando você vence a rodada com ele jogado: 1 carta aleatória do seu cemitério volta para a mão.
+- **Fantasma** (Épica): Quando jogado: não conta no limite de goblins da rodada (dá para jogar 3 + o Fantasma).
+- **Sanguessuga** (Épica): Quando você vence por aproximação com ele jogado: as cartas eliminadas do rival vão para a sua mão.
+- **Maestro** (Épica): Quando jogado: cada outro goblin jogado junto vale +1.
+- **Camaleão** (Lendária): Sempre: tem as 6 características (conta para itens, passivas de monstro e combos).
+- **Ceifador** (Lendária): Quando você crava com ele jogado: rouba 2 cartas a mais.
+- **Coringa** (Lendária): Quando jogado: vale qualquer número de 1 a 20; o jogo escolhe o melhor.
+- **Mira Perfeita** (Lendária): Quando jogado: sua margem fica ±4 contra qualquer monstro.
+- **Arco-íris** (Lendária): Quando jogado: conta como as 4 cores para a margem de cor do monstro.
+- **Imortal** (Lendária): Na mão: não pode ser roubado nem eliminado.
+- **Praga** (Lendária): Quando jogado: a distância do rival até o monstro conta em dobro nesta rodada.
+- **Dragão** (Lendária): Sempre: vale +5 e não pode ser eliminado.
+- **Ampulheta** (Lendária): Quando jogado: cancela o Caos da rodada antes da revelação.
 
-Não implementadas da Galeria do documento: Duas Cores e Traço Extra (precisam de escolha ao equipar).
+**Simples** (12):
+
+- **Pé Firme** (Básica, sobe de nível): Quando jogado: +2 se for o maior número da sua jogada.
+- **Sangue Frio** (Básica, sobe de nível): Quando jogado: +2 se você tem mais cartas na mão que o rival.
+- **Cabeçudo** (Básica, sobe de nível): Quando jogado: +2 se você tem menos cartas na mão que o rival.
+- **Noturno** (Básica, sobe de nível): Quando jogado: +2 com Caos na mesa.
+- **Diurno** (Básica, sobe de nível): Quando jogado: +2 sem Caos na mesa.
+- **Caçula** (Básica, sobe de nível): Quando jogado: se o número for 5 ou menos, vale +3.
+- **Barrigudo** (Escassa): Quando jogado: +1 para cada 10 cobres que você tem (até +4).
+- **Tesoureiro** (Escassa): Quando jogado: +3 se você tem 3 itens ou mais na Bolsa.
+- **Nômade** (Escassa, sobe de nível): Quando jogado: +2 se o monstro não tem a cor deste goblin.
+- **Caça-Chefe** (Rara, sobe de nível): Quando jogado contra chefe: +3.
+- **Duelista** (Escassa): Quando o rival jogou o mesmo número de goblins que você: +3.
+- **Contador** (Escassa): Quando jogado: +1 para cada rodada já jogada na partida (até +4).
+
+**Gatilho** (6):
+
+- **Brasa Viva** (Escassa, sobe de nível): Quando você vence a rodada com ele jogado: +2 cobres (nível: +2 por nível).
+- **Reflexo** (Rara): Quando o rival crava com este goblin na sua jogada: ele rouba 2 cartas a menos.
+- **Saideira** (Escassa): Quando jogado e a sua mão fica vazia: vale +5.
+- **Estrategista** (Rara): Quando jogado: você ganha 1 descarte nesta partida (uma vez por partida).
+- **Troco** (Escassa, sobe de nível): Quando você perde a rodada com ele jogado: +3 cobres.
+- **Herdeiro** (Escassa): Quando você perde a rodada com ele jogado: 1 outro goblin do cemitério volta para a mão.
+
+**Crescimento** (4):
+
+- **Crescente** (Escassa): Cresce +1 cada vez que você vence a rodada com ele jogado (até +5).
+- **Fome de Monstro** (Rara): Cresce +2 cada vez que você crava com ele jogado (até +6).
+- **Veterano** (Rara): Cresce +1 a cada partida vencida com ele no baralho (até +4).
+- **Semente** (Básica): Começa valendo −2 e cresce +1 a cada rodada em que é jogado (até +3).
+
+**Transformação** (4):
+
+- **Espelho Quebrado** (Rara): Quando jogado: vale o número do maior goblin que o rival jogou.
+- **Do Avesso** (Escassa): Quando jogado: vale 21 menos o número impresso.
+- **Dado Viciado** (Escassa): Quando jogado: vale um número de 1 a 20 sorteado na rodada.
+- **Metamorfo** (Rara): Quando jogado com outro goblin: vale o número do maior deles.
+
+**Pares e grupos** (5):
+
+- **Almas Gêmeas** (Escassa, sobe de nível): Quando jogado com outro goblin que também tenha Almas Gêmeas: +3.
+- **Trinca** (Rara): Quando você joga 3 goblins da mesma cor com ele: +4.
+- **Escadinha** (Rara): Quando os goblins jogados formam uma sequência de números (ex.: 4, 5, 6): +3.
+- **Contraste** (Escassa): Quando jogado com goblins todos de cores diferentes (2 ou mais): +3.
+- **Dobradinha** (Rara): Quando jogado com outro goblin do mesmo número: os dois valem o dobro.
+
+**Mão e monte** (5):
+
+- **Chamariz** (Rara): Quando jogado: no fim da rodada você compra 1 carta do monte.
+- **Garimpo** (Escassa): Ao ser descartado: +2 cobres.
+- **Reserva** (Escassa): No baralho: você começa cada partida com 1 carta a mais na mão (até +2 no total).
+- **Mascote** (Escassa): Na mão: toda jogada sua ganha +1 (até +2 no total).
+- **Muralha** (Rara, 2 slots): Na mão: as 2 primeiras eliminações de cartas suas na partida são ignoradas. Ocupa 2 slots.
+
+**Contra o rival** (8):
+
+- **Medo** (Escassa): Quando jogado: o rival não usa itens depois da revelação.
+- **Mau Agouro** (Escassa): Quando você vence a rodada com ele jogado: o rival perde 1 item.
+- **Confusão** (Rara): Quando jogado: a margem do rival vira 0.
+- **Intimidação** (Escassa): Quando jogado: o rival joga no máximo 2 goblins nesta rodada.
+- **Tropeço** (Rara): Quando jogado: o maior goblin do rival vale metade.
+- **Pedra no Sapato** (Básica, sobe de nível): Quando jogado: a soma do rival ganha −1 por goblin que ele jogou.
+- **Tempestade** (Rara, 2 slots): Quando jogado: vale +4 e a soma do rival ganha −2. Ocupa 2 slots.
+- **Bicho-Papão** (Rara): Quando jogado: o rival não crava nesta rodada (acertar vale aproximação).
+
+**Informação** (5):
+
+- **Olho de Lince** (Rara): Na mão: no começo da rodada, o histórico diz se o monstro é par ou ímpar.
+- **Vigia** (Rara): Na mão no começo da partida: você vê os itens do rival até o fim dela (como a Lanterna).
+- **Vidente** (Rara): Na mão: no começo da rodada, o histórico diz se o monstro é maior ou menor que 25.
+- **Sonar** (Épica): Na mão: no começo da rodada, o histórico diz a dezena do monstro.
+- **Rastreador** (Escassa): Na mão: no começo da rodada, o histórico diz as cores do próximo monstro do monte.
+
+**Amaldiçoada** (5):
+
+- **Pacto de Sangue** (Escassa): Quando jogado: +5. Custo: se você perder a rodada com ele, perde 1 carta a mais.
+- **Ganância** (Escassa): Quando jogado: +4. Custo: cada rodada em que é jogado custa 1 cobre.
+- **Frágil** (Básica): Quando jogado: +4. Custo: se perder a rodada com ele, ele sai da run.
+- **Egoísta** (Rara): Quando jogado: vale o dobro. Custo: os outros goblins jogados junto valem 0.
+- **Barulhento** (Escassa): Quando jogado: +3. Custo: o rival espia o monstro nesta rodada.
+
+**Lendária** (5):
+
+- **Gigante Adormecido** (Lendária, 2 slots, única): Cresce +1 a cada rodada em que é jogado, sem limite. Ocupa 2 slots. Só uma por run.
+- **Colosso** (Lendária, 2 slots): Quando jogado: vale 20. Ocupa 2 slots.
+- **Coroa do Rei** (Lendária, 2 slots, única): Quando jogado: +5 e margem ±1. Ocupa 2 slots. Só uma por run.
+- **Fênix** (Lendária, única): Quando vai para o cemitério: volta para a mão (uma vez por partida). Só uma por run.
+- **Toque de Midas** (Lendária, única): Quando você vence a rodada com ele: +5 cobres; cravando, ganha também 1 item. Só uma por run.
 
 ## Itens
 
