@@ -92,6 +92,10 @@ Regra: **Magia** fica presa a um goblin e funciona sempre que ele é jogado, a r
 - **Itens sem limite** são uma trilha da árvore do rei Amarelo (Dente-de-Ouro), comprada na loja do início.
 - **Descartar item:** fora da mesa (na loja do caminho e no acampamento com a Bolsa cheia) dá para jogar fora um item da Bolsa, para abrir vaga e trocar por outro.
 
+- **Nota Promissória** (decidida no bloco 2, a implementar): dá 10 cobres na hora e cobra 15 na
+  próxima loja do caminho, antes de qualquer compra. Se faltar cobre, o **agiota leva o item mais
+  caro da Bolsa**; sem item na Bolsa, leva **1 goblin do seu baralho até o fim da run**.
+
 **Em aberto:** as habilidades do território valem com goblins de qualquer cor, ou só com os da cor do território?
 
 ## Partida
@@ -191,6 +195,84 @@ A evolução acontece em três camadas:
 | N3       | 2 opções, uma delas melhorada, ou mais chance de uma rara |
 
 **Em aberto:** as habilidades de cada rei e território, e como se ganha experiência de maestria.
+
+## Arsenal: a coleção de itens
+
+> **Regra decidida no bloco 2 (25/12/2026), a implementar.** Substitui o Arsenal da versão 10 a 16,
+> em que os itens da coleção iam de graça para a Bolsa no começo de toda run.
+
+### O que é
+
+O Arsenal é a **coleção permanente de itens que você já desbloqueou**. Ele não é mais um estoque
+de itens grátis: desbloquear um item faz ele **passar a existir no jogo para você**, aparecendo
+nas lojas, baús e recompensas das runs seguintes. A exceção são os **equipáveis**, que você
+escolhe no Arsenal para começar a run (veja abaixo).
+
+### Tipos de item
+
+| Tipo        | Como funciona                                                                     |
+| ----------- | --------------------------------------------------------------------------------- |
+| Consumível  | Usa uma vez e some.                                                               |
+| Com cargas  | Usa 2 ou 3 vezes (o número aparece no item) e some quando as cargas acabam.       |
+| Equipável   | Fica a run toda numa vaga de equipável, com efeito contínuo. Não gasta.           |
+| Amaldiçoado | Muito forte, mas com um custo escrito no próprio item. Pode ser de qualquer tipo. |
+
+Raridades: **comum**, **raro** e **lendário**. Lendários são raros de achar e mudam a run.
+
+### Como um item entra no Arsenal
+
+1. **Itens básicos:** um conjunto pequeno de itens comuns já começa desbloqueado no primeiro jogo,
+   para ensinar o básico. A lista sai na implementação (ligada ao bloco 5, aprendizado).
+2. **Missões e conquistas:** cada missão diz qual item libera.
+3. **Chefes:** vencer um chefe tem chance de liberar um item ainda bloqueado; o chefe complexo
+   libera sempre. Se não houver mais item bloqueado daquele tipo, vira progresso de forja.
+4. **Itens de chefe:** chefes e chefes complexos podem ter itens só deles, que não entram no
+   Arsenal.
+
+Quando um item é desbloqueado, o jogo mostra o que ele faz e onde ele vai aparecer.
+
+### Onde os itens aparecem durante a run
+
+- Só itens **desbloqueados** entram nos sorteios: loja do caminho, baús, recompensas de rodada,
+  eventos e espólio de chefe.
+- Itens de loja seguem a própria regra (a Luneta só se compra na loja do caminho, até 3 por run, e
+  nunca entra no Arsenal).
+- Consumíveis e itens de carga vão para a **Bolsa**. Equipáveis vão para as **vagas de
+  equipável**, que são separadas da Bolsa.
+- O rival usa itens do mesmo catálogo do jogador (os chefes podem ter os seus). O que o rival usa
+  não depende do que você desbloqueou.
+
+### Equipáveis: o começo da run
+
+- **Vagas:** 1 no começo; melhorias da loja do início (árvore do Reino) dão mais, até 4.
+- **Antes da run:** você escolhe equipáveis desbloqueados do Arsenal para as suas vagas. É a
+  principal decisão de estratégia do início da run.
+- **Durante a run:** dá para achar equipáveis novos (só os desbloqueados). Com as vagas cheias,
+  você troca: o que sai deixa de valer naquela run, mas continua no Arsenal.
+- **Consumíveis do Arsenal não vão mais de graça para a Bolsa.** A run começa com a Bolsa vazia,
+  salvo efeitos de habilidades e melhorias.
+
+### Forja
+
+- Gasta ouro na loja do início.
+- **Consumível ou item de cargas:** a forja faz o item aparecer nas runs já no nível II ou III.
+- **Equipável:** a forja melhora o próprio item (nível II e III).
+- Preços e o que lendários e amaldiçoados podem forjar saem na implementação.
+
+### Tela da coleção
+
+A tela do Arsenal vira a coleção completa:
+
+- todos os itens do jogo, com contador (desbloqueados de total);
+- desbloqueados mostram o efeito, o tipo, a raridade e o nível forjado;
+- bloqueados aparecem apagados, com **como conseguir** (qual missão, chefe ou conquista);
+- filtros por tipo, família e raridade;
+- a mesma informação aparece na galeria de conquistas (bloco 5).
+
+### Quem já tem itens no Arsenal
+
+Nada se perde: todo item que já estava no Arsenal vira **desbloqueado**, e o nível forjado mais
+alto fica valendo. Cópias repetidas do mesmo item (o Arsenal antigo guardava cópias) viram ouro.
 
 ## Loja do início, desbloqueios e conquistas
 

@@ -13,8 +13,8 @@ Queremos **diversidade e dificuldade**, e rivais que pareçam uma pessoa jogando
 ## Blocos
 
 1. Rivais e chefes — **decidido** (abaixo)
-2. Itens — decidido em parte (faltam o Arsenal e a Nota Promissória)
-3. Magias
+2. Itens — **decidido**
+3. Magias — em conversa
 4. Caos
 5. Aprendizado pelo desbloqueio e galeria de conquistas
 6. Árvores maiores e mais complexas
@@ -38,7 +38,7 @@ Queremos **diversidade e dificuldade**, e rivais que pareçam uma pessoa jogando
   Curupira, Mula sem Cabeça e Boto; complexos como Boitatá, Cuca e Lobisomem. A lista completa
   sai na implementação.
 
-## Bloco 2: itens (em conversa, 25/12/2026)
+## Bloco 2: itens (decidido em 25/12/2026)
 
 - **Equipáveis:** sim. Ficam numa **área própria**, separada da Bolsa, e com melhorias que dão
   mais vagas de equipável.
@@ -48,5 +48,10 @@ Queremos **diversidade e dificuldade**, e rivais que pareçam uma pessoa jogando
 - **Quantidade:** cerca de **100 itens**, desde que nenhum repita ou faça quase o mesmo que outro.
 - **Rival:** usa o mesmo catálogo do jogador; chefes e chefes complexos podem ter itens só deles.
 - **Lista:** os exemplos da proposta seguem valendo e podem entrar mais itens.
-- **Em aberto:** o que fazer com o Arsenal; o que acontece com a Nota Promissória se faltar
-  dinheiro na loja seguinte.
+- **Arsenal:** vira a coleção de itens desbloqueados. Desbloquear faz o item aparecer nas lojas,
+  baús e recompensas; a run começa com equipáveis escolhidos do Arsenal (1 vaga no começo, até 4
+  com melhorias); a forja faz consumíveis aparecerem em nível mais alto e melhora equipáveis
+  direto; a tela vira a coleção com o que falta e como conseguir. Quem já tem itens não perde nada.
+  Regra completa em `REGRAS.md`, seção "Arsenal: a coleção de itens".
+- **Nota Promissória:** 10 cobres agora, 15 na próxima loja. Se faltar, o agiota leva o item mais
+  caro da Bolsa; sem item, leva 1 goblin do baralho até o fim da run.
