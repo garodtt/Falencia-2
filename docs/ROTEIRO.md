@@ -16,8 +16,8 @@ Queremos **diversidade e dificuldade**, e rivais que pareçam uma pessoa jogando
 2. Itens — **decidido**
 3. Magias — **decidido**
 4. Caos — **decidido**
-5. Aprendizado pelo desbloqueio e galeria de conquistas — em conversa
-6. Árvores maiores e mais complexas
+5. Aprendizado pelo desbloqueio e galeria de conquistas — **decidido**
+6. Árvores maiores e mais complexas — em conversa
 
 ## Bloco 1: rivais e chefes (decidido em 25/12/2026)
 
@@ -86,3 +86,29 @@ Queremos **diversidade e dificuldade**, e rivais que pareçam uma pessoa jogando
   cada um dos outros tipos (monstro, disputa e espólio; os de goblins entram onde couber).
 - **Caos de chefe complexo:** cada chefe complexo tem uma lista de **pelo menos 10 Caos só dele**,
   e também usa os Caos comuns.
+
+## Bloco 5: aprendizado e galeria de conquistas (decidido em 25/12/2026)
+
+- **Ideia central:** o jogo vai abrindo e cada coisa nova aparece quando o jogador precisa dela,
+  com um cartão "Novo!" curto. É uma **boa prática, não uma regra**: depois de muitas runs não dá
+  para ter novidade em toda run.
+- **A run começa normal, com tudo:** rivais, Caos e Magias entram desde a primeira run, e o
+  jogador aprende jogando. (Os itens seguem a regra do Arsenal: aparecem conforme são
+  desbloqueados.)
+- **Ordem de apresentação** (os cartões aparecem na primeira vez de cada coisa): primeiro Caos;
+  primeira loja ou primeiro item (Bolsa); primeiro goblin com slot ou primeira Magia (se vier a
+  Magia antes, o cartão diz que falta um goblin com slot; se vier o goblin antes, mostra o espaço
+  vazio); primeiro chefe (fases e monte); fim da primeira run (árvore do rei). Depois, por
+  conquista: combos, vagas de equipável, Barraca da Bruxa, dupla de rivais, rivais com dois Caos e
+  chefes complexos.
+- **O que ainda não foi liberado fica à vista, trancado**, com "como liberar", para dar
+  curiosidade.
+- **Nome da tela:** Galeria de Conquistas. Ela reúne tudo o que se desbloqueia (como fazer,
+  progresso, o que libera), com filtros; cada aba do jogo continua mostrando a sua parte.
+- **Bestiário dentro da Galeria:** vai se completando jogando. Se um chefe usa um item, o
+  bestiário anota que ele pode usar aquele item; cada partida contra ele revela mais (itens, jeito
+  de jogar, fases, Caos próprios).
+- **Recompensas além do conteúdo:** temas de fundo e versos de cartas (o desenho das costas).
+- **Quantidade:** cerca de **120 conquistas** (nem tudo é liberado por missão).
+- **Escrivão:** a dica aparece na primeira vez que cada coisa acontece, e todas as notas ficam
+  guardadas para reler, como um grande **manual do jogo**.
