@@ -16,13 +16,21 @@ Implementação liberada (25/12/2026) na ordem: etapa 0 (base: efeitos com gatil
 balanço, bots, save da run), itens, rivais e chefes, Caos, Magias, aprendizado e conquistas,
 árvores. No fim, um **documento completo** com tudo o que entrou, para ler de forma ampla.
 
+**Andamento**
+
+- Etapa 0 (base) — **feita** (25/12/2026): efeitos com gatilho (`src/game/efeitos.ts`), régua de
+  balanço (`npm run balanco`), run salva no navegador, progresso em arquivo, save na nuvem e
+  registro das runs (Firebase). No primeiro balanço rápido o iniciante empaca com Olho-de-Vidro e
+  Dente-de-Ouro (1,2 vitória nas runs 1–5): fica para o ajuste de dificuldade das próximas etapas.
+- Etapa 1 (itens) — próxima.
+
 1. Rivais e chefes — **decidido** (abaixo)
 2. Itens — **decidido**
 3. Magias — **decidido**
 4. Caos — **decidido**
 5. Aprendizado pelo desbloqueio e galeria de conquistas — **decidido**
 6. Árvores maiores e mais complexas — **decidido**
-7. Save e dados de quem joga — em conversa
+7. Save e dados de quem joga — **decidido e feito**
 
 ## Bloco 1: rivais e chefes (decidido em 25/12/2026)
 

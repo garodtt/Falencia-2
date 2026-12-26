@@ -157,6 +157,9 @@ tokens:
   `medio` (padrão, o do gabarito) e `experiente` (testa as melhores jogadas numa cópia da mesa;
   é bem mais lento). `npm run campanha -- [rei] [perfil] [runs]` joga runs seguidas guardando o
   ouro e comprando nas árvores, como uma pessoa: é o jeito de medir o ritmo da progressão.
+- **Régua de balanço:** `npm run balanco` (rápido, segundos) e `npm run balanco -- --completo`
+  (30 runs para os 3 jogadores nos 4 reis; demora) jogam a campanha e conferem as metas
+  (`METAS` em `ferramentas/balanco.ts`). Toda mudança de número passa por ela.
 
 ## Git
 

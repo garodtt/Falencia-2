@@ -10,7 +10,9 @@ import { motorNovo } from './motor.ts';
 import { jogar, seeded } from './robo.ts';
 import type { Perfil } from './robo.ts';
 
-const [K = '0', P = 'medio', N = '20', seed = '1'] = process.argv.slice(2);
+const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+const json = process.argv.includes('--json'); // só o resultado em JSON (para o npm run balanco)
+const [K = '0', P = 'medio', N = '20', seed = '1'] = args;
 Math.random = seeded(+seed);
 const t0 = Date.now();
 const r = jogar(motorNovo(), {
@@ -21,6 +23,18 @@ const r = jogar(motorNovo(), {
   perfil: P as Perfil,
   campanha: true,
 });
+if (json) {
+  console.log(
+    JSON.stringify({
+      rei: +K,
+      perfil: P,
+      vitorias: r.campanha!.map((e) => e.vitorias),
+      pontos: r.campanha!.map((e) => e.pontos),
+      segundos: (Date.now() - t0) / 1000,
+    }),
+  );
+  process.exit(0);
+}
 const nome = (id: string) => (KSK[id] || TSK[id] || UPS[id]).n;
 console.log(`${KINGS[+K].nome}, jogador ${P}, ${N} runs seguidas\n`);
 console.log('run  vitórias  ouro  pontos  comprou antes da run');

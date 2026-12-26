@@ -12,7 +12,8 @@
     "test:watch": "vp test",
     "sim": "node ferramentas/sim.ts",
     "paridade": "node ferramentas/paridade.ts",
-    "campanha": "node ferramentas/campanha.ts"
+    "campanha": "node ferramentas/campanha.ts",
+    "balanco": "node ferramentas/balanco.ts"
   },
   "dependencies": {
     "@fontsource/alegreya": "^5.3.1",
