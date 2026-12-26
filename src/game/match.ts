@@ -401,6 +401,12 @@ export function take(side: 'me' | 'rv', n: number, mode: 'steal' | 'elim') {
         R.log.unshift('Guarda-costas: a eliminação foi ignorada.');
         continue;
       }
+      // v20: Muralha (Magia grande) ignora as 2 primeiras eliminações da partida
+      if (mine && (R.uses.muralha || 0) < 2 && hand.some((g) => hasM(g, 'muralha'))) {
+        R.uses.muralha = (R.uses.muralha || 0) + 1;
+        R.log.unshift('Muralha: a eliminação foi ignorada.');
+        continue;
+      }
     }
     const g = pool.splice(rnd(pool.length), 1)[0];
     if (side === 'me' && mode === 'elim' && (R.uses.v_cica || 0) < tl('v_cica')) {

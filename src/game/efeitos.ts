@@ -24,7 +24,9 @@ export type Gancho =
   | 'cravou' // quem está em `lado` cravou (vem depois de 'venceu')
   | 'perdeu' // quem está em `lado` perdeu a rodada
   | 'fimRodada' // a rodada terminou (depois de tirar e devolver cartas)
-  | 'fimPartida'; // a partida acabou; `venceu` diz se foi o jogador
+  | 'fimPartida' // a partida acabou; `venceu` diz se foi o jogador
+  | 'jogou' // v20: você escolheu a jogada (antes de o rival escolher)
+  | 'descartou'; // v20: você descartou (`cartas`)
 
 // valores que um efeito pode ajustar (cada um recebe o valor base e devolve o novo)
 export type Calculo =

@@ -15,6 +15,7 @@ import {
   newMonsters,
   rollItem,
   slotsOf,
+  slotsUsados,
   starterPacks,
   traits,
 } from './cards.ts';
@@ -40,6 +41,7 @@ import { calcular, disparar } from './efeitos.ts';
 import { copiaTemp, USAR } from './itensFx.ts';
 import './rivalFx.ts';
 import './caosFx.ts';
+import './magiaFx.ts';
 import { unlock } from './missoes.ts';
 import { pick, rnd, shuf, uid } from './rng.ts';
 import {
@@ -57,7 +59,9 @@ import { discTotal, maxPlay, minPlay, pw } from './rules.ts';
 import {
   darItem,
   doEvent,
+  barraca,
   equipRunModal,
+  precoBruxa,
   finishRun,
   isStop,
   mkShop,
@@ -333,6 +337,7 @@ export const A = {
     });
     R.discUsed++;
     R.discTot = (R.discTot || 0) + 1;
+    disparar('descartou', { lado: 'me', cartas: out });
     R.log.unshift(
       `Você descartou ${n} carta(s) e comprou ${n} do monte.${back ? ` ${back} voltou(aram) para o monte.` : ''}`,
     );
@@ -812,6 +817,7 @@ export const A = {
       R.chaos = null;
       R.festa = null;
     }
+    disparar('jogou', { lado: 'me', cartas: R.play });
     if (!R.rvPre) rivalChoose();
     R.mutAdj = R.chaos === 'mutante' ? (Math.random() < 0.5 ? 5 : -5) : 0;
     R.bruxa = pw('bruxa') ? pick([-3, 3]) : 0;
@@ -898,7 +904,17 @@ export const A = {
     const x = R.deck.find((c) => c.uid === v);
     if (!x) return;
     x.mg = x.mg || [];
-    if (x.mg.length < slotsOf(x)) {
+    // v20: a mesma Magia de nível no mesmo goblin sobe de nível (até III) em vez de ocupar slot
+    if (MAG[k].nivel && x.mg.includes(k) && ((x.mgLv && x.mgLv[k]) || 1) < 3) {
+      x.mgLv = x.mgLv || {};
+      x.mgLv[k] = ((x.mgLv[k] as number) || 1) + 1;
+      S.pending = null;
+      S.modal = null;
+      toast(`${MAG[k].n} subiu para o nível ${['', 'I', 'II', 'III'][x.mgLv[k]]}.`);
+      render();
+      return;
+    }
+    if (slotsUsados(x.mg) + (MAG[k].slots || 1) <= slotsOf(x)) {
       x.mg.push(k);
       S.pending = null;
       S.modal = null;
@@ -922,7 +938,14 @@ export const A = {
     if (!p || p.kind !== 'm') return;
     const [u, i] = v.split(':');
     const x = R.deck.find((c) => c.uid === u)!;
+    const saiu = x.mg![+i];
     x.mg![+i] = p.k;
+    if (x.mgLv) delete x.mgLv[saiu];
+    // Magia grande que não cabe: sai também outra Magia do goblin
+    while (slotsUsados(x.mg) > slotsOf(x) && x.mg!.length > 1) {
+      const j = x.mg!.findIndex((m, ix) => ix !== +i && m !== p.k);
+      x.mg!.splice(j < 0 ? x.mg!.length - 1 : j, 1);
+    }
     S.pending = null;
     S.modal = null;
     toast('Magia substituída.');
@@ -981,7 +1004,7 @@ export const A = {
       return;
     }
     S.scr = 'trilha';
-    R.nodes = shuf(['loja', 'evento', 'descanso']).slice(0, 2);
+    R.nodes = shuf(['loja', 'evento', 'descanso', 'bruxa']).slice(0, 2);
     render();
   },
   node(v = ''): void {
@@ -994,11 +1017,72 @@ export const A = {
       S.scr = 'evento';
     } else if (v === 'descanso') {
       S.scr = 'descanso';
+    } else if (v === 'bruxa') {
+      R.barraca = barraca();
+      S.scr = 'bruxa';
     } else toBet();
     render();
   },
   toBet(): void {
     toBet();
+  },
+  // v20: Barraca da Bruxa: comprar uma Magia (vai para o equipar de sempre)
+  bruxaCompra(v = ''): void {
+    const b = R.barraca;
+    const k = b && b.of[+v];
+    if (!b || !k || b.feitas >= 2) return;
+    const p = precoBruxa(k);
+    if (R.coins < p) return toast(`Faltam cobres: a ${MAG[k].n} custa ${p}.`);
+    R.coins -= p;
+    b.of.splice(+v, 1);
+    b.feitas++;
+    S.pending = { kind: 'm', k };
+    S.modal = equipRunModal(k);
+    render();
+  },
+  // trocar: escolhe qual Magia sua sai para a oferta entrar no lugar (de graça)
+  bruxaTroca(v = ''): void {
+    const b = R.barraca;
+    const k = b && b.of[+v];
+    if (!b || !k || b.feitas >= 2) return;
+    const tem = R.deck.filter((x) => !x.out && (x.mg || []).length);
+    if (!tem.length) return toast('Nenhum goblin seu tem Magia para trocar.');
+    S.modal = escolha(
+      `Trocar por ${MAG[k].n}: qual Magia sai?`,
+      [
+        ...tem.flatMap((x) =>
+          x.mg!.map((m, i) => ({
+            a: 'bruxaEntrega' as const,
+            v: `${x.uid}:${i}:${v}`,
+            label: `${MAG[m].n} (do ${x.v} ${COR[x.c]})`,
+            tone: 'magic' as const,
+          })),
+        ),
+        { a: 'close', v: '', label: 'Voltar', tone: 'ghost' },
+      ],
+      undefined,
+      'A Magia entregue fica com a Bruxa. Se a nova for grande e não couber, sai mais uma.',
+    );
+    render();
+  },
+  bruxaEntrega(v = ''): void {
+    const [u, i, o] = v.split(':');
+    const b = R.barraca;
+    const x = R.deck.find((c) => c.uid === u);
+    const k = b && b.of[+o];
+    if (!b || !x || !x.mg || !k) return;
+    const saiu = x.mg[+i];
+    x.mg[+i] = k;
+    if (x.mgLv) delete x.mgLv[saiu];
+    while (slotsUsados(x.mg) > slotsOf(x) && x.mg.length > 1) {
+      const j = x.mg.findIndex((m, ix) => ix !== +i);
+      x.mg.splice(j, 1);
+    }
+    b.of.splice(+o, 1);
+    b.feitas++;
+    S.modal = null;
+    toast(`${MAG[saiu].n} ficou com a Bruxa; ${MAG[k].n} entrou no lugar.`);
+    render();
   },
   buyIt(v = ''): void {
     const s = R.shop!.its[+v];

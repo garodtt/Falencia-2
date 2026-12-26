@@ -4,7 +4,7 @@ import { COR, LUNETAS, OURO_COBRE_MAX, RAR } from './data/base.ts';
 import { IT, ITEMS, ehEquip, ib, ilv, itemTxt } from './data/itens.ts';
 import { MAG } from './data/magias.ts';
 import { KINGS, isQueen } from './data/reis.ts';
-import { deckOf, newMonsters, rollItem, slotsOf } from './cards.ts';
+import { deckOf, newMonsters, rollItem, rollMagia, slotsOf } from './cards.ts';
 import { mkPack } from './match.ts';
 import { KSK, TSK, UPS } from './data/arvores.ts';
 import { bolsaCap, equipSlots, fxSum, ks, lvOf, mochCap, mochUsed, tl } from './meta.ts';
@@ -295,6 +295,19 @@ export function equipRunModal(k: string): Modal {
     ],
   };
 }
+
+// v20: Barraca da Bruxa: 3 Magias à venda (ou para trocar por uma sua); até 2 negócios por visita
+export function barraca() {
+  const of: string[] = [];
+  for (let i = 0; i < 3; i++) {
+    const r = Math.min(4, rnd(3) + (R.n >= 20 ? 1 : 0) + (Math.random() < 0.1 ? 1 : 0));
+    let k = rollMagia(r);
+    for (let t = 0; t < 5 && of.includes(k); t++) k = rollMagia(r);
+    of.push(k);
+  }
+  return { of, feitas: 0 };
+}
+export const precoBruxa = (k: string) => 6 + 4 * MAG[k].r;
 
 // ---------- o folheto de cordel do fim da run ----------
 

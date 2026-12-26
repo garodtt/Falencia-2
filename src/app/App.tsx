@@ -20,6 +20,7 @@ import { Shop } from './screens/Shop.tsx';
 import { Starter } from './screens/Starter.tsx';
 import { Trail } from './screens/Trail.tsx';
 import { Victory } from './screens/Victory.tsx';
+import { Witch } from './screens/Witch.tsx';
 import { useTick } from './store.ts';
 import { Table } from './table/Table.tsx';
 import { TopBar } from './TopBar.tsx';
@@ -39,6 +40,7 @@ const SCREENS: Record<Screen, () => ReactElement> = {
   lojaRun: RunShop,
   evento: Event,
   descanso: Camp,
+  bruxa: Witch,
   fim: End,
 };
 

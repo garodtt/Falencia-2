@@ -32,6 +32,7 @@ export function versaoAntiga(random: () => number, n = 0): Adaptador {
     evalBoth: get('evalBoth'),
     maxPlay: get('maxPlay'),
     ajusteSoma: () => 0,
+    precoBruxa: () => 99,
     minPlay: () => 1, // na versão 13 o mínimo vinha só do Caos (a conta do robô já cobre)
     bolsaCap: get('bolsaCap'),
     deckLimit: get('deckLimit'),

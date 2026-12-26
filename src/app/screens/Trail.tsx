@@ -15,6 +15,12 @@ const L: Record<string, [string, string, string, string]> = {
   ],
   evento: ['alert', 'Evento', 'Algo acontece na estrada: pode ser bom ou ruim.', '?'],
   descanso: ['home', 'Acampamento', 'Escolha: 1 item e 2 cobres, ou 6 cobres.', '☾'],
+  bruxa: [
+    'spark',
+    'Barraca da Bruxa',
+    'Compre Magias ou troque uma Magia sua por outra. Cópias iguais sobem de nível.',
+    '✶',
+  ],
 };
 
 const path = (x1: number, y1: number, x2: number, y2: number) =>

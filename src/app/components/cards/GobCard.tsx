@@ -1,6 +1,6 @@
 import { COR, RAR, TRA, TRN } from '../../../game/data/base.ts';
 import { MAG } from '../../../game/data/magias.ts';
-import { slotsOf, traitList, traits } from '../../../game/cards.ts';
+import { slotsOf, slotsUsados, traitList, traits } from '../../../game/cards.ts';
 import type { Card } from '../../../game/types.ts';
 import { Icon, TRAIT_ICON } from '../Icon.tsx';
 import { Xilo } from '../Xilo.tsx';
@@ -37,6 +37,7 @@ export function GobCard({
 }) {
   const mags = mg || g.mg || [];
   const ns = slotsOf(g);
+  const usados = slotsUsados(mags);
   const trs = traitList(g);
   const label = `${g.v} ${COR[g.c]}, ${RAR[g.r]}. ${trs.map((t) => TRN[t]).join(', ') || 'sem características'}.${ns ? ` ${mags.length} de ${ns} slots de Magia.` : ''}`;
   const Tag = onClick ? 'button' : 'div';
@@ -76,8 +77,8 @@ export function GobCard({
               {Array.from({ length: ns }, (_, i) => (
                 <i
                   key={i}
-                  data-slot={i < mags.length ? 'on' : 'off'}
-                  className={`block size-[max(7px,calc(var(--cw)*0.115))] rotate-45 border-[1.5px] border-ink ${i < mags.length ? 'bg-magic' : 'bg-paper'}`}
+                  data-slot={i < usados ? 'on' : 'off'}
+                  className={`block size-[max(7px,calc(var(--cw)*0.115))] rotate-45 border-[1.5px] border-ink ${i < usados ? 'bg-magic' : 'bg-paper'}`}
                 />
               ))}
             </span>

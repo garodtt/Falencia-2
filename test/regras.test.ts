@@ -27,6 +27,8 @@ import {
 } from '../src/game/rival.ts';
 import { BOSSB, BOSSC } from '../src/game/data/rivais.ts';
 import { CHAOS, CK, caosDoChefe } from '../src/game/data/caos.ts';
+import { MAG, MK } from '../src/game/data/magias.ts';
+import { slotsUsados } from '../src/game/cards.ts';
 import { baseTarget } from '../src/game/rules.ts';
 import { nextChaos2 } from '../src/game/rival.ts';
 import { minPlay } from '../src/game/rules.ts';
@@ -699,4 +701,70 @@ void test('v19: Caos de chefe: Juros cobra 1 cobre no começo da rodada', () => 
   runMin({ chaos: k, coins: 5, log: [], hand: [gob(3)] } as unknown as Partial<Run>);
   disparar('inicioRodada', { lado: 'me' });
   assert.equal(R.coins, 4);
+});
+
+void test('v20: 100 Magias sem nome repetido; grandes ocupam 2 slots', () => {
+  assert.equal(MK.length, 100);
+  assert.equal(new Set(MK.map((k) => MAG[k].n)).size, 100);
+  assert.equal(slotsUsados(['forca', 'tempestade']), 3);
+  for (const t of [
+    'Gatilho',
+    'Crescimento',
+    'Transformação',
+    'Pares e grupos',
+    'Mão e monte',
+    'Contra o rival',
+    'Informação',
+    'Amaldiçoada',
+    'Lendária',
+  ])
+    assert.ok(
+      MK.some((k) => MAG[k].tipo === t),
+      t,
+    );
+});
+
+void test('v20: a mesma Magia de nível no mesmo goblin sobe de nível em vez de ocupar slot', () => {
+  const g = { ...gob(8), r: 2, mg: ['forca'], uid: 'g1' } as Card;
+  runMin({ deck: [g], log: [] } as unknown as Partial<Run>);
+  S.pending = { kind: 'm', k: 'forca' };
+  A.equipRun('g1');
+  assert.deepEqual(g.mg, ['forca']);
+  assert.equal(g.mgLv!.forca, 2);
+  assert.equal(evalSide([g], [], ctx(12), 0, 'me').sum, 8 + 4, 'Força II vale +4');
+  // grande: sem 2 slots livres, abre a troca
+  S.pending = { kind: 'm', k: 'tempestade' };
+  A.equipRun('g1');
+  assert.ok(S.modal, 'pede para substituir');
+});
+
+void test('v20: Crescente cresce ao vencer; Dobradinha dobra os goblins de mesmo número', () => {
+  const g = { ...gob(5), r: 1, mg: ['crescente'], uid: 'c1' } as Card;
+  runMin({ deck: [g], play: [g], log: [], coins: 0 } as unknown as Partial<Run>);
+  disparar('venceu', { lado: 'me', exato: false });
+  assert.equal(g.cresce!.crescente, 1);
+  assert.equal(evalSide([g], [], ctx(10), 0, 'me').sum, 6);
+  const a = { ...gob(6), mg: ['dobradinha'] } as Card;
+  const b = gob(6);
+  runMin({ play: [] } as unknown as Partial<Run>);
+  assert.equal(evalSide([a, b], [], ctx(20), 0, 'me').sum, 6 + 6 + 12);
+});
+
+void test('v20: Barraca da Bruxa vende Magia e no máximo 2 negócios', () => {
+  const g = { ...gob(8), r: 3, mg: [], uid: 'b1' } as Card;
+  runMin({
+    deck: [g],
+    coins: 100,
+    log: [],
+    barraca: { of: ['forca', 'faro', 'eco'], feitas: 0 },
+  } as unknown as Partial<Run>);
+  A.bruxaCompra('0');
+  assert.ok(R.coins < 100);
+  A.equipRun('b1');
+  assert.deepEqual(g.mg, ['forca']);
+  A.bruxaCompra('0');
+  A.equipRun('b1');
+  const c = R.coins;
+  A.bruxaCompra('0');
+  assert.equal(R.coins, c, 'terceiro negócio não vale');
 });

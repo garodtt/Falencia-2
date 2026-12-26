@@ -234,6 +234,7 @@ export const rivalEspia = () =>
     (k) => pw(k),
   ) ||
   !!R.rv.fx.espiaItem ||
+  (R.play || []).some((g) => (g.mg || []).includes('barulhento')) ||
   R.rv.items.some((k) => ['fumo', 'chocalho'].includes(ib(k))) ||
   [R.chaos, R.chaos2].some((k) => !!k && CHAOS[k] && CHAOS[k].p === 'espia');
 

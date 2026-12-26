@@ -17,6 +17,9 @@ export interface Card {
   temp?: number; // criada só para esta partida (Recrutas, Selva...)
   out?: boolean; // fora do baralho da run até o fim dela
   fresh?: number; // ganha nesta run (vai para a Mochila no fim)
+  mgLv?: Record<string, number>; // v20: nível de cada Magia (cópias iguais juntadas)
+  cresce?: Record<string, number>; // v20: quanto cada Magia que cresce já cresceu
+  usou?: Record<string, number>; // v20: Magias de uma vez por partida já usadas
 }
 
 export interface Monster {
@@ -40,6 +43,14 @@ export interface Magia {
   r: number;
   t: string;
   d?: string; // desafio que libera
+  // v20
+  fx?: number; // efeito com gatilho (magiaFx.ts)
+  slots?: number; // Magia grande: ocupa 2 slots
+  maldita?: number; // amaldiçoada: forte, com custo
+  unica?: number; // lendária única: só uma por run
+  cresce?: number; // cresce durante a run (guarda o crescimento na carta)
+  nivel?: number; // sobe de nível juntando cópias iguais no mesmo goblin (até III)
+  tipo?: string; // família, para a tela: Gatilho, Crescimento, Transformação...
 }
 export interface Item {
   n: string;
@@ -316,6 +327,7 @@ export interface Run {
   ritualBroken: number;
   head: string | null;
   lastMySum: number;
+  barraca?: { of: string[]; feitas: number }; // v20: Barraca da Bruxa
   minhasSomas?: number[]; // v18: suas últimas somas na partida (o rival leitor usa)
   parPlay?: Card[]; // v18: o que o parceiro da dupla jogou
   rvVi?: boolean; // v18: a Lanterna mostrou os itens do rival nesta partida
@@ -382,6 +394,7 @@ export type Screen =
   | 'lojaRun'
   | 'evento'
   | 'descanso'
+  | 'bruxa'
   | 'fim';
 
 // Uma escolha de janela: botão (label) ou carta clicável (card / mag). Ao clicar, a tela chama

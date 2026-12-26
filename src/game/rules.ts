@@ -76,17 +76,23 @@ export function options(g: Card, ctx: Ctx, anul: Set<Card>) {
   if (hasM(g, 'espelho')) o.push(21 - b);
   if (hasM(g, 'ajust')) o = [...new Set(o.flatMap((x) => [x - 2, x - 1, x, x + 1, x + 2]))];
   if (hasM(g, 'coringa')) o = Array.from({ length: 20 }, (_, i) => i + 1);
+  // v20: Força e Leveza sobem de nível; Faísca e Sombra mudaram (não repetem mais Força e Leveza)
+  const lv = (x: string) => (g.mgLv && g.mgLv[x]) || 1;
   let m = (g.mg || []).reduce(
     (s, x) =>
       s +
       (x === 'forca'
-        ? 2
+        ? 2 * lv(x)
         : x === 'leveza'
-          ? -2
+          ? -2 * lv(x)
           : x === 'faisca'
-            ? 1
+            ? R && R.round === 1
+              ? 3
+              : 0
             : x === 'sombra'
-              ? -1
+              ? ctx.T > 30
+                ? -3
+                : 0
               : x === 'dragao'
                 ? 5
                 : 0),

@@ -142,6 +142,10 @@ export function Sandbox() {
             </div>
             <ChaosCard k="festa" />
             <MagicCard k="coringa" />
+            <MagicCard k="crescente" />
+            <MagicCard k="tempestade" />
+            <MagicCard k="pacto" />
+            <MagicCard k="coroa" />
           </div>
           <p className="m-0 text-small">
             Raridades: {RAR.join(', ')}. Territórios: {COR.join(', ')}.

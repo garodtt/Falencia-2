@@ -20,6 +20,9 @@ export const traits = (g: Card): number =>
 export const traitList = (g: Card) => TRAITS.filter((t) => traits(g) & t);
 
 export const slotsOf = (g: Card) => SLOTS[g.r];
+// v20: slots ocupados (Magia grande ocupa 2)
+export const slotsUsados = (mg: string[] | undefined) =>
+  (mg || []).reduce((a, k) => a + ((MAG[k] && MAG[k].slots) || 1), 0);
 
 export const extraTrait = (g: Card) => {
   const o = TRAITS.filter((t) => !(traits(g) & t));
@@ -46,12 +49,15 @@ export function rollRar(o: number[]) {
 }
 export const bumpRar = (r: number) => (r < 4 && Math.random() < 0.05 * M.up.sorte ? r + 1 : r);
 export const magAvail = (k: string) => M.unl[k] || !MAG[k].d;
+// v20: lendária única só aparece se ainda não estiver no baralho da run
+const jaTem = (k: string) =>
+  !!MAG[k].unica && !!R && !!R.deck && R.deck.some((g) => (g.mg || []).includes(k));
 export function rollMagia(r: number) {
-  let pool = MK.filter((k) => MAG[k].r === r && magAvail(k));
+  let pool = MK.filter((k) => MAG[k].r === r && magAvail(k) && !jaTem(k));
   let rr = r;
   while (!pool.length && rr > 0) {
     rr--;
-    pool = MK.filter((k) => MAG[k].r === rr && magAvail(k));
+    pool = MK.filter((k) => MAG[k].r === rr && magAvail(k) && !jaTem(k));
   }
   return pick(pool);
 }

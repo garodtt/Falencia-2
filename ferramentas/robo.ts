@@ -19,6 +19,7 @@ export interface Adaptador {
   minPlay: () => number;
   // o que os efeitos somam ou tiram da soma destes goblins (rival que mexe na sua soma, equipáveis)
   ajusteSoma: (cards: Card[]) => number;
+  precoBruxa: (k: string) => number;
   bolsaCap: () => number;
   deckLimit: () => number;
   gorjMax: () => number;
@@ -583,6 +584,14 @@ export function jogar(G: Adaptador, o: Opcoes): Resultado {
       }
       if (S.scr === 'descanso') {
         A.rest(rnd(2) ? 'item' : 'coins');
+        continue;
+      }
+      // v20: Barraca da Bruxa: compra a primeira Magia que dá para pagar sobrando 10 cobres
+      if (S.scr === 'bruxa') {
+        const b = R.barraca;
+        const i = b && !b.feitas ? b.of.findIndex((k) => R.coins >= G.precoBruxa(k) + 10) : -1;
+        if (i >= 0) A.bruxaCompra(String(i));
+        if (!G.S().modal) A.toBet();
         continue;
       }
       if (S.scr === 'fim') {
