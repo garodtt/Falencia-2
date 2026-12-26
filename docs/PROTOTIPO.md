@@ -106,6 +106,33 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 | Rei Olho-de-Vidro    | Azul     | **Lente de Vidro:** margem ±1 sempre; ±2 com monstro Azul                                                                                                                     |
 | Rainha Dente-de-Ouro | Amarelo  | **Mercadora:** +2 moedas por partida vencida, 20% de desconto na loja do caminho e Gorjeta: depois da revelação, paga 2 moedas da run para mudar a soma em ±1 (1× por rodada) |
 
+## Mudanças da versão 18 (rivais e chefes: jeito de jogar, itens escondidos, monte e dupla)
+
+Etapa 2 do [roteiro](ROTEIRO.md) (bloco 1). Os números e as listas completas estão em [Rivais](#rivais).
+
+- **55 adversários:** 30 rivais comuns (8 novos), 15 chefes (10 novos) e 10 chefes complexos (6 novos), com folclore e místico: Sapos do Charco, Galos de Briga, Bufões da Feira, Mendigos da Romaria, Contrabandistas, Caçadores de Recompensa, Dragõezinhos, Visagens; Saci, Curupira, Mula sem Cabeça, Boto, Iara, Caipora, Pisadeira, Corpo-Seco, Mapinguari, Cabra-Cabriola; Boitatá, Cuca, Lobisomem, Matinta Perera, Cabeça de Cuia e Comadre Fulozinha. Os poderes novos são efeitos com gatilho (`src/game/rivalFx.ts`).
+- **Ordem dos chefes sorteada a cada run** (antes era sempre a mesma: Javali na 5, Cobrador na 10...). O chefe da partida 5 sai sempre de um dos leves.
+- **Jeito de jogar:** cada rival tem um (Novato, Cauteloso, Agressivo, Leitor, Imitador, Blefador, Caçador), mostrado na tela embaixo do nome. Rivais de nível 1 em diante escolhem a jogada pela chance de vencer você e de cravar; os de nível 2, os chefes e os complexos ainda contam os monstros que faltam no monte. Os Novatos jogam como antes.
+- **Itens escondidos do catálogo:** o rival usa itens de verdade (Funda, Apito, Espantalho, Vela Preta, Rasteira, Caveira...), e você só vê quantos são; a Lanterna dos Mortos mostra quais. Ele usa itens com o monstro dormindo e, acordado, para virar a rodada. Chefes têm 15 itens próprios (Cachimbo do Saci, Cipó Trançado, Presa de Lobo...). Rivais que espiam a sua Bolsa: Contrabandistas (guardam uma Rasteira).
+- **Monte dos chefes:** começam com 8 cartas na mão (10 os complexos) e compram durante a partida.
+- **Dupla de rivais:** da partida 6, 1 em cada 5 partidas comuns. Os dois jogam e vale o mais perto.
+- **Itens e regras do jogador que mudaram junto:** mínimo de goblins por jogada agora é um cálculo (`minJogar`: Iara, Comadre Fulozinha); itens podem ser bloqueados (`semItens`: Pisadeira, Cuca, Travesseiro de Pedra); a soma de um lado recebe os goblins jogados (`cartas`), para poderes como Pés Virados e Fedor.
+- **Robô:** respeita o mínimo de goblins e conta os efeitos na própria soma (`ajusteSoma`).
+- **Balanço** (`npm run balanco -- --completo`, 30 runs por jogador e rei; médias de vitórias por bloco de 5 runs):
+
+| Jogador / rei              | 1–5 | 6–10 | 11–15 | 16–20 | 21–25 | 26–30 |
+| -------------------------- | --- | ---- | ----- | ----- | ----- | ----- |
+| médio, Quebra-Crânio (v17) | 2,6 | 4,8  | 9,1   | 11,8  | 15,0  | 23,3  |
+| médio, Quebra-Crânio (v18) | 4,2 | 5,2  | 11,4  | 12,7  | 15,4  | 22,0  |
+| médio, Musgo-Podre (v17)   | 5,4 | 5,3  | 11,0  | 14,5  | 18,3  | 33,2  |
+| médio, Musgo-Podre (v18)   | 5,2 | 6,2  | 6,5   | 9,2   | 13,2  | 13,1  |
+| médio, Olho-de-Vidro (v17) | 4,0 | 3,2  | 4,3   | 6,9   | 7,9   | 9,6   |
+| médio, Olho-de-Vidro (v18) | 5,5 | 5,7  | 7,4   | 7,1   | 6,7   | 9,7   |
+| médio, Dente-de-Ouro (v17) | 4,8 | 4,4  | 4,3   | 6,9   | 8,5   | 11,3  |
+| médio, Dente-de-Ouro (v18) | 4,9 | 3,7  | 5,0   | 6,2   | 8,5   | 9,2   |
+
+(2 sementes por linha.) A morte na partida 5 subiu de 17% para 25% (médio, Quebra-Crânio) e no primeiro chefe complexo de 24% para 33%: o começo continua igual e a dificuldade sobe a partir do primeiro chefe. A Musgo-Podre, que fechava a jornada com folga, ficou parecida com os outros reis. Ainda falham as metas do iniciante nas runs 1–5 (2,0 a 2,6; já falhava na v17 com amostra maior) e da progressão longa no Olho-de-Vidro e na Dente-de-Ouro (abaixo de 12 nas runs 26–30, como na v17): ficam para a etapa das árvores.
+
 ## Mudanças da versão 17 (itens: Arsenal como coleção, equipáveis, cargas, malditos e lendários)
 
 Etapa 1 do [roteiro](ROTEIRO.md) (bloco 2, itens). A regra completa do Arsenal está em
@@ -666,55 +693,98 @@ Efeitos simples que se repetem entre as árvores somam, mas cada um tem teto: ca
 
 ## Rivais
 
-O rival de cada partida é sorteado pela faixa: partidas 1–4 só nível 0; 5–9 níveis 0–1; 11–19 níveis 1–2; 21+ níveis 2–3. A partir da partida 25, rivais comuns viram **Veteranos** e ganham um poder extra sorteado. Mão do rival (v16): 7 nas partidas 1–3, 9 nas 4–5, depois 10 + partida ÷ 3 (máx. 16); da partida 20 em diante 18 + (partida − 20) ÷ 2 (máx. 32); +4 se chefe; ajustada pelo tamanho de cada rival (nunca menos de 7). Rivais de nível mais alto e chefes erram menos o palpite (erro de ±4 no nível 0, ±3 no 1, ±2 no 2, 3 e chefes). As regiões apertam: da partida 16 a 1ª eliminação da partida não atinge o rival; 21 margem ±1 sempre; 26 elimina 2 ao vencer por aproximação; 31 rouba 3 ao cravar; 36 o próximo Caos é sempre pesado; 41 espia o monstro em 1 de cada 4 rodadas.
+O rival de cada partida é sorteado pela faixa: partidas 1–4 só nível 0; 5–9 níveis 0–1; 11–19 níveis 1–2; 21+ níveis 2–3. A partir da partida 25, rivais comuns viram **Veteranos** e ganham um poder extra sorteado. Mão do rival (v16): 7 nas partidas 1–3, 9 nas 4–5, depois 10 + partida ÷ 3 (máx. 16); da partida 20 em diante 18 + (partida − 20) ÷ 2 (máx. 32); +4 se chefe; ajustada pelo tamanho de cada rival (nunca menos de 7). As regiões apertam: da partida 16 a 1ª eliminação da partida não atinge o rival; 21 margem ±1 sempre; 26 elimina 2 ao vencer por aproximação; 31 rouba 3 ao cravar; 36 o próximo Caos é sempre pesado; 41 espia o monstro em 1 de cada 4 rodadas.
 
-| Nível | Rival               | Goblins | Poder                                                                               |
-| ----- | ------------------- | ------- | ----------------------------------------------------------------------------------- |
-| 0     | Goblins Comuns      | 1 a 20  | Sem poderes.                                                                        |
-| 0     | Ratos do Esgoto     | 1 a 10  | Ladrões: ao cravar, roubam também 1 item seu.                                       |
-| 0     | Ogros da Ponte      | 11 a 20 | Brutos: só têm goblins altos.                                                       |
-| 0     | Pivetes             | 1 a 8   | Miúdos: só têm goblins baixos.                                                      |
-| 0     | Lesmas do Brejo     | 1 a 20  | Lentas: começam com 2 cartas a menos.                                               |
-| 1     | Bruxa do Pântano    | 1 a 20  | Feitiço: o monstro muda ±3 na revelação.                                            |
-| 1     | Coveiro Torto       | 1 a 20  | Brotar: quando tem menos cartas, recupera 1 do cemitério.                           |
-| 1     | Bandoleiros         | 4 a 17  | Fúria: ao vencer por aproximação, eliminam 2 cartas.                                |
-| 1     | Escudeiros          | 1 a 20  | Escudo: a 1ª eliminação que você faria em cada partida não os atinge.               |
-| 1     | Mercadores          | 1 a 20  | Comércio: começam com 2 itens a mais e usam até 2 por rodada.                       |
-| 1     | Xamãs               | 1 a 20  | Transe: com Caos na mesa, os goblins deles valem +1.                                |
-| 1     | Trolls da Caverna   | 5 a 18  | Faro: margem ±1 com qualquer monstro.                                               |
-| 1     | Saqueadores         | 1 a 20  | Saque: ao vencer por aproximação, roubam 1 carta em vez de eliminar.                |
-| 2     | Necromantes         | 1 a 20  | Morte-vida: quando perdem, metade das cartas jogadas volta para a mão deles.        |
-| 2     | Assassinos          | 3 a 18  | Lâmina: ao cravar, roubam 3 cartas.                                                 |
-| 2     | Guardiões de Pedra  | 1 a 20  | Pedra: as cartas deles não podem ser roubadas; cravar elimina 2.                    |
-| 2     | Feiticeiras         | 1 a 20  | Sina: o próximo Caos é sempre um dos piores para você.                              |
-| 2     | Gigantes da Colina  | 14 a 20 | Colossos: goblins altos e margem ±1 sempre.                                         |
-| 3     | Cavaleiros Sombrios | 4 a 20  | Ordem: ao cravar roubam 3; a 1ª eliminação de cada partida não os atinge.           |
-| 3     | Horda Goblin        | 1 a 20  | Multidão: 3 cartas a mais e eliminam 2 ao vencer por aproximação.                   |
-| 3     | Conselho das Bruxas | 1 a 20  | Coven: o monstro muda ±3 e o próximo Caos é sempre ruim.                            |
-| 3     | Vampiros            | 1 a 20  | Sede: metade das cartas que perdem volta, e a aproximação rouba em vez de eliminar. |
+**Como o rival joga (v18).** Rivais de nível 0 (Novatos) jogam como até a v17: chutam um alvo com erro (±4) e ficam com a combinação mais perto dele. Os outros têm um **jeito de jogar** e olham os **monstros que ainda faltam** no monte (o monte de 10 a 40 dura a run inteira, então quem presta atenção sabe o que falta; o monstro da rodada está entre eles). Para cada combinação de goblins o rival calcula a chance de chegar mais perto que você e a de cravar; o leitor usa as suas últimas somas da partida, o imitador a última, os outros supõem que você mira no meio do que falta. Atrás nas cartas ele arrisca mais; muito na frente, guarda cartas. O erro de cabeça cai com o nível (e é menor nos chefes da partida 15 em diante e nos complexos). Nos Caos que mudam o jeito de vencer (Queda de Braço, Esconde-Esconde, Fuga do Covil, Areia Movediça, Faminto) todos usam a conta antiga.
 
-**Chefes (partidas 5, 15, 25…), em rodízio:**
+**Itens do rival (v18).** Do mesmo catálogo do jogador, **escondidos**: a tela mostra só quantos são; o histórico diz quando ele usa um, e a Lanterna dos Mortos mostra quais são até o fim da partida. Quantidade: partida ÷ 4 (máx. 3; +1 para chefes da partida 15 em diante; Mercadores e Rei Rato +2). Itens possíveis: Porrete, Pé de Cabra, Funda e Escudo; da partida 4, Ajuste Fino, Grito de Guerra, Garrafada e Apito; da 10, Sinete, Espantalho, Vela Preta e Rasteira; da 20, Caveira e Sino de Alarme (níveis II na 15 e III na 30). Chefes têm itens próprios (metade dos sorteios) e sempre começam com um. Com o monstro dormindo o rival pode usar 1 item (Apito, Espantalho, Vela Preta, Caveira, Garrafada...; o novato não usa); depois da revelação usa itens de soma ou de monstro quando eles **viram a rodada a favor dele** (agressivo, caçador e chefes também gastam para cravar; o cauteloso só para não perder) e, perdendo de qualquer jeito, o Escudo de Panela. A Rasteira do rival derruba o próximo item que você usar; o Sino de Alarme faz ele ver o monstro quando você usar a Luneta. Quem não tem a habilidade de espiar continua sem espiar (Fumo de Rolo e Chocalho contam como habilidade).
 
-| Chefe              | Goblins | Poder                                                                          |
-| ------------------ | ------- | ------------------------------------------------------------------------------ |
-| Javali Coroado     | 3 a 20  | margem ±1 sempre e mão maior (na partida 5, mão normal).                       |
-| Rainha das Aranhas | 1 a 20  | a teia deixa você jogar no máximo 2 goblins.                                   |
-| Golem de Pedra     | 6 a 20  | não perde cartas nas 3 primeiras rodadas de cada partida.                      |
-| Rei Rato           | 1 a 14  | começa com 5 itens, usa 2 por rodada e rouba 1 item seu quando vence a rodada. |
-| Ogro Chefe         | 12 a 20 | goblins altos e elimina 2 ao vencer por aproximação.                           |
+**Dupla de rivais (v18).** Da partida 6 em diante, 1 em cada 5 partidas comuns é contra 2 rivais do mesmo nível, cada um com metade das cartas. Os dois jogam; vale a jogada de quem chegar mais perto (é contra ele que a rodada se resolve), e o que o outro jogou vai para o cemitério dele. Quando um fica sem cartas, o outro segue sozinho; você vence quando os dois acabam.
 
-**Chefes complexos (partidas 10, 20, 30…), em rodízio:**
+**Monte dos chefes (v18).** Chefes e complexos começam com 8 cartas na mão (10 os complexos, +1 a cada 10 partidas) e o resto no monte. A partir da 2ª rodada compram 1 por rodada (a Caipora montada compra 2; complexo com menos cartas que você compra +1); sem mão, compram 3. As fases contam mão e monte juntos.
 
-| Chefe        | Goblins | Poder                                                                                           |
-| ------------ | ------- | ----------------------------------------------------------------------------------------------- |
-| O Cobrador   | 1 a 20  | toda rodada que você não vence, perde 1 moeda da run; espia o monstro em 1 de cada 4 rodadas.   |
-| A Hidra      | 1 a 20  | cabeças em rodízio: Fogo (3 goblins, mira alto), Gelo (espia e joga até 2), Veneno (elimina 2). |
-| Mago do Caos | 1 a 20  | o próximo Caos é sempre ruim e ele espia o monstro metade das vezes.                            |
-| Rei Lich     | 1 a 20  | a cada 3 rodadas até 3 cartas do cemitério dele voltam; quando perde, metade das jogadas volta. |
+| Nível | Rival                   | Jeito     | Goblins | Poder                                                                                                                       |
+| ----- | ----------------------- | --------- | ------- | --------------------------------------------------------------------------------------------------------------------------- |
+| 0     | Goblins Comuns          | Novato    | 1 a 20  | Sem poderes.                                                                                                                |
+| 0     | Ratos do Esgoto         | Novato    | 1 a 10  | Ladrões: ao cravar, roubam também 1 item seu.                                                                               |
+| 0     | Ogros da Ponte          | Novato    | 11 a 20 | Brutos: só têm goblins altos.                                                                                               |
+| 0     | Pivetes                 | Novato    | 1 a 8   | Miúdos: só têm goblins baixos.                                                                                              |
+| 0     | Lesmas do Brejo         | Novato    | 1 a 20  | Lentas: começam com 2 cartas a menos.                                                                                       |
+| 0     | Sapos do Charco         | Novato    | 1 a 16  | Língua: quando vencem por aproximação, puxam 1 goblin que você jogou para a mão deles.                                      |
+| 1     | Bruxa do Pântano        | Blefador  | 1 a 20  | Feitiço: o monstro muda ±3 na revelação.                                                                                    |
+| 1     | Coveiro Torto           | Cauteloso | 1 a 20  | Brotar: quando tem menos cartas, recupera 1 do cemitério.                                                                   |
+| 1     | Bandoleiros             | Agressivo | 4 a 17  | Fúria: ao vencer por aproximação, eliminam 2 cartas.                                                                        |
+| 1     | Escudeiros              | Cauteloso | 1 a 20  | Escudo: a 1ª eliminação que você faria em cada partida não os atinge.                                                       |
+| 1     | Mercadores              | Leitor    | 1 a 20  | Comércio: começam com 2 itens a mais e usam até 2 por rodada.                                                               |
+| 1     | Xamãs                   | Blefador  | 1 a 20  | Transe: com Caos na mesa, os goblins deles valem +1.                                                                        |
+| 1     | Trolls da Caverna       | Cauteloso | 5 a 18  | Faro: margem ±1 com qualquer monstro.                                                                                       |
+| 1     | Saqueadores             | Agressivo | 1 a 20  | Saque: ao vencer por aproximação, roubam 1 carta em vez de eliminar.                                                        |
+| 1     | Galos de Briga          | Agressivo | 3 a 20  | Esporão: os empates são deles.                                                                                              |
+| 1     | Bufões da Feira         | Blefador  | 1 a 20  | Pegadinha: nas rodadas pares, na revelação, trocam 1 goblin que você jogou por 1 aleatório da sua mão.                      |
+| 1     | Mendigos da Romaria     | Cauteloso | 1 a 20  | Esmola: toda rodada que perdem, você dá 1 cobre a eles.                                                                     |
+| 1     | Contrabandistas         | Leitor    | 2 a 19  | Olho na Bolsa: sabem os seus itens e, se você tiver algum, começam com uma Rasteira para derrubar o primeiro que você usar. |
+| 2     | Necromantes             | Cauteloso | 1 a 20  | Morte-vida: quando perdem, metade das cartas jogadas volta para a mão deles.                                                |
+| 2     | Assassinos              | Caçador   | 3 a 18  | Lâmina: ao cravar, roubam 3 cartas.                                                                                         |
+| 2     | Guardiões de Pedra      | Cauteloso | 1 a 20  | Pedra: as cartas deles não podem ser roubadas; cravar elimina 2.                                                            |
+| 2     | Feiticeiras             | Leitor    | 1 a 20  | Sina: o próximo Caos é sempre um dos piores para você.                                                                      |
+| 2     | Gigantes da Colina      | Agressivo | 14 a 20 | Colossos: goblins altos e margem ±1 sempre.                                                                                 |
+| 2     | Caçadores de Recompensa | Caçador   | 1 a 20  | Recompensa: espiam o monstro 1 em cada 3 rodadas e, ao cravar, levam 3 cobres seus.                                         |
+| 2     | Dragõezinhos            | Agressivo | 5 a 20  | Bafo Quente: cada goblin Vermelho deles vale +2.                                                                            |
+| 3     | Cavaleiros Sombrios     | Caçador   | 4 a 20  | Ordem: ao cravar roubam 3; a 1ª eliminação de cada partida não os atinge.                                                   |
+| 3     | Horda Goblin            | Agressivo | 1 a 20  | Multidão: 3 cartas a mais e eliminam 2 ao vencer por aproximação.                                                           |
+| 3     | Conselho das Bruxas     | Leitor    | 1 a 20  | Coven: o monstro muda ±3 e o próximo Caos é sempre ruim.                                                                    |
+| 3     | Vampiros                | Imitador  | 1 a 20  | Sede: metade das cartas que perdem volta, e a aproximação rouba em vez de eliminar.                                         |
+| 3     | Visagens                | Blefador  | 1 a 20  | Assombração: contra elas, a sua margem não vale (só cravando ou chegando mais perto).                                       |
+
+**Chefes (partidas 5, 15, 25, 35, 45), ordem sorteada a cada run; o da partida 5 é sempre um dos leves (Javali, Aranhas, Saci, Iara, Caipora, Pisadeira):**
+
+| Chefe              | Jeito     | Poder                                                                                                                                   | Fases                                                                                                            | Itens próprios                                                                                                        |
+| ------------------ | --------- | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Javali Coroado     | Agressivo | investe com goblins altos. Quando perder metade das cartas, entra em fúria.                                                             | **Fúria do Javali** (50% das cartas): margem ±1 sempre e joga sempre 3 goblins                                   | —                                                                                                                     |
+| Rainha das Aranhas | Leitor    | a teia deixa você jogar no máximo 2 goblins. Na metade da partida, ela começa a prender cartas em casulos.                              | **Casulo** (50% das cartas): além da teia, 2 cartas suas ficam presas num casulo por 2 rodadas                   | —                                                                                                                     |
+| Golem de Pedra     | Cauteloso | não perde cartas nas 3 primeiras rodadas. Quando rachar, desmorona em cima de você.                                                     | **Desmoronar** (50% das cartas): perde a proteção, mas elimina 2 cartas ao vencer por aproximação                | —                                                                                                                     |
+| Rei Rato           | Imitador  | começa com 5 itens, usa 2 por rodada e rouba 1 item seu quando vence a rodada. Na metade, faz bagunça.                                  | **Bagunça** (50% das cartas): a cada 2 rodadas sua mão volta para o monte e você compra o mesmo número de cartas | —                                                                                                                     |
+| Ogro Chefe         | Agressivo | goblins altos e elimina 2 ao vencer por aproximação. Na metade, começa a pisotear.                                                      | **Pisotear** (50% das cartas): a cada 3 rodadas, o goblin de maior número da sua mão vai para o cemitério        | —                                                                                                                     |
+| Saci Pererê        | Blefador  | a cada rodada, um redemoinho troca 1 goblin da sua mão por 1 do seu monte. Na metade, o gorro rouba 1 item seu sempre que ele vence.    | **Gorro Vermelho** (50% das cartas): quando vence a rodada, rouba 1 item seu                                     | Cachimbo do Saci (O monstro muda de −2 a +2, a favor do Saci.); Gorro Vermelho (Rouba 1 item aleatório da sua Bolsa.) |
+| Curupira           | Leitor    | Pés Virados: o maior goblin que você joga vale 21 menos o número dele. Na metade, o assobio só deixa você jogar 2 goblins.              | **Assobio da Mata** (50% das cartas): você joga no máximo 2 goblins                                              | Cipó Trançado (Nesta rodada você joga no máximo 2 goblins.)                                                           |
+| Mula sem Cabeça    | Agressivo | Labareda: quando vence a rodada, queima 1 carta aleatória da sua mão. Na metade, dispara.                                               | **Disparada** (50% das cartas): margem ±1 sempre e joga sempre 3 goblins                                         | Brasa Viva (+2 ou −2 na soma da Mula.)                                                                                |
+| Boto Cor-de-Rosa   | Imitador  | Sedução: quando vence a rodada, 1 goblin que você jogou passa para a mão dele. Na lua cheia, fica certeiro com monstro Azul.            | **Lua Cheia** (50% das cartas): margem ±2 com monstro Azul                                                       | Perfume do Boto (1 goblin aleatório da sua mão passa para a mão do Boto.)                                             |
+| Iara               | Cauteloso | Canto: você tem que jogar pelo menos 2 goblins. Na metade, quem perde a rodada para ela se afoga.                                       | **Afogar** (50% das cartas): quando você perde a rodada, perde 1 carta a mais                                    | Pente de Ouro (+1 ou −1 na soma da Iara.)                                                                             |
+| Caipora            | Caçador   | Guardiã da Mata: as 2 primeiras eliminações de cada partida não a atingem. Na metade, monta no caititu e compra mais.                   | **Montaria** (50% das cartas): compra 2 cartas do monte por rodada                                               | Fumo de Rolo (Espia o monstro desta rodada.)                                                                          |
+| Pisadeira          | Cauteloso | Peso no Peito: você começa a partida com 2 cartas a menos. Na metade, o sono pesado não deixa você usar itens nas rodadas ímpares.      | **Sono Pesado** (50% das cartas): você não usa itens nas rodadas ímpares                                         | Travesseiro de Pedra (Nesta rodada você não usa itens.)                                                               |
+| Corpo-Seco         | Leitor    | a terra rejeita: metade das cartas que ele perde volta, e seus goblins Verdes valem 2 a menos. Na metade, puxa cartas do seu cemitério. | **Raiz Morta** (50% das cartas): a cada 2 rodadas, 1 carta do seu cemitério vai para a mão dele                  | Saco de Ossos (2 cartas do cemitério dele voltam para a mão.)                                                         |
+| Mapinguari         | Agressivo | Fedor: seus goblins Fedorentos valem 0 e os dele valem +2. Na metade, a boca na barriga devora mais.                                    | **Boca na Barriga** (50% das cartas): elimina 2 ao vencer por aproximação                                        | Garra do Mapinguari (+3 na soma dele.)                                                                                |
+| Cabra-Cabriola     | Caçador   | Faro: espia o monstro nas rodadas pares e, ao cravar, rouba 1 carta a mais. Na metade, engole tudo o que crava.                         | **Engolir** (50% das cartas): ao cravar, rouba 2 cartas a mais                                                   | Chocalho da Cabra (Espia o monstro desta rodada.)                                                                     |
+
+**Chefes complexos (partidas 10, 20, 30, 40), ordem sorteada a cada run:**
+
+| Chefe             | Jeito     | Poder                                                                                                                           | Fases                                                                                                                                                                                              | Itens próprios                                                          |
+| ----------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| O Cobrador        | Leitor    | toda rodada que você não vence, perde 1 cobre. Ele aperta a cobrança em 3 fases.                                                | **Penhora** (60% das cartas): quando você perde uma rodada, ele também leva 1 item seu; **Execução** (30% das cartas): sem cobres, cada rodada perdida custa 1 carta a mais                        | —                                                                       |
+| A Hidra           | Agressivo | três cabeças se revezam a cada rodada (Fogo, Gelo e Veneno). Na metade, duas atacam juntas.                                     | **Duas cabeças** (50% das cartas): a cabeça de Veneno ataca junto com as outras em toda rodada                                                                                                     | —                                                                       |
+| Mago do Caos      | Blefador  | o próximo Caos é sempre Pesado e ele espia o monstro em cerca de 1 de cada 3 rodadas. Ele reescreve as regras em 3 fases.       | **Troca de Mãos** (60% das cartas): a cada 2 rodadas, 2 cartas aleatórias trocam de mão entre vocês; **Inversão** (30% das cartas): rodada sim, rodada não, vence quem ficar mais longe do monstro | —                                                                       |
+| Rei Lich          | Cauteloso | quando perde, metade das cartas jogadas volta. Na metade da partida começa um ritual que você só interrompe cravando.           | **Ritual** (50% das cartas): a cada 3 rodadas, até 2 cartas do cemitério dele voltam; cravar interrompe o ritual por 3 rodadas                                                                     | —                                                                       |
+| Boitatá           | Agressivo | Olhos de Fogo: espia o monstro 1 em cada 3 rodadas e, ao cravar, queima 2 cartas da sua mão. A cobra de fogo cresce em 3 fases. | **Cobra de Fogo** (60% das cartas): seus goblins Vermelhos valem 0; **Incêndio** (30% das cartas): quando você perde a rodada, perde 1 carta a mais                                                | Tocha do Boitatá (O monstro muda de −3 a +3, a favor do Boitatá.)       |
+| A Cuca            | Blefador  | Feitiço: o monstro muda ±3 na revelação e o próximo Caos é sempre Pesado. Ela mexe o caldeirão em 3 fases.                      | **Caldeirão** (60% das cartas): a cada 2 rodadas, 1 goblin da sua mão vai para o caldeirão; **Dorme Nenê** (30% das cartas): você não usa itens nas rodadas ímpares                                | Colher de Pau (1 goblin aleatório da sua mão vai para o seu cemitério.) |
+| Lobisomem         | Agressivo | Lua: nas rodadas múltiplas de 3 vira lobo, joga até 4 goblins e elimina 2 ao vencer por aproximação. A fera acorda em 3 fases.  | **Sangue** (60% das cartas): quando vence a rodada, recupera 1 carta do cemitério; **Lua Cheia** (30% das cartas): vira lobo em toda rodada                                                        | Presa de Lobo (+4 na soma dele.)                                        |
+| Matinta Perera    | Leitor    | Assobio: toda rodada você paga 1 cobre de fumo; sem cobre, ela espia o monstro. O agouro piora em 3 fases.                      | **Agouro** (60% das cartas): quando você perde uma rodada, ela também leva 1 item seu; **Visita** (30% das cartas): a cada 2 rodadas, 2 cartas trocam de mão                                       | Fumo de Rolo (Espia o monstro desta rodada.)                            |
+| Cabeça de Cuia    | Imitador  | Correnteza: no começo de cada rodada, 1 carta aleatória da sua mão troca com 1 da dele. O rio sobe em 3 fases.                  | **Cheia** (60% das cartas): ninguém crava: acertar o alvo vale como aproximação; **Enchente** (30% das cartas): quando você perde a rodada, perde 1 carta a mais                                   | Cuia Encantada (1 carta aleatória da sua mão troca com 1 da mão dele.)  |
+| Comadre Fulozinha | Cauteloso | Tranças: você joga exatamente 2 goblins (se tiver). A mata se fecha em 3 fases.                                                 | **Assovio** (60% das cartas): o próximo Caos é sempre Pesado; **Mata Fechada** (30% das cartas): as 2 primeiras eliminações não a atingem                                                          | Cipó Trançado (Nesta rodada você joga no máximo 2 goblins.)             |
+
+**Chefe final (partida 50):** O Rei Falido (Leitor). o dono das Terras distantes. Margem ±1 sempre, o próximo Caos é sempre Pesado e metade das cartas que perde volta. Vencê-lo conclui a jornada. Fases: **Cofre Vazio** (70% das cartas): quando você perde uma rodada, ele leva 1 item seu; **Coroa Quebrada** (45% das cartas): a cada 2 rodadas, 2 cartas trocam de mão; **Último Lance** (20% das cartas): elimina 2 ao vencer por aproximação e o ritual de volta das cartas começa.
+
+**Jeitos de jogar:**
+
+- **Novato:** chuta o meio e erra bastante a conta.
+- **Cauteloso:** mira no mais provável e guarda cartas quando está na frente.
+- **Agressivo:** joga muitas cartas e vai atrás da cravada.
+- **Leitor:** lembra as suas somas da partida e joga para chegar mais perto que você.
+- **Imitador:** joga colado na sua última soma.
+- **Blefador:** imprevisível: às vezes mira longe de propósito.
+- **Caçador:** quando consegue espiar o monstro, vai na cravada.
 
 - Poderes extras de Veterano: o monstro muda ±3; recupera cartas do cemitério; a 1ª eliminação não o atinge; +1 com Caos na mesa; margem ±1 sempre; rouba em vez de eliminar; metade das cartas perdidas volta.
-- Itens do rival: partida ÷ 3 (+1 chefe, máx. 3; Mercadores +2, Rei Rato +2), entre Porrete, Pé de Cabra, Ajuste Fino e Escudo.
-- O item Mordaça desliga todos os poderes do rival até o fim da partida.
+- O item Mordaça desliga todos os poderes do rival até o fim da partida (os itens que ele já usou continuam valendo).
 
 ## Apostas
 

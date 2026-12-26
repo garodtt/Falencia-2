@@ -26,7 +26,11 @@ balanço, bots, save da run), itens, rivais e chefes, Caos, Magias, aprendizado 
   desbloqueados, forja por nível, equipáveis com vagas, cargas, amaldiçoados, lendários, Nota
   Promissória com agiota e 45 itens novos (76 no total). Faltam: a segunda leva até ~100, os itens
   próprios dos chefes e o rival usando itens do catálogo novo (entram com a Etapa 2).
-- Etapa 2 (rivais e chefes) — próxima.
+- Etapa 2 (rivais e chefes) — **feita** (26/12/2026, versão 18): 30 rivais, 15 chefes e 10
+  complexos; jeito de jogar e leitura dos monstros que faltam; itens escondidos do catálogo e itens
+  próprios dos chefes; monte dos chefes; dupla de rivais; ordem dos chefes sorteada por run.
+  Os Caos próprios dos complexos (10 cada) entram na Etapa 3.
+- Etapa 3 (Caos) — próxima.
 
 1. Rivais e chefes — **decidido** (abaixo)
 2. Itens — **decidido**

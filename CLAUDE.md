@@ -75,6 +75,7 @@ docs/          regras e o que o jogo implementa
   cravou, perdeu, fimRodada, fimPartida) e/ou `calc` (soma, margem, roubo, elim, maxJogar, mao,
   desc), vindo de uma fonte registrada com `registrarFonte`. Não espalhe `if` novo pelo motor.
   `calc` tem que ser puro (o robô e a IA calculam a soma milhares de vezes).
+  Os itens novos ficam em `game/itensFx.ts` e os poderes dos rivais em `game/rivalFx.ts`.
 - **Save:** `M` vai para o localStorage a cada `save()`; a run (`R` e `S`) a cada `render()`
   (`saveRun`, com `salvar.ts` guardando objetos repetidos uma vez só). Mudou o formato de `Run` ou
   `Flow`? Suba `RUN_V` em `state.ts`. O sandbox não grava nada (`persist.on = false`).

@@ -117,22 +117,25 @@ Você perde a partida quando a mão esvazia, mesmo que ainda haja cartas no mont
 
 ## Rivais e chefes
 
-Os rivais são sorteados a cada partida, para a run não ficar repetitiva.
+Os rivais são sorteados a cada partida, para a run não ficar repetitiva. Implementado na versão 18
+(números e listas em [PROTOTIPO.md](PROTOTIPO.md#rivais)).
 
-| Tipo              | Quando aparece     | Como é                                          |
-| ----------------- | ------------------ | ----------------------------------------------- |
-| Rival simples     | Qualquer partida   | 1 contra 1, sem poderes                         |
-| Rival com poderes | Qualquer partida   | Tem habilidades próprias, como um rei ou rainha |
-| Intermediário     | A definir          | Mais simples; pode vir 1 ou 2 ao mesmo tempo    |
-| Chefe simples     | A cada 5 partidas  | A definir                                       |
-| Chefe complexo    | A cada 10 partidas | A definir                                       |
+| Tipo           | Quando aparece                              | Como é                                                               |
+| -------------- | ------------------------------------------- | -------------------------------------------------------------------- |
+| Rival comum    | Partidas que não são de chefe               | 30 rivais em 4 níveis, cada um com poder e jeito de jogar            |
+| Dupla          | 1 em cada 5 partidas comuns, da 6 em diante | 2 rivais do mesmo nível; os dois jogam e vale quem chegar mais perto |
+| Chefe          | A cada 5 partidas (5, 15, 25...)            | 15 chefes, com monte próprio, fases e itens próprios                 |
+| Chefe complexo | A cada 10 partidas (10, 20, 30, 40)         | 10 chefes, com monte, 3 fases e itens próprios                       |
+| Chefe final    | Partida 50                                  | O Rei Falido                                                         |
 
-- Todo rival tem baralho próprio, com as mesmas 6 características e as 4 cores dos territórios. O que muda é a composição do baralho e os poderes.
-- Derrotar um chefe dá chance de ganhar um pacote de cartas.
-
-- **Dificuldade (v16):** o rival começa com mais cartas a cada 3 partidas e a cada região; chefes têm 4 a mais. Rivais de nível alto e chefes erram menos o palpite. Cada região soma um poder a todos os rivais (a partir das partidas 16, 21, 26, 31, 36 e 41).
-
-**Em aberto:** como a dificuldade sobe numa run infinita (rivais com mais cartas, mais poderes, Caos fixo, apostas maiores).
+- Todo rival tem baralho próprio, com as mesmas 6 características e as 4 cores dos territórios. O que muda é a composição do baralho, os poderes e o jeito de jogar.
+- **Jeito de jogar:** Novato, Cauteloso, Agressivo, Leitor, Imitador, Blefador ou Caçador. O rival tem que parecer uma pessoa jogando: os do fundo contam os monstros que faltam, leem as suas somas e reagem ao placar de cartas.
+- **Itens do rival:** do mesmo catálogo do jogador, escondidos (você só sabe quantos são). A Lanterna dos Mortos mostra quais são. Chefes também têm itens só deles.
+- **Espiar:** só espia quem tem a habilidade (o poder do rival, ou um item de chefe que faz isso).
+- **Monte:** só chefes e complexos; rivais comuns ficam com a mão.
+- A ordem dos chefes é sorteada a cada run; o da partida 5 é sempre um dos mais leves.
+- Derrotar um chefe dá chance de ganhar um pacote de cartas e libera um item do Arsenal.
+- **Dificuldade (v16):** o rival começa com mais cartas a cada 3 partidas e a cada região; chefes têm 4 a mais. Cada região soma um poder a todos os rivais (a partir das partidas 16, 21, 26, 31, 36 e 41).
 
 ## A trilha da run
 
