@@ -15,8 +15,8 @@ Queremos **diversidade e dificuldade**, e rivais que pareçam uma pessoa jogando
 1. Rivais e chefes — **decidido** (abaixo)
 2. Itens — **decidido**
 3. Magias — **decidido**
-4. Caos — em conversa
-5. Aprendizado pelo desbloqueio e galeria de conquistas
+4. Caos — **decidido**
+5. Aprendizado pelo desbloqueio e galeria de conquistas — em conversa
 6. Árvores maiores e mais complexas
 
 ## Bloco 1: rivais e chefes (decidido em 25/12/2026)
@@ -71,3 +71,18 @@ Queremos **diversidade e dificuldade**, e rivais que pareçam uma pessoa jogando
   melhor. Isso vira um momento de aprendizado (bloco 5).
 - **Magias de + e − que já existem:** ficam algumas, para ensinar; as muito redundantes mudam
   (Faísca e Sombra quase repetem Força e Leveza).
+
+## Bloco 4: Caos (decidido em 25/12/2026)
+
+- **Uma camada só:** nada de "clima da partida" separado do Caos da rodada (confunde o jogador).
+- **Previsão do próximo Caos:** só como **item consumível** (usa e joga fora).
+- **Caos por região:** não, por enquanto.
+- **Escolher entre 2 Caos:** sim. Em algumas rodadas saem 2 Caos e alguém escolhe: você, ou o
+  rival quando estiver na frente.
+- **Dois Caos ao mesmo tempo:** sim, e como **habilidade de rivais** (mais rivais com ela), além
+  das regiões finais.
+- **Quantidade e proporção:** bastante diversidade, com foco em Caos que **mudam o jeito de jogar**
+  e deixam a rodada caótica. Proporção 40 / 20 / 20 / 20: 40% mudam a dinâmica do jogo e 20% para
+  cada um dos outros tipos (monstro, disputa e espólio; os de goblins entram onde couber).
+- **Caos de chefe complexo:** cada chefe complexo tem uma lista de **pelo menos 10 Caos só dele**,
+  e também usa os Caos comuns.
