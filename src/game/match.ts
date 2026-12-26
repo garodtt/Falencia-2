@@ -19,6 +19,7 @@ import { bossLoot, misCheck, unlock } from './missoes.ts';
 import { pick, rnd, shuf, uid } from './rng.ts';
 import { bossRound, buildRival, nextChaos, rivalChoose } from './rival.ts';
 import { KINGS } from './data/reis.ts';
+import { calcular, disparar } from './efeitos.ts';
 import { combo, ctxNow, evalBoth, evalSide, pw, target } from './rules.ts';
 import { finishRun } from './run.ts';
 import { M, R, S, render, save, toast } from './state.ts';
@@ -34,10 +35,11 @@ export function startMatch() {
     (ks('mp_adubo') ? 1 : 0) +
     (ks('do_juros') >= 3 && R.coins >= 20 ? 1 : 0) +
     fxSum('mao');
+  const hsizeF = calcular('mao', { lado: 'me' }, hsize);
   R.nextHand = 0;
   const d = shuf(R.deck.filter((g) => !g.out));
-  R.hand = d.slice(0, hsize);
-  R.pile = d.slice(hsize);
+  R.hand = d.slice(0, hsizeF);
+  R.pile = d.slice(hsizeF);
   R.grave = [];
   R.uses = {};
   R.cocoon = [];
@@ -118,6 +120,7 @@ export function startMatch() {
     (tl('g_pvivo') ? 2 : 0) +
     (M.up.guerr ? 1 : 0) +
     fxSum('desc');
+  R.disc = calcular('desc', { lado: 'me' }, R.disc);
   R.rvEsc = false;
   R.forceNext = null;
   R.discUsed = 0;
@@ -133,6 +136,7 @@ export function startMatch() {
   R.silenced = false;
   R.log = [`Partida ${R.n}: ${R.rv.n}. ${R.rv.pow}`];
   S.scr = 'mesa';
+  disparar('inicioPartida', { lado: 'me' });
   newRound();
 }
 
@@ -264,6 +268,7 @@ export function newRound() {
     const off = rnd(7) - 3;
     R.leit = { n: R.rvPlay.length, lo: sm + off - 3, hi: sm + off + 3 };
   } else R.leit = null;
+  disparar('inicioRodada', { lado: 'me' });
   render();
 }
 
@@ -517,7 +522,7 @@ function applyRound(win: Outcome['win'], exact: boolean, txt: string) {
           txt += `Cofrinho de Goblin: +${3 * cf} cobres. `;
         }
       }
-      const n =
+      const n0 =
         2 +
         (R.play.some((g) => hasM(g, 'ceifador')) ? 2 : 0) +
         (tl('a_frio') >= 2 ? 1 : 0) +
@@ -528,6 +533,7 @@ function applyRound(win: Outcome['win'], exact: boolean, txt: string) {
         (ks('ov_lente') && R.mon.ts.length >= 2 ? 1 : 0) +
         (tl('a_const') ? 1 : 0) +
         (cmbOn('elite') && R.play.some((g) => g.r >= 2) ? 1 : 0);
+      const n = calcular('roubo', { lado: 'me', exato: true }, n0);
       if (pw('guardioes')) {
         const el = R.rvUse.escudo ? [] : take('rv', 2, 'elim');
         R.rv.grave.push(...el);
@@ -578,10 +584,14 @@ function applyRound(win: Outcome['win'], exact: boolean, txt: string) {
         ? []
         : take(
             'rv',
-            (ks('qc_furia') ? 2 : 1) +
-              bonusEl() +
-              (tl('v_sacr') >= 2 ? 1 : 0) +
-              (cmbOn('pesados') && R.play.filter((g) => g.v >= 15).length >= 2 ? 1 : 0),
+            calcular(
+              'elim',
+              { lado: 'me' },
+              (ks('qc_furia') ? 2 : 1) +
+                bonusEl() +
+                (tl('v_sacr') >= 2 ? 1 : 0) +
+                (cmbOn('pesados') && R.play.filter((g) => g.v >= 15).length >= 2 ? 1 : 0),
+            ),
             'elim',
           );
       if ((ks('mp_colh') && Math.random() < 0.5) || R.play.some((g) => hasM(g, 'sangue'))) {
@@ -755,6 +765,14 @@ function applyRound(win: Outcome['win'], exact: boolean, txt: string) {
     });
   }
   R.lastMySum = evalBoth().me.sum;
+  // efeitos com gatilho (equipáveis, Magias, Caos, rivais novos): ainda dentro do teto da rodada
+  if (win === 'me' || win === 'rv') {
+    const perdedor = win === 'me' ? 'rv' : 'me';
+    disparar('venceu', { lado: win, exato: exact });
+    if (exact) disparar('cravou', { lado: win, exato: true });
+    disparar('perdeu', { lado: perdedor, exato: exact });
+  }
+  disparar('fimRodada', { lado: 'me', exato: exact });
   R.lostPrev = win === 'rv';
   if (R.tetoBateu) txt += ` (Teto da rodada: no máximo ${R.teto} cartas.)`;
   R.out = { win, exact, txt };
@@ -768,6 +786,7 @@ function applyRound(win: Outcome['win'], exact: boolean, txt: string) {
 // ---------- fim da partida ----------
 
 export function endMatch(won: boolean) {
+  disparar('fimPartida', { lado: 'me', venceu: won });
   if (!won && M.up.folego && !R.folegoUsed) {
     R.folegoUsed = 1;
     R.rv = buildRival(R.n);

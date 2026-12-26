@@ -10,6 +10,8 @@ import { rollItem } from '../src/game/cards.ts';
 import { fxSum, priceOf, reqOk, rp, sellBlock } from '../src/game/meta.ts';
 import { take } from '../src/game/match.ts';
 import { desempacotar, empacotar } from '../src/game/salvar.ts';
+import { calcular, disparar, registrarFonte, tirarFonte } from '../src/game/efeitos.ts';
+import type { Efeito } from '../src/game/efeitos.ts';
 import { PRECO_V15 } from '../src/game/data/arvores-v15.ts';
 import { save } from '../src/game/state.ts';
 import { buildRival, rivalChoose, rivalEspia, rivalFor } from '../src/game/rival.ts';
@@ -399,4 +401,32 @@ void test('save: a run em andamento volta igual depois de atualizar a página', 
     [Math.random, Date.now] = [r0, d0];
     delete g.localStorage;
   }
+});
+
+void test('efeitos com gatilho: uma fonte registrada ajusta valores e age nos momentos certos', () => {
+  const vistos: string[] = [];
+  const ef: Efeito = {
+    id: 'teste',
+    nome: 'Teste',
+    dono: 'me',
+    quando: {
+      cravou: (c) => vistos.push('cravou ' + c.lado),
+      perdeu: (c) => vistos.push('perdeu ' + c.lado),
+    },
+    calc: { soma: (c, b) => (c.lado === 'me' ? b + 5 : b), roubo: (_c, b) => b + 1 },
+  };
+  const fonte = () => [ef];
+  assert.equal(calcular('soma', { lado: 'me' }, 10), 10, 'sem fonte nada muda');
+  registrarFonte(fonte);
+  try {
+    assert.equal(calcular('soma', { lado: 'me' }, 10), 15);
+    assert.equal(calcular('soma', { lado: 'rv' }, 10), 10);
+    assert.equal(calcular('roubo', { lado: 'me', exato: true }, 2), 3);
+    disparar('cravou', { lado: 'me', exato: true });
+    disparar('perdeu', { lado: 'rv' });
+    assert.deepEqual(vistos, ['cravou me', 'perdeu rv']);
+  } finally {
+    tirarFonte(fonte);
+  }
+  assert.equal(calcular('soma', { lado: 'me' }, 10), 10);
 });

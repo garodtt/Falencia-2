@@ -34,6 +34,7 @@ import {
   tl,
   usesLeft,
 } from './meta.ts';
+import { disparar } from './efeitos.ts';
 import { arsCount, kitCount, unlock } from './missoes.ts';
 import { pick, rnd, shuf, uid } from './rng.ts';
 import { nextChaos, rivalChoose, rivalItems } from './rival.ts';
@@ -741,6 +742,7 @@ export const A = {
       R.log.unshift(`Feitiço da Bruxa: o monstro vale ${R.bruxa > 0 ? '+' : ''}${R.bruxa}.`);
     if (R.mon.curse) R.log.unshift(`Passiva do monstro: goblins com ${TRN[R.mon.curse]} valem 0.`);
     R.ph = 'acordado';
+    disparar('revelou', { lado: 'me' });
     rivalItems();
     render();
   },

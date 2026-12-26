@@ -2,6 +2,7 @@
 // a melhor soma de cada lado. Nada aqui sorteia: dá para chamar quantas vezes quiser.
 import { cmbOn } from './combos.ts';
 import { hasM, traits } from './cards.ts';
+import { calcular } from './efeitos.ts';
 import { fxSum, ks, tl } from './meta.ts';
 import { M, R } from './state.ts';
 import type { Card } from './types.ts';
@@ -22,7 +23,7 @@ export const maxPlay = () => {
   if (R.chaos === 'horda') m = Math.max(m, 4);
   if (pw('aranha')) m = Math.min(m, 2);
   if (R.chaos === 'solitario') m = 1;
-  return m;
+  return Math.max(1, calcular('maxJogar', { lado: 'me' }, m));
 };
 export const minPlay = () => (R.chaos === 'menor' ? Math.min(2, R.hand.length) : 1);
 
@@ -118,6 +119,7 @@ export function marginOf(cards: Card[], ctx: Ctx, side: 'me' | 'rv') {
       else if (cmbOn('bando_cor') && cnt[t] >= 12) m = Math.max(m, 1);
     });
   }
+  m = calcular('margem', { lado: side }, m);
   return m;
 }
 
@@ -194,6 +196,7 @@ export function evalSide(
     s += delta;
     if (side === 'me' && cmbOn('gemeos') && new Set(cards.map((g) => g.v)).size < cards.length)
       s += 2;
+    s = calcular('soma', { lado: side }, s);
     const sc = score(s);
     if (!best || sc < best.sc) best = { sc, s, xs };
   }

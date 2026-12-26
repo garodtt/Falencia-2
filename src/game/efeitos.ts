@@ -1,0 +1,85 @@
+// Efeitos com gatilho: o lugar único onde itens equipáveis, Magias, Caos, rivais e habilidades
+// novas se penduram no jogo, em vez de cada um virar um `if` espalhado pelo motor.
+//
+// Um efeito diz QUANDO age (gancho) e/ou o que CALCULA (um ajuste em cima de um valor base).
+// Quem tem efeitos registra uma fonte (`registrarFonte`): uma função que devolve os efeitos que
+// valem agora (os equipáveis do jogador, o Caos da rodada, as habilidades do rival...).
+//
+// Regras para quem escreve um efeito:
+// - sorteio só com Math.random (passando por rng.ts), como o resto do motor;
+// - não chame render(): quem disparou o gancho redesenha no fim;
+// - para mexer em cartas use as funções do motor (take, steal, compras do monte...), para o efeito
+//   respeitar teto da rodada, imunidades e o histórico.
+
+export type Lado = 'me' | 'rv';
+
+// momentos em que um efeito pode agir
+export type Gancho =
+  | 'inicioPartida' // depois de montar a partida (mãos, monte, rival)
+  | 'inicioRodada' // depois de sortear o Caos da rodada, monstro dormindo
+  | 'revelou' // os dois jogaram e o monstro acordou (antes dos itens de monstro acordado)
+  | 'venceu' // quem está em `lado` venceu a rodada (por aproximação ou cravando)
+  | 'cravou' // quem está em `lado` cravou (vem depois de 'venceu')
+  | 'perdeu' // quem está em `lado` perdeu a rodada
+  | 'fimRodada' // a rodada terminou (depois de tirar e devolver cartas)
+  | 'fimPartida'; // a partida acabou; `venceu` diz se foi o jogador
+
+// valores que um efeito pode ajustar (cada um recebe o valor base e devolve o novo)
+export type Calculo =
+  | 'soma' // soma final de um lado na rodada
+  | 'margem' // margem de um lado
+  | 'roubo' // cartas roubadas ao cravar (antes do teto)
+  | 'elim' // cartas eliminadas ao vencer por aproximação (antes do teto)
+  | 'maxJogar' // goblins que o jogador pode jogar
+  | 'mao' // cartas na mão no começo da partida
+  | 'desc'; // descartes por partida
+
+export interface Contexto {
+  lado: Lado; // de quem é a vez do efeito (quem venceu, quem soma...)
+  exato?: boolean; // a rodada foi cravada
+  venceu?: boolean; // fimPartida: o jogador venceu
+}
+
+export interface Efeito {
+  id: string;
+  nome: string; // aparece no histórico quando o efeito age
+  dono: Lado; // a quem pertence (o jogador ou o rival)
+  quando?: Partial<Record<Gancho, (c: Contexto) => void>>;
+  calc?: Partial<Record<Calculo, (c: Contexto, base: number) => number>>;
+}
+
+type Fonte = () => Efeito[];
+const fontes: Fonte[] = [];
+
+// quem tem efeitos (equipáveis, Caos, rival...) registra aqui uma vez, ao carregar o módulo
+export function registrarFonte(f: Fonte) {
+  fontes.push(f);
+}
+// só para testes: tira uma fonte registrada
+export function tirarFonte(f: Fonte) {
+  const i = fontes.indexOf(f);
+  if (i >= 0) fontes.splice(i, 1);
+}
+
+export function ativos(): Efeito[] {
+  const out: Efeito[] = [];
+  for (const f of fontes) out.push(...f());
+  return out;
+}
+
+// avisa todos os efeitos que valem agora que um momento chegou
+export function disparar(g: Gancho, c: Contexto) {
+  if (!fontes.length) return;
+  for (const e of ativos()) e.quando?.[g]?.(c);
+}
+
+// passa um valor por todos os efeitos que o ajustam, em ordem
+export function calcular(k: Calculo, c: Contexto, base: number): number {
+  if (!fontes.length) return base;
+  let v = base;
+  for (const e of ativos()) {
+    const f = e.calc?.[k];
+    if (f) v = f(c, v);
+  }
+  return v;
+}
