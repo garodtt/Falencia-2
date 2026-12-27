@@ -39,6 +39,8 @@ balanço, bots, save da run), itens, rivais e chefes, Caos, Magias, aprendizado 
 - Etapa 6 (árvores) — **feita** (26/12/2026, versão 22): árvores de rei com 45 habilidades,
   território com 40 e Reino com 42, em 4 ramos com nome; maestria para os andares do rei;
   escolhas exclusivas, habilidades-chave, ativas novas e tela nova (aproximar, arrastar, resumo).
+- Segunda leva (versão 23, 26/12/2026): 24 itens novos (100 para o jogador) e 49 Caos comuns
+  novos (100, fora os dos chefes complexos).
 - Documento completo do roteiro — feito ao fim das etapas (artefato de documento).
 
 1. Rivais e chefes — **decidido** (abaixo)

@@ -106,6 +106,45 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 | Rei Olho-de-Vidro    | Azul     | **Lente de Vidro:** margem ±1 sempre; ±2 com monstro Azul                                                                                                                     |
 | Rainha Dente-de-Ouro | Amarelo  | **Mercadora:** +2 moedas por partida vencida, 20% de desconto na loja do caminho e Gorjeta: depois da revelação, paga 2 moedas da run para mudar a soma em ±1 (1× por rodada) |
 
+## Mudanças da versão 23 (segunda leva: 100 itens e 100 Caos comuns)
+
+- **24 itens novos** (o jogador chega a 100; os 15 itens só de chefe ficam de fora da conta): 12 de usar, 6 equipáveis, 3 amaldiçoados e 3 lendários. Entram no Arsenal como os outros (espólio de chefe; a conquista Colecionador agora pede 25, 50, 75 e 100).
+- **49 Caos comuns novos** (100 sem contar os 100 dos chefes complexos): 20 de Dinâmica, 9 de Monstro, 10 de Disputa e 10 de Espólio, todos efeitos com gatilho (podem ser o segundo Caos). A lista completa está em [Caos](#caos), marcados com "v23".
+- **Motor:** itens de antes da partida que valem a partida toda (Mealheiro) usam `R.fxProx` → `R.fxPartida`; a janela de escolha dos itens novos (Peneira) usa a ação `itemEsc`; Caos que sorteiam um número na rodada (Final da Sorte, Bandeira Hasteada) guardam em `R.caosV`.
+- **Robô:** usa os itens novos (os de monstro acordado quando estão perdendo, testando Bigorna e Pedra-Ímã na soma; Balança só no empate) e leva os equipáveis novos (Viola e Estrela entre os primeiros; Sanfona e Cinto no fim da lista, porque um goblin a mais deixa a busca de jogadas bem mais lenta; os amaldiçoados, não).
+- **Balanço** (`npm run balanco`, runs 1–5 / 6–10 no médio): Quebra-Crânio 3,4 / 5,8; Musgo-Podre 4,6 / 7,4; Olho-de-Vidro 6,0 / 7,4; Dente-de-Ouro 5,8 / 5,4. Reis equilibrados passou a valer (1,46×; era 1,77×); experiente > médio > iniciante ✓; o iniciante continua empacando com Musgo-Podre e Dente-de-Ouro (1,2 e 0,8).
+
+### Itens novos da v23
+
+☾ = monstro dormindo, ☀ = monstro acordado, P = antes da partida, — = equipável.
+
+| Item                   | Família     | Quando | Nv1                                                                                              | Nv2                                            | Nv3                                            | Preço | Tipo                          |
+| ---------------------- | ----------- | ------ | ------------------------------------------------------------------------------------------------ | ---------------------------------------------- | ---------------------------------------------- | ----- | ----------------------------- |
+| Bigorna de Bolso       | Soma        | ☀      | +1 por goblin que você jogou.                                                                    | +1 por goblin e +1 a mais.                     | +2 por goblin.                                 | 4     | Consumível, Comum             |
+| Dado Viciado           | Soma        | ☀      | Sorteia 2 números de −3 a +3: você escolhe qual entra na sua soma.                               | Sorteia 3 números.                             | Sorteia 4 números.                             | 3     | Consumível, Comum             |
+| Régua de Carpinteiro   | Soma        | ☀      | Nesta rodada, errar o alvo por até 2 ainda conta como cravada.                                   | —                                              | —                                              | 6     | Consumível, Comum             |
+| Balança Torta          | Proteção    | ☀      | Se esta rodada empatar, você vence.                                                              | —                                              | —                                              | 3     | Consumível, Comum             |
+| Pedra-Ímã              | Monstro     | ☀      | O monstro anda até 2 na direção da sua soma.                                                     | Anda até 3.                                    | Anda até 4.                                    | 4     | Consumível, Comum             |
+| Vassoura de Piaçava    | Cartas      | ☾      | Sua mão volta para o monte, que é embaralhado, e você compra o mesmo número de cartas.           | —                                              | —                                              | 3     | Consumível, Comum             |
+| Peneira                | Cartas      | ☾      | Olha as 3 próximas cartas do monte e pega 1 para a mão.                                          | Olha as 4 próximas.                            | Olha as 5 próximas.                            | 4     | Consumível, Comum             |
+| Anzol de Prata         | Rival       | ☾      | Pega 1 goblin aleatório da mão do rival e dá a ele 1 goblin aleatório seu.                       | —                                              | —                                              | 4     | Consumível, Comum             |
+| Berrante               | Rival       | ☾      | Nesta rodada o rival joga exatamente 2 goblins (se tiver).                                       | —                                              | —                                              | 4     | Consumível, Comum             |
+| Baralho de Cartomante  | Informação  | ☾      | Mostra quantos goblins o rival vai jogar nesta rodada. Serve 2 vezes.                            | —                                              | —                                              | 3     | 2 cargas, Comum               |
+| Farnel                 | Run         | P      | Use antes da partida: ela começa com 2 cartas a mais na mão.                                     | 3 cartas a mais.                               | 4 cartas a mais.                               | 4     | Consumível, Comum             |
+| Mealheiro              | Cobre       | P      | Use antes da partida: nela, cada rodada que você vence dá +2 cobres.                             | —                                              | —                                              | 3     | Consumível, Comum             |
+| Gibão de Couro         | Equipável   | —      | Quando o rival crava, ele rouba 1 carta a menos (pelo menos 1).                                  | Rouba 1 a menos, e pode ficar sem roubar nada. | Rouba 2 a menos, e pode ficar sem roubar nada. | 7     | Equipável, Comum              |
+| Alpercata              | Equipável   | —      | A 1ª vez que você descarta em cada partida, compra 1 carta a mais.                               | As 2 primeiras vezes.                          | As 3 primeiras vezes.                          | 6     | Equipável, Comum              |
+| Canga de Boi           | Equipável   | —      | Quando você joga exatamente 2 goblins, +1 na sua soma.                                           | +1 ou −1, o que for melhor.                    | De −2 a +2, o que for melhor.                  | 6     | Equipável, Comum              |
+| Candeeiro              | Equipável   | —      | No começo de cada partida, mostra 1 goblin aleatório da mão do rival.                            | Mostra 2 goblins.                              | Mostra 1 goblin no começo de cada rodada.      | 8     | Equipável, Raro               |
+| Bisaco                 | Equipável   | —      | Quando você vence a partida, +1 cobre por carta que sobrou na mão (até 4).                       | Até 6.                                         | Até 8.                                         | 5     | Equipável, Comum              |
+| Cinto de Fivela        | Equipável   | —      | Na rodada que começa com você tendo menos cartas na mão que o rival, pode jogar 1 goblin a mais. | Também com o mesmo tanto de cartas.            | Sempre, e +1 na soma quando estiver atrás.     | 9     | Equipável, Raro               |
+| Chifre de Bode         | Amaldiçoado | —      | Pode jogar 1 goblin a mais em toda rodada. Custo: você não tem descartes.                        | —                                              | —                                              | 7     | Equipável, amaldiçoado, Comum |
+| Olho de Vidro          | Amaldiçoado | —      | Você vê o monstro em toda rodada. Custo: o rival também vê.                                      | —                                              | —                                              | 8     | Equipável, amaldiçoado, Raro  |
+| Sapo de Boca Costurada | Amaldiçoado | —      | O rival não usa itens. Custo: você também não usa os da Bolsa.                                   | —                                              | —                                              | 6     | Equipável, amaldiçoado, Comum |
+| Viola de Repentista    | Lendário    | —      | Quando você vence por aproximação, 1 chance em 3 de virar cravada.                               | —                                              | —                                              | 18    | Equipável, Lendário           |
+| Sanfona de Oito Baixos | Lendário    | —      | Pode jogar 1 goblin a mais em toda rodada e tem +1 descarte por partida.                         | —                                              | —                                              | 20    | Equipável, Lendário           |
+| Estrela de Couro       | Lendário    | —      | No começo de cada partida, ganha 1 item comum na Bolsa (se tiver vaga).                          | —                                              | —                                              | 16    | Equipável, Lendário           |
+
 ## Mudanças da versão 22 (árvores: 40 a 50 habilidades, ramos, maestria e chaves)
 
 Etapa 6 do [roteiro](ROTEIRO.md) (bloco 6). As tabelas completas estão em [Árvores de habilidade](#árvores-de-habilidade).
@@ -1282,7 +1321,7 @@ O rival de cada partida é sorteado pela faixa: partidas 1–4 só nível 0; 5�
 
 ## Itens
 
-Esta tabela traz os itens até a versão 16; os da versão 17 (equipáveis, cargas, amaldiçoados e lendários) estão em [Mudanças da versão 17](#mudanças-da-versão-17-itens-arsenal-como-coleção-equipáveis-cargas-malditos-e-lendários). Bolsa: 5 vagas (6 / 8 / 10 com "Bolsa maior"). Equipáveis: 1 vaga (até 4 com "Cinto de Ferramentas"). Itens com níveis aparecem como **II** e **III**: Nv2 é raro antes da partida 10; entre 10 e 19 metade sai Nv2 e 15% Nv3; depois da 20 quase todos são Nv2 ou Nv3. Cada nível acima do 1 custa +50% na loja. ☾ = monstro dormindo, ☀ = monstro acordado, ⚠ = reação (age sozinho), P = antes da partida.
+Esta tabela traz os itens até a versão 16; os da [versão 23](#itens-novos-da-v23) estão na seção dela e os da versão 17 (equipáveis, cargas, amaldiçoados e lendários) estão em [Mudanças da versão 17](#mudanças-da-versão-17-itens-arsenal-como-coleção-equipáveis-cargas-malditos-e-lendários). Bolsa: 5 vagas (6 / 8 / 10 com "Bolsa maior"). Equipáveis: 1 vaga (até 4 com "Cinto de Ferramentas"). Itens com níveis aparecem como **II** e **III**: Nv2 é raro antes da partida 10; entre 10 e 19 metade sai Nv2 e 15% Nv3; depois da 20 quase todos são Nv2 ou Nv3. Cada nível acima do 1 custa +50% na loja. ☾ = monstro dormindo, ☀ = monstro acordado, ⚠ = reação (age sozinho), P = antes da partida.
 
 | Item              | Família        | Quando | Nv1                                                                                  | Nv2                   | Nv3                                          | Preço | Tipo                          |
 | ----------------- | -------------- | ------ | ------------------------------------------------------------------------------------ | --------------------- | -------------------------------------------- | ----- | ----------------------------- |
@@ -1320,14 +1359,14 @@ Esta tabela traz os itens até a versão 16; os da versão 17 (equipáveis, carg
 
 ## Caos
 
-52 Caos comuns em 4 famílias (v19): **Dinâmica** (muda o jeito de jogar, cerca de 40%), **Monstro**, **Disputa** e **Espólio** (cerca de 20% cada; os antigos de Goblins viraram Dinâmica). A partir da 2ª rodada de cada partida sai 1 Caos por rodada: partidas 1–3 só os gentis (Lua Cheia, Tesouro, Mercado, Festa, Horda, Trégua); 4–5 só leves; 6–14 até médios; 15+ todos. Feiticeiras, Conselho, Mago do Caos e a região da partida 36 puxam sempre um pesado.
+100 Caos comuns em 4 famílias (v19; 49 entraram na v23): **Dinâmica** (muda o jeito de jogar, cerca de 40%), **Monstro**, **Disputa** e **Espólio** (cerca de 20% cada; os antigos de Goblins viraram Dinâmica). A partir da 2ª rodada de cada partida sai 1 Caos por rodada: partidas 1–3 só os gentis (Lua Cheia, Tesouro, Mercado, Festa, Horda, Trégua); 4–5 só leves; 6–14 até médios; 15+ todos. Feiticeiras, Conselho, Mago do Caos e a região da partida 36 puxam sempre um pesado.
 
 - **Escolher entre 2 (v19):** da partida 4 em diante, em 1 de cada 4 rodadas saem 2 Caos para a próxima. Se o rival tem mais cartas na mão que você, ele escolhe (fica com o mais pesado); senão, você escolhe numa janela.
 - **Dois Caos ao mesmo tempo (v19):** rivais com a habilidade Dois Caos (Xamãs, Conselho das Bruxas, Visagens, Mago do Caos e a Cuca) e todos os rivais da partida 46 em diante. O segundo Caos sai só dos que são efeitos novos (marcados como "novo") e nunca é pesado.
 - **Caos de chefe complexo (v19):** cada complexo tem 10 Caos só dele; metade dos Caos das partidas contra ele sai dessa lista.
 - **Previsão:** só com o Almanaque do Tempo (consumível) e a Fita da Sorte (escolhe entre 2).
 
-**Dinâmica** (20):
+**Dinâmica** (40):
 
 - **Mundo de Cabeça para Baixo** (médio): Os goblins valem 21 − o número impresso.
 - **Festa do Território** (leve): Goblins da cor sorteada valem +3 nesta rodada.
@@ -1349,8 +1388,28 @@ Esta tabela traz os itens até a versão 16; os da versão 17 (equipáveis, carg
 - **Cor Proibida** (médio, novo): Uma cor sorteada vale 0 nesta rodada, para os dois lados.
 - **Último Goblin** (leve, novo): O menor goblin de cada jogada vale o dobro.
 - **Roleta** (médio, novo): Na revelação, cada lado ganha de +1 a +6 na soma (sorteio).
+- **Dia dos Pares** (leve, novo, v23): Goblins de número par valem +2.
+- **Noite dos Ímpares** (leve, novo, v23): Goblins de número ímpar valem +2.
+- **Trio Obrigatório** (médio, novo, v23): Cada lado joga exatamente 3 goblins (se tiver).
+- **Primeira Fila** (leve, novo, v23): O primeiro goblin de cada jogada vale +3.
+- **Goblin Chefe** (leve, novo, v23): O maior goblin de cada jogada vale o dobro.
+- **Gigante Cansado** (leve, novo, v23): O maior goblin de cada jogada vale metade.
+- **Vizinhos de Porta** (médio, novo, v23): Goblins de números seguidos (como 7 e 8) jogados juntos valem +3 cada.
+- **Arco-Íris** (médio, novo, v23): Jogada de 2 goblins ou mais, todos de cores diferentes, ganha +4.
+- **Colheita** (leve, novo, v23): Quem vencer a rodada compra 2 cartas do monte.
+- **Goblins Cansados** (médio, novo, v23): Cada goblin vale 1 a menos por rodada já jogada nesta partida (mínimo 1).
+- **Força do Bando** (leve, novo, v23): Cada lado ganha +1 na soma por goblin jogado.
+- **Chão de Pedra** (médio, novo, v23): Cada goblin jogado além do primeiro tira 2 da soma.
+- **Dois é Bom** (leve, novo, v23): Quem jogar exatamente 2 goblins ganha +2 na soma.
+- **Final da Sorte** (leve, novo, v23): Sorteia um algarismo: goblins com número terminado nele valem +4.
+- **Oferenda** (médio, novo, v23): No começo da rodada, cada lado perde 1 carta aleatória da mão (se tiver mais de 2).
+- **Presente de Grego** (médio, novo, v23): No começo da rodada, cada lado passa o maior goblin da mão para o outro.
+- **Imitação** (médio, novo, v23): Cada lado soma também o menor goblin que o outro jogou.
+- **Terremoto** (pesado, novo, v23): Na revelação, 1 goblin aleatório de cada jogada (de 2 ou mais) volta para a mão.
+- **Contrapeso** (médio, novo, v23): Quem começou a rodada com menos cartas na mão ganha +1 na soma por carta de diferença (até +5).
+- **Mãos Atadas** (leve, novo, v23): Ninguém descarta nesta rodada.
 
-**Monstro** (11):
+**Monstro** (20):
 
 - **Monstro Sonolento** (leve): O monstro vale −6 (mínimo 1).
 - **Monstro Enfurecido** (leve): O monstro vale +10.
@@ -1363,8 +1422,17 @@ Esta tabela traz os itens até a versão 16; os da versão 17 (equipáveis, carg
 - **Monstro Espelhado** (médio, novo): O alvo vira 50 menos o monstro.
 - **Monstro Crescente** (médio, novo): O monstro vale +2 para cada rodada da partida.
 - **Monstro Redondo** (leve, novo): O alvo vai para a dezena mais próxima.
+- **Monstro Carniceiro** (médio, novo, v23): O monstro vale +1 por carta nos dois cemitérios (até +10).
+- **Monstro Minguante** (médio, novo, v23): O monstro vale −2 por rodada da partida (mínimo 10).
+- **Monstro Inchado** (médio, novo, v23): O monstro vale metade a mais (arredondado).
+- **Monstro Murcho** (leve, novo, v23): O monstro vale metade, mais 10.
+- **Meia-Luz** (leve, novo, v23): Antes de jogar, você sabe a dezena do monstro.
+- **Monstro Morno** (leve, novo, v23): O monstro chega 5 mais perto de 25 (sem passar de 25).
+- **Monstro Extremo** (médio, novo, v23): O monstro fica 5 mais longe de 25 (25 vira 30).
+- **Monstro Trocado** (médio, novo, v23): Na revelação, o monstro troca pelo próximo do monte.
+- **Monstro Nervoso** (leve, novo, v23): Na revelação, o monstro muda de −2 a +2 (sorteio).
 
-**Disputa** (10):
+**Disputa** (20):
 
 - **Queda de Braço** (leve): Vence a maior soma. Ninguém crava.
 - **Esconde-Esconde** (leve): Vence a menor soma. Jogue pelo menos 2 goblins. Ninguém crava.
@@ -1376,8 +1444,18 @@ Esta tabela traz os itens até a versão 16; os da versão 17 (equipáveis, carg
 - **Estouro** (pesado, novo): Soma acima de 30 estoura e perde (os dois estouram: empate).
 - **Ímpar Manda** (médio, novo): Somas pares contam 2 mais longe do monstro.
 - **Pouco é Muito** (médio, novo): Quem jogar menos goblins tem margem ±2 e vence os empates.
+- **Tiro Curto** (médio, novo, v23): Ninguém tem margem nesta rodada.
+- **Mira Larga** (leve, novo, v23): Os dois lados têm margem de pelo menos ±1.
+- **Empate de Honra** (leve, novo, v23): Empate vai para quem jogou mais goblins.
+- **Mira no Alto** (leve, novo, v23): Empate vai para a maior soma.
+- **Preço Certo** (pesado, novo, v23): Quem passar do monstro perde para quem não passou.
+- **Quem Tem Mais** (médio, novo, v23): Quem jogar mais goblins tem margem ±2.
+- **Bandeira Hasteada** (médio, novo, v23): Sorteia uma cor: quem jogar goblin dela tem margem ±2.
+- **Virada** (médio, novo, v23): Quem começou a rodada com menos cartas na mão tem margem ±2.
+- **Mão Trêmula** (médio, novo, v23): Quem jogar 3 goblins ou mais conta 1 mais longe do monstro.
+- **Sorte de Principiante** (leve, novo, v23): Quem jogar 1 goblin só tem margem ±2.
 
-**Espólio** (10):
+**Espólio** (20):
 
 - **Banquete dos Vencedores** (médio): As cartas que o perdedor jogou vão para a mão do vencedor.
 - **Mercado Ambulante** (leve): No fim da rodada, os dois ganham 1 item.
@@ -1389,6 +1467,16 @@ Esta tabela traz os itens até a versão 16; os da versão 17 (equipáveis, carg
 - **Aposta Dobrada** (pesado, novo): Quem vencer a rodada elimina ou rouba o dobro.
 - **Cemitério Agitado** (leve, novo): Quem perder a rodada recupera 1 carta do próprio cemitério.
 - **Gorjeta do Covil** (leve, novo): Cravar dá 5 cobres; vencer por aproximação dá 1.
+- **Bolsa Furada** (médio, novo, v23): Quem perder a rodada perde 1 item aleatório.
+- **Achado no Chão** (leve, novo, v23): Se você cravar, ganha 1 item (se tiver vaga na Bolsa).
+- **Paga por Cabeça** (leve, novo, v23): Se você vencer a rodada, ganha 1 cobre por goblin que jogou.
+- **Resgate** (médio, novo, v23): Quem vencer a rodada recupera 1 carta do próprio cemitério.
+- **Pilhagem** (pesado, novo, v23): Vencer por aproximação também rouba 1 carta aleatória da mão do perdedor.
+- **Misericórdia** (leve, novo, v23): Vencer por aproximação não elimina cartas.
+- **Sem Piedade** (médio, novo, v23): Vencer por aproximação elimina 1 carta a mais.
+- **Volta por Cima** (leve, novo, v23): Quem perder a rodada compra 1 carta do monte.
+- **Caridade** (médio, novo, v23): Quem vencer a rodada dá 1 carta aleatória da mão para o perdedor.
+- **Gatuno** (médio, novo, v23): No fim da rodada, quem tiver mais cartas na mão perde 1.
 
 **Caos próprios dos chefes complexos** (10 cada):
 

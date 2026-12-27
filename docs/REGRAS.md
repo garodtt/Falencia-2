@@ -222,6 +222,7 @@ escolhe no Arsenal para começar a run (veja abaixo).
 | Amaldiçoado | Muito forte, mas com um custo escrito no próprio item. Pode ser de qualquer tipo. |
 
 Raridades: **comum**, **raro** e **lendário**. Lendários são raros de achar e mudam a run.
+São 100 itens para o jogador (versão 23), fora os itens só de chefe.
 
 ### Como um item entra no Arsenal
 
@@ -621,7 +622,7 @@ Bolsa: 5 vagas (6 / 8 / 10 com "Bolsa maior"). Itens com níveis aparecem como *
 Implementado na versão 19 (lista completa em [PROTOTIPO.md](PROTOTIPO.md#caos)).
 
 - **Uma camada só:** 1 Caos por rodada, a partir da 2ª rodada de cada partida (nada de clima da partida separado).
-- **Famílias:** Dinâmica (muda o jeito de jogar, cerca de 40%), Monstro, Disputa e Espólio (cerca de 20% cada).
+- **Famílias:** Dinâmica (muda o jeito de jogar, cerca de 40%), Monstro, Disputa e Espólio (cerca de 20% cada). São 100 Caos comuns (versão 23), fora os dos chefes complexos.
 - **Peso:** Leve, Médio e Pesado. Nas partidas 1 a 3 só saem Leves que não punem; até a 5, todos os Leves; Médios a partir da 6 e Pesados a partir da 15.
 - **Escolher entre 2:** às vezes saem 2 Caos para a próxima rodada; você escolhe, ou o rival escolhe quando estiver na frente nas cartas.
 - **Dois Caos ao mesmo tempo:** habilidade de alguns rivais e de todos os rivais das últimas regiões.
