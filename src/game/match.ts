@@ -154,6 +154,8 @@ export function startMatch() {
   R.silenced = false;
   // itens da partida anterior que ficaram pendurados
   R.fxRodada = [];
+  R.fxPartida = R.fxProx || [];
+  R.fxProx = [];
   R.presos = [];
   R.mandinga = false;
   R.cofre = false;
@@ -169,6 +171,7 @@ export function newRound() {
   R.round++;
   R.fxRodada = []; // itens usados na rodada anterior deixam de agir
   R.bussola = null;
+  R.caosV = {};
   R.chaos = R.next;
   R.next = null;
   R.chaos2 = R.next2 || null;
@@ -1003,7 +1006,18 @@ export function mkPack(n: number, boss?: number): Pack {
 }
 
 // texto do Caos com a cor sorteada da Festa
-export const chT = (k: string) =>
-  CHAOS[k].t + (k === 'festa' && R && R.festa != null ? ` Cor: ${COR[R.festa]}.` : '');
+export const chT = (k: string) => CHAOS[k].t + chExtra(k);
+// o que o Caos sorteou nesta rodada (cor, algarismo, dezena do monstro)
+function chExtra(k: string): string {
+  if (!R) return '';
+  const v = (R.caosV || {})[k];
+  if (k === 'festa' && R.festa != null) return ` Cor: ${COR[R.festa]}.`;
+  if (k === 'corproibida' && R.caosCor != null) return ` Cor: ${COR[R.caosCor]}.`;
+  if (v == null) return '';
+  if (k === 'hasteada') return ` Cor: ${COR[v]}.`;
+  if (k === 'finalsorte') return ` Algarismo: ${v}.`;
+  if (k === 'meialuz') return ` O monstro está entre ${v} e ${v + 9}.`;
+  return '';
+}
 // passiva do monstro, em palavras
 export const curseTxt = (c: number) => (c ? `${TRN[c]} = 0` : '');

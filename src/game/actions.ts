@@ -38,7 +38,7 @@ import {
   usesLeft,
 } from './meta.ts';
 import { calcular, disparar } from './efeitos.ts';
-import { copiaTemp, USAR } from './itensFx.ts';
+import { copiaTemp, ESCOLHE, USAR } from './itensFx.ts';
 import './rivalFx.ts';
 import './caosFx.ts';
 import './magiaFx.ts';
@@ -764,6 +764,12 @@ export const A = {
   paPick(v = ''): void {
     const i = R.grave.findIndex((g) => g.uid === v);
     R.hand.push(R.grave.splice(i, 1)[0]);
+    doneModal();
+  },
+  // v23: escolha na janela de um item novo ('peneira:uid')
+  itemEsc(v = ''): void {
+    const i = v.indexOf(':');
+    ESCOLHE[v.slice(0, i)]?.(v.slice(i + 1));
     doneModal();
   },
   ajuste(v = ''): void {

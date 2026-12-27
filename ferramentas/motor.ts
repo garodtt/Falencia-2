@@ -8,7 +8,7 @@ import { KINGS } from '../src/game/data/reis.ts';
 import { bolsaCap, canBuy, deckLimit, equipSlots, priceOf, usesLeft } from '../src/game/meta.ts';
 import { calcular } from '../src/game/efeitos.ts';
 import { resetUid } from '../src/game/rng.ts';
-import { evalBoth, maxPlay, minPlay } from '../src/game/rules.ts';
+import { evalBoth, maxPlay, minPlay, target } from '../src/game/rules.ts';
 import { precoBruxa } from '../src/game/run.ts';
 import { M, R, S, fresh, freshFlow, setM, setR, setS } from '../src/game/state.ts';
 import { seeded } from './robo.ts';
@@ -86,6 +86,7 @@ export function motorNovo(): Adaptador {
     S: () => S,
     M: () => M,
     evalBoth,
+    target,
     maxPlay,
     minPlay,
     precoBruxa,

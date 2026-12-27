@@ -301,6 +301,8 @@ export interface Run {
   unlocked: string[];
   mono: boolean;
   nextHand: number;
+  fxPartida?: string[]; // v23: itens de antes da partida que valem a partida toda (Mealheiro)
+  fxProx?: string[]; // v23: os que vão valer na próxima partida
   discTot: number;
   trail?: string[];
   nodes?: string[];
@@ -399,6 +401,7 @@ export interface Run {
   intim: boolean;
   leit: { n: number; lo: number; hi: number } | null;
   mutAdj?: number;
+  caosV?: Record<string, number>; // v23: números sorteados pelos Caos da rodada
   bruxa?: number;
   aries?: boolean;
 }

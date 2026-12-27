@@ -14,7 +14,7 @@ export interface Adaptador {
   R: () => Run | null;
   S: () => Flow;
   M: () => Meta;
-  evalBoth: () => { me: { dist: number }; rv: { dist: number } };
+  evalBoth: () => { me: { dist: number; sum: number }; rv: { dist: number } };
   maxPlay: () => number;
   minPlay: () => number;
   // o que os efeitos somam ou tiram da soma destes goblins (rival que mexe na sua soma, equipáveis)
@@ -22,6 +22,7 @@ export interface Adaptador {
   precoBruxa: (k: string) => number;
   ativasNovas: () => string[]; // v22: ativas das árvores com uso sobrando
   bolsaCap: () => number;
+  target?: () => number; // v23: o alvo da rodada (Pedra-Ímã)
   deckLimit: () => number;
   gorjMax: () => number;
   gorjCost: () => number;
@@ -84,7 +85,9 @@ const rnd = (n: number) => Math.floor(Math.random() * n);
 const EQUIP_PREF = [
   'trevo',
   'peixeira',
+  'viola',
   'caneco',
+  'estrela',
   'anel',
   'lenco',
   'ferraporta',
@@ -96,6 +99,14 @@ const EQUIP_PREF = [
   'sacola',
   'corvo',
   'bussola',
+  // a Sanfona e o Cinto (goblin a mais) deixam a busca de jogadas bem mais lenta: ficam no fim
+  'sanfona',
+  'cinto',
+  'gibao',
+  'canga',
+  'alpercata',
+  'candeeiro',
+  'bisaco',
 ];
 
 export function jogar(G: Adaptador, o: Opcoes): Resultado {
@@ -358,6 +369,12 @@ export function jogar(G: Adaptador, o: Opcoes): Resultado {
                 'buzios',
                 'espelho',
                 'lanterna',
+                // v23
+                'peneira',
+                'anzol',
+                'berrante',
+                'cartomante',
+                'vassoura',
               ].includes(b) &&
                 (R.rv.boss || Math.random() < 0.3))
             )
@@ -498,11 +515,32 @@ export function jogar(G: Adaptador, o: Opcoes): Resultado {
                   'sinete',
                   'livro',
                   'rede',
+                  'bigorna',
+                  'dado',
+                  'regua',
+                  'balanca',
+                  'pedraima',
                 ].includes(G.ib(k)) &&
                 (() => {
                   const b = G.ib(k);
-                  if (b === 'porrete' || b === 'pe' || b === 'funda') {
-                    const d = b === 'funda' ? 1 : (b === 'pe' ? -1 : 1) * (G.ilv(k) + 1);
+                  if (b === 'balanca') return e.me.dist === e.rv.dist;
+                  if (b === 'pedraima') {
+                    if (!G.target) return false;
+                    const T = G.target(),
+                      d = Math.sign(e.me.sum - T) * Math.min(G.ilv(k) + 1, Math.abs(e.me.sum - T));
+                    R.use.grito += d;
+                    const f = G.evalBoth();
+                    R.use.grito -= d;
+                    return f.me.dist - f.rv.dist < e.me.dist - e.rv.dist;
+                  }
+                  if (b === 'porrete' || b === 'pe' || b === 'funda' || b === 'bigorna') {
+                    const l = G.ilv(k);
+                    const d =
+                      b === 'funda'
+                        ? 1
+                        : b === 'bigorna'
+                          ? R.play.length * (l >= 3 ? 2 : 1) + (l === 2 ? 1 : 0)
+                          : (b === 'pe' ? -1 : 1) * (l + 1);
                     R.use.delta += d;
                     const x = G.evalBoth().me.dist < e.me.dist;
                     R.use.delta -= d;

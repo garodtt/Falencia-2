@@ -139,6 +139,11 @@ export function Sandbox() {
             <ItemCard k="lenco:2" />
             <ItemCard k="dente" />
             <ItemCard k="peixeira" />
+            <ItemCard k="peneira:2" />
+            <ItemCard k="cartomante:1:2" />
+            <ItemCard k="canga:3" />
+            <ItemCard k="olhovidro" />
+            <ItemCard k="sanfona" />
             <div
               data-sandbox-item-tip
               className="w-[260px] rounded-print border-2 border-line bg-paper text-small text-ink"
@@ -146,6 +151,8 @@ export function Sandbox() {
               <ItemTip k="chapeu:2" why="Só com o monstro acordado, depois de jogar." />
             </div>
             <ChaosCard k="festa" />
+            <ChaosCard k="precocerto" />
+            <ChaosCard k="vizinhos" />
             <MagicCard k="coringa" />
             <MagicCard k="crescente" />
             <MagicCard k="tempestade" />

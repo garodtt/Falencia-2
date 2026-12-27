@@ -182,7 +182,7 @@ degraus(
   'Colecionador',
   'Itens',
   (a) => `Ter ${a} itens desbloqueados no Arsenal.`,
-  [20, 40, 60, 75],
+  [25, 50, 75, 100],
   (m) => 16 + (m.ars || []).length,
   (i) => (i === 3 ? { verso: 'losangos' } : { ouro: 40 * (i + 1) }),
 );

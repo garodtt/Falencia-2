@@ -7,8 +7,9 @@
 // - REACAO: itens que agem sozinhos da Bolsa (Patuá).
 import { CHAOS } from './data/caos.ts';
 import { KINGS } from './data/reis.ts';
-import { IT, ib, ilv } from './data/itens.ts';
-import { newMonsters } from './cards.ts';
+import { IK, IT, ITEMS, ib, ilv } from './data/itens.ts';
+import { comNivel, desbloqueado, newMonsters } from './cards.ts';
+import { bolsaCap } from './meta.ts';
 import type { Efeito } from './efeitos.ts';
 import { registrarFonte } from './efeitos.ts';
 import { take } from './match.ts';
@@ -204,6 +205,96 @@ export const USAR: Record<string, Usar> = {
     log('Livro de Capa Preta: sua soma virou exatamente o alvo.');
     gastar();
   },
+  // ---------- v23: segunda leva ----------
+  bigorna: (l, gastar) => {
+    if (!R.play.length) return nao('Você não jogou goblins.');
+    R.use.delta += R.play.length * (l >= 3 ? 2 : 1) + (l === 2 ? 1 : 0);
+    gastar();
+  },
+  dado: (l, gastar) => {
+    const ns = shuf([-3, -2, -1, 0, 1, 2, 3])
+      .slice(0, l + 1)
+      .sort((a, b) => a - b);
+    S.modal = escolha(
+      'Dado Viciado',
+      ns.map((n) => ({
+        a: 'ajuste',
+        v: String(n),
+        label: n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0',
+      })),
+    );
+    S.modalAfter = gastar;
+  },
+  regua: (_l, gastar) => rodada('regua', gastar),
+  balanca: (_l, gastar) => rodada('balanca', gastar),
+  pedraima: (l, gastar) => {
+    const T = target(),
+      s = evalBoth().me.sum;
+    if (s === T) return nao('Sua soma já é o monstro.');
+    const passo = Math.min(l + 1, Math.abs(s - T));
+    R.use.grito += Math.sign(s - T) * passo;
+    log(`Pedra-Ímã: o monstro andou ${passo} na direção da sua soma.`);
+    gastar();
+  },
+  vassoura: (_l, gastar) => {
+    const n = R.hand.length;
+    if (!n) return nao('Sua mão está vazia.');
+    R.pile = shuf(R.pile.concat(R.hand));
+    R.hand = R.pile.splice(0, n);
+    log(`Vassoura de Piaçava: você trocou a mão inteira (${n} cartas).`);
+    gastar();
+  },
+  peneira: (l, gastar) => {
+    const k = Math.min(l + 2, R.pile.length);
+    if (!k) return nao('O monte acabou.');
+    S.modal = escolha(
+      'Peneira',
+      R.pile.slice(0, k).map((g) => ({ a: 'itemEsc', v: 'peneira:' + g.uid, card: g })),
+      'Qual goblin vem para a mão? Os outros ficam no monte.',
+    );
+    S.modalAfter = gastar;
+  },
+  anzol: (_l, gastar) => {
+    if (!R.hand.length || !R.rv.hand.length) return nao('Alguma das mãos está vazia.');
+    const meu = R.hand.splice(rnd(R.hand.length), 1)[0];
+    const dele = R.rv.hand.splice(rnd(R.rv.hand.length), 1)[0];
+    R.hand.push(dele);
+    R.rv.hand.push(meu);
+    log(`Anzol de Prata: você pescou um ${dele.v} e deu um ${meu.v} ao rival.`);
+    gastar();
+  },
+  berrante: (_l, gastar) => rodada('berrante', gastar),
+  cartomante: (_l, gastar) => {
+    if (!R.rvPre) {
+      rivalChoose();
+      R.rvPre = true;
+    }
+    const n = R.rvPlay.length;
+    toast(`Cartomante: o rival vai jogar ${n} goblin${n === 1 ? '' : 's'}.`);
+    log(`Baralho de Cartomante: o rival vai jogar ${n} goblin${n === 1 ? '' : 's'}.`);
+    gastar();
+  },
+  farnel: (l, gastar) => {
+    R.nextHand = (R.nextHand || 10) + l + 1;
+    toast(`Farnel: a próxima partida começa com ${R.nextHand} cartas na mão.`);
+    gastar();
+  },
+  mealheiro: (_l, gastar) => {
+    R.fxProx = (R.fxProx || []).concat('mealheiro');
+    toast('Mealheiro: nesta partida, cada rodada vencida dá +2 cobres.');
+    gastar();
+  },
+};
+
+// v23: o que acontece quando o jogador escolhe na janela de um item ('peneira:uid')
+export const ESCOLHE: Record<string, (v: string) => void> = {
+  peneira: (v) => {
+    const i = R.pile.findIndex((g) => g.uid === v);
+    if (i < 0) return;
+    const g = R.pile.splice(i, 1)[0];
+    R.hand.push(g);
+    log(`Peneira: o ${g.v} veio para a sua mão.`);
+  },
 };
 
 function rodada(id: string, gastar: () => void) {
@@ -238,6 +329,26 @@ const RODADA: Record<string, Omit<Efeito, 'id' | 'dono'>> = {
       r.win === 'me' && !r.exact ? { ...r, exact: true, txt: r.txt + 'Pacto: virou cravada! ' } : r,
   },
   polvora: { nome: 'Pólvora', calc: { elim: (_c, b) => b + 1 } },
+  // v23
+  regua: {
+    nome: 'Régua de Carpinteiro',
+    calc: { margem: (c, b) => (c.lado === 'me' ? Math.max(b, 2) : b) },
+  },
+  balanca: {
+    nome: 'Balança Torta',
+    resultado: (r) =>
+      r.win === 'tie'
+        ? { win: 'me', exact: false, txt: r.txt + 'Balança Torta: o empate é seu. ' }
+        : r,
+  },
+  berrante: {
+    nome: 'Berrante',
+    calc: { rvMaxJogar: (_c, b) => Math.min(b, 2), rvMinJogar: (_c, b) => Math.max(b, 2) },
+  },
+  mealheiro: {
+    nome: 'Mealheiro',
+    quando: { venceu: (c) => void (c.lado === 'me' && (R.coins += 2)) },
+  },
   rede: {
     nome: 'Rede de Pesca',
     quando: {
@@ -389,6 +500,116 @@ export const EQUIP: Record<string, (l: number) => Omit<Efeito, 'id' | 'dono'>> =
     calc: { roubo: (c, b) => (c.lado === 'me' ? b + 1 : b) },
     quando: { cravou: (c) => void (c.lado === 'me' && (R.coins += 3)) },
   }),
+  // ---------- v23 ----------
+  gibao: (l) => ({
+    nome: 'Gibão de Couro',
+    calc: {
+      roubo: (c, b) =>
+        c.lado !== 'rv'
+          ? b
+          : l === 1
+            ? Math.min(b, Math.max(1, b - 1))
+            : Math.max(0, b - (l >= 3 ? 2 : 1)),
+    },
+  }),
+  alpercata: (l) => ({
+    nome: 'Alpercata',
+    quando: {
+      descartou: () => {
+        if (usos('alpercata') >= l || !comprar(1)) return;
+        usou('alpercata');
+        log('Alpercata: você comprou 1 carta a mais.');
+      },
+    },
+  }),
+  canga: (l) => ({
+    nome: 'Canga de Boi',
+    calc: {
+      soma: (c, b) => {
+        if (c.lado !== 'me' || (c.cartas || R.play).length !== 2) return b;
+        if (l === 1) return b + 1;
+        const T = target();
+        const ds = l >= 3 ? [-2, -1, 1, 2] : [-1, 1];
+        return ds.map((d) => b + d).reduce((x, y) => (Math.abs(y - T) < Math.abs(x - T) ? y : x));
+      },
+    },
+  }),
+  candeeiro: (l) => {
+    const mostra = (n: number) => {
+      const vs = shuf(R.rv.hand.slice())
+        .slice(0, n)
+        .map((g) => g.v);
+      if (!vs.length) return;
+      log(`Candeeiro: o rival tem ${vs.join(' e ')} na mão.`);
+      toastQuiet(`Candeeiro: o rival tem ${vs.join(' e ')}.`);
+    };
+    return {
+      nome: 'Candeeiro',
+      quando: l >= 3 ? { inicioRodada: () => mostra(1) } : { inicioPartida: () => mostra(l) },
+    };
+  },
+  bisaco: (l) => ({
+    nome: 'Bisaco',
+    quando: {
+      fimPartida: (c) => {
+        if (!c.venceu) return;
+        const n = Math.min(R.hand.length, [4, 6, 8][l - 1]);
+        if (!n) return;
+        R.coins += n;
+        log(`Bisaco: +${n} cobres pelas cartas que sobraram.`);
+      },
+    },
+  }),
+  cinto: (l) => {
+    const atras = () => !!R.cnt && R.cnt.me < R.cnt.rv;
+    return {
+      nome: 'Cinto de Fivela',
+      calc: {
+        maxJogar: (_c, b) =>
+          l >= 3 || atras() || (l === 2 && !!R.cnt && R.cnt.me === R.cnt.rv) ? b + 1 : b,
+        soma: (c, b) => (l >= 3 && c.lado === 'me' && atras() ? b + 1 : b),
+      },
+    };
+  },
+  chifre: () => ({
+    nome: 'Chifre de Bode',
+    calc: { maxJogar: (_c, b) => b + 1, desc: () => 0 },
+  }),
+  olhovidro: () => ({
+    nome: 'Olho de Vidro',
+    quando: {
+      inicioRodada: () => {
+        if (R.chaos === 'nevoa') return;
+        R.use.peek = true;
+        R.rvUse.peek = true;
+      },
+    },
+  }),
+  sapo: () => ({ nome: 'Sapo de Boca Costurada', calc: { semItens: () => 1 } }),
+  viola: () => ({
+    nome: 'Viola de Repentista',
+    resultado: (r) =>
+      r.win === 'me' && !r.exact && Math.random() < 1 / 3
+        ? { ...r, exact: true, txt: r.txt + 'Viola de Repentista: virou cravada! ' }
+        : r,
+  }),
+  sanfona: () => ({
+    nome: 'Sanfona de Oito Baixos',
+    calc: { maxJogar: (_c, b) => b + 1, desc: (_c, b) => b + 1 },
+  }),
+  estrela: () => ({
+    nome: 'Estrela de Couro',
+    quando: {
+      inicioPartida: () => {
+        if (R.items.length >= bolsaCap()) return;
+        const pool = IK.filter((k) => !ITEMS[k].rare && !ITEMS[k].tipo && desbloqueado(k));
+        if (!pool.length) return;
+        const k = comNivel(pool[rnd(pool.length)]);
+        R.items.push(k);
+        log(`Estrela de Couro: ${IT(k).n} entrou na sua Bolsa.`);
+      },
+    },
+  }),
 };
 
 // ---------- itens que agem sozinhos da Bolsa ----------
@@ -435,6 +656,10 @@ registrarFonte(() => {
   for (const id of R.fxRodada || []) {
     const e = RODADA[id];
     if (e) out.push({ id, dono: 'me', ...e });
+  }
+  for (const id of R.fxPartida || []) {
+    const e = RODADA[id];
+    if (e) out.push({ id: 'p_' + id, dono: 'me', ...e });
   }
   for (const x of R.items || []) {
     const e = REACAO[ib(x)];

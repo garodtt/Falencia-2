@@ -27,7 +27,7 @@ import {
   sortearChefes,
   valeDupla,
 } from '../src/game/rival.ts';
-import { BOSSB, BOSSC } from '../src/game/data/rivais.ts';
+import { BOSSB, BOSSC, RIV } from '../src/game/data/rivais.ts';
 import { CHAOS, CK, caosDoChefe } from '../src/game/data/caos.ts';
 import { MAG, MK } from '../src/game/data/magias.ts';
 import { CONQ } from '../src/game/data/conquistas.ts';
@@ -45,7 +45,8 @@ import { nextChaos2 } from '../src/game/rival.ts';
 import { minPlay } from '../src/game/rules.ts';
 import { evalSide, options } from '../src/game/rules.ts';
 import { cobrarDivida, darItem, goldOf, isStop, mkShop } from '../src/game/run.ts';
-import { ITENS_BASE } from '../src/game/data/itens.ts';
+import { ITEMS, ITENS_BASE } from '../src/game/data/itens.ts';
+import { caosTemEfeito } from '../src/game/caosFx.ts';
 import { comNivel } from '../src/game/cards.ts';
 import { ajustarResultado } from '../src/game/efeitos.ts';
 import { newMonsters } from '../src/game/cards.ts';
@@ -162,10 +163,11 @@ void test('chefes: a cada 5 partidas; complexo a cada 10; o Rei Falido na 50', (
 
 void test('rival da partida 1 tem 7 cartas; da 21 em diante ganha margem ±1', () => {
   assert.equal(buildRival(1).hand.length, 7);
-  // (os Trolls da Caverna têm a margem como poder próprio; a região é que dá a todos)
+  // (Trolls da Caverna e Gigantes da Colina têm a margem como poder próprio; a região é que dá
+  // a todos)
+  const proprio = (n?: string) => !!RIV.find((x) => x.n === n)?.pows.includes('trolls');
   let r19 = buildRival(19);
-  while (r19.n === 'Trolls da Caverna' || (r19.par && r19.par.n === 'Trolls da Caverna'))
-    r19 = buildRival(19);
+  while (proprio(r19.n) || proprio(r19.par?.n)) r19 = buildRival(19);
   assert.ok(!r19.pows.includes('trolls'));
   assert.ok(buildRival(22).pows.includes('trolls'));
   assert.ok(buildRival(17).pows.includes('escudeiros'));
@@ -861,4 +863,96 @@ void test('v22: cada partida jogada com o rei dá 1 de maestria', () => {
   runMin({ rv: { n: 'X', pows: [], boss: 0 } as unknown as Run['rv'] } as Partial<Run>);
   disparar('fimPartida', { lado: 'me', venceu: false });
   assert.equal(M.xp[1], 4);
+});
+
+void test('v23: 100 itens do jogador sem nome repetido; 100 Caos comuns sem nome repetido', () => {
+  const its = Object.keys(ITEMS).filter((k) => !ITEMS[k].chefe);
+  assert.equal(its.length, 100);
+  assert.equal(new Set(its.map((k) => ITEMS[k].n)).size, its.length, 'nomes de item repetidos');
+  for (const k of its.filter(
+    (x) => ITEMS[x].tipo === 'equip' && !ITEMS[x].maldito && !ITEMS[x].rare,
+  ))
+    assert.equal(ITEMS[k].lv?.length, 3, `${k}: equipável comum tem 3 níveis`);
+  assert.equal(CK.length, 100);
+  assert.equal(new Set(CK.map((k) => CHAOS[k].n)).size, CK.length, 'nomes de Caos repetidos');
+  for (const k of CK.filter((x) => CHAOS[x].fx))
+    assert.ok(caosTemEfeito(k), `${k}: Caos com fx sem efeito em caosFx.ts`);
+});
+
+void test('v23: Bigorna soma 1 por goblin; Balança dá o empate; Régua alarga a margem', () => {
+  runMin({
+    ph: 'acordado',
+    items: ['bigorna', 'balanca', 'regua'],
+    play: [gob(3), gob(4)],
+    log: [],
+    fxRodada: [],
+  } as unknown as Partial<Run>);
+  A.item('0');
+  assert.equal(R.use.delta, 2);
+  A.item('0');
+  assert.equal(ajustarResultado({ win: 'tie', exact: false, txt: '' }).win, 'me');
+  A.item('0');
+  assert.equal(calcular('margem', { lado: 'me' }, 0), 2);
+  assert.equal(calcular('margem', { lado: 'rv' }, 0), 0, 'a Régua é só sua');
+});
+
+void test('v23: Peneira mostra o topo do monte e traz a carta escolhida', () => {
+  const p = [5, 9, 13, 17].map((v, i) => ({ ...gob(v), uid: 'p' + i }));
+  runMin({
+    ph: 'dormindo',
+    items: ['peneira'],
+    pile: p.slice(),
+    hand: [],
+    log: [],
+  } as unknown as Partial<Run>);
+  A.item('0');
+  assert.equal(S.modal?.choices?.length, 3);
+  A.itemEsc('peneira:' + p[1].uid);
+  assert.deepEqual(
+    R.hand.map((g) => g.v),
+    [9],
+  );
+  assert.equal(R.pile.length, 3);
+  assert.deepEqual(R.items, [], 'gastou o item');
+});
+
+void test('v23: equipáveis novos: Gibão segura o roubo, Chifre troca descartes por goblin, Sapo cala os dois', () => {
+  runMin({ equip: ['gibao'], items: [] } as unknown as Partial<Run>);
+  assert.equal(calcular('roubo', { lado: 'rv' }, 2), 1);
+  assert.equal(calcular('roubo', { lado: 'rv' }, 1), 1, 'nível I: pelo menos 1');
+  assert.equal(calcular('roubo', { lado: 'me' }, 2), 2);
+  runMin({ equip: ['chifre'], items: [] } as unknown as Partial<Run>);
+  assert.equal(calcular('maxJogar', { lado: 'me' }, 3), 4);
+  assert.equal(calcular('desc', { lado: 'me' }, 2), 0);
+  runMin({ equip: ['sapo'], items: [] } as unknown as Partial<Run>);
+  assert.equal(calcular('semItens', { lado: 'me' }, 0), 1);
+  assert.equal(calcular('semItens', { lado: 'rv' }, 0), 1);
+});
+
+void test('v23: Mealheiro vale a partida toda e só na partida seguinte ao uso', () => {
+  runMin({ items: ['mealheiro'], coins: 0, log: [] } as unknown as Partial<Run>);
+  S.scr = 'aposta';
+  A.item('0');
+  assert.deepEqual(R.fxProx, ['mealheiro']);
+  R.fxPartida = R.fxProx!;
+  R.fxProx = [];
+  disparar('venceu', { lado: 'me' });
+  assert.equal(R.coins, 2);
+  S.scr = 'mesa';
+});
+
+void test('v23: Caos novos: Dia dos Pares, Preço Certo, Monstro Morno e Mãos Atadas', () => {
+  runMin({ chaos: 'pares' } as unknown as Partial<Run>);
+  assert.equal(calcular('soma', { lado: 'rv', cartas: [gob(4), gob(7), gob(10)] }, 21), 25);
+  runMin({
+    chaos: 'precocerto',
+    mon: { v: 20, ts: [], curse: 0 },
+    play: [gob(15), gob(6)],
+    rvPlay: [gob(10), gob(7)],
+  } as unknown as Partial<Run>);
+  assert.equal(ajustarResultado({ win: 'me', exact: false, txt: '' }).win, 'rv');
+  runMin({ chaos: 'morno', mon: { v: 38, ts: [], curse: 0 } } as unknown as Partial<Run>);
+  assert.equal(baseTarget(), 33);
+  runMin({ chaos: 'atadas', disc: 3 } as unknown as Partial<Run>);
+  assert.equal(calcular('descRodada', { lado: 'me' }, 3), 0);
 });
