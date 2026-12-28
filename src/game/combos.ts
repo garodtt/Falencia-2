@@ -41,7 +41,7 @@ export const COMBOS: Record<string, Combo> = {
     n: 'Gêmeos',
     p: 100,
     c: '4+ goblins com o mesmo número',
-    t: 'Jogar 2 ou mais goblins de mesmo número juntos dá +2 na soma.',
+    t: 'Jogar 2 ou mais goblins de mesmo número juntos dá ±2 na soma.',
     ok: (d) => {
       const m: Record<number, number> = {};
       d.forEach((g) => (m[g.v] = (m[g.v] || 0) + 1));

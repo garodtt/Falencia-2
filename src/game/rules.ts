@@ -85,29 +85,35 @@ export function options(g: Card, ctx: Ctx, anul: Set<Card>) {
         ? 2 * lv(x)
         : x === 'leveza'
           ? -2 * lv(x)
-          : x === 'faisca'
-            ? R && R.round === 1
-              ? 3
+          : x === 'sombra'
+            ? ctx.T > 30
+              ? -3
               : 0
-            : x === 'sombra'
-              ? ctx.T > 30
-                ? -3
-                : 0
-              : x === 'dragao'
-                ? 5
-                : 0),
+            : 0),
     0,
   );
-  if (hasM(g, 'tocha') && ctx.ts && ctx.ts.includes(g.c)) m += 2;
-  if (hasM(g, 'pavio') && ctx.side === 'me' && R.lostPrev) m += 3;
   if (ctx.chaos === 'festa' && g.c === R.festa) m += 3;
+  return o.map((x) => x + m);
+}
+
+// v23.2: o bônus ±N de um goblin (Magias e habilidades que antes eram só +N): o jogo usa +N ou
+// −N na soma, o que deixar mais perto do alvo. Goblin que vale 0 (anulado, amaldiçoado) não dá.
+export function flexCarta(g: Card, ctx: Ctx, anul: Set<Card>) {
+  if (anul.has(g)) return 0;
+  if (ctx.side === 'rv' && R && R.use && R.use.marca === g.v && R.ph !== 'dormindo') return 0;
+  if (ctx.curse && traits(g) & ctx.curse) return 0;
+  let f = 0;
+  if (hasM(g, 'faisca') && R && R.round === 1) f += 3;
+  if (hasM(g, 'dragao')) f += 5;
+  if (hasM(g, 'tocha') && ctx.ts && ctx.ts.includes(g.c)) f += 2;
+  if (hasM(g, 'pavio') && ctx.side === 'me' && R.lostPrev) f += 3;
   if (ctx.side === 'me' && g.c === 0) {
     const l = tl('v_sang');
-    if (l === 1 && R.lostPrev) m += 1;
-    if (l === 2) m += 1;
-    if (l === 3) m += R.lostPrev ? 2 : 1;
+    if (l === 1 && R.lostPrev) f += 1;
+    if (l === 2) f += 1;
+    if (l === 3) f += R.lostPrev ? 2 : 1;
   }
-  return o.map((x) => x + m);
+  return f;
 }
 
 // quanto a soma pode errar e ainda contar como exata
@@ -172,6 +178,19 @@ export function evalSide(
   const opts = cards.map((g) => options(g, { ...ctx, side }, anul));
   const T = ctx.T;
   const margin = marginOf(cards, ctx, side);
+  // v23.2: os bônus ±N de todo mundo (Magias, árvores, combos, equipáveis) somados num só
+  let flex = 0;
+  cards.forEach((g) => {
+    if (!anul.has(g) && !(ctx.curse && traits(g) & ctx.curse)) {
+      if (hasM(g, 'bando')) flex += cards.filter((h) => h !== g && h.c === g.c).length;
+      if (hasM(g, 'parp') && cards.some((h) => h !== g && h.v === g.v)) flex += 3;
+      flex += cards.filter((h) => h !== g && hasM(h, 'maestro')).length;
+    }
+    flex += flexCarta(g, { ...ctx, side }, anul);
+  });
+  if (side === 'me' && cmbOn('gemeos') && new Set(cards.map((g) => g.v)).size < cards.length)
+    flex += 2;
+  flex = Math.max(0, calcular('flex', { lado: side, cartas: cards }, flex));
   const score = (s: number) => {
     if (ctx.chaos === 'maior') return -s;
     if (ctx.chaos === 'menor') return s;
@@ -202,19 +221,16 @@ export function evalSide(
       let x = v;
       const g = cards[i];
       if (hasM(g, 'solit') && cards.length === 1) x *= 2;
-      if (hasM(g, 'bando')) x += cards.filter((h) => h !== g && h.c === g.c).length;
-      if (hasM(g, 'parp') && cards.some((h) => h !== g && h.v === g.v)) x += 3;
-      x += cards.filter((h) => h !== g && hasM(h, 'maestro')).length;
       if (ctx.chaos === 'tropa' && cards.some((h) => h !== g && h.c === g.c)) x += 2;
       xs.push(x);
       s += x;
     });
     s += delta;
-    if (side === 'me' && cmbOn('gemeos') && new Set(cards.map((g) => g.v)).size < cards.length)
-      s += 2;
     s = calcular('soma', { lado: side, cartas: cards }, s);
-    const sc = score(s);
-    if (!best || sc < best.sc) best = { sc, s, xs };
+    for (const f of flex ? [s + flex, s - flex] : [s]) {
+      const sc = score(f);
+      if (!best || sc < best.sc) best = { sc, s: f, xs };
+    }
   }
   const b = best || { sc: 0, s: delta, xs: [] };
   const raw = Math.abs(b.s - T);

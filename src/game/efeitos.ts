@@ -31,6 +31,7 @@ export type Gancho =
 // valores que um efeito pode ajustar (cada um recebe o valor base e devolve o novo)
 export type Calculo =
   | 'soma' // soma final de um lado na rodada
+  | 'flex' // v23.2: bônus ±N de um lado: o jogo usa +N ou −N, o que deixar mais perto do alvo
   | 'margem' // margem de um lado
   | 'roubo' // cartas roubadas ao cravar (antes do teto)
   | 'elim' // cartas eliminadas ao vencer por aproximação (antes do teto)

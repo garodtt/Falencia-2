@@ -1115,9 +1115,9 @@ export const TSK: Record<string, SkillNode> = {
     n: 'Sangue Quente',
     tp: 'Passiva',
     lv: [
-      'Goblins Vermelhos +1 se você perdeu a rodada anterior',
-      '+1 sempre',
-      '+2 se você perdeu a anterior, senão +1',
+      'Goblins Vermelhos ±1 se você perdeu a rodada anterior',
+      '±1 sempre',
+      '±2 se você perdeu a anterior, senão ±1',
     ],
     p: [25, 45, 70],
     tier: 1,

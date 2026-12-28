@@ -62,6 +62,7 @@ O baralho é separado do rei e do território: jogando com o rei Vermelho, você
 
 - **Combo de cor:** quanto mais goblins da mesma cor no baralho, maior o bônus. Um baralho todo de uma cor é o combo máximo.
 - **Magias:** tudo o que muda como um goblin funciona (margem maior, virar coringa, fazer o rival ter −2, não poder ser roubado...) é Magia, presa no slot da carta.
+- **Bônus ±N (versão 23.2):** bônus de soma de Magias, árvores e equipáveis são ±N: o jogo usa +N ou −N, o que deixar a soma mais perto do monstro. Assim o bônus serve também contra monstro baixo.
 - **Itens:** o que afeta o rival, o ritmo do jogo ou a sua run (espiar o monstro, mão maior, mais descartes, tirar a habilidade do rival, impedir uma jogada) continua sendo item, guardado na Bolsa.
 
 | Combo (sugestão) | Goblins da mesma cor | Bônus                                                                                   |

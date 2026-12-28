@@ -42,16 +42,11 @@ function bonusSoma(c: Contexto): number {
   if (!cs.length) return 0;
   const l = c.lado;
   let b = 0;
-  const nCaos = R.chaos ? 1 : 0;
   const maior = Math.max(...cs.map((g) => g.v));
   for (const g of cs) {
     for (const k of g.mg || []) {
       if (!MAG[k] || !MAG[k].fx) continue;
-      const L = lv(g, k);
       switch (k) {
-        case 'saideira':
-          if (l === 'me' && R.hand.length === 0) b += 5;
-          break;
         case 'crescente':
         case 'fome':
         case 'veterano':
@@ -78,6 +73,41 @@ function bonusSoma(c: Contexto): number {
         case 'colosso':
           b += 20 - g.v;
           break;
+        case 'dobradinha':
+          if (cs.some((x) => x !== g && x.v === g.v)) b += 2 * g.v;
+          break;
+        case 'egoista':
+          b += g.v - cs.filter((x) => x !== g).reduce((a, x) => a + x.v, 0);
+          break;
+      }
+    }
+  }
+  // Magias da outra jogada que tiram da sua soma
+  for (const g of outra(l)) {
+    if (hasM(g, 'pedra')) b -= cs.length * lv(g, 'pedra');
+    if (hasM(g, 'tempestade')) b -= 2;
+  }
+  if (outra(l).some((g) => hasM(g, 'tropeco'))) b -= Math.ceil(maior / 2);
+  return b;
+}
+
+// v23.2: as Magias de bônus fixo (+N) viraram ±N: o jogo usa +N ou −N, o que deixar mais perto
+// do alvo (calc 'flex', resolvido em rules.ts)
+function flexSoma(c: Contexto): number {
+  const cs = c.cartas || [];
+  if (!cs.length) return 0;
+  const l = c.lado;
+  let b = 0;
+  const nCaos = R.chaos ? 1 : 0;
+  const maior = Math.max(...cs.map((g) => g.v));
+  for (const g of cs) {
+    for (const k of g.mg || []) {
+      if (!MAG[k] || !MAG[k].fx) continue;
+      const L = lv(g, k);
+      switch (k) {
+        case 'saideira':
+          if (l === 'me' && R.hand.length === 0) b += 5;
+          break;
         case 'gemeas':
           if (comM(cs, 'gemeas').length > 1) b += 3 * L;
           break;
@@ -91,9 +121,6 @@ function bonusSoma(c: Contexto): number {
         }
         case 'contraste':
           if (cs.length > 1 && new Set(cs.map((x) => x.c)).size === cs.length) b += 3;
-          break;
-        case 'dobradinha':
-          if (cs.some((x) => x !== g && x.v === g.v)) b += 2 * g.v;
           break;
         case 'tempestade':
           b += 4;
@@ -141,9 +168,6 @@ function bonusSoma(c: Contexto): number {
         case 'fragil':
           b += 4;
           break;
-        case 'egoista':
-          b += g.v - cs.filter((x) => x !== g).reduce((a, x) => a + x.v, 0);
-          break;
         case 'barulhento':
           b += 3;
           break;
@@ -153,14 +177,8 @@ function bonusSoma(c: Contexto): number {
       }
     }
   }
-  // Mascote na mão: toda jogada ganha +1 (até +2)
+  // Mascote na mão: toda jogada ganha ±1 (até ±2)
   if (l === 'me') b += Math.min(2, comM(R.hand, 'mascote').length);
-  // Magias da outra jogada que tiram da sua soma
-  for (const g of outra(l)) {
-    if (hasM(g, 'pedra')) b -= cs.length * lv(g, 'pedra');
-    if (hasM(g, 'tempestade')) b -= 2;
-  }
-  if (outra(l).some((g) => hasM(g, 'tropeco'))) b -= Math.ceil(maior / 2);
   return b;
 }
 
@@ -170,6 +188,7 @@ const MAGIAS: Efeito = {
   dono: 'mesa',
   calc: {
     soma: (c, b) => b + bonusSoma(c),
+    flex: (c, b) => b + flexSoma(c),
     margem: (c, b) => {
       if (outra(c.lado).some((g) => hasM(g, 'confusao'))) return 0;
       if ((c.cartas || []).some((g) => hasM(g, 'coroa'))) return Math.max(b, 1);

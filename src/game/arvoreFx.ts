@@ -145,15 +145,16 @@ function efeitoDo(id: string, l: number): Efeito {
     const v = (i: number) => nv(a[i], L);
     const s = (i: number) => String(a[i] ?? '');
     switch (t) {
+      // v23.2: bônus de soma das árvores são ±N (o jogo escolhe o sinal melhor)
       case 'somaCor':
-        somar('soma', (x, b) =>
+        somar('flex', (x, b) =>
           x.lado === 'me'
             ? b + v(1) * (x.cartas || []).filter((g) => g.c === v(0) && cond(s(2), x, g)).length
             : b,
         );
         break;
       case 'somaTodos':
-        somar('soma', (x, b) =>
+        somar('flex', (x, b) =>
           x.lado === 'me' && (x.cartas || []).length && cond(s(1), x) ? b + v(0) : b,
         );
         break;
@@ -236,7 +237,7 @@ function efeitoDo(id: string, l: number): Efeito {
         );
         break;
       case 'bestChefe':
-        somar('soma', (x, b) =>
+        somar('flex', (x, b) =>
           x.lado === 'me' &&
           (x.cartas || []).length &&
           R.rv.boss &&
@@ -319,7 +320,7 @@ const RODADA: Efeito = {
   calc: {
     rvMaxJogar: (_x, b) => ((R.fxRodada || []).includes('ar_rvmax2') ? Math.min(b, 2) : b),
     semItens: (x, b) => (x.lado === 'rv' && (R.fxRodada || []).includes('ar_silencio') ? 1 : b),
-    soma: (x, b) =>
+    flex: (x, b) =>
       x.lado === 'me' && M.rei != null && (R.fxRodada || []).includes('ar_correi')
         ? b + 2 * (x.cartas || []).filter((g) => g.c === KINGS[M.rei!].cor).length
         : b,

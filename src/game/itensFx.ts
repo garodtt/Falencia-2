@@ -373,12 +373,12 @@ export const EQUIP: Record<string, (l: number) => Omit<Efeito, 'id' | 'dono'>> =
   bornal: (l) => ({ nome: 'Bornal', calc: { desc: (_c, b) => b + l } }),
   botas: (l) => ({
     nome: 'Botas de Ferro',
-    calc: { soma: (c, b) => (c.lado === 'me' && R.play.length >= 3 ? b + l : b) },
+    calc: { flex: (c, b) => (c.lado === 'me' && R.play.length >= 3 ? b + l : b) },
   }),
   lenco: (l) => ({
     nome: 'Lenço do Reino',
     calc: {
-      soma: (c, b) => {
+      flex: (c, b) => {
         if (c.lado !== 'me') return b;
         const da = R.play.filter((g) => g.c === corRei()).length;
         const so = l >= 2 && R.play.length === 1 && R.play[0].c !== corRei() ? 1 : 0;
@@ -457,7 +457,7 @@ export const EQUIP: Record<string, (l: number) => Omit<Efeito, 'id' | 'dono'>> =
   }),
   dente: () => ({
     nome: 'Dente de Lobisomem',
-    calc: { soma: (c, b) => (c.lado === 'me' ? b + 2 : b) },
+    calc: { flex: (c, b) => (c.lado === 'me' ? b + 2 : b) },
     quando: {
       perdeu: (c) => {
         if (c.lado !== 'me' || !R.hand.length) return;
@@ -567,7 +567,7 @@ export const EQUIP: Record<string, (l: number) => Omit<Efeito, 'id' | 'dono'>> =
       calc: {
         maxJogar: (_c, b) =>
           l >= 3 || atras() || (l === 2 && !!R.cnt && R.cnt.me === R.cnt.rv) ? b + 1 : b,
-        soma: (c, b) => (l >= 3 && c.lado === 'me' && atras() ? b + 1 : b),
+        flex: (c, b) => (l >= 3 && c.lado === 'me' && atras() ? b + 1 : b),
       },
     };
   },

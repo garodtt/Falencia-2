@@ -104,6 +104,10 @@ export function Regras() {
             com Magia. Básica 0, Escassa 1, Rara 2, Épica 3, Lendária 5.
           </span>
           <span>
+            <b>±N</b> (Magias, árvores, equipáveis): o jogo usa +N ou −N na soma, o que deixar mais
+            perto do monstro.
+          </span>
+          <span>
             <b>Características</b> no rodapé. Itens e passivas de monstro olham para elas:
           </span>
           <span className="flex flex-wrap gap-x-3 gap-y-1">

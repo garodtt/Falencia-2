@@ -34,7 +34,7 @@ import { conta, encontro, facanha, novo } from './conquistas.ts';
 import { efValor } from './arvoreFx.ts';
 import { combo, ctxNow, evalBoth, evalSide, pw, target } from './rules.ts';
 import { finishRun } from './run.ts';
-import { M, R, S, render, save, toast } from './state.ts';
+import { M, R, S, render, save, toast, toastQuiet } from './state.ts';
 import type { Card, Outcome, Pack, PackOpt } from './types.ts';
 
 export function startMatch() {
@@ -209,14 +209,6 @@ export function newRound() {
       R.log.unshift('Fotossíntese: você comprou 1 carta do monte.');
     }
   }
-  {
-    const si = R.items.findIndex((x) => ib(x) === 'sino');
-    if (si >= 0 && R.rvUse.peek && !R.use.peek && R.chaos !== 'nevoa') {
-      R.items.splice(si, 1);
-      R.use.peek = true;
-      R.log.unshift('Sino de Alarme: o rival espiou, e você viu o monstro também.');
-    }
-  }
   R.festa = R.chaos === 'festa' ? rnd(4) : null;
   if (R.festa != null) R.log.unshift(`Festa do Território: goblins ${COR[R.festa]}s valem +3.`);
   if (R.chaos === 'lua') R.use.peek = true;
@@ -304,7 +296,19 @@ export function newRound() {
     R.leit = { n: R.rvPlay.length, lo: sm + off - 3, hi: sm + off + 3 };
   } else R.leit = null;
   disparar('inicioRodada', { lado: 'me' });
+  sinoDeAlarme();
   render();
+}
+
+// Sino de Alarme: o rival espiou, você vê também. Confere no fim do começo da rodada, depois de
+// tudo o que faz o rival espiar (poderes, chefes, itens dele, efeitos com gatilho)
+export function sinoDeAlarme() {
+  const si = R.items.findIndex((x) => ib(x) === 'sino');
+  if (si < 0 || !R.rvUse.peek || R.use.peek || R.chaos === 'nevoa') return;
+  R.items.splice(si, 1);
+  R.use.peek = true;
+  R.log.unshift('Sino de Alarme: o rival espiou, e você viu o monstro também.');
+  toastQuiet('Sino de Alarme: o rival espiou, e você viu o monstro também.');
 }
 
 // ---------- resolver a rodada ----------
@@ -826,6 +830,9 @@ function applyRound(win: Outcome['win'], exact: boolean, txt: string) {
   R.lastMySum = evalBoth().me.sum;
   R.minhasSomas = (R.minhasSomas || []).concat(R.lastMySum).slice(-6);
   // efeitos com gatilho (equipáveis, Magias, Caos, rivais novos): ainda dentro do teto da rodada
+  // v23.2: o que esses efeitos escrevem no histórico entra também no texto do resultado, para o
+  // jogador ver (Brasa Viva, Mealheiro, Caos de espólio...)
+  const nLog = R.log.length;
   if (win === 'me' || win === 'rv') {
     const perdedor = win === 'me' ? 'rv' : 'me';
     disparar('venceu', { lado: win, exato: exact });
@@ -833,6 +840,13 @@ function applyRound(win: Outcome['win'], exact: boolean, txt: string) {
     disparar('perdeu', { lado: perdedor, exato: exact });
   }
   disparar('fimRodada', { lado: 'me', exato: exact });
+  if (R.log.length > nLog)
+    txt +=
+      ' ' +
+      R.log
+        .splice(0, R.log.length - nLog)
+        .reverse()
+        .join(' ');
   R.lostPrev = win === 'rv';
   if (R.tetoBateu) txt += ` (Teto da rodada: no máximo ${R.teto} cartas.)`;
   fimRodadaDupla();

@@ -34,7 +34,7 @@ const ATIVA: Record<string, string> = {
   recupera: '1 carta do seu cemitério volta para a mão',
   silencio: 'o rival não usa itens nesta rodada',
   atordoa: 'o rival fica atordoado nesta rodada (joga 1 goblin, sem itens)',
-  corRei: 'seus goblins da cor do rei valem +2 nesta rodada',
+  corRei: 'seus goblins da cor do rei valem ±2 nesta rodada',
 };
 
 // valor do nível l (0 = primeiro) de um número que pode ser lista
@@ -52,9 +52,9 @@ export function textoEf(e: Ef, l: number): string {
   const s = (i: number) => String(a[i] ?? '');
   switch (t) {
     case 'somaCor':
-      return `Seus goblins ${COR_N[v(0)]} valem +${v(1)}${COND[s(2)]}`;
+      return `Seus goblins ${COR_N[v(0)]} valem ±${v(1)}${COND[s(2)]}`;
     case 'somaTodos':
-      return `Toda jogada sua ganha +${v(0)}${COND[s(1)]}`;
+      return `Toda jogada sua ganha ±${v(0)}${COND[s(1)]}`;
     case 'margem':
       return `Margem ±${v(0)}${COND[s(1)]}`;
     case 'cobre':
@@ -84,7 +84,7 @@ export function textoEf(e: Ef, l: number): string {
     case 'bestMargem':
       return `Margem ±${v(0)} contra rivais que já estão no seu bestiário`;
     case 'bestChefe':
-      return `+${v(0)} na soma contra chefes que você já derrotou`;
+      return `±${v(0)} na soma contra chefes que você já derrotou`;
     case 'duplaMenos':
       return `Contra duplas, o parceiro começa com ${v(0)} cartas a menos`;
     case 'espiaChance':

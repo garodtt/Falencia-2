@@ -106,6 +106,14 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 | Rei Olho-de-Vidro    | Azul     | **Lente de Vidro:** margem ±1 sempre; ±2 com monstro Azul                                                                                                                     |
 | Rainha Dente-de-Ouro | Amarelo  | **Mercadora:** +2 moedas por partida vencida, 20% de desconto na loja do caminho e Gorjeta: depois da revelação, paga 2 moedas da run para mudar a soma em ±1 (1× por rodada) |
 
+## Mudanças da versão 23.2 (bônus ±N e correções)
+
+- **Bônus ±N:** os bônus fixos de soma que só subiam viraram ±N: o jogo usa +N ou −N, o que deixar a soma mais perto do monstro (cálculo novo `flex` em `efeitos.ts`, resolvido em `evalSide`). Com monstros baixos, +N empurrava para longe; agora o bônus ajuda dos dois lados. Entram: as habilidades de soma das árvores (modelos `somaCor`, `somaTodos`, `bestChefe`, a ativa "goblins da cor do rei" e Sangue Quente), o combo Gêmeos, os equipáveis Botas de Ferro, Lenço do Reino, Dente de Lobisomem e Cinto de Fivela (nível III), e 31 Magias de bônus fixo (Dragão, Faísca, Tocha, Pavio Curto, Bando, Par Perfeito, Maestro, Almas Gêmeas, Trinca, Escadinha, Contraste, Tempestade, Pé Firme, Sangue Frio, Cabeçudo, Noturno, Diurno, Caçula, Barrigudo, Tesoureiro, Nômade, Caça-Chefe, Duelista, Contador, Pacto de Sangue, Ganância, Frágil, Barulhento, Coroa do Rei, Saideira e Mascote). Força e Leveza continuam só para cima e só para baixo (são o par de escolha), e os Caos continuam como estão.
+- **Sino de Alarme:** conferia a espiada do rival cedo demais na rodada (antes dos poderes, chefes e itens dele) e quase nunca tocava. Agora confere no fim do começo da rodada e avisa na tela.
+- **Efeitos com gatilho no resultado:** o que Magias, itens, árvores e Caos fazem ao vencer, cravar, perder ou no fim da rodada (Brasa Viva +2 cobres, Mealheiro, Pilhagem...) entra no texto do resultado da rodada; antes só ia para o histórico e parecia que não tinha funcionado.
+- **Assombração (Visagens):** o placar do jogador avisa "sua margem não vale (Assombração)", para não parecer que a Magia de margem falhou.
+- **Habilidades na mesa:** as ativas e as passivas do quadro "Você" mostram num balão o que fazem (no nível que você tem); as passivas viram etiquetas em vez de uma linha de nomes.
+
 ## Mudanças da versão 23 (segunda leva: 100 itens e 100 Caos comuns)
 
 - **24 itens novos** (o jogador chega a 100; os 15 itens só de chefe ficam de fora da conta): 12 de usar, 6 equipáveis, 3 amaldiçoados e 3 lendários. Entram no Arsenal como os outros (espólio de chefe; a conquista Colecionador agora pede 25, 50, 75 e 100).

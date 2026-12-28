@@ -46,6 +46,7 @@ import { baseTarget } from '../src/game/rules.ts';
 import { nextChaos2 } from '../src/game/rival.ts';
 import { minPlay } from '../src/game/rules.ts';
 import { evalSide, options } from '../src/game/rules.ts';
+import { sinoDeAlarme } from '../src/game/match.ts';
 import { cobrarDivida, darItem, goldOf, isStop, mkShop } from '../src/game/run.ts';
 import { ITEMS, ITENS_BASE } from '../src/game/data/itens.ts';
 import { caosTemEfeito } from '../src/game/caosFx.ts';
@@ -991,4 +992,31 @@ void test('v23.1: há conquistas que dão Magia e item; o resgate põe a Magia n
   assert.equal(M.gal.mira, 1);
   resgatar('itens_1');
   assert.ok(M.ars.includes('peneira'));
+});
+
+void test('v23.2: bônus ±N: o jogo usa +N ou −N, o que deixar mais perto do alvo', () => {
+  runMin();
+  // Dragão (±5) num 10: contra 6 vale 5; contra 14 vale 15
+  const d = gob(10, 0, ['dragao']);
+  assert.equal(evalSide([d], [], ctx(6), 0, 'me').sum, 5);
+  assert.equal(evalSide([d], [], ctx(14), 0, 'me').sum, 15);
+  // Magia nova de bônus fixo (Pacto ±5) passa pelo mesmo caminho
+  const p = gob(12, 0, ['pacto']);
+  assert.equal(evalSide([p], [], ctx(8), 0, 'me').sum, 7);
+  // Força continua sendo só para cima (é a escolha da Magia, junto com Leveza)
+  assert.equal(evalSide([gob(10, 0, ['forca'])], [], ctx(6), 0, 'me').sum, 12);
+});
+
+void test('v23.2: Sino de Alarme toca depois de tudo que faz o rival espiar no começo da rodada', () => {
+  runMin({ items: ['sino'], log: [] } as unknown as Partial<Run>);
+  R.use.peek = false;
+  R.rvUse.peek = false;
+  sinoDeAlarme();
+  assert.deepEqual(R.items, ['sino'], 'sem espiada, o sino fica na Bolsa');
+  // um poder ou item do rival marcou a espiada no começo da rodada (antes, o sino já tinha
+  // sido conferido e não tocava)
+  R.rvUse.peek = true;
+  sinoDeAlarme();
+  assert.equal(R.use.peek, true);
+  assert.deepEqual(R.items, []);
 });
