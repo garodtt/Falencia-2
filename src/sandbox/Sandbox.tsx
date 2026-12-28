@@ -18,6 +18,13 @@ import { CENAS } from './scenes.ts';
 import { AvisoDados } from '../app/components/AvisoDados.tsx';
 import { ContaNuvem } from '../app/components/ContaNuvem.tsx';
 import { TemaMenu } from '../app/components/TemaMenu.tsx';
+import { CapaPicker } from '../app/components/CapaPicker.tsx';
+import { EspolioView } from '../app/components/EspolioView.tsx';
+import { FeiraBalcao } from '../app/components/FeiraBalcao.tsx';
+import { FeiraPack } from '../app/components/FeiraPack.tsx';
+import { ForjaFerramentas } from '../app/components/ForjaFerramentas.tsx';
+import { CBK } from '../game/data/baralho.ts';
+import { S } from '../game/state.ts';
 
 // cartas fixas (não sorteiam): uma de cada raridade e território, com Magias variadas
 const G = (id: string, v: number, c: number, r: number, xt: number, mg: string[] = []): Card => ({
@@ -35,6 +42,10 @@ const CARTAS: Card[] = [
   G('s4', 16, 3, 3, 2 | 16, ['mira', 'tocha']),
   G('s5', 20, 0, 4, 1 | 4, ['camaleao', 'gemeo', 'dragao']),
 ];
+
+// v25: o pacote da Feira e o Espólio leem a tela (S); no sandbox, com cartas fixas
+S.feira = { k: 'terr', cards: CARTAS, keep: ['s3'] };
+S.espolio = { opts: CARTAS.slice(1, 4), boss: 1 };
 
 function Sec({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
@@ -91,6 +102,7 @@ export function Sandbox() {
           <nav className="flex flex-wrap gap-3 text-small font-bold underline">
             {[
               ['cartas', 'Cartas'],
+              ['baralho', 'Baralho'],
               ['mesa', 'Mesa'],
               ['pecas', 'Peças'],
               ['tokens', 'Tokens'],
@@ -155,7 +167,9 @@ export function Sandbox() {
             </div>
             <ChaosCard k="festa" />
             <ChaosCard k="precocerto" />
-            <ChaosCard k="vizinhos" />
+            <ChaosCard k="maoboba" />
+            <MagicCard k="coringam" />
+            <MagicCard k="papagaio" />
             <MagicCard k="coringa" />
             <MagicCard k="crescente" />
             <MagicCard k="tempestade" />
@@ -165,6 +179,25 @@ export function Sandbox() {
           <p className="m-0 text-small">
             Raridades: {RAR.join(', ')}. Territórios: {COR.join(', ')}.
           </p>
+        </Sec>
+
+        <Sec id="baralho" title="Baralho">
+          <p className="m-0 text-small">
+            Carimbos (selo ao lado do número) e marcas de veterano (tracinhos embaixo do número).
+          </p>
+          <div className="flex flex-wrap items-end gap-3 [--cw:96px]">
+            {CBK.map((k, i) => (
+              <GobCard key={k} g={{ ...CARTAS[i % 5], id: 'cb' + k, cb: k, mk: i + 1 }} />
+            ))}
+          </div>
+          <FeiraBalcao />
+          <FeiraPack />
+          <EspolioView />
+          <div className="grid gap-2 text-ink">
+            <ForjaFerramentas cs={[CARTAS[2]]} />
+            <ForjaFerramentas cs={[CARTAS[1], CARTAS[2]]} />
+          </div>
+          <CapaPicker />
         </Sec>
 
         <Sec id="mesa" title="Mesa">

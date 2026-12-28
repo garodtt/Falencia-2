@@ -1,5 +1,6 @@
 import { COR, RAR, TRN } from '../../../game/data/base.ts';
 import { MAG } from '../../../game/data/magias.ts';
+import { CARIMBOS, marcasPara } from '../../../game/data/baralho.ts';
 import { slotsOf, traitList } from '../../../game/cards.ts';
 import type { Card } from '../../../game/types.ts';
 import { Icon, TRAIT_ICON } from '../Icon.tsx';
@@ -28,6 +29,16 @@ export function GobTip({ g, mg }: { g: Card; mg: string[] }) {
           <span>sem características</span>
         )}
       </div>
+      {g.cb && CARIMBOS[g.cb] ? (
+        <span data-tip-carimbo className="text-small">
+          <b>Carimbo de {CARIMBOS[g.cb].n}:</b> {CARIMBOS[g.cb].t}
+        </span>
+      ) : null}
+      {g.r < 4 && !g.tmp && (g.own || !g.uid) ? (
+        <small className="text-muted">
+          Veterano: {g.mk || 0} de {marcasPara(g.r)} cravadas para subir para {RAR[g.r + 1]}.
+        </small>
+      ) : null}
       {g.tmp ? (
         <b className="text-small text-stamp">
           Roubado do rival: fica no seu baralho só até o fim desta run.

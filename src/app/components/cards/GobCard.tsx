@@ -1,5 +1,6 @@
 import { COR, RAR, TRA, TRN } from '../../../game/data/base.ts';
 import { MAG } from '../../../game/data/magias.ts';
+import { CARIMBOS } from '../../../game/data/baralho.ts';
 import { slotsOf, slotsUsados, traitList, traits } from '../../../game/cards.ts';
 import type { Card } from '../../../game/types.ts';
 import { Icon, TRAIT_ICON } from '../Icon.tsx';
@@ -39,7 +40,7 @@ export function GobCard({
   const ns = slotsOf(g);
   const usados = slotsUsados(mags);
   const trs = traitList(g);
-  const label = `${g.v} ${COR[g.c]}, ${RAR[g.r]}. ${trs.map((t) => TRN[t]).join(', ') || 'sem características'}.${ns ? ` ${mags.length} de ${ns} slots de Magia.` : ''}`;
+  const label = `${g.v} ${COR[g.c]}, ${RAR[g.r]}. ${trs.map((t) => TRN[t]).join(', ') || 'sem características'}.${ns ? ` ${mags.length} de ${ns} slots de Magia.` : ''}${g.cb && CARIMBOS[g.cb] ? ` Carimbo de ${CARIMBOS[g.cb].n}.` : ''}`;
   const Tag = onClick ? 'button' : 'div';
   const card = (
     <Tag
@@ -71,7 +72,27 @@ export function GobCard({
                 {'◆'.repeat(g.r)}
               </span>
             ) : null}
+            {g.cb && CARIMBOS[g.cb] ? (
+              // v25: carimbo (Couro, Ouro, Ferro, Vidro): selo redondo ao lado do número
+              <span
+                data-carimbo={g.cb}
+                className={`ml-[2px] self-center rounded-full border-[1.5px] border-ink px-[2px] text-[max(7px,calc(var(--cw)*0.085))] leading-tight font-black ${SELO[g.cb]}`}
+              >
+                {CARIMBOS[g.cb].ab}
+              </span>
+            ) : null}
           </span>
+          {g.mk ? (
+            // v25: marcas de veterano (cravadas com ele jogado), embaixo do número
+            <span
+              data-marcas={g.mk}
+              className="absolute top-[22%] left-[8%] z-2 text-[max(7px,calc(var(--cw)*0.08))] leading-none font-black tracking-[1px]"
+              aria-hidden="true"
+            >
+              {'ı'.repeat(Math.min(g.mk, 6))}
+              {g.mk > 6 ? '+' : ''}
+            </span>
+          ) : null}
           {ns ? (
             <span className="absolute top-[30%] left-[9%] z-2 flex h-[34%] flex-col flex-wrap content-start gap-[max(2px,calc(var(--cw)*0.04))]">
               {Array.from({ length: ns }, (_, i) => (
@@ -123,6 +144,14 @@ export function GobCard({
   if (!tip || mini) return card;
   return <Tooltip content={() => <GobTip g={g} mg={mags} />}>{card}</Tooltip>;
 }
+
+// cor do selo de cada carimbo (dentro da carta, que é impressa)
+const SELO: Record<string, string> = {
+  couro: 'bg-copper',
+  ouro: 'bg-gold',
+  ferro: 'bg-ink text-paper',
+  vidro: 'bg-paper',
+};
 
 // nomes das Magias de uma carta (para textos fora da carta)
 export const magNames = (mg: string[]) => mg.map((m) => MAG[m].n).join(', ');

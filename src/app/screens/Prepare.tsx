@@ -5,6 +5,7 @@ import { equipSlots } from '../../game/meta.ts';
 import { cleanKit } from '../../game/missoes.ts';
 import { M } from '../../game/state.ts';
 import { BackHead } from '../components/BackHead.tsx';
+import { CapaPicker } from '../components/CapaPicker.tsx';
 import { ItemTip } from '../components/tips/ItemTip.tsx';
 import { Tooltip } from '../components/tooltip/Tooltip.tsx';
 import { Icon } from '../components/Icon.tsx';
@@ -25,8 +26,9 @@ export function Prepare() {
         run acabar, todas voltam para o Livro.
         {withSlots
           ? ''
-          : ' Nenhum goblin do baralho tem slot ainda: Escassos ou melhores caem nos pacotes dos chefes.'}
+          : ' Nenhum goblin do baralho tem slot ainda: Escassos ou melhores vêm da Feira, do Espólio e dos pacotes dos chefes.'}
       </p>
+      <CapaPicker />
       <div className={`${BOX} grid gap-2 p-3`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <b>Predefinições</b>

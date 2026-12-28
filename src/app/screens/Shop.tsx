@@ -10,6 +10,8 @@ import { M, S } from '../../game/state.ts';
 import { KingPicker } from '../components/KingPicker.tsx';
 import { SkillTree } from '../components/SkillTree.tsx';
 import { BackHead } from '../components/BackHead.tsx';
+import { FeiraBalcao } from '../components/FeiraBalcao.tsx';
+import { FeiraPack } from '../components/FeiraPack.tsx';
 import { INK, PAPER, WRAP } from '../components/variants.ts';
 
 function Reis() {
@@ -113,13 +115,14 @@ export function Shop() {
     ['terr', 'Território ' + COR[k.cor]],
     ['reino', 'Árvore do Reino'],
     ['combos', 'Combos'],
+    ['feira', 'Feira de pacotes'],
   ];
   const terr = Object.keys(TSK).filter((x) => TSK[x].c === k.cor);
   return (
     <div data-screen className={`${WRAP} grid gap-3`}>
       <BackHead title="Barraca do Reino" />
       <p className="m-0 text-small text-page-ink-2">
-        Aqui você compra reis, habilidades e combos com ouro. Goblins, Magias e pacotes só caem
+        Aqui você compra reis, habilidades, combos e pacotes de goblins com ouro. Magias caem
         durante a run.
       </p>
       <Tabs.Root value={S.shopTab} onValueChange={(v) => A.shopTab(v)} className="grid gap-3">
@@ -166,6 +169,7 @@ export function Shop() {
         <Tabs.Content value="combos">
           <Combos />
         </Tabs.Content>
+        <Tabs.Content value="feira">{S.feira ? <FeiraPack /> : <FeiraBalcao />}</Tabs.Content>
       </Tabs.Root>
     </div>
   );

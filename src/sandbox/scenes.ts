@@ -18,6 +18,11 @@ export interface Cena {
 const naMesa = () => !!R && S.scr === 'mesa' && !S.modal;
 export const CENAS: Cena[] = [
   {
+    id: 'espolio',
+    nome: 'Partida vencida, com o Espólio do rival',
+    chegou: () => !!R && S.scr === 'vitoria' && !!S.espolio && !S.modal,
+  },
+  {
     id: 'dormindo',
     nome: 'Monstro dormindo, primeira rodada',
     chegou: () => naMesa() && R.ph === 'dormindo' && R.round === 1,

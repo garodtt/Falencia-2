@@ -6,6 +6,7 @@ import { deckLimit, mochCap } from '../../game/meta.ts';
 import { M, S } from '../../game/state.ts';
 import type { Card } from '../../game/types.ts';
 import { BackHead } from '../components/BackHead.tsx';
+import { ForjaFerramentas } from '../components/ForjaFerramentas.tsx';
 import { Icon } from '../components/Icon.tsx';
 import { GobCard } from '../components/cards/GobCard.tsx';
 import { paperOf } from '../components/cards/cardBase.ts';
@@ -39,7 +40,8 @@ function Grid({ arr, mode }: { arr: Card[]; mode: 'deck' | 'f' }) {
   );
 }
 
-// Baú: baralho e Mochila (mover cartas) e fundir/sacrificar
+// Baú: baralho e Mochila (mover cartas) e a Forja (fundir, sacrificar, Ferreiro, Tinturaria,
+// Talhador e Carimbos)
 export function Collection() {
   const inDeck = new Set(M.deck);
   const deck = M.cards.filter((g) => inDeck.has(g.id)).sort((a, b) => a.c - b.c || a.v - b.v);
@@ -57,7 +59,7 @@ export function Collection() {
         <Tabs.List className="flex gap-1 border-b-2 border-page-line">
           {[
             ['baralho', 'Baralho e Mochila'],
-            ['fusao', 'Fundir e sacrificar'],
+            ['fusao', 'Forja'],
           ].map(([id, n]) => (
             <Tabs.Trigger
               key={id}
@@ -171,7 +173,8 @@ export function Collection() {
             dá uma Lendária com 1 característica a mais. O <b>ápice</b> é uma Lendária com as 6
             características. <b>Sacrificar:</b> vira ouro (Básica 2, Escassa 5, Rara 10, Épica 20,
             Lendária 40). <b>Molde:</b> no detalhe de um goblin, faça uma cópia Básica dele por 12
-            ouro.
+            ouro. <b>Ferreiro, Tinturaria, Talhador e Carimbos:</b> marque o goblin e escolha
+            abaixo; tudo é pago com ouro e vale para sempre.
           </p>
           <div className="flex flex-wrap gap-2">
             <button
@@ -192,6 +195,7 @@ export function Collection() {
               Sacrificar {fsc.length || ''} (+{fsc.reduce((s, g) => s + SACR[g.r], 0)} ouro)
             </button>
           </div>
+          <ForjaFerramentas cs={fsc} />
           <Grid arr={M.cards.slice().sort((a, b) => b.r - a.r || a.v - b.v)} mode="f" />
         </Tabs.Content>
       </Tabs.Root>

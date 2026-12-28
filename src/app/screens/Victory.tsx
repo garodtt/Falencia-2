@@ -3,11 +3,12 @@ import { regiao } from '../../game/data/base.ts';
 import { deckLimit } from '../../game/meta.ts';
 import { isStop } from '../../game/run.ts';
 import { R, S } from '../../game/state.ts';
+import { EspolioView } from '../components/EspolioView.tsx';
 import { PackView } from '../components/PackView.tsx';
 import { GobCard } from '../components/cards/GobCard.tsx';
 import { BOX, INK, PAPER, WRAP } from '../components/variants.ts';
 
-// partida vencida: recompensa, roubados que não couberam e o pacote (se caiu)
+// partida vencida: recompensa, roubados que não couberam, o Espólio do rival e o pacote (se caiu)
 export function Victory() {
   const won = R.n - 1;
   const stop = isStop(won);
@@ -60,6 +61,7 @@ export function Victory() {
           </div>
         </div>
       ) : null}
+      <EspolioView />
       {S.pack ? (
         <PackView />
       ) : (
