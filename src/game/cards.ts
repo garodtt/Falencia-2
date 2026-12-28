@@ -7,7 +7,20 @@ import { pick, rnd, shuf, uid } from './rng.ts';
 import { M, R } from './state.ts';
 import type { Card, Monster } from './types.ts';
 
-export const hasM = (g: Card, k: string) => !!(g.mg && g.mg.includes(k));
+// v24: Noite Sem Feitiço (Caos): nesta rodada nenhuma Magia vale, dos dois lados
+export const semFeitico = () => !!R && (R.chaos === 'semfeitico' || R.chaos2 === 'semfeitico');
+// v24: Quebra-Feitiço na sua jogada: as Magias dos goblins do rival não valem
+const quebrado = (g: Card) =>
+  !!R &&
+  !!R.play &&
+  !!R.rv &&
+  (R.play.some((x) => !!x.mg && x.mg.includes('cabecudo')) ||
+    (!!R.fxRodada && R.fxRodada.includes('ar_quebra'))) &&
+  (R.rvPlay.includes(g) || R.rv.hand.includes(g) || (!!R.parPlay && R.parPlay.includes(g)));
+export const hasM = (g: Card, k: string) =>
+  !!(g.mg && g.mg.includes(k)) && !semFeitico() && !quebrado(g);
+// as Magias que valem agora (vazio na Noite Sem Feitiço)
+export const mgsDe = (g: Card) => (semFeitico() || quebrado(g) ? [] : g.mg || []);
 
 // características do goblin agora: as impressas pelo número, as extras da raridade, o Camaleão
 // (todas) e o Disfarce desta rodada

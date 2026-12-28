@@ -295,7 +295,7 @@ export interface Run {
   won: Card[];
   unlocked: string[];
   mono: boolean;
-  nextHand: number;
+  nextHand: number; // v24: cartas a mais na mão na próxima partida (Reforços, Farnel)
   xpIni?: number; // maestria do rei no começo da run (o fim da run mostra quanto ganhou)
   fxPartida?: string[]; // v23: itens de antes da partida que valem a partida toda (Mealheiro)
   fxProx?: string[]; // v23: os que vão valer na próxima partida
@@ -392,6 +392,7 @@ export interface Run {
   clin: string | null;
   clinS: string[];
   gorj: number;
+  gorjP?: number; // v24: Gorjetas pagas na partida
   festa: number | null;
   gorjFree: boolean;
   cnt: { me: number; rv: number };
@@ -399,6 +400,10 @@ export interface Run {
   leit: { n: number; lo: number; hi: number } | null;
   mutAdj?: number;
   caosV?: Record<string, number>; // v23: números sorteados pelos Caos da rodada
+  caosTxt?: Record<string, string>; // v24: o que o Caos mostrou na rodada (Cartas na Mesa...)
+  caosLivre?: 'me' | 'rv' | null; // v24: Dono do Caos: quem escolhe o próximo Caos
+  algema?: Card[]; // v24: carta do rival presa pela Algema nesta rodada
+  cacaRodada?: boolean; // v24: Caça-Chefe calou o chefe só nesta rodada
   bruxa?: number;
   aries?: boolean;
 }

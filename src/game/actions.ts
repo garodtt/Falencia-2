@@ -1,6 +1,6 @@
 // Tudo que o jogador pode fazer. A tela chama A.nome(valor); janelas guardam escolhas como
 // { a: 'nome', v: 'valor' } e a tela chama A[a](v). Cada ação muda o estado e chama render().
-import { COR, RAR, SACR, TRN, FORJA, CN, BA, CH, MA, OC, VE } from './data/base.ts';
+import { COR, RAR, SACR, TRN, FORJA, CH, MA, GORJ_CUSTO, GORJ_PARTIDA } from './data/base.ts';
 import { CHAOS, CK } from './data/caos.ts';
 import { ITEMS, IT, ehEquip, ib, icg, ilv } from './data/itens.ts';
 import { MAG, MK } from './data/magias.ts';
@@ -127,8 +127,10 @@ const doneModal = () => {
   if (f) f();
   render();
 };
-export const gorjMax = () => (ks('do_pech') ? 2 : 1),
-  gorjCost = () => (R && R.gorjFree && !(R.gorj > 0) ? 0 : 1),
+// v24: 1 Gorjeta por rodada (2 com a Pechincha) e no máximo GORJ_PARTIDA por partida (+1 com ela)
+export const gorjMax = () => Math.min(ks('do_pech') ? 2 : 1, (R ? R.gorj || 0 : 0) + gorjResta()),
+  gorjResta = () => Math.max(0, GORJ_PARTIDA + (ks('do_pech') ? 1 : 0) - ((R && R.gorjP) || 0)),
+  gorjCost = () => (R && R.gorjFree && !(R.gorj > 0) ? 0 : GORJ_CUSTO),
   gorjVal = () =>
     (ks('do_prop') || tl('y_ouro') ? 2 : 1) +
     (R && R.gorjFree && !(R.gorj > 0) && tl('y_apos') >= 3 ? 1 : 0);
@@ -434,9 +436,9 @@ export const A = {
       R.silenced = true;
       consume();
     } else if (b === 'reforco') {
-      R.nextHand = [15, 17, 20][l - 1];
+      R.nextHand = [5, 7, 10][l - 1];
       consume();
-      toast(`Reforços: a próxima partida começa com ${R.nextHand} cartas na mão.`);
+      toast(`Reforços: a próxima partida começa com ${R.nextHand} cartas a mais na mão.`);
     } else if (b === 'sacomoedas') {
       const c = [5, 8, 12][l - 1];
       R.coins += c;
@@ -497,35 +499,9 @@ export const A = {
       R.mon = R.mons.pop()!;
       consume();
       R.log.unshift(`Isca de Monstro: chegou outro monstro (${R.mon.v}).`);
-    } else if (b === 'monoculo') {
-      const c = need(OC, 'Monóculo');
-      if (!c) return;
-      const per = l >= 2 ? 2 : 1;
-      const neg = l >= 3 ? -2 * c : 0;
-      if (!neg) {
-        R.use.delta += per * c;
-        consume();
-      } else {
-        pickMod('Monóculo Polido', [per * c, neg]);
-        S.modalAfter = consume;
-      }
-    } else if (b === 'pomada') {
-      if (!need(VE, 'Pereba')) return;
-      const lo = Math.min([-2, -3, -3][l - 1], -2),
-        hi = Math.max([0, 0, 3][l - 1], 0);
-      pickMod('Pomada de Pereba', rangeD(lo, hi));
-      S.modalAfter = consume;
     } else if (b === 'chapeu') {
       if (!need(CH, 'Chapéu')) return;
       pickMod('Chapéu Pontudo', rangeD(1, l + 1));
-      S.modalAfter = consume;
-    } else if (b === 'nariz') {
-      if (!need(CN, 'Fedorento')) return;
-      pickMod('Nariz de Ferro', rangeD(1, l + 2));
-      S.modalAfter = consume;
-    } else if (b === 'machucado') {
-      if (!need(BA, 'Cicatriz')) return;
-      pickMod('Machucado', rangeD(-(l + 2), -1));
       S.modalAfter = consume;
     } else if (b === 'pocao') {
       const c = need(MA, 'Maluco');
@@ -579,6 +555,7 @@ export const A = {
       return;
     R.coins -= gorjCost();
     R.gorj = (R.gorj || 0) + 1;
+    R.gorjP = (R.gorjP || 0) + 1;
     const d = (+v > 0 ? 1 : -1) * gorjVal();
     R.use.delta += d;
     R.log.unshift(

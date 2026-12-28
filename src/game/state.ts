@@ -5,6 +5,7 @@
 import { KSK, UPS, XP_REI } from './data/arvores.ts';
 import { PRECO_V15 } from './data/arvores-v15.ts';
 import { desempacotar, empacotar } from './salvar.ts';
+import { CHAOS } from './data/caos.ts';
 import type { Flow, Meta, Run } from './types.ts';
 
 export const STORAGE_KEY = 'falencia-roguelike-v2';
@@ -175,8 +176,12 @@ export function loadRun(): { R: Run; S: Flow } | null {
 function abrirRun(p: unknown): { R: Run; S: Flow } | null {
   const o = p as { v?: number; R?: unknown; S?: unknown } | null;
   if (!o || o.v !== RUN_V || !o.R) return null;
+  const r = desempacotar(o.R) as Run;
+  // v24: Caos que saíram do jogo (trocados por outros) viram "sem Caos" numa run salva
+  for (const k of ['chaos', 'chaos2', 'next', 'next2', 'forceNext'] as const)
+    if (r[k] && !CHAOS[r[k] as string]) (r as unknown as Record<string, unknown>)[k] = null;
   return {
-    R: desempacotar(o.R) as Run,
+    R: r,
     S: { ...freshFlow(), ...(desempacotar(o.S) as Flow), modalAfter: null },
   };
 }

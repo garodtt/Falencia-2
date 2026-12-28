@@ -10,7 +10,7 @@ import { take } from './match.ts';
 import { evalBoth, target } from './rules.ts';
 import { rollItem } from './cards.ts';
 import { bolsaCap } from './meta.ts';
-import { rivalCompra } from './rival.ts';
+import { rivalChoose, rivalCompra } from './rival.ts';
 import { rnd } from './rng.ts';
 import { R } from './state.ts';
 import type { Card } from './types.ts';
@@ -47,7 +47,6 @@ function rvRecupera(n: number, nome: string) {
 }
 const sorteio = (x: number) => rnd(2 * x + 1) - x;
 // v23
-const maior = (cs: Card[]) => Math.max(...cs.map((g) => g.v));
 const maiorCarta = (cs: Card[]) => cs.reduce((a, g) => (g.v > a.v ? g : a));
 const compra = (n: number) => {
   let c = 0;
@@ -57,6 +56,8 @@ const compra = (n: number) => {
 // número sorteado no começo da rodada por um Caos (cor, algarismo...)
 const guarda = (k: string, v: number) => (R.caosV = { ...R.caosV, [k]: v });
 const valor = (k: string) => (R.caosV || {})[k] ?? -1;
+// v24: texto que o Caos sorteou ou mostrou na rodada (aparece no texto do Caos na mesa)
+const guardaTxt = (k: string, v: string) => (R.caosTxt = { ...R.caosTxt, [k]: v });
 
 // ----- Caos comuns novos -----
 const COMUNS: Record<string, () => Poder> = {
@@ -118,22 +119,8 @@ const COMUNS: Record<string, () => Poder> = {
       },
     },
   }),
-  bandeira: () => ({
-    calc: {
-      soma: (c, b) => {
-        const cs = c.cartas || [];
-        if (!cs.length) return b;
-        const n = [0, 0, 0, 0];
-        cs.forEach((g) => n[g.c]++);
-        const mc = n.indexOf(Math.max(...n));
-        return b - soma(cs, (g) => (g.c === mc ? 0 : Math.ceil(g.v / 2)));
-      },
-    },
-  }),
   pressa: () => ({ calc: { semItens: (_c, b) => (R.ph === 'acordado' ? 1 : b) } }),
   silencio: () => ({ calc: { semItens: () => 1 } }),
-  pechao: () => ({ calc: { soma: (c, b) => b - soma(c.cartas, (g) => Math.max(0, g.v - 15)) } }),
-  gigmesa: () => ({ calc: { soma: (c, b) => b + soma(c.cartas, (g) => Math.max(0, 6 - g.v)) } }),
   corproibida: () => ({
     quando: {
       inicioRodada: () => {
@@ -237,40 +224,212 @@ const COMUNS: Record<string, () => Poder> = {
       },
     },
   }),
+  // ---------- v24: Caos que mexem nas regras ----------
+  antecipa: () => ({
+    quando: {
+      inicioRodada: () => {
+        if (!R.rv.hand.length) return;
+        if (!R.rvPre) {
+          rivalChoose();
+          R.rvPre = true;
+        }
+        const vs = R.rvPlay.map((g) => g.v).join(', ');
+        log(`Jogada Antecipada: o rival vai jogar ${vs}.`);
+        guardaTxt('antecipa', vs);
+      },
+    },
+  }),
+  maoboba: () => ({
+    quando: {
+      revelou: () => {
+        if (!R.play.length || !R.rvPlay.length) return;
+        const a = maiorCarta(R.play),
+          b = maiorCarta(R.rvPlay);
+        R.play[R.play.indexOf(a)] = b;
+        R.rvPlay[R.rvPlay.indexOf(b)] = a;
+        log(`Mão Boba: o seu ${a.v} foi para o rival e o ${b.v} dele veio para você.`);
+      },
+    },
+  }),
+  cartasmesa: () => ({
+    quando: {
+      inicioRodada: () => {
+        const vs = R.rv.hand
+          .map((g) => g.v)
+          .sort((x, y) => x - y)
+          .join(', ');
+        log(`Cartas na Mesa: o rival tem ${vs || 'nada'} na mão.`);
+        guardaTxt('cartasmesa', vs);
+      },
+    },
+  }),
+  azarao: () => {
+    const lado = (l: Lado) => {
+      if (!R.cnt) return 0;
+      const eu = l === 'me' ? R.cnt.me : R.cnt.rv,
+        ele = l === 'me' ? R.cnt.rv : R.cnt.me;
+      return eu < ele ? 1 : eu > ele ? -1 : 0;
+    };
+    return {
+      calc: {
+        maxJogar: (_c, b) => Math.max(1, b + lado('me')),
+        rvMaxJogar: (_c, b) => Math.max(1, b + lado('rv')),
+      },
+    };
+  },
+  // Noite Sem Feitiço: as Magias se desligam em hasM (cards.ts) e nos laços de soma
+  semfeitico: () => ({}),
+  ventania: () => ({
+    quando: {
+      inicioRodada: () =>
+        trocaMaos(Math.floor(Math.min(R.hand.length, R.rv.hand.length) / 2), 'Ventania'),
+    },
+  }),
+  fantasmas: () => ({
+    quando: {
+      fimRodada: () => {
+        // só volta para quem ainda tem mão: quem esvaziou a mão não ressuscita (senão a partida
+        // não acabaria)
+        let n = 0;
+        if (R.hand.length)
+          for (const g of R.play) {
+            const i = R.grave.indexOf(g);
+            if (i >= 0) {
+              R.grave.splice(i, 1);
+              R.hand.push(g);
+              n++;
+            }
+          }
+        if (R.rv.hand.length)
+          for (const g of R.rvPlay) {
+            const i = R.rv.grave.indexOf(g);
+            if (i >= 0) {
+              R.rv.grave.splice(i, 1);
+              R.rv.hand.push(g);
+            }
+          }
+        if (n) log(`Rodada Fantasma: ${n} carta(s) jogada(s) voltaram para a sua mão.`);
+      },
+    },
+  }),
+  ordem: () => ({
+    quando: {
+      inicioRodada: () => {
+        // o rival manda no que mais atrapalha: 1 goblin (mira difícil) ou 3 (gasta a sua mão)
+        const k = R.hand.length > R.rv.hand.length ? 3 : 1 + rnd(2) * 2;
+        guarda('ordem', Math.min(k, R.hand.length || 1));
+        log(`Ordem do Rival: nesta rodada você joga ${valor('ordem')} goblin(s).`);
+      },
+    },
+    calc: {
+      maxJogar: (_c, b) => (valor('ordem') > 0 ? valor('ordem') : b),
+      minJogar: (_c, b) => (valor('ordem') > 0 ? valor('ordem') : b),
+    },
+  }),
+  escolhido: () => ({
+    quando: {
+      revelou: () => {
+        if (R.mons.length < 2) return;
+        const outros = [R.mons.pop()!, R.mons.pop()!];
+        const atras: Lado = R.cnt && R.cnt.rv < R.cnt.me ? 'rv' : 'me';
+        const nota = () => {
+          const e = evalBoth();
+          return atras === 'me' ? e.me.dist - e.rv.dist : e.rv.dist - e.me.dist;
+        };
+        let melhor = R.mon,
+          n0 = nota();
+        const velho = R.mon;
+        for (const m of outros) {
+          R.mon = m;
+          const n = nota();
+          if (n < n0) {
+            n0 = n;
+            melhor = m;
+          }
+        }
+        R.mon = melhor;
+        for (const m of [velho, ...outros]) if (m !== melhor) R.mons.unshift(m);
+        log(
+          `Três Monstros: saíram ${[velho, ...outros].map((m) => m.v).join(', ')}; vale o ${melhor.v} (${atras === 'me' ? 'o melhor para você' : 'o melhor para o rival'}).`,
+        );
+      },
+    },
+  }),
+  tributo: () => ({
+    quando: {
+      inicioRodada: () => {
+        if (R.chaos === 'nevoa') return;
+        if (R.hand.length > 4) {
+          queima(1, 'Tributo');
+          R.use.peek = true;
+        }
+        if (R.rv.hand.length > 4) {
+          R.rv.grave.push(R.rv.hand.splice(rnd(R.rv.hand.length), 1)[0]);
+          R.rvUse.peek = true;
+          R.rv.fx.tributo = R.round; // a tela mostra que ele espiou nesta rodada
+          log('Tributo: o rival pagou 1 carta e viu o monstro.');
+        }
+      },
+    },
+  }),
+  mongob: () => ({
+    quando: {
+      inicioRodada: () => {
+        const m = (cs: Card[]) => (cs.length ? Math.max(...cs.map((g) => g.v)) : 0);
+        guarda('mongob', Math.max(1, m(R.hand) + m(R.rv.hand)));
+      },
+    },
+    calc: { alvo: (_c, b) => (valor('mongob') > 0 ? valor('mongob') : b) },
+  }),
+  amanha: () => ({
+    quando: {
+      inicioRodada: () => {
+        if (!R.mons.length) return;
+        const v = R.mons[R.mons.length - 1].v;
+        guarda('amanha', v);
+        log(`Agouro do Amanhã: o monstro da próxima rodada vale ${v}.`);
+      },
+    },
+  }),
+  margemtorta: () => ({ calc: { margem: (_c, b) => (b > 0 ? 0 : 1) } }),
+  moeda: () => ({
+    resultado: (r) => {
+      if (Math.random() < 0.5) return { ...r, txt: r.txt + 'Cara ou Coroa: deu cara. ' };
+      const e = evalBoth();
+      const win = e.me.raw > e.rv.raw ? 'me' : e.rv.raw > e.me.raw ? 'rv' : 'tie';
+      return {
+        win,
+        exact: false,
+        txt: r.txt + 'Cara ou Coroa: deu coroa, venceu quem ficou mais longe. ',
+      };
+    },
+  }),
+  donocaos: () => ({
+    quando: { venceu: (c) => void (R.caosLivre = c.lado) },
+  }),
+  tudounada: () => ({ calc: { roubo: (_c, b) => b * 2, elim: () => 0 } }),
+  revanche: () => ({
+    quando: {
+      perdeu: (c) => {
+        const [de, para] = c.lado === 'me' ? [R.rv.hand, R.hand] : [R.hand, R.rv.hand];
+        if (de.length < 2) return;
+        const g = de.splice(rnd(de.length), 1)[0];
+        para.push(g);
+        log(
+          c.lado === 'me'
+            ? `Revanche: você roubou um ${g.v} de quem venceu.`
+            : `Revanche: o rival roubou o seu ${g.v}.`,
+        );
+      },
+    },
+  }),
   // ---------- v23: mais 49 Caos comuns ----------
-  pares: () => ({ calc: { soma: (c, b) => b + soma(c.cartas, (g) => (g.v % 2 === 0 ? 2 : 0)) } }),
-  impares: () => ({ calc: { soma: (c, b) => b + soma(c.cartas, (g) => (g.v % 2 ? 2 : 0)) } }),
   trio: () => ({
     calc: {
       minJogar: (_c, b) => Math.max(b, 3),
       maxJogar: () => 3,
       rvMinJogar: (_c, b) => Math.max(b, 3),
       rvMaxJogar: () => 3,
-    },
-  }),
-  primeira: () => ({ calc: { soma: (c, b) => (c.cartas && c.cartas.length ? b + 3 : b) } }),
-  maiorvale: () => ({
-    calc: { soma: (c, b) => (c.cartas && c.cartas.length ? b + maior(c.cartas) : b) },
-  }),
-  maiormetade: () => ({
-    calc: {
-      soma: (c, b) => (c.cartas && c.cartas.length ? b - Math.floor(maior(c.cartas) / 2) : b),
-    },
-  }),
-  vizinhos: () => ({
-    calc: {
-      soma: (c, b) => {
-        const vs = (c.cartas || []).map((g) => g.v);
-        return b + 3 * vs.filter((v) => vs.includes(v - 1) || vs.includes(v + 1)).length;
-      },
-    },
-  }),
-  arcoiris: () => ({
-    calc: {
-      soma: (c, b) => {
-        const cs = c.cartas || [];
-        return cs.length >= 2 && new Set(cs.map((g) => g.c)).size === cs.length ? b + 4 : b;
-      },
     },
   }),
   colheita: () => ({
@@ -288,20 +447,7 @@ const COMUNS: Record<string, () => Poder> = {
       soma: (c, b) => b - soma(c.cartas, (g) => Math.min(Math.max(0, R.round - 1), g.v - 1)),
     },
   }),
-  bando: () => ({ calc: { soma: (c, b) => b + (c.cartas || []).length } }),
   chao: () => ({ calc: { soma: (c, b) => b - 2 * Math.max(0, (c.cartas || []).length - 1) } }),
-  doisbom: () => ({ calc: { soma: (c, b) => ((c.cartas || []).length === 2 ? b + 2 : b) } }),
-  finalsorte: () => ({
-    quando: {
-      inicioRodada: () => {
-        guarda('finalsorte', rnd(10));
-        log(`Final da Sorte: goblins terminados em ${valor('finalsorte')} valem +4.`);
-      },
-    },
-    calc: {
-      soma: (c, b) => b + soma(c.cartas, (g) => (g.v % 10 === valor('finalsorte') ? 4 : 0)),
-    },
-  }),
   oferenda: () => ({
     quando: {
       inicioRodada: () => {
@@ -350,22 +496,11 @@ const COMUNS: Record<string, () => Poder> = {
       },
     },
   }),
-  contrapeso: () => ({
-    calc: {
-      soma: (c, b) => {
-        if (!R.cnt || !c.cartas || !c.cartas.length) return b;
-        const d = c.lado === 'me' ? R.cnt.rv - R.cnt.me : R.cnt.me - R.cnt.rv;
-        return b + Math.min(5, Math.max(0, d));
-      },
-    },
-  }),
   atadas: () => ({ calc: { descRodada: () => 0 } }),
   carniceiro: () => ({
     calc: { alvo: (_c, b) => b + Math.min(10, R.grave.length + R.rv.grave.length) },
   }),
-  minguante: () => ({ calc: { alvo: (_c, b) => Math.max(10, b - 2 * R.round) } }),
   inchado: () => ({ calc: { alvo: (_c, b) => Math.round(b * 1.5) } }),
-  murcho: () => ({ calc: { alvo: (_c, b) => Math.round(b / 2) + 10 } }),
   meialuz: () => ({
     quando: {
       inicioRodada: () => {

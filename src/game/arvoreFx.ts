@@ -114,6 +114,24 @@ export const ATIVAS: Record<string, (nome: string) => boolean> = {
     R.fxRodada.push('ar_correi');
     return true;
   },
+  // v24
+  trocaMonstro: (nome) => {
+    if (!R.mons.length) return false;
+    const antes = R.mon.v;
+    R.mons.unshift(R.mon);
+    R.mon = R.mons.pop()!;
+    if (R.chaos !== 'nevoa') R.use.peek = true;
+    log(`${nome}: o monstro ${R.use.peek ? antes + ' ' : ''}foi para o fundo do monte.`);
+    return true;
+  },
+  quebraFeitico: () => {
+    R.fxRodada.push('ar_quebra');
+    return true;
+  },
+  passoMarcado: () => {
+    R.fxRodada.push('ar_mesmo');
+    return true;
+  },
 };
 
 function efeitoDo(id: string, l: number): Efeito {
@@ -318,7 +336,14 @@ const RODADA: Efeito = {
   nome: 'Habilidade',
   dono: 'me',
   calc: {
-    rvMaxJogar: (_x, b) => ((R.fxRodada || []).includes('ar_rvmax2') ? Math.min(b, 2) : b),
+    rvMaxJogar: (_x, b) => {
+      const f = R.fxRodada || [];
+      if (f.includes('ar_rvmax2')) b = Math.min(b, 2);
+      if (f.includes('ar_mesmo') && R.play.length) b = Math.min(b, R.play.length);
+      return b;
+    },
+    rvMinJogar: (_x, b) =>
+      (R.fxRodada || []).includes('ar_mesmo') ? Math.max(b, R.play.length) : b,
     semItens: (x, b) => (x.lado === 'rv' && (R.fxRodada || []).includes('ar_silencio') ? 1 : b),
     flex: (x, b) =>
       x.lado === 'me' && M.rei != null && (R.fxRodada || []).includes('ar_correi')

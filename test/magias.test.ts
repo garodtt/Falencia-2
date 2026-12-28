@@ -3,8 +3,9 @@
 import { beforeEach, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkCard } from '../src/game/cards.ts';
-import { calcular, disparar } from '../src/game/efeitos.ts';
+import { ajustarResultado, calcular, disparar } from '../src/game/efeitos.ts';
 import { MAG } from '../src/game/data/magias.ts';
+import { CHAOS } from '../src/game/data/caos.ts';
 import { evalBoth } from '../src/game/rules.ts';
 import { R, fresh, freshFlow, setM, setR, setS } from '../src/game/state.ts';
 import type { Card, Run } from '../src/game/types.ts';
@@ -62,14 +63,6 @@ const CASOS: [string, string, () => void][] = [
       assert.equal(soma([g(10, ['faisca'])], 20, { p: { round: 2 } }), 10);
     },
   ],
-  [
-    'sombra',
-    '−3 com alvo acima de 30',
-    () => {
-      assert.equal(soma([g(10, ['sombra'])], 35), 7);
-      assert.equal(soma([g(10, ['sombra'])], 20), 10);
-    },
-  ],
   ['faro', 'margem ±1', () => assert.equal(mesa([g(19, ['faro'])], 20).me.dist, 0)],
   [
     'tocha',
@@ -87,7 +80,16 @@ const CASOS: [string, string, () => void][] = [
   ['ajust', 'de −2 a +2', () => assert.equal(soma([g(10, ['ajust'])], 12), 12)],
   ['solit', 'sozinho vale o dobro', () => assert.equal(soma([g(7, ['solit'])], 14), 14)],
   ['bando', '±1 por outro da mesma cor', () => assert.equal(soma([g(5, ['bando']), g(6)], 20), 12)],
-  ['peso', 'rival −2', () => assert.equal(mesa([g(5, ['peso'])], 20, { rv: [g(10)] }).rv.sum, 8)],
+  [
+    'peso',
+    'o maior do rival volta para a mão dele',
+    () => {
+      mesa([g(5, ['peso'])], 20, { rv: [g(10), g(3)] });
+      disparar('revelou', { lado: 'me' });
+      assert.equal(R.rvPlay.length, 1);
+      assert.equal(R.rv.hand.length, 3);
+    },
+  ],
   ['parp', '±3 com par de número', () => assert.equal(soma([g(5, ['parp']), g(5)], 13), 13)],
   ['gemeo', 'pode valer +10', () => assert.equal(soma([g(4, ['gemeo'])], 14), 14)],
   ['espelho', 'pode valer 21 − n', () => assert.equal(soma([g(4, ['espelho'])], 17), 17)],
@@ -139,34 +141,9 @@ const CASOS: [string, string, () => void][] = [
   ],
   ['colosso', 'vale 20', () => assert.equal(soma([g(5, ['colosso'])], 30), 20)],
   [
-    'gemeas',
-    '±3 com outra Almas Gêmeas',
-    () => assert.equal(soma([g(5, ['gemeas']), g(6, ['gemeas'])], 17), 17),
-  ],
-  [
-    'trinca',
-    '±4 com 3 da mesma cor',
-    () => assert.equal(soma([g(3, ['trinca']), g(4), g(5)], 16), 16),
-  ],
-  [
-    'escadinha',
-    '±3 em sequência',
-    () => assert.equal(soma([g(4, ['escadinha']), g(5), g(6)], 18), 18),
-  ],
-  [
-    'contraste',
-    '±3 com cores diferentes',
-    () => assert.equal(soma([g(5, ['contraste'], 0), g(6, [], 1)], 14), 14),
-  ],
-  [
     'dobradinha',
     'com par: os dois em dobro',
     () => assert.equal(soma([g(5, ['dobradinha']), g(5)], 30), 20),
-  ],
-  [
-    'mascote',
-    '±1 na mão',
-    () => assert.equal(soma([g(10)], 11, { p: { hand: [g(2, ['mascote'])] } }), 11),
   ],
   [
     'confusao',
@@ -180,81 +157,15 @@ const CASOS: [string, string, () => void][] = [
     () => assert.equal(mesa([g(5, ['tropeco'])], 30, { rv: [g(10), g(6)] }).rv.sum, 11),
   ],
   [
-    'pedra',
-    'rival −1 por goblin',
-    () => assert.equal(mesa([g(5, ['pedra'])], 30, { rv: [g(10), g(6)] }).rv.sum, 14),
-  ],
-  [
-    'tempestade',
-    '±4 e rival −2',
+    'pacto',
+    'cancela o Caos; o próximo é Pesado',
     () => {
-      const e = mesa([g(10, ['tempestade'])], 14, { rv: [g(10)] });
-      assert.equal(e.me.sum, 14);
-      assert.equal(e.rv.sum, 8);
+      mesa([g(5, ['pacto'])], 20, { p: { chaos: 'anao' } });
+      disparar('jogou', { lado: 'me', cartas: R.play });
+      assert.equal(R.chaos, null);
+      assert.equal(CHAOS[R.forceNext!].tier, 3);
     },
   ],
-  ['firme', '±2 se for o maior', () => assert.equal(soma([g(10, ['firme']), g(5)], 17), 17)],
-  [
-    'sanguefrio',
-    '±2 com mais cartas na mão',
-    () => assert.equal(soma([g(10, ['sanguefrio'])], 12, { p: { hand: [g(2), g(3), g(4)] } }), 12),
-  ],
-  [
-    'cabecudo',
-    '±2 com menos cartas na mão',
-    () => assert.equal(soma([g(10, ['cabecudo'])], 12, { p: { hand: [g(2)] } }), 12),
-  ],
-  [
-    'noturno',
-    '±2 com Caos',
-    () => assert.equal(soma([g(10, ['noturno'])], 12, { p: { chaos: 'tregua' } }), 12),
-  ],
-  ['diurno', '±2 sem Caos', () => assert.equal(soma([g(10, ['diurno'])], 12), 12)],
-  ['cacula', '±3 se for 5 ou menos', () => assert.equal(soma([g(4, ['cacula'])], 7), 7)],
-  [
-    'barrigudo',
-    '±1 a cada 10 cobres',
-    () => assert.equal(soma([g(10, ['barrigudo'])], 12, { p: { coins: 25 } }), 12),
-  ],
-  [
-    'tesoureiro',
-    '±3 com 3 itens',
-    () =>
-      assert.equal(
-        soma([g(10, ['tesoureiro'])], 13, { p: { items: ['porrete', 'pe', 'ajuste'] } }),
-        13,
-      ),
-  ],
-  [
-    'nomade',
-    '±2 se o monstro não tem a cor',
-    () => assert.equal(soma([g(10, ['nomade'])], 12), 12),
-  ],
-  [
-    'cacachefe',
-    '±3 contra chefe',
-    () =>
-      assert.equal(
-        soma([g(10, ['cacachefe'])], 13, {
-          p: { rv: { pows: [], hand: [], grave: [], items: [], fx: {}, boss: true } as never },
-        }),
-        13,
-      ),
-  ],
-  [
-    'duelista',
-    '±3 com o mesmo número de goblins',
-    () => assert.equal(soma([g(10, ['duelista'])], 13, { rv: [g(4)] }), 13),
-  ],
-  [
-    'contador',
-    '±1 por rodada jogada',
-    () => assert.equal(soma([g(10, ['contador'])], 12, { p: { round: 3 } }), 12),
-  ],
-  ['pacto', '±5', () => assert.equal(soma([g(10, ['pacto'])], 5), 5)],
-  ['ganancia', '±4', () => assert.equal(soma([g(10, ['ganancia'])], 6), 6)],
-  ['fragil', '±4', () => assert.equal(soma([g(10, ['fragil'])], 14), 14)],
-  ['barulhento', '±3', () => assert.equal(soma([g(10, ['barulhento'])], 13), 13)],
   [
     'coroa',
     '±5 e margem ±1',
@@ -318,6 +229,231 @@ const CASOS: [string, string, () => void][] = [
       mesa([g(5, ['chamariz'])], 20);
       disparar('fimRodada', { lado: 'me', exato: false });
       assert.equal(R.hand.length, 3);
+    },
+  ],
+  // v24: as Magias que eram ±N viraram regra, informação e golpe no rival
+  [
+    'sombra',
+    'o rival não espia',
+    () => {
+      mesa([g(5, ['sombra'])], 20, { p: { rvUse: { delta: 0, escudo: false, peek: true } } });
+      disparar('jogou', { lado: 'me', cartas: R.play });
+      assert.equal(R.rvUse.peek, false);
+    },
+  ],
+  [
+    'fome',
+    'cravando, o rival perde 1 item e 1 carta',
+    () => {
+      mesa([g(5, ['fome'])], 20);
+      R.rv.items = ['porrete'];
+      disparar('cravou', { lado: 'me', exato: true });
+      assert.equal(R.rv.items.length, 0);
+      assert.equal(R.rv.hand.length, 1);
+    },
+  ],
+  [
+    'gemeas',
+    'em par, as duas voltam para a mão',
+    () => {
+      mesa([g(5, ['gemeas']), g(6, ['gemeas'])], 20);
+      R.grave.push(...R.play);
+      disparar('fimRodada', { lado: 'me', exato: false });
+      assert.equal(R.hand.length, 4);
+    },
+  ],
+  [
+    'trinca',
+    '3 da mesma cor: o rival perde 2',
+    () => {
+      mesa([g(5, ['trinca'], 1), g(6, [], 1), g(7, [], 1)], 20);
+      R.rv.hand = [g(1), g(2), g(3)];
+      disparar('fimRodada', { lado: 'me', exato: false });
+      assert.equal(R.rv.hand.length, 1);
+    },
+  ],
+  [
+    'escadinha',
+    'o rival joga o mesmo tanto',
+    () => {
+      mesa([g(5, ['escadinha']), g(6)], 20);
+      assert.equal(calcular('rvMinJogar', { lado: 'rv' }, 1), 2);
+      assert.equal(calcular('rvMaxJogar', { lado: 'rv' }, 3), 2);
+    },
+  ],
+  [
+    'contraste',
+    'cores diferentes: compra 2',
+    () => {
+      mesa([g(5, ['contraste'], 0), g(6, [], 1)], 20);
+      disparar('fimRodada', { lado: 'me', exato: false });
+      assert.equal(R.hand.length, 4);
+    },
+  ],
+  [
+    'mascote',
+    'diz o primeiro monstro',
+    () => {
+      mesa([g(5)], 27, { p: { hand: [g(2, ['mascote'])] } });
+      disparar('inicioPartida', { lado: 'me' });
+      assert.ok(R.log.some((t) => t.includes('Mascote') && t.includes('27')));
+    },
+  ],
+  [
+    'pedra',
+    'o rival joga pelo menos 2',
+    () => {
+      mesa([g(5, ['pedra'])], 20);
+      assert.equal(calcular('rvMinJogar', { lado: 'rv' }, 1), 2);
+    },
+  ],
+  [
+    'tempestade',
+    'as duas mãos são embaralhadas de novo',
+    () => {
+      mesa([g(5, ['tempestade'])], 20);
+      R.rv.grave = [g(9)];
+      disparar('fimRodada', { lado: 'me', exato: false });
+      assert.equal(R.hand.length, 2);
+      assert.equal(R.pile.length, 3);
+      assert.equal(R.rv.hand.length, 2);
+      assert.equal(R.rv.grave.length, 1);
+    },
+  ],
+  [
+    'firme',
+    'perdendo, os jogados vão para o fundo do monte',
+    () => {
+      mesa([g(5, ['firme'])], 20);
+      R.grave.push(R.play[0]);
+      disparar('perdeu', { lado: 'me', exato: false });
+      assert.equal(R.grave.length, 0);
+      assert.equal(R.pile[R.pile.length - 1], R.play[0]);
+    },
+  ],
+  [
+    'sanguefrio',
+    'o rival não elimina',
+    () => {
+      mesa([g(5, ['sanguefrio'])], 20);
+      assert.equal(calcular('elim', { lado: 'rv' }, 2), 0);
+    },
+  ],
+  [
+    'cabecudo',
+    'as Magias do rival não valem',
+    () => assert.equal(mesa([g(5, ['cabecudo'])], 20, { rv: [g(10, ['forca'])] }).rv.sum, 10),
+  ],
+  [
+    'noturno',
+    'diz o maior da mão do rival',
+    () => {
+      mesa([g(5)], 20, { p: { hand: [g(2, ['noturno'])] } });
+      disparar('inicioRodada', { lado: 'me' });
+      assert.ok(R.log.some((t) => t.startsWith('Olho de Coruja') && t.includes('8')));
+    },
+  ],
+  [
+    'diurno',
+    'longe do monstro: ele é trocado',
+    () => {
+      mesa([g(5, ['diurno'])], 30, { p: { mons: [{ v: 6, ts: [3], curse: 0 }] } as Partial<Run> });
+      disparar('revelou', { lado: 'me' });
+      assert.equal(R.mon.v, 6);
+    },
+  ],
+  [
+    'cacula',
+    '5 ou menos volta para a mão',
+    () => {
+      mesa([g(4, ['cacula'])], 20);
+      R.grave.push(R.play[0]);
+      disparar('fimRodada', { lado: 'me', exato: false });
+      assert.equal(R.hand.length, 3);
+    },
+  ],
+  [
+    'barrigudo',
+    'o menor do rival vale 0',
+    () => assert.equal(mesa([g(5, ['barrigudo'])], 20, { rv: [g(10), g(3)] }).rv.sum, 10),
+  ],
+  [
+    'tesoureiro',
+    'vencendo por perto, rouba 1 item',
+    () => {
+      mesa([g(5, ['tesoureiro'])], 20);
+      R.rv.items = ['porrete'];
+      disparar('venceu', { lado: 'me', exato: false });
+      assert.deepEqual(R.items, ['porrete']);
+    },
+  ],
+  [
+    'nomade',
+    'o monstro fica da cor dele',
+    () => {
+      mesa([g(5, ['nomade'], 1)], 20);
+      disparar('jogou', { lado: 'me', cartas: R.play });
+      assert.deepEqual(R.mon.ts, [1]);
+    },
+  ],
+  [
+    'cacachefe',
+    'cala o chefe na rodada',
+    () => {
+      mesa([g(5, ['cacachefe'])], 20);
+      R.rv.boss = 1;
+      disparar('jogou', { lado: 'me', cartas: R.play });
+      assert.equal(R.silenced, true);
+    },
+  ],
+  [
+    'duelista',
+    'empate vira vitória',
+    () => {
+      mesa([g(5, ['duelista'])], 20);
+      assert.equal(ajustarResultado({ win: 'tie', exact: false, txt: '' }).win, 'me');
+    },
+  ],
+  [
+    'contador',
+    'com mais cartas, o rival perde 1',
+    () => {
+      mesa([g(5, ['contador'])], 20, { p: { hand: [g(2), g(3), g(4)] } });
+      disparar('fimRodada', { lado: 'me', exato: false });
+      assert.equal(R.rv.hand.length, 1);
+    },
+  ],
+  [
+    'ganancia',
+    'vencendo, o rival perde 1 a mais; perdendo, você',
+    () => {
+      mesa([g(5, ['ganancia'])], 20);
+      disparar('venceu', { lado: 'me', exato: false });
+      assert.equal(R.rv.hand.length, 1);
+      disparar('venceu', { lado: 'rv', exato: false });
+      assert.equal(R.hand.length, 1);
+    },
+  ],
+  [
+    'fragil',
+    'perdendo, leva 1 carta do rival e sai da run',
+    () => {
+      const f = g(5, ['fragil']);
+      mesa([f], 20, { p: { deck: [f] } });
+      disparar('perdeu', { lado: 'me', exato: false });
+      assert.equal(R.rv.hand.length, 1);
+      assert.equal(f.out, true);
+    },
+  ],
+  [
+    'barulhento',
+    'o rival joga sorteado o mesmo tanto',
+    () => {
+      mesa([g(5, ['barulhento'])], 20, { rv: [g(10)] });
+      R.rv.hand = [g(1), g(2)];
+      disparar('revelou', { lado: 'me' });
+      assert.equal(R.rvPlay.length, 1);
+      assert.equal(R.rv.hand.length, 2);
     },
   ],
 ];

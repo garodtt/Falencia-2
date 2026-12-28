@@ -206,9 +206,40 @@ export const USAR: Record<string, Usar> = {
     gastar();
   },
   // ---------- v23: segunda leva ----------
-  bigorna: (l, gastar) => {
-    if (!R.play.length) return nao('Você não jogou goblins.');
-    R.use.delta += R.play.length * (l >= 3 ? 2 : 1) + (l === 2 ? 1 : 0);
+  // v24: itens que mexem na regra (eram itens de somar)
+  bigorna: (_l, gastar) => {
+    if (!R.rvPlay.length) return nao('O rival não jogou goblins.');
+    rodada('bigorna', gastar);
+  },
+  monoculo: (_l, gastar) => rodada('monoculo', gastar),
+  nariz: (_l, gastar) => {
+    if (!R.rvPlay.length) return nao('O rival não jogou goblins.');
+    if (!R.rv.hand.length) return nao('O rival não tem cartas na mão.');
+    const m = R.rvPlay.reduce((a, x) => (x.v > a.v ? x : a));
+    const n = R.rv.hand.splice(rnd(R.rv.hand.length), 1)[0];
+    R.rvPlay.splice(R.rvPlay.indexOf(m), 1, n);
+    R.rv.hand.push(m);
+    log(`Dedo-Duro: o rival trocou o ${m.v} por um ${n.v}.`);
+    gastar();
+  },
+  pomada: (_l, gastar) => {
+    if (R.rvPre) return nao('O rival já escolheu a jogada.');
+    if (R.rv.hand.length < 2) return nao('O rival tem só 1 carta.');
+    const g = R.rv.hand.reduce((x, y) => (y.v > x.v ? y : x));
+    R.rv.hand.splice(R.rv.hand.indexOf(g), 1);
+    R.algema = (R.algema || []).concat(g);
+    log(`Algema: o ${g.v} do rival ficou preso nesta rodada.`);
+    rodada('pomada', gastar);
+  },
+  machucado: (_l, gastar) => {
+    if (!R.rv.hand.length) return nao('O rival não tem cartas.');
+    if (!R.rvPre) {
+      rivalChoose();
+      R.rvPre = true;
+    }
+    const vs = R.rvPlay.map((g) => g.v).join(', ');
+    toast(`Olho na Fresta: o rival vai jogar ${vs}.`);
+    log(`Olho na Fresta: o rival vai jogar ${vs}.`);
     gastar();
   },
   dado: (l, gastar) => {
@@ -275,8 +306,8 @@ export const USAR: Record<string, Usar> = {
     gastar();
   },
   farnel: (l, gastar) => {
-    R.nextHand = (R.nextHand || 10) + l + 1;
-    toast(`Farnel: a próxima partida começa com ${R.nextHand} cartas na mão.`);
+    R.nextHand = (R.nextHand || 0) + l + 1;
+    toast(`Farnel: a próxima partida começa com ${R.nextHand} cartas a mais na mão.`);
     gastar();
   },
   mealheiro: (_l, gastar) => {
@@ -333,6 +364,35 @@ const RODADA: Record<string, Omit<Efeito, 'id' | 'dono'>> = {
   regua: {
     nome: 'Régua de Carpinteiro',
     calc: { margem: (c, b) => (c.lado === 'me' ? Math.max(b, 2) : b) },
+  },
+  // v24
+  bigorna: {
+    nome: 'Bigorna de Bolso',
+    calc: {
+      soma: (c, b) =>
+        c.lado === 'rv' && c.cartas && c.cartas.length
+          ? b - Math.max(...c.cartas.map((g) => g.v))
+          : b,
+    },
+  },
+  monoculo: {
+    nome: 'Monóculo Torto',
+    resultado: (r) => {
+      const e = evalBoth();
+      const win = e.me.raw > e.rv.raw ? 'me' : e.rv.raw > e.me.raw ? 'rv' : 'tie';
+      return { win, exact: false, txt: r.txt + 'Monóculo Torto: venceu quem ficou mais longe. ' };
+    },
+  },
+  // a carta presa pela Algema volta para a mão do rival na revelação (ele só não pôde jogá-la)
+  pomada: {
+    nome: 'Algema',
+    quando: {
+      revelou: () => {
+        if (!R.algema || !R.algema.length) return;
+        R.rv.hand.push(...R.algema);
+        R.algema = [];
+      },
+    },
   },
   balanca: {
     nome: 'Balança Torta',

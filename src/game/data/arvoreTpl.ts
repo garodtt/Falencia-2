@@ -33,8 +33,12 @@ const ATIVA: Record<string, string> = {
   compra: 'você compra 2 cartas do monte',
   recupera: '1 carta do seu cemitério volta para a mão',
   silencio: 'o rival não usa itens nesta rodada',
-  atordoa: 'o rival fica atordoado nesta rodada (joga 1 goblin, sem itens)',
+  atordoa: 'o rival fica atordoado nesta rodada (joga no máximo 2 goblins, sem itens)',
   corRei: 'seus goblins da cor do rei valem ±2 nesta rodada',
+  // v24: ativas que mexem na regra
+  trocaMonstro: 'o monstro vai para o fundo do monte e vem o próximo, que você vê',
+  quebraFeitico: 'as Magias dos goblins do rival não valem nesta rodada',
+  passoMarcado: 'o rival tem que jogar o mesmo número de goblins que você nesta rodada',
 };
 
 // valor do nível l (0 = primeiro) de um número que pode ser lista
