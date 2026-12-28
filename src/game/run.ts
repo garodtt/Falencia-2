@@ -1,5 +1,6 @@
 // A run: começo, aposta antes de cada partida, trilha entre partidas (loja, evento,
 // acampamento), troca de cartas ganhas e o fim (ouro, folheto de cordel).
+import { capaLiberada, capaOk } from './baralho.ts';
 import { COR, LUNETAS, OURO_COBRE_MAX, OURO_COBRE_VITORIA, RAR } from './data/base.ts';
 import { IT, ITEMS, ehEquip, ib, ilv, itemTxt } from './data/itens.ts';
 import { MAG } from './data/magias.ts';
@@ -90,6 +91,8 @@ export function startRun() {
     fxRodada: [],
     ordemChefes: sortearChefes(),
     xpIni: xpRei(M.rei!),
+    // v25: a capa escolhida vale se estiver liberada e o baralho cumprir a condição
+    capa: M.capa && capaLiberada(M.capa) && capaOk(M.capa, deck) ? M.capa : null,
   };
   setR(run as Run);
   S.scr = 'aposta';
@@ -269,6 +272,7 @@ export function finishRun() {
   R.verso = versos();
   S.scr = 'fim';
   S.pack = null;
+  S.espolio = null;
   save();
   render();
 }

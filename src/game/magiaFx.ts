@@ -138,9 +138,17 @@ const MAGIAS: Efeito = {
       return b;
     },
     // v24: Sangue Frio: o rival que vence por aproximação não elimina
-    elim: (c, b) => (c.lado === 'rv' && jogo().some((g) => hasM(g, 'sanguefrio')) ? 0 : b),
+    // v25: Espantalho na sua jogada: o rival que vence não rouba nem elimina
+    elim: (c, b) =>
+      c.lado === 'rv' && jogo().some((g) => hasM(g, 'sanguefrio') || hasM(g, 'espantalho')) ? 0 : b,
     roubo: (c, b) =>
-      c.lado === 'rv' && jogo().some((g) => hasM(g, 'reflexo')) ? Math.max(0, b - 2) : b,
+      c.lado !== 'rv'
+        ? b
+        : jogo().some((g) => hasM(g, 'espantalho'))
+          ? 0
+          : jogo().some((g) => hasM(g, 'reflexo'))
+            ? Math.max(0, b - 2)
+            : b,
     semItens: (c, b) =>
       c.lado === 'rv' && R.ph === 'acordado' && jogo().some((g) => hasM(g, 'medo')) ? 1 : b,
     mao: (c, b) =>
@@ -314,7 +322,10 @@ const MAGIAS: Efeito = {
         cs.length > 1 &&
         cs.some((g) => hasM(g, 'contraste')) &&
         new Set(cs.map((x) => x.c)).size === cs.length;
-      const n = Math.min(comM(cs, 'chamariz').length + (contraste ? 2 : 0), R.pile.length);
+      const n = Math.min(
+        comM(cs, 'chamariz').length + 2 * comM(cs, 'corneta').length + (contraste ? 2 : 0),
+        R.pile.length,
+      );
       if (n) {
         R.hand.push(...R.pile.splice(0, n));
         log(`${contraste ? 'Contraste' : 'Chamariz'}: você comprou ${n} carta(s).`);

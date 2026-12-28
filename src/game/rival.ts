@@ -246,12 +246,15 @@ export function rivalCompra(n: number, porque: string) {
 // o rival tem a habilidade de espiar o monstro? (quem não tem nunca espia)
 // (v15: quem não tem a habilidade nunca espia; v18: Fumo de Rolo e Chocalho contam como habilidade)
 export const rivalEspia = () =>
+  // (o poder conta mesmo calado: a Mordaça pode vir depois de ele já ter espiado)
   ['cobrador', 'magocaos', 'hidra', 'olheiro', 'cacadores', 'cabra', 'boitata', 'matinta'].some(
-    (k) => pw(k),
+    (k) => R.rv.pows.includes(k),
   ) ||
   !!R.rv.fx.espiaItem ||
   R.rv.items.some((k) => ['fumo', 'chocalho'].includes(ib(k))) ||
   R.rv.fx.tributo === R.round ||
+  R.rv.fx.sino === R.round ||
+  (R.equip || []).some((x) => ib(x) === 'olhovidro') ||
   [R.chaos, R.chaos2].some((k) => !!k && CHAOS[k] && CHAOS[k].p === 'espia');
 
 // ---------- chefes ----------
@@ -874,5 +877,6 @@ export function sinoRival() {
   if (i < 0 || R.rvUse.peek) return;
   R.rv.items.splice(i, 1);
   R.rvUse.peek = true;
+  R.rv.fx.sino = R.round;
   R.log.unshift(`${R.rv.n} tocou o Sino de Alarme: viu o monstro com você.`);
 }

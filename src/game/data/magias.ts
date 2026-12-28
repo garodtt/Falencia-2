@@ -627,5 +627,31 @@ export const MAG: Record<string, Magia> = {
     t: 'Na mão: no começo da rodada, o histórico diz as cores do próximo monstro do monte.',
     fx: 1,
   },
+  // v25: os folhetos do jogo de mesa viram Magias
+  coringam: {
+    n: 'Coringa Miúdo',
+    r: 2,
+    tipo: 'Número',
+    t: 'Quando jogado: vale qualquer número de 1 a 10; o jogo escolhe o melhor.',
+  },
+  espantalho: {
+    n: 'Boneco de Palha',
+    r: 1,
+    tipo: 'Defesa',
+    t: 'Quando jogado: vale 0, e se o rival vencer a rodada ele não rouba nem elimina cartas da sua mão.',
+  },
+  papagaio: {
+    n: 'Papagaio',
+    r: 2,
+    tipo: 'Número',
+    t: 'Quando jogado com outros goblins: também pode valer o número de um deles; o jogo escolhe o melhor.',
+  },
+  corneta: {
+    n: 'Corneta',
+    r: 3,
+    tipo: 'Mão e monte',
+    t: 'Quando jogado: no fim da rodada você compra 2 cartas do monte.',
+    fx: 1,
+  },
 };
 export const MK = Object.keys(MAG);

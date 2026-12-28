@@ -6,6 +6,7 @@ import { CONQ, TEMAS_NOVOS, VERSOS } from './data/conquistas.ts';
 import type { Conquista } from './data/conquistas.ts';
 import { NOVOS } from './data/novos.ts';
 import { ITEMS } from './data/itens.ts';
+import { CAPAS } from './data/baralho.ts';
 import { MAG } from './data/magias.ts';
 import type { Efeito } from './efeitos.ts';
 import { registrarFonte } from './efeitos.ts';
@@ -29,6 +30,7 @@ export function nomeRec(c: Conquista): string {
   if (r.verso) return `verso ${VERSOS[r.verso]}`;
   if (r.magia) return `Magia ${MAG[r.magia].n}`;
   if (r.item) return `item ${ITEMS[r.item].n}`;
+  if (r.capa) return `${CAPAS[r.capa].n}${r.ouro ? ` e ${r.ouro} de ouro` : ''}`;
   return `${r.ouro || 0} de ouro`;
 }
 
@@ -61,7 +63,7 @@ export function resgatar(id: string): string | null {
     if (como === 'forja') return `${c.n}: ${ITEMS[r.item].n} subiu de nível na Forja.`;
     if (como === 'ouro') return `${c.n}: você já tinha ${ITEMS[r.item].n} no máximo; +20 de ouro.`;
   }
-  return `${c.n}: ${nomeRec(c)}${r.tema || r.verso ? ' liberado' : ''}.`;
+  return `${c.n}: ${nomeRec(c)}${r.tema || r.verso || r.capa ? ' liberado' : ''}.`;
 }
 
 // soma num contador e confere

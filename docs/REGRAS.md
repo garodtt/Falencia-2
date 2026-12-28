@@ -287,9 +287,10 @@ alto fica valendo. Cópias repetidas do mesmo item (o Arsenal antigo guardava c�
 
 No primeiro jogo, você escolhe 1 dos 4 reis. Os outros 3 são comprados na loja do início com ouro.
 
-A loja do início **não vende goblins, Magias nem pacotes**: eles só são ganhos jogando. Ela vende:
+A loja do início **não vende Magias**: elas só são ganhas jogando. Ela vende:
 
 - Reis novos
+- **Pacotes de goblins na Feira (v25)** (ver Cartas, Magias e pacotes)
 - Habilidades da árvore do rei e da árvore do território
 - Melhorias gerais (ex.: mais vagas na Mochila, Bolsa maior, chance de pacote em rivais comuns)
 
@@ -303,7 +304,18 @@ No futuro, reis novos serão liberados por missões e conquistas, e só depois e
 
 ## Cartas, Magias e pacotes
 
-Goblins e Magias só são ganhos jogando, nos pacotes que caem durante a run. Cartas não sobem mais de nível por cópias: você pode ter várias cartas iguais (cinco goblins 1, por exemplo).
+Magias só são ganhas jogando, nos pacotes que caem durante a run. Goblins também vêm da Feira (loja do início) e do Espólio dos rivais. Cartas não sobem de nível por cópias: você pode ter várias cartas iguais (cinco goblins 1, por exemplo).
+
+### O baralho como ponto forte (v25)
+
+- **Feira (loja do início, ouro):** cada pacote traz 5 goblins e você fica com 2, que vão para a Mochila. Pacote da Feira (20), do Território (35, só a cor que você escolher), de Característica (35, só goblins com a característica escolhida), Raro (60) e Épico (110).
+- **Espólio do rival:** depois de vencer uma partida, você pode levar 1 de 3 cartas do baralho do rival, sem as Magias dele. A de rival comum fica só até o fim da run; a de chefe fica para sempre. Com o baralho cheio, é preciso trocar por uma carta sua.
+- **Forja de goblins (Baú, ouro):** além de fundir e sacrificar, o **Ferreiro** muda o número em +1 ou −1 (as características impressas passam a ser as do número novo), a **Tinturaria** troca a cor, o **Talhador** parte um goblin em dois (o 12 vira 5 e 7, cada metade uma raridade abaixo) ou cola dois num só (a soma, até 20), e os **Carimbos** marcam a carta para sempre (um por goblin): Couro (não pode ser roubado), Ouro (+1 cobre quando crava com ele), Ferro (perdendo, volta para o fundo do monte) e Vidro (vale o dobro; quebra 1 vez em 4 e sai da run, perdendo o carimbo).
+- **Capas do baralho:** uma regra para a run inteira, escolhida antes da run e liberada por façanhas: Feirante (+3 cobres por partida, 1 descarte a menos), Escadinha (sem números repetidos: jogada em sequência tem margem ±1), Enxuta (até 15 goblins: +1 carta na mão) e Tropa (12+ de uma cor: perdendo só com ela, 1 goblin volta para a mão).
+- **Baralho enxuto:** com 12 goblins ou menos no baralho, +1 descarte por partida.
+- **Estandartes por número** (combos novos): Baixinhos (todos de 1 a 7: joga até 5), Gigantes (todos de 14 a 20: com 1 goblin só, margem ±2) e Só Pares (todos pares: o histórico diz se o monstro é par ou ímpar).
+- **Goblin veterano:** cada cravada com o goblin jogado dá uma marca; com 3 × (raridade + 1) marcas ele sobe de raridade na coleção, para sempre.
+- **Magias dos folhetos:** Coringa Miúdo (vale de 1 a 10), Boneco de Palha (vale 0; se o rival vencer, não rouba nem elimina), Papagaio (pode valer o número de outro goblin da jogada) e Corneta (compra 2 no fim da rodada).
 
 - **Raridade:** são 5, cada uma com uma cor: Básica (verde), Escassa (azul), Rara (roxa), Épica (vermelha) e Lendária (laranja). A raridade não dá efeito próprio: só aumenta os slots de Magia (até 5 na Lendária) e as características extras.
 - **Galeria de Magias:** coleção de todas as Magias, com muita variedade, para tentar descobrir todas. Você pode ter mais de uma da mesma. Algumas só são liberadas por desafios; depois de liberadas, também podem aparecer em pacotes.
@@ -464,7 +476,7 @@ Todas as Magias que podem ir nos slots dos goblins. Uma Magia funciona sempre qu
 
 ## Fusão e sacrifício
 
-Cartas não sobem mais de nível por cópias. Para abrir espaço na Mochila ou melhorar cartas, você funde ou sacrifica goblins, na loja do início ou no fim da run.
+Cartas não sobem mais de nível por cópias. Para abrir espaço na Mochila ou melhorar cartas, você funde ou sacrifica goblins na Forja do Baú, ou no fim da run. A Forja também tem Ferreiro, Tinturaria, Talhador e Carimbos (ver O baralho como ponto forte).
 
 ### Fusão
 

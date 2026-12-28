@@ -597,6 +597,14 @@ export function jogar(G: Adaptador, o: Opcoes): Resultado {
         }
       }
       if (S.scr === 'vitoria') {
+        // v25: Espólio do rival: leva a carta de maior raridade (as Básicas de rival comum, não)
+        if (S.espolio) {
+          const e = S.espolio;
+          const b = e.opts.reduce((a, g) => (g.r > a.r ? g : a));
+          if (b.r >= 1 || e.boss) A.espolio(b.id);
+          else A.espolioDeixar();
+          continue;
+        }
         if (S.pack) {
           A.packPick(S.pack.opts[0].id);
           A.packTake();

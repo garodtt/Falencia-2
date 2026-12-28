@@ -43,6 +43,20 @@ import './rivalFx.ts';
 import './caosFx.ts';
 import './magiaFx.ts';
 import './arvoreFx.ts';
+import {
+  abrirFeira,
+  capaLiberada,
+  carimbar,
+  colar,
+  espolioLevar,
+  feiraLevar,
+  feiraMarca,
+  ferreiro,
+  partir,
+  podeForja,
+  tinta,
+} from './baralho.ts';
+import { CAPAS } from './data/baralho.ts';
 import { ATIVAS } from './arvoreFx.ts';
 import {
   conta,
@@ -1273,6 +1287,101 @@ export const A = {
   shopTab(v = ''): void {
     S.shopTab = v as typeof S.shopTab;
     S.treeSel = null;
+    render();
+  },
+  // ----- v25: Feira de pacotes (loja do início) -----
+  // v = 'pacote' ou 'pacote:escolha' (cor ou característica)
+  feira(v = ''): void {
+    const [k, x] = v.split(':');
+    const e = abrirFeira(k, x == null || x === '' ? undefined : +x);
+    if (e) toast(e);
+    else hooks.sfx('pack');
+    render();
+  },
+  feiraMarca(v = ''): void {
+    feiraMarca(v);
+    render();
+  },
+  feiraLevar(): void {
+    toast(feiraLevar());
+    render();
+  },
+  // ----- v25: Forja de goblins (Baú) -----
+  forja1(v = ''): void {
+    // v = 'op:valor' para a carta marcada (ferreiro:+1, tinta:2, carimbo:vidro, partir)
+    const [op, x] = v.split(':') as ['ferreiro' | 'tinta' | 'partir' | 'carimbo', string];
+    const cs = fselCards();
+    const e = podeForja(op, cs, op === 'carimbo' ? x : +x);
+    if (e) {
+      toast(e);
+      return;
+    }
+    const g = cs[0];
+    if (op === 'partir') {
+      S.modal = escolha(
+        `Partir o ${g.v} ${COR[g.c]}`,
+        [
+          ...Array.from({ length: Math.floor(g.v / 2) }, (_, i) => ({
+            a: 'forjaPartir' as const,
+            v: `${g.id}:${i + 1}`,
+            label: `${i + 1} e ${g.v - i - 1}`,
+          })),
+          { a: 'close', v: '', label: 'Cancelar', tone: 'ghost' },
+        ],
+        [
+          `Cada metade sai ${g.r ? RAR[g.r - 1] : RAR[0]}, da mesma cor. Magias e carimbo não passam para as metades.`,
+        ],
+      );
+      render();
+      return;
+    }
+    const msg =
+      op === 'ferreiro' ? ferreiro(g.id, +x) : op === 'tinta' ? tinta(g.id, +x) : carimbar(g.id, x);
+    hooks.sfx('coin');
+    toast(msg);
+    render();
+  },
+  forjaPartir(v = ''): void {
+    const [id, a] = v.split(':');
+    S.modal = null;
+    S.fsel = [];
+    toast(partir(id, +a));
+    render();
+  },
+  forjaColar(): void {
+    const cs = fselCards();
+    const e = podeForja('colar', cs);
+    if (e) {
+      toast(e);
+      return;
+    }
+    toast(colar(S.fsel.slice()));
+    S.fsel = [];
+    render();
+  },
+  // ----- v25: Espólio do rival -----
+  espolio(v = ''): void {
+    const g = S.espolio && S.espolio.opts.find((x) => x.id === v);
+    const r = espolioLevar(v);
+    if (!r || !g) return;
+    if (r === 'troca') {
+      S.pending = { kind: 'g', g };
+      S.modal = swapModal(g);
+    } else if (r === 'espera')
+      toast('O baralho está cheio: troque a carta do Espólio por uma sua logo abaixo.');
+    else toast(`O ${g.v} ${COR[g.c]} entrou no baralho da run.`);
+    render();
+  },
+  espolioDeixar(): void {
+    S.espolio = null;
+    render();
+  },
+  // ----- v25: capa do baralho -----
+  capa(v = ''): void {
+    if (v && !capaLiberada(v)) return;
+    M.capa = v || undefined;
+    save();
+    toast(v ? `${CAPAS[v].n} escolhida para a próxima run.` : 'Sem capa na próxima run.');
     render();
   },
   buyCmb(v = ''): void {

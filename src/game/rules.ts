@@ -20,6 +20,7 @@ export function combo() {
 export const maxPlay = () => {
   let m = R.use.tambor || 3;
   if (cmbOn('miudos')) m = Math.max(m, 4);
+  if (cmbOn('baixinhos')) m = Math.max(m, 5);
   if (R.chaos === 'horda') m = Math.max(m, 4);
   if (pw('aranha')) m = Math.min(m, 2);
   if (R.chaos === 'solitario') m = 1;
@@ -76,6 +77,10 @@ export function options(g: Card, ctx: Ctx, anul: Set<Card>) {
   if (hasM(g, 'espelho')) o.push(21 - b);
   if (hasM(g, 'ajust')) o = [...new Set(o.flatMap((x) => [x - 2, x - 1, x, x + 1, x + 2]))];
   if (hasM(g, 'coringa')) o = Array.from({ length: 20 }, (_, i) => i + 1);
+  // v25: Coringa Miúdo vale de 1 a 10; Espantalho vale 0; carimbo de Vidro dobra o número
+  else if (hasM(g, 'coringam')) o = Array.from({ length: 10 }, (_, i) => i + 1);
+  if (hasM(g, 'espantalho')) return [0];
+  if (g.cb === 'vidro') o = o.map((x) => x * 2);
   // v20: Força e Leveza sobem de nível (v24: a Sombra deixou de mexer no valor)
   const lv = (x: string) => (g.mgLv && g.mgLv[x]) || 1;
   let m = mgsDe(g).reduce(
@@ -166,6 +171,11 @@ export function evalSide(
       });
   });
   const opts = cards.map((g) => options(g, { ...ctx, side }, anul));
+  // v25: Papagaio também pode valer o número de outro goblin da jogada
+  cards.forEach((g, i) => {
+    if (cards.length > 1 && !anul.has(g) && hasM(g, 'papagaio'))
+      opts[i] = [...new Set([...opts[i], ...cards.filter((h) => h !== g).map((h) => h.v)])];
+  });
   const T = ctx.T;
   const margin = marginOf(cards, ctx, side);
   // v23.2: os bônus ±N de todo mundo (Magias, árvores, combos, equipáveis) somados num só

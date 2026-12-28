@@ -86,6 +86,28 @@ export const COMBOS: Record<string, Combo> = {
     t: 'Ao perder a rodada, 1 goblin Fedorento jogado volta para a mão.',
     ok: (d) => d.filter((g) => traits(g) & CN).length >= 6,
   },
+  // v25: estandartes por número: o baralho inteiro tem que obedecer
+  baixinhos: {
+    n: 'Baixinhos',
+    p: 130,
+    c: 'todos os goblins do baralho de 1 a 7',
+    t: 'Você pode jogar até 5 goblins por rodada.',
+    ok: (d) => d.length > 0 && d.every((g) => g.v <= 7),
+  },
+  gigantes: {
+    n: 'Gigantes',
+    p: 130,
+    c: 'todos os goblins do baralho de 14 a 20',
+    t: 'Jogando 1 goblin só, você tem margem ±2.',
+    ok: (d) => d.length > 0 && d.every((g) => g.v >= 14),
+  },
+  pares: {
+    n: 'Só Pares',
+    p: 90,
+    c: 'todos os goblins do baralho com número par',
+    t: 'No começo de cada rodada, o histórico diz se o monstro é par ou ímpar.',
+    ok: (d) => d.length > 0 && d.every((g) => g.v % 2 === 0),
+  },
 };
 export const CMK = Object.keys(COMBOS);
 // v16: começa com 1 combo ativo; a Mesa de Combos dá mais 1 por nível

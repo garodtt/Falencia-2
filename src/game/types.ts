@@ -20,6 +20,8 @@ export interface Card {
   mgLv?: Record<string, number>; // v20: nível de cada Magia (cópias iguais juntadas)
   cresce?: Record<string, number>; // v20: quanto cada Magia que cresce já cresceu
   usou?: Record<string, number>; // v20: Magias de uma vez por partida já usadas
+  cb?: string; // v25: carimbo (data/baralho.ts CARIMBOS)
+  mk?: number; // v25: marcas de veterano (cravadas com ele jogado)
 }
 
 export interface Monster {
@@ -217,6 +219,7 @@ export interface Meta {
   xp?: Record<number, number>; // v22: maestria (partidas jogadas com cada rei)
   xpV?: number;
   som?: boolean;
+  capa?: string; // v25: capa do baralho escolhida para a próxima run
 }
 
 // v21: o que o bestiário sabe de um rival
@@ -403,6 +406,7 @@ export interface Run {
   caosTxt?: Record<string, string>; // v24: o que o Caos mostrou na rodada (Cartas na Mesa...)
   caosLivre?: 'me' | 'rv' | null; // v24: Dono do Caos: quem escolhe o próximo Caos
   algema?: Card[]; // v24: carta do rival presa pela Algema nesta rodada
+  capa?: string | null; // v25: capa do baralho que vale nesta run
   cacaRodada?: boolean; // v24: Caça-Chefe calou o chefe só nesta rodada
   bruxa?: number;
   aries?: boolean;
@@ -469,6 +473,8 @@ export interface Flow {
   novo?: string | null; // v21: cartão "Novo!" aberto (id em data/novos.ts)
   starter: { packs: Card[][]; i: number; open: boolean } | null;
   treeSel: string | null;
-  shopTab: 'reis' | 'rei' | 'terr' | 'reino' | 'combos';
+  shopTab: 'reis' | 'rei' | 'terr' | 'reino' | 'combos' | 'feira';
+  feira?: { k: string; cards: Card[]; keep: string[] } | null; // v25: pacote da Feira aberto
+  espolio?: { opts: Card[]; boss: number } | null; // v25: Espólio do rival depois da vitória
   toast: { id: number; msg: string } | null;
 }

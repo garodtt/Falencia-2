@@ -106,6 +106,32 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 | Rei Olho-de-Vidro    | Azul     | **Lente de Vidro:** margem ±1 sempre; ±3 com monstro Azul (v24; era ±2)                                                                                                                          |
 | Rainha Dente-de-Ouro | Amarelo  | **Mercadora:** +2 moedas por partida vencida, 20% de desconto na loja do caminho e Gorjeta: depois da revelação, paga 1 moeda da run para mudar a soma em ±1 (1× por rodada, até 3× por partida) |
 
+## Mudanças da versão 25 (o baralho como ponto forte)
+
+O baralho passa a ser o que mais se customiza e o que mais muda o jogo. Tudo em `game/baralho.ts` (tabelas em `data/baralho.ts`); as regras na mesa entram como efeitos com gatilho.
+
+- **Feira de pacotes** (aba da Barraca do Reino, ouro): 5 goblins, você fica com 2, que vão para a Mochila (precisa de 2 vagas).
+
+| Pacote            | Preço | Básica | Escassa | Rara | Épica | Lendária | Escolha          |
+| ----------------- | ----- | ------ | ------- | ---- | ----- | -------- | ---------------- |
+| da Feira          | 20    | 60%    | 25%     | 10%  | 4%    | 1%       | —                |
+| do Território     | 35    | 50%    | 28%     | 15%  | 6%    | 1%       | a cor            |
+| de Característica | 35    | 50%    | 28%     | 15%  | 6%    | 1%       | a característica |
+| Raro              | 60    | 25%    | 35%     | 27%  | 10%   | 3%       | —                |
+| Épico             | 110   | 10%    | 25%     | 35%  | 22%   | 8%       | —                |
+
+- **Espólio do rival:** toda partida vencida (menos a final) oferece 1 de 3 cartas do baralho do rival (mão, cemitério e monte, sem repetir), sem Magias. Comum: só na run (como um roubado; com o baralho cheio, espera a troca na tela de vitória). Chefe: entra no baralho da run e vai para a Mochila no fim; com o baralho cheio, abre a troca.
+- **Forja de goblins** (a aba "Fundir e sacrificar" do Baú virou "Forja"): Ferreiro ±1 (6 / 10 / 16 / 24 / 36 ouro por raridade), Tinturaria (mesmos preços), Talhador partir (15: cada metade uma raridade abaixo, sem Magias nem carimbo; precisa de 1 vaga na Mochila) e colar (15: soma até 20, cor e carimbo do primeiro marcado, a maior raridade). O Copista ficou de fora: o Molde (cópia Básica por 12) já existe.
+- **Carimbos** (um por goblin, no campo `cb` da carta; selo redondo ao lado do número): Couro 20 (não pode ser roubado), Ouro 20 (+1 cobre cravando com ele), Ferro 25 (perdendo, vai para o fundo do monte) e Vidro 35 (vale o dobro; depois de cada rodada em que foi jogado, 25% de quebrar: sai da run e perde o carimbo).
+- **Capas do baralho** (tela de preparar run; valem se o baralho cumprir a condição no começo da run): Feirante, Escadinha, Enxuta e Tropa. Saem das façanhas Bolso Cheio, Trinca de Cravadas, Um Só Basta e Sem Arranhão, que continuam dando os 40 de ouro.
+- **Baralho enxuto:** 12 goblins ou menos no baralho da run: +1 descarte por partida.
+- **Estandartes por número** (combos): Baixinhos (130), Gigantes (130) e Só Pares (90).
+- **Goblin veterano** (campo `mk`, tracinhos embaixo do número): cravada com ele jogado dá 1 marca; com 3 × (raridade + 1) marcas sobe de raridade na coleção (com as características extras da raridade nova). Cartas roubadas e temporárias não marcam.
+- **Magias novas (104 no total):** Coringa Miúdo (Rara), Boneco de Palha (Escassa), Papagaio (Rara) e Corneta (Épica). Os nomes Coringa, Eco e Espantalho já existiam.
+- **Correções:** o sandbox não abria (mostrava um Caos que saiu na v24); a tela do rival agora mostra que ele espiou mesmo quando a Mordaça o calou depois.
+- **Robô:** leva do Espólio a carta de maior raridade (as Básicas de rival comum, não). Ele não compra na Feira nem usa a Forja, então o balanço mede o jogo sem esse ganho.
+- Balanço rápido (6 sementes): médio 8.4 / 8.9 / 7.8 / 7.8 nas runs 1–10 (1.15×); experiente 10.3 > médio 5.8 > iniciante 3.5. O iniciante com a Musgo-Podre fica em 2.0 nessas sementes (2.5 em 16 sementes), na beira da meta.
+
 ## Mudanças da versão 24 (rivais pela complexidade e conteúdo mais caótico)
 
 **A run longa pela quantidade de rivais, não pelo tamanho da mão.**
@@ -1541,7 +1567,7 @@ Os 31 do original (10 a 40), com o rodízio de cores e o segundo território. Pa
 
 ## Loja do início
 
-Não vende goblins, Magias nem pacotes. Vende reis novos (60 ouro cada) e as três árvores: a do rei atual, a do território dele e a Árvore do Reino (ver [Árvores de habilidade](#árvores-de-habilidade)).
+Não vende Magias. Vende reis novos (60 ouro cada), as três árvores (a do rei atual, a do território dele e a Árvore do Reino; ver [Árvores de habilidade](#árvores-de-habilidade)), combos e, desde a v25, os pacotes da Feira.
 
 ## Mochila, fusão e sacrifício
 

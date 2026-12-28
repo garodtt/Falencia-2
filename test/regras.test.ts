@@ -522,7 +522,12 @@ void test('item com cargas gasta uma carga por uso e some na última', () => {
 
 void test('equipáveis: valem pelo efeito e, com as vagas cheias, o novo abre a troca', () => {
   M.up.r_cinto = 0;
-  runMin({ equip: ['bornal'], items: [], log: [] } as unknown as Partial<Run>);
+  runMin({
+    equip: ['bornal'],
+    items: [],
+    log: [],
+    deck: Array.from({ length: 20 }, () => gob(5)),
+  } as unknown as Partial<Run>);
   assert.equal(calcular('desc', { lado: 'me' }, 2), 3, 'Bornal: +1 descarte');
   assert.equal(darItem('trevo'), 'troca');
   assert.ok(S.modal);
@@ -746,9 +751,9 @@ void test('v19: Caos de chefe: Juros cobra 1 cobre no começo da rodada', () => 
   assert.equal(R.coins, 4);
 });
 
-void test('v20: 100 Magias sem nome repetido; grandes ocupam 2 slots', () => {
-  assert.equal(MK.length, 100);
-  assert.equal(new Set(MK.map((k) => MAG[k].n)).size, 100);
+void test('v20: 104 Magias sem nome repetido (v25: +4); grandes ocupam 2 slots', () => {
+  assert.equal(MK.length, 104);
+  assert.equal(new Set(MK.map((k) => MAG[k].n)).size, 104);
   assert.equal(slotsUsados(['forca', 'tempestade']), 3);
   for (const t of [
     'Gatilho',

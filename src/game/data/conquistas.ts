@@ -12,6 +12,7 @@ export interface Recompensa {
   ouro?: number;
   magia?: string; // uma cópia dessa Magia no Livro
   item?: string; // esse item liberado no Arsenal
+  capa?: string; // v25: capa do baralho liberada (data/baralho.ts)
 }
 export interface Conquista {
   id: string;
@@ -367,6 +368,11 @@ const OUTRAS: Record<string, Recompensa> = {
   esp_1: { item: 'cartomante' },
   magv_1: { magia: 'faro' },
   nivel_1: { magia: 'brasaviva' },
+  // v25: as capas do baralho saem de façanhas (junto com o ouro de sempre)
+  f_bolso: { capa: 'feirante', ouro: 40 },
+  f_trinca: { capa: 'escadinha', ouro: 40 },
+  f_solo: { capa: 'enxuta', ouro: 40 },
+  f_limpa: { capa: 'tropa', ouro: 40 },
 };
 for (const c of L) if (OUTRAS[c.id]) c.rec = OUTRAS[c.id];
 
