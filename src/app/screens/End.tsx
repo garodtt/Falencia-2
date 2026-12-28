@@ -1,5 +1,7 @@
 import { A } from '../../game/actions.ts';
 import { MAG } from '../../game/data/magias.ts';
+import { CONQ } from '../../game/data/conquistas.ts';
+import { nomeRec } from '../../game/conquistas.ts';
 import { KINGS, isQueen } from '../../game/data/reis.ts';
 import { M, R } from '../../game/state.ts';
 import { Folheto } from '../components/Folheto.tsx';
@@ -85,6 +87,7 @@ export function End() {
         <div className="w-full max-w-[520px] narrow:order-first">
           <Maestria rei={M.rei!} xp={xpRei(M.rei!)} antes={R.xpIni} />
         </div>
+        <ConquistasDaRun />
         {pn.length ? (
           <div className={`${BOX} grid w-full gap-3 p-4`}>
             <h3 className="m-0 text-xl font-black">
@@ -122,6 +125,32 @@ export function End() {
           </button>
         )}
       </div>
+    </div>
+  );
+}
+
+// v23.1: as conquistas feitas na run; a recompensa espera o resgate na Galeria de Conquistas
+function ConquistasDaRun() {
+  const cs = (R.cqRun || []).map((id) => CONQ.find((c) => c.id === id)!).filter(Boolean);
+  if (!cs.length) return null;
+  return (
+    <div data-conq-run className={`${BOX} grid gap-2 p-4`}>
+      <h3 className="m-0 text-md font-black">
+        {cs.length === 1
+          ? '1 conquista feita nesta run'
+          : `${cs.length} conquistas feitas nesta run`}
+      </h3>
+      <ul className="m-0 grid list-none gap-1 p-0 text-small">
+        {cs.map((c) => (
+          <li key={c.id} className="flex flex-wrap justify-between gap-x-3">
+            <b>{c.n}</b>
+            <span className="text-ink-2">{nomeRec(c)}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="m-0 text-small font-bold">
+        As recompensas esperam por você na Galeria de Conquistas, no balcão.
+      </p>
     </div>
   );
 }

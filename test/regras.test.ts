@@ -36,6 +36,8 @@ import {
   encontro,
   feita,
   novo,
+  pendentes,
+  resgatar,
   temaLiberado,
   versoLiberado,
 } from '../src/game/conquistas.ts';
@@ -803,16 +805,24 @@ void test('v21: cerca de 120 conquistas, com ouro, temas e versos de recompensa'
   assert.ok(CONQ.some((c) => c.rec.tema) && CONQ.some((c) => c.rec.verso));
 });
 
-void test('v21: conquista feita dá a recompensa; tema trancado até a conquista dele', () => {
+void test('v23.1: conquista feita espera o resgate; o tema só libera depois de resgatar', () => {
   M.st = {};
   M.cq = {};
+  M.cqPend = [];
   const o = M.ouro;
   conta('part');
   assert.ok(feita('part_1'));
+  assert.equal(M.ouro, o, 'o ouro não cai sozinho');
+  assert.deepEqual(pendentes(), ['part_1']);
+  assert.ok(resgatar('part_1'));
   assert.equal(M.ouro, o + 10);
+  assert.equal(resgatar('part_1'), null, 'resgata uma vez só');
   assert.equal(temaLiberado('couro'), false);
   conta('part', 49);
   assert.ok(feita('part_3'));
+  assert.equal(temaLiberado('couro'), false, 'feita, mas ainda não resgatada');
+  resgatar('part_2');
+  resgatar('part_3');
   assert.equal(temaLiberado('couro'), true);
   assert.equal(temaLiberado('feltro'), true, 'os temas antigos são livres');
   assert.equal(versoLiberado('f'), true);
@@ -965,4 +975,20 @@ void test('v23: Caos novos: Dia dos Pares, Preço Certo, Monstro Morno e Mãos A
   assert.equal(baseTarget(), 33);
   runMin({ chaos: 'atadas', disc: 3 } as unknown as Partial<Run>);
   assert.equal(calcular('descRodada', { lado: 'me' }, 3), 0);
+});
+
+void test('v23.1: há conquistas que dão Magia e item; o resgate põe a Magia no Livro e libera o item', () => {
+  assert.ok(CONQ.some((c) => c.rec.magia) && CONQ.some((c) => c.rec.item));
+  M.st = {};
+  M.cq = {};
+  M.cqPend = [];
+  M.gal = {};
+  M.ars = [];
+  conta('crav');
+  conta('itens', 10);
+  assert.deepEqual(pendentes().sort(), ['crav_1', 'itens_1']);
+  resgatar('crav_1');
+  assert.equal(M.gal.mira, 1);
+  resgatar('itens_1');
+  assert.ok(M.ars.includes('peneira'));
 });

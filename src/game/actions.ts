@@ -44,7 +44,16 @@ import './caosFx.ts';
 import './magiaFx.ts';
 import './arvoreFx.ts';
 import { ATIVAS } from './arvoreFx.ts';
-import { conta, itemUsado, magiaEquipada, novo, recorde, versoLiberado } from './conquistas.ts';
+import {
+  conta,
+  itemUsado,
+  magiaEquipada,
+  novo,
+  pendentes,
+  recorde,
+  resgatar,
+  versoLiberado,
+} from './conquistas.ts';
 import { unlock } from './missoes.ts';
 import { pick, rnd, shuf, uid } from './rng.ts';
 import {
@@ -1055,6 +1064,16 @@ export const A = {
   verso(v = ''): void {
     if (!versoLiberado(v)) return;
     M.verso = v;
+    save();
+    render();
+  },
+  // v23.1: resgata a recompensa de uma conquista feita (ou todas, com v = '')
+  resgatar(v = ''): void {
+    const ids = v ? [v] : pendentes().slice();
+    const msgs = ids.map(resgatar).filter((x): x is string => !!x);
+    if (!msgs.length) return;
+    hooks.sfx('coin');
+    toast(msgs.length === 1 ? msgs[0] : `${msgs.length} recompensas resgatadas.`);
     save();
     render();
   },

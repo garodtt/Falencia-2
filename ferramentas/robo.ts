@@ -643,6 +643,8 @@ export function jogar(G: Adaptador, o: Opcoes): Resultado {
           else A.newDrop();
           continue;
         }
+        // v23.1: as recompensas das conquistas esperam o resgate; o robô resgata tudo no fim
+        (A as { resgatar?: (v?: string) => void }).resgatar?.('');
         runs.push(R.wins);
         trace.push(`fim n${R.n} v${R.wins} ouro${G.M().ouro}`);
         // QUEM=1: diz quem encerrou a run (para medir quais rivais pesam demais)

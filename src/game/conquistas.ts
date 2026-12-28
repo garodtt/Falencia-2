@@ -10,31 +10,58 @@ import { MAG } from './data/magias.ts';
 import type { Efeito } from './efeitos.ts';
 import { registrarFonte } from './efeitos.ts';
 import { aoContar } from './meta.ts';
+import { desbloquear } from './missoes.ts';
 import { target } from './rules.ts';
 import { M, R, S, toastQuiet } from './state.ts';
 import type { Bestia } from './types.ts';
 
 export const valor = (c: Conquista) => Math.min(c.alvo, c.val ? c.val(M) : M.st[c.stat!] || 0);
 export const feita = (id: string) => !!(M.cq && M.cq[id]);
+// v23.1: a recompensa fica esperando o resgate na Galeria
+export const pendentes = () => (M && M.cqPend) || [];
+export const aResgatar = (id: string) => pendentes().includes(id);
+export const recebida = (id: string) => feita(id) && !aResgatar(id);
 
-// confere todas as conquistas; as novas dão a recompensa e um recado
+// o nome da recompensa, para a tela ("20 de ouro", "Magia Mira", "item Peneira"...)
+export function nomeRec(c: Conquista): string {
+  const r = c.rec;
+  if (r.tema) return `tema ${TEMAS_NOVOS[r.tema]}`;
+  if (r.verso) return `verso ${VERSOS[r.verso]}`;
+  if (r.magia) return `Magia ${MAG[r.magia].n}`;
+  if (r.item) return `item ${ITEMS[r.item].n}`;
+  return `${r.ouro || 0} de ouro`;
+}
+
+// confere todas as conquistas; as novas ficam feitas, com a recompensa por resgatar. Na run não
+// tem recado: o fim da run lista o que foi feito
 export function verificar() {
   if (!M) return;
   M.cq = M.cq || {};
   for (const c of CONQ) {
     if (M.cq[c.id] || valor(c) < c.alvo) continue;
     M.cq[c.id] = 1;
-    if (c.rec.ouro) M.ouro += c.rec.ouro;
-    const extra = c.rec.tema
-      ? `: tema ${TEMAS_NOVOS[c.rec.tema]} liberado`
-      : c.rec.verso
-        ? `: verso ${VERSOS[c.rec.verso]} liberado`
-        : c.rec.ouro
-          ? `: +${c.rec.ouro} de ouro`
-          : '';
-    toastQuiet(`Conquista: ${c.n}${extra}!`);
-    if (R && R.log) R.log.unshift(`Conquista: ${c.n}${extra}.`);
+    M.cqPend = pendentes().concat(c.id);
+    if (R) {
+      R.cqRun = (R.cqRun || []).concat(c.id);
+      if (R.log) R.log.unshift(`Conquista feita: ${c.n}.`);
+    } else toastQuiet(`Conquista feita: ${c.n}. Resgate a recompensa na Galeria de Conquistas.`);
   }
+}
+
+// resgata a recompensa de uma conquista feita; devolve o recado (ou null se não havia o que resgatar)
+export function resgatar(id: string): string | null {
+  if (!aResgatar(id)) return null;
+  const c = CONQ.find((x) => x.id === id)!;
+  M.cqPend = pendentes().filter((x) => x !== id);
+  const r = c.rec;
+  if (r.ouro) M.ouro += r.ouro;
+  if (r.magia) M.gal[r.magia] = (M.gal[r.magia] || 0) + 1;
+  if (r.item) {
+    const como = desbloquear(r.item);
+    if (como === 'forja') return `${c.n}: ${ITEMS[r.item].n} subiu de nível na Forja.`;
+    if (como === 'ouro') return `${c.n}: você já tinha ${ITEMS[r.item].n} no máximo; +20 de ouro.`;
+  }
+  return `${c.n}: ${nomeRec(c)}${r.tema || r.verso ? ' liberado' : ''}.`;
 }
 
 // soma num contador e confere
@@ -55,9 +82,9 @@ const feito = (id: string) => {
 
 // recompensas visuais liberadas (os 4 temas antigos e o verso F são livres)
 export const temaLiberado = (t: string) =>
-  !TEMAS_NOVOS[t] || CONQ.some((c) => c.rec.tema === t && feita(c.id));
+  !TEMAS_NOVOS[t] || CONQ.some((c) => c.rec.tema === t && recebida(c.id));
 export const versoLiberado = (v: string) =>
-  v === 'f' || CONQ.some((c) => c.rec.verso === v && feita(c.id));
+  v === 'f' || CONQ.some((c) => c.rec.verso === v && recebida(c.id));
 export const comoLiberar = (rec: 'tema' | 'verso', v: string) => {
   const c = CONQ.find((x) => x.rec[rec] === v);
   return c ? `${c.n}: ${c.t}` : '';

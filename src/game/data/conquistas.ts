@@ -1,6 +1,7 @@
 // Galeria de Conquistas (v21): o que se desbloqueia jogando. Cada conquista olha um contador em
-// M.st (ou uma conta própria em `val`) e fica feita quando chega no alvo. Algumas dão um tema de
-// fundo ou um verso de carta; as outras dão ouro.
+// M.st (ou uma conta própria em `val`) e fica feita quando chega no alvo. A recompensa pode ser
+// ouro, uma Magia, um item, um tema de fundo ou um verso de carta; desde a v23.1 ela não cai
+// sozinha: fica esperando o jogador resgatar na Galeria.
 import { BOSSB, BOSSC, RIV } from './rivais.ts';
 import { KINGS } from './reis.ts';
 import type { Meta } from '../types.ts';
@@ -9,6 +10,8 @@ export interface Recompensa {
   tema?: string;
   verso?: string;
   ouro?: number;
+  magia?: string; // uma cópia dessa Magia no Livro
+  item?: string; // esse item liberado no Arsenal
 }
 export interface Conquista {
   id: string;
@@ -352,6 +355,20 @@ const FEITOS: [string, string, string][] = [
 ];
 for (const [id, n, t] of FEITOS)
   L.push({ id: `f_${id}`, n, t, cat: 'Façanhas', alvo: 1, stat: `f_${id}`, rec: { ouro: 40 } });
+
+// v23.1: algumas dão Magia ou item no lugar do ouro, para mostrar que a recompensa não é só ouro
+// (Certeiro I e Mão na Bolsa I costumam sair já na primeira run)
+const OUTRAS: Record<string, Recompensa> = {
+  crav_1: { magia: 'mira' },
+  itens_1: { item: 'peneira' },
+  roubo_1: { item: 'anzol' },
+  elim_1: { magia: 'ceifador' },
+  chefe_1: { item: 'bigorna' },
+  esp_1: { item: 'cartomante' },
+  magv_1: { magia: 'faro' },
+  nivel_1: { magia: 'brasaviva' },
+};
+for (const c of L) if (OUTRAS[c.id]) c.rec = OUTRAS[c.id];
 
 export const CONQ = L;
 export const CONQ_CATS = [...new Set(L.map((c) => c.cat))];

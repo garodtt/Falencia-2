@@ -329,7 +329,7 @@ Pacotes são a única fonte de Magias e de goblins novos. A loja do caminho vend
 
 - **Goblin ganho:** não é obrigatório pegar. Se pegar, troca por um goblin do baralho: o que sai vai para a Mochila e fica fora até o fim da run. O goblin ganho é seu de verdade e fica depois da run.
 - **Magia ganha:** você equipa num slot livre, ou substitui uma Magia equipada (a que sai volta para a Galeria).
-- **Goblin roubado do rival:** fica no seu baralho até o fim da run e some depois.
+- **Goblin roubado do rival:** fica no seu baralho até o fim da run e some depois. Na carta, um filete vermelho na borda e o carimbo "roubado" lembram disso; o botão de troca diz "Trocar (só nesta run)".
 
 ### Fim da run
 
@@ -395,6 +395,7 @@ Todo pacote traz 3 opções e você escolhe 1. O tipo é sorteado: só goblins, 
 - A run começa com tudo (rivais, Caos e Magias); os itens seguem o Arsenal.
 - O que ainda não foi liberado fica à vista, trancado, com "como liberar".
 - A Galeria reúne as conquistas (cerca de 120), o bestiário (que se completa jogando), o manual do Escrivão e as recompensas (temas de fundo e versos de carta).
+- **Recompensa com resgate (versão 23.1):** conquista feita não paga na hora. O fim da run lista as conquistas feitas nela, o objeto da Galeria no balcão mostra quantas esperam e o jogador resgata cada uma na Galeria. A recompensa pode ser ouro, uma Magia para o Livro, um item para o Arsenal, um tema de fundo ou um verso de carta. Assim o jogador vê de onde veio o ouro e conhece o sistema.
 
 ## Galeria de Magias
 

@@ -7,7 +7,7 @@ import { MK } from '../../game/data/magias.ts';
 import { deckLimit } from '../../game/meta.ts';
 import { MIS } from '../../game/missoes.ts';
 import { CONQ } from '../../game/data/conquistas.ts';
-import { feita } from '../../game/conquistas.ts';
+import { feita, pendentes } from '../../game/conquistas.ts';
 import { M, S } from '../../game/state.ts';
 import { KingPicker } from '../components/KingPicker.tsx';
 import { Xilo } from '../components/Xilo.tsx';
@@ -22,7 +22,8 @@ export function Home() {
   if (!M.started) return <FirstTime />;
   const kg = KINGS[M.rei!];
   const pc = paperOf(kg.cor);
-  const objs: [string, string, string, string][] = [
+  const nRes = pendentes().length;
+  const objs: [string, string, string, string, string?][] = [
     ['colecao', 'bau', 'Baú do baralho', `${M.deck.length} de ${deckLimit()} goblins no baralho`],
     ['loja', 'loja', 'Barraca do Reino', 'Reis, árvores e combos'],
     [
@@ -42,6 +43,7 @@ export function Home() {
       'medalha',
       'Galeria de Conquistas',
       `${CONQ.filter((c) => feita(c.id)).length} de ${CONQ.length} conquistas, bestiário e manual`,
+      nRes ? `${nRes} para resgatar` : undefined,
     ],
   ];
   return (
@@ -101,9 +103,9 @@ export function Home() {
           {M.conq ? ` Conquistas: ${M.conq}.` : ''}
         </p>
         <ul className="m-0 grid list-none border-t-2 border-page-line p-0">
-          {objs.map(([v, i, t, d]) => (
+          {objs.map(([v, i, t, d, b]) => (
             <li key={v}>
-              <Obj icon={OBJ[i]} title={t} sub={d} color={pc} onClick={() => A.go(v)} />
+              <Obj icon={OBJ[i]} title={t} sub={d} badge={b} color={pc} onClick={() => A.go(v)} />
             </li>
           ))}
         </ul>
@@ -121,12 +123,14 @@ function Obj({
   icon,
   title,
   sub,
+  badge,
   color,
   onClick,
 }: {
   icon: ReactNode;
   title: string;
   sub: string;
+  badge?: string; // selo de aviso (ex.: recompensas para resgatar)
   color: string;
   onClick: () => void;
 }) {
@@ -139,7 +143,17 @@ function Obj({
     >
       <span className="size-[58px] text-page-ink">{icon}</span>
       <span className="grid">
-        <b className="text-2xl leading-tight font-black">{title}</b>
+        <b className="flex flex-wrap items-center gap-x-2 text-2xl leading-tight font-black">
+          {title}
+          {badge ? (
+            <span
+              data-selo
+              className="rounded-print bg-stamp px-1.5 py-0.5 text-small font-bold text-on-stamp animate-[stampIn_.35s_ease-out]"
+            >
+              {badge}
+            </span>
+          ) : null}
+        </b>
         <small className="text-body text-page-ink-2">{sub}</small>
       </span>
     </button>

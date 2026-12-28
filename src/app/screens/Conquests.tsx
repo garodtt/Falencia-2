@@ -2,12 +2,21 @@ import { Tabs } from 'radix-ui';
 import { useState } from 'react';
 import { A } from '../../game/actions.ts';
 import { CHAOS, caosDoChefe } from '../../game/data/caos.ts';
-import { CONQ, CONQ_CATS, TEMAS_NOVOS, VERSOS } from '../../game/data/conquistas.ts';
+import { CONQ, CONQ_CATS, VERSOS } from '../../game/data/conquistas.ts';
 import { IT } from '../../game/data/itens.ts';
 import { MAG, MK } from '../../game/data/magias.ts';
 import { DICAS_ESCRIVAO, NOVOS } from '../../game/data/novos.ts';
 import { BOSSB, BOSSC, ESTILOS, FINAL, RIV } from '../../game/data/rivais.ts';
-import { comoLiberar, feita, temaLiberado, valor, versoLiberado } from '../../game/conquistas.ts';
+import {
+  aResgatar,
+  comoLiberar,
+  feita,
+  nomeRec,
+  pendentes,
+  temaLiberado,
+  valor,
+  versoLiberado,
+} from '../../game/conquistas.ts';
 import { MIS } from '../../game/missoes.ts';
 import { M } from '../../game/state.ts';
 import type { RivalDef } from '../../game/types.ts';
@@ -16,7 +25,7 @@ import type { Tema } from '../tema.ts';
 import { BackHead } from '../components/BackHead.tsx';
 import { Icon } from '../components/Icon.tsx';
 import { CardBack } from '../components/cards/CardBack.tsx';
-import { BOX, PAPER, WRAP } from '../components/variants.ts';
+import { BOX, PAPER, STAMP, WRAP } from '../components/variants.ts';
 
 const TAB =
   'rounded-t-print border-2 border-b-0 border-line bg-paper px-3 py-1.5 text-ink text-small font-bold data-[state=active]:bg-ink data-[state=active]:text-paper';
@@ -36,6 +45,7 @@ export function Conquests() {
           </span>
         }
       />
+      <Resgatar />
       <Tabs.Root defaultValue="conquistas" className="grid gap-3">
         <Tabs.List className="flex flex-wrap gap-1 border-b-2 border-page-line">
           {[
@@ -70,6 +80,57 @@ export function Conquests() {
   );
 }
 
+// v23.1: conquistas feitas com a recompensa esperando; cada uma tem o botão de resgatar
+function Resgatar() {
+  const ids = pendentes();
+  if (!ids.length) return null;
+  const cs = ids.map((id) => CONQ.find((c) => c.id === id)!).filter(Boolean);
+  return (
+    <section
+      data-resgatar
+      className="grid gap-3 rounded-print border-[3px] border-stamp bg-paper p-4 text-ink"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="grid gap-0.5">
+          <h3 className="m-0 text-xl font-black">
+            {cs.length === 1
+              ? '1 recompensa para resgatar'
+              : `${cs.length} recompensas para resgatar`}
+          </h3>
+          <span className="text-small text-ink-2">
+            Cada conquista feita paga uma vez: ouro, uma Magia para o Livro, um item para o Arsenal,
+            um tema de fundo ou um verso de carta.
+          </span>
+        </div>
+        {cs.length > 1 ? (
+          <button type="button" className={STAMP} onClick={() => A.resgatar('')}>
+            Resgatar todas
+          </button>
+        ) : null}
+      </div>
+      <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-2 p-0">
+        {cs.map((c) => (
+          <li
+            key={c.id}
+            data-conq-pend={c.id}
+            className="grid gap-1.5 rounded-print border-2 border-line bg-paper-2 p-3"
+          >
+            <b className="text-body leading-tight">{c.n}</b>
+            <span className="text-small text-ink-2">{c.t}</span>
+            <button
+              type="button"
+              className={`${PAPER} justify-self-start text-small`}
+              onClick={() => A.resgatar(c.id)}
+            >
+              Resgatar: {nomeRec(c)}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function Lista() {
   const [cat, setCat] = useState('Todas');
   const [falta, setFalta] = useState(false);
@@ -101,11 +162,8 @@ function Lista() {
         {cs.map((c) => {
           const v = valor(c);
           const ok = feita(c.id);
-          const rec = c.rec.tema
-            ? `Tema ${TEMAS_NOVOS[c.rec.tema]}`
-            : c.rec.verso
-              ? `Verso ${VERSOS[c.rec.verso]}`
-              : `${c.rec.ouro || 0} de ouro`;
+          const pend = aResgatar(c.id);
+          const rec = nomeRec(c);
           return (
             <li
               key={c.id}
@@ -115,7 +173,15 @@ function Lista() {
             >
               <span className="flex items-center justify-between gap-2">
                 <b className="text-body leading-tight">{c.n}</b>
-                {ok ? (
+                {pend ? (
+                  <button
+                    type="button"
+                    className="rounded-print bg-stamp px-1.5 text-note font-black text-on-stamp"
+                    onClick={() => A.resgatar(c.id)}
+                  >
+                    Resgatar
+                  </button>
+                ) : ok ? (
                   <span className="rounded-print bg-stamp px-1.5 text-note font-black text-paper">
                     Feita
                   </span>

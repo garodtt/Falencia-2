@@ -51,7 +51,7 @@ export const NOVOS: Record<string, { t: string; txt: string }> = {
   },
   galeria: {
     t: 'Galeria de Conquistas',
-    txt: 'Tudo o que se desbloqueia fica na Galeria de Conquistas: conquistas com o progresso, o bestiário, este manual e as recompensas (temas de fundo e versos de carta).',
+    txt: 'Tudo o que se desbloqueia fica na Galeria de Conquistas: conquistas com o progresso, o bestiário, este manual e as recompensas (temas de fundo e versos de carta). Conquista feita não paga sozinha: a recompensa (ouro, Magia, item, tema ou verso) espera você resgatar aqui.',
   },
 };
 // as dicas das primeiras partidas também entram no manual

@@ -123,6 +123,8 @@ export function Sandbox() {
               ))}
               <GobCard g={CARTAS[2]} sel />
               <GobCard g={CARTAS[3]} eff={21} />
+              {/* roubado do rival (fica só até o fim da run) */}
+              <GobCard g={{ ...CARTAS[1], id: 'roubado', tmp: 1 }} />
             </div>
           ))}
           <div className="flex flex-wrap items-end gap-3 [--cw:110px]">

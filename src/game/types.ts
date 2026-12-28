@@ -208,6 +208,7 @@ export interface Meta {
   conq?: number;
   // v21: Galeria de Conquistas
   cq?: Record<string, number>; // conquistas feitas
+  cqPend?: string[]; // v23.1: conquistas feitas com a recompensa ainda por resgatar
   bst?: Record<string, Bestia>; // bestiário
   cv?: Record<string, number>; // Caos já vistos
   mv?: Record<string, number>; // Magias já equipadas
@@ -305,6 +306,7 @@ export interface Run {
   ev?: string;
   endMsg?: string[];
   stolenWait?: Card[];
+  cqRun?: string[]; // v23.1: conquistas feitas nesta run (o fim da run lista)
   pendingNew?: Card[];
   victory?: boolean;
   goldParts?: GoldParts;
