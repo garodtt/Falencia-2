@@ -136,7 +136,7 @@ export const CHAOS: Record<string, Chaos> = {
     fx: 1,
   },
   maoleve: {
-    n: 'Mão Leve',
+    n: 'Mãos Ligeiras',
     f: 'Dinâmica',
     tier: 1,
     t: 'Você tem 2 descartes a mais nesta rodada.',
@@ -342,7 +342,7 @@ export const CHAOS: Record<string, Chaos> = {
     fx: 1,
   },
   arcoiris: {
-    n: 'Arco-Íris',
+    n: 'Leque de Cores',
     f: 'Dinâmica',
     tier: 2,
     t: 'Jogada de 2 goblins ou mais, todos de cores diferentes, ganha +4.',
@@ -690,7 +690,7 @@ export const CAOS_CHEFE_DEF: Record<string, [string, string, ...number[]][]> = {
   ],
   Boitatá: [
     ['Queimada', 'queima', 1],
-    ['Brasa Viva', 'corMais', 0, 3],
+    ['Tição Vermelho', 'corMais', 0, 3],
     ['Fumaça', 'monstroMuda', 3],
     ['Labareda', 'elimRv', 1],
     ['Olhar de Fogo', 'espia'],
@@ -709,7 +709,7 @@ export const CAOS_CHEFE_DEF: Record<string, [string, string, ...number[]][]> = {
     ['Poção Verde', 'corZero', 1],
     ['Virou Sapo', 'tetoMe', 10],
     ['Vassoura', 'troca', 1],
-    ['Gaiola', 'maxMe', 2],
+    ['Caldeirão Apertado', 'maxMe', 2],
     ['Canção de Ninar', 'descMenos'],
   ],
   Lobisomem: [
@@ -732,14 +732,14 @@ export const CAOS_CHEFE_DEF: Record<string, [string, string, ...number[]][]> = {
     ['Visita', 'troca', 2],
     ['Promessa', 'empateRv'],
     ['Mau-Olhado', 'meuRuido', 2],
-    ['Sombra', 'corZero', 2],
+    ['Breu', 'corZero', 2],
     ['Noite Fechada', 'semCrava'],
     ['Quebranto', 'baixosZero', 5],
   ],
   'Cabeça de Cuia': [
     ['Correnteza', 'troca', 1],
     ['Cheia', 'semCrava'],
-    ['Rede de Pesca', 'maxMe', 2],
+    ['Rio Estreito', 'maxMe', 2],
     ['Remanso', 'alvoFixo', 20],
     ['Piracema', 'recupera', 1],
     ['Afogado', 'perdeExtra', 1],

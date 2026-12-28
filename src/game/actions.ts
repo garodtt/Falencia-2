@@ -715,7 +715,7 @@ export const A = {
       S.sel = [];
       gastar();
       R.log.unshift(
-        `Leilão: você trocou o ${mine.v} ${COR[mine.c]} pelo ${theirs.v} ${COR[theirs.c]} do rival.`,
+        `Pregão: você trocou o ${mine.v} ${COR[mine.c]} pelo ${theirs.v} ${COR[theirs.c]} do rival.`,
       );
     }
     render();

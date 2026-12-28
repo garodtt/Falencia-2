@@ -254,7 +254,7 @@ export function newRound() {
       R.rv.grave.push(R.rv.hand.splice(rnd(R.rv.hand.length), 1)[0]);
       c++;
     }
-    if (c) R.log.unshift(`Pancada: o rival atordoado perdeu ${c} carta(s).`);
+    if (c) R.log.unshift(`Cabeçada: o rival atordoado perdeu ${c} carta(s).`);
   }
   R.intim = !!(ks('qc_zumb') && R.rv.hand.length < R.hand.length);
   if (R.intim && R.rvUse.peek) {
@@ -704,7 +704,7 @@ function applyRound(win: Outcome['win'], exact: boolean, txt: string) {
       }
     } else if (tl('v_mura') && !R.uses.v_mura) {
       R.uses.v_mura = 1;
-      txt += 'O rival chegou mais perto, mas a Muralha segurou: você não perdeu cartas da mão.';
+      txt += 'O rival chegou mais perto, mas a Paliçada segurou: você não perdeu cartas da mão.';
     } else if ((pw('saqueadores') || R.chaos === 'saque') && !R.use.escudo) {
       const st = steal('rv', 1);
       lostN += st.length;

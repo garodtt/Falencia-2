@@ -613,7 +613,7 @@ export const ITEMS: Record<string, Item> = {
     fam: 'Amaldiçoado',
   },
   pacto: {
-    n: 'Pacto de Sangue',
+    n: 'Trato da Encruzilhada',
     w: 'A',
     maldito: 1,
     t: 'Se você vencer esta rodada por aproximação, ela vira cravada. Custo: você perde 2 cartas aleatórias da mão agora.',
@@ -667,7 +667,7 @@ export const ITEMS: Record<string, Item> = {
     fam: 'Soma',
   },
   dado: {
-    n: 'Dado Viciado',
+    n: 'Dado de Osso',
     w: 'A',
     t: 'Sorteia 2 números de −3 a +3: você escolhe qual entra na sua soma.',
     p: 3,
@@ -920,7 +920,14 @@ export const ITEMS: Record<string, Item> = {
     fam: 'Chefe',
     chefe: 1,
   },
-  brasa: { n: 'Brasa Viva', w: 'A', t: '+2 ou −2 na soma da Mula.', p: 0, fam: 'Chefe', chefe: 1 },
+  brasa: {
+    n: 'Tição da Mula',
+    w: 'A',
+    t: '+2 ou −2 na soma da Mula.',
+    p: 0,
+    fam: 'Chefe',
+    chefe: 1,
+  },
   perfume: {
     n: 'Perfume do Boto',
     w: 'D',

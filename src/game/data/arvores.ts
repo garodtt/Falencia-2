@@ -253,7 +253,7 @@ export const KSK: Record<string, SkillNode> = {
   },
   qc_casca: {
     k: 0,
-    n: 'Casca Grossa',
+    n: 'Couro Duro',
     tp: 'Por partida',
     lv: ['1× por partida: quando o rival crava, ele rouba 1 carta a menos', '2× por partida'],
     p: [30, 55],
@@ -316,7 +316,7 @@ export const KSK: Record<string, SkillNode> = {
   },
   qc_dupla: {
     k: 0,
-    n: 'Pancada',
+    n: 'Cabeçada',
     tp: 'Passiva',
     lv: [
       'Na rodada de atordoar, o rival perde 1 carta aleatória da mão',
@@ -398,7 +398,7 @@ export const KSK: Record<string, SkillNode> = {
   },
   qc_veter: {
     k: 0,
-    n: 'Veterano',
+    n: 'Calejado',
     tp: 'Início da partida',
     lv: ['+1 carta na mão e +1 descarte em cada partida'],
     p: [260],
@@ -648,7 +648,7 @@ export const KSK: Record<string, SkillNode> = {
   },
   mp_colh: {
     k: 1,
-    n: 'Colheita',
+    n: 'Safra',
     tp: 'Final',
     lv: [
       'Quando você vence por aproximação, 50% de chance de as cartas eliminadas do rival irem para a sua mão',
@@ -742,7 +742,7 @@ export const KSK: Record<string, SkillNode> = {
   },
   ov_vigia: {
     k: 2,
-    n: 'Vigia',
+    n: 'Atalaia',
     tp: 'Por partida',
     lv: ['1× por partida: quando o rival crava, ele rouba 1 carta a menos', '2× por partida'],
     p: [60, 95],
@@ -885,7 +885,7 @@ export const KSK: Record<string, SkillNode> = {
   // Rainha Dente-de-Ouro: cobre, Gorjeta e itens
   do_juros: {
     k: 3,
-    n: 'Juros',
+    n: 'Rendimento',
     tp: 'Passiva',
     lv: [
       'Ao vencer a partida: +1 cobre para cada 5 cobres guardados (máx. +5)',
@@ -947,7 +947,7 @@ export const KSK: Record<string, SkillNode> = {
   },
   do_leilao: {
     k: 3,
-    n: 'Leilão',
+    n: 'Pregão',
     tp: 'Ativa',
     lv: [
       '1× por partida: selecione 1 carta da mão e pague 4 cobres para trocá-la por 1 carta aleatória da mão do rival',
@@ -1148,7 +1148,7 @@ export const TSK: Record<string, SkillNode> = {
   },
   v_brasa: {
     c: 0,
-    n: 'Brasa Viva',
+    n: 'Borralho',
     tp: 'Por partida',
     lv: [
       '1× por partida: ao perder a rodada, 1 dos goblins que você jogou volta para a mão',
@@ -1162,7 +1162,7 @@ export const TSK: Record<string, SkillNode> = {
   },
   v_grito: {
     c: 0,
-    n: 'Grito de Guerra',
+    n: 'Brado',
     tp: 'Passiva',
     lv: ['+1 descarte por partida'],
     p: [100],
@@ -1220,7 +1220,7 @@ export const TSK: Record<string, SkillNode> = {
   },
   v_mura: {
     c: 0,
-    n: 'Muralha',
+    n: 'Paliçada',
     tp: 'Final',
     lv: [
       'A primeira vez em cada partida que você perderia cartas por aproximação, não perde nenhuma',
@@ -1321,7 +1321,7 @@ export const TSK: Record<string, SkillNode> = {
   },
   g_cipo: {
     c: 1,
-    n: 'Cipó',
+    n: 'Trepadeira',
     tp: 'Início da partida',
     lv: ['O rival começa cada partida com 1 carta a menos'],
     p: [200],
@@ -1567,7 +1567,7 @@ export const TSK: Record<string, SkillNode> = {
   },
   y_pedag: {
     c: 3,
-    n: 'Pedágio',
+    n: 'Porteira',
     tp: 'Passiva',
     lv: ['+1 cobre a cada rodada vencida', '+2 cobres a cada rodada vencida'],
     p: [150, 200],

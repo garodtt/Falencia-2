@@ -373,15 +373,18 @@ export const EQUIP: Record<string, (l: number) => Omit<Efeito, 'id' | 'dono'>> =
   bornal: (l) => ({ nome: 'Bornal', calc: { desc: (_c, b) => b + l } }),
   botas: (l) => ({
     nome: 'Botas de Ferro',
-    calc: { flex: (c, b) => (c.lado === 'me' && R.play.length >= 3 ? b + l : b) },
+    // v23.3: conta a jogada que está sendo avaliada (c.cartas), não só a da mesa: a prévia da
+    // seleção e o robô também veem o bônus
+    calc: { flex: (c, b) => (c.lado === 'me' && (c.cartas || R.play).length >= 3 ? b + l : b) },
   }),
   lenco: (l) => ({
     nome: 'Lenço do Reino',
     calc: {
       flex: (c, b) => {
         if (c.lado !== 'me') return b;
-        const da = R.play.filter((g) => g.c === corRei()).length;
-        const so = l >= 2 && R.play.length === 1 && R.play[0].c !== corRei() ? 1 : 0;
+        const cs = c.cartas || R.play;
+        const da = cs.filter((g) => g.c === corRei()).length;
+        const so = l >= 2 && cs.length === 1 && cs[0].c !== corRei() ? 1 : 0;
         return b + da * (l >= 3 ? 2 : 1) + so;
       },
     },
@@ -406,7 +409,8 @@ export const EQUIP: Record<string, (l: number) => Omit<Efeito, 'id' | 'dono'>> =
     nome: 'Luva da Sorte',
     calc: {
       margem: (c, b) =>
-        c.lado === 'me' && (R.play.length === 1 || (l >= 3 && R.play.length === 2))
+        c.lado === 'me' &&
+        ((c.cartas || R.play).length === 1 || (l >= 3 && (c.cartas || R.play).length === 2))
           ? Math.max(b, l >= 2 ? 2 : 1)
           : b,
     },

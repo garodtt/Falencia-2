@@ -204,7 +204,7 @@ export const KSK2: Record<string, SkillNode> = {
   },
   qc_cabecudo: {
     k: 0,
-    n: 'Cabeçudo',
+    n: 'Testa de Ferro',
     tp: 'Passiva',
     p: [230, 355],
     max: 2,
@@ -705,7 +705,7 @@ export const KSK2: Record<string, SkillNode> = {
   },
   ov_cristal: {
     k: 2,
-    n: 'Bola de Cristal',
+    n: 'Vidência',
     tp: 'Passiva',
     p: [230, 355],
     max: 2,
@@ -1170,7 +1170,7 @@ export const KSK2: Record<string, SkillNode> = {
   },
   do_cofrinho2: {
     k: 3,
-    n: 'Cofrinho de Barro',
+    n: 'Pé-de-Meia',
     tp: 'Passiva',
     p: [70, 110],
     max: 2,
@@ -1400,7 +1400,7 @@ export const TSK2: Record<string, SkillNode> = {
   },
   tv_a6: {
     c: 0,
-    n: 'Labareda',
+    n: 'Fogaréu',
     tp: 'Passiva',
     p: [230],
     max: 1,
@@ -1821,7 +1821,7 @@ export const TSK2: Record<string, SkillNode> = {
   },
   tg_b8: {
     c: 1,
-    n: 'Pântano Fundo',
+    n: 'Atoleiro',
     tp: 'Chave',
     p: [380],
     max: 1,
@@ -1881,7 +1881,7 @@ export const TSK2: Record<string, SkillNode> = {
   },
   tg_d0: {
     c: 1,
-    n: 'Casca Grossa',
+    n: 'Pele de Sapo',
     tp: 'Passiva',
     p: [300],
     max: 1,
@@ -1968,7 +1968,7 @@ export const TSK2: Record<string, SkillNode> = {
   },
   ta_a6: {
     c: 2,
-    n: 'Tempestade',
+    n: 'Chuva de Granizo',
     tp: 'Passiva',
     p: [230],
     max: 1,
@@ -2060,7 +2060,7 @@ export const TSK2: Record<string, SkillNode> = {
   },
   ta_b4: {
     c: 2,
-    n: 'Correnteza',
+    n: 'Maré Mansa',
     tp: 'Passiva',
     p: [170],
     max: 1,
@@ -2241,7 +2241,7 @@ export const TSK2: Record<string, SkillNode> = {
   },
   tm_a5: {
     c: 3,
-    n: 'Cobrança',
+    n: 'Dízimo',
     tp: 'Passiva',
     p: [170],
     max: 1,
@@ -2495,7 +2495,7 @@ export const TSK2: Record<string, SkillNode> = {
   },
   tv_e2: {
     c: 0,
-    n: 'Escamas',
+    n: 'Couraça',
     tp: 'Passiva',
     p: [120],
     max: 1,
@@ -2678,7 +2678,7 @@ export const TSK2: Record<string, SkillNode> = {
   },
   tm_e3: {
     c: 3,
-    n: 'Selo Real',
+    n: 'Lacre',
     tp: 'Passiva',
     p: [230],
     max: 1,
