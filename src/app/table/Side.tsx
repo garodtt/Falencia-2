@@ -11,6 +11,8 @@ import { rivalEspia } from '../../game/rival.ts';
 import { discTotal } from '../../game/rules.ts';
 import { M, R } from '../../game/state.ts';
 import { Icon } from '../components/Icon.tsx';
+import { ItemTip } from '../components/tips/ItemTip.tsx';
+import { Tooltip } from '../components/tooltip/Tooltip.tsx';
 import { PAPER } from '../components/variants.ts';
 
 const BOXK = 'grid gap-1.5 rounded-print border-2 border-line p-3 text-ink';
@@ -214,6 +216,22 @@ export function Side() {
             v={`${Math.max(0, discTotal() - R.discUsed)}/${discTotal()}`}
           />
         </div>
+        {R.equip.length ? (
+          <div data-equipados className="flex flex-wrap items-center gap-1.5">
+            <span className="text-small font-bold text-ink-2">Equipados</span>
+            {R.equip.map((k, i) => (
+              <Tooltip key={i} content={() => <ItemTip k={k} />}>
+                <span
+                  tabIndex={0}
+                  data-equip={k}
+                  className={`inline-flex min-h-7 items-center print rounded-print border-2 border-dashed border-line bg-paper px-1.5 text-note font-bold text-ink ${IT(k).rare === 2 ? 'outline-2 outline-gold' : IT(k).maldito ? 'outline-2 outline-stamp' : ''}`}
+                >
+                  {IT(k).n}
+                </span>
+              </Tooltip>
+            ))}
+          </div>
+        ) : null}
         <Skills />
       </div>
       <details className={`${BOXK} bg-paper text-small`}>

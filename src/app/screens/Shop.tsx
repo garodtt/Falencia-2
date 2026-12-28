@@ -5,6 +5,7 @@ import { COR } from '../../game/data/base.ts';
 import { KINGS } from '../../game/data/reis.ts';
 import { CMK, COMBOS, cmbActive, cmbSlots } from '../../game/combos.ts';
 import { xpRei } from '../../game/meta.ts';
+import { Maestria } from '../components/Maestria.tsx';
 import { M, S } from '../../game/state.ts';
 import { KingPicker } from '../components/KingPicker.tsx';
 import { SkillTree } from '../components/SkillTree.tsx';
@@ -140,9 +141,10 @@ export function Shop() {
           <p className="m-0 text-small text-page-ink-2">
             <b>{k.hab}</b> (base): {k.txt}
           </p>
+          <Maestria rei={M.rei!} xp={xpRei(M.rei!)} />
           <p className="m-0 text-small text-page-ink-2">
-            Quatro ramos, com nome e cor. Cada andar desta árvore abre com a maestria do rei: as
-            partidas jogadas com ele (você tem {xpRei(M.rei!)}). O ouro compra as habilidades.
+            Quatro ramos, com nome e cor. Cada andar desta árvore abre com a maestria do rei (as
+            partidas jogadas com ele); o ouro compra as habilidades.
           </p>
           <SkillTree
             ids={Object.keys(KSK).filter((x) => KSK[x].k === M.rei)}

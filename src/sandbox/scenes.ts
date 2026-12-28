@@ -68,6 +68,13 @@ export const CENAS: Cena[] = [
     chegou: () => naMesa() && R.ph === 'dormindo' && R.hand.length >= 16,
   },
   {
+    id: 'bolsa-cheia',
+    nome: 'Bolsa cheia (5+ itens e 2+ equipados)',
+    cfg: 'tudoA',
+    // 5 itens já passam do que a barra mostra inteiro (4)
+    chegou: () => naMesa() && R.ph === 'dormindo' && R.items.length >= 5 && R.equip.length >= 2,
+  },
+  {
     id: 'magias',
     nome: 'Goblins com Magia na mão',
     cfg: 'tudoA',

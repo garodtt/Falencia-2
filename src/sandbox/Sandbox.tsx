@@ -5,6 +5,7 @@ import { Coin } from '../app/components/Coin.tsx';
 import { Xilo } from '../app/components/Xilo.tsx';
 import { CardBack } from '../app/components/cards/CardBack.tsx';
 import { NovoCard } from '../app/overlays/NovoCard.tsx';
+import { Maestria } from '../app/components/Maestria.tsx';
 import { VERSOS } from '../game/data/conquistas.ts';
 import { GobCard } from '../app/components/cards/GobCard.tsx';
 import { MonsterCard } from '../app/components/cards/MonsterCard.tsx';
@@ -192,6 +193,11 @@ export function Sandbox() {
           <ContaNuvem />
           <AvisoDados />
           <NovoCard id="caos" solto />
+          <div className="grid max-w-[520px] gap-3">
+            <Maestria rei={0} xp={15} />
+            {/* fim de run que abriu dois andares: a barra enche, carimba e recomeça */}
+            <Maestria rei={1} xp={24} antes={8} />
+          </div>
           <div className="flex flex-wrap gap-2">
             <button type="button" className={STAMP}>
               Carimbo

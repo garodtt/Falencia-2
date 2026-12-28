@@ -56,6 +56,11 @@ export function Hint() {
             {ks('ov_leit') >= 2 ? `, somando ${R.leit.lo} a ${R.leit.hi}` : ''}.
           </span>
         ) : null}
+        {R.bussola && R.equip.some((k) => ib(k) === 'bussola') ? (
+          <span data-bussola>
+            Bússola: o monstro está <b>{R.bussola}</b>.
+          </span>
+        ) : null}
         <span>
           Jogue <b>{minPlay() === maxPlay() ? minPlay() : `${minPlay()} a ${maxPlay()}`}</b> goblin
           {maxPlay() > 1 ? 's' : ''}. Pode descartar até {discMax()} antes.

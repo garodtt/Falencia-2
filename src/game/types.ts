@@ -301,6 +301,7 @@ export interface Run {
   unlocked: string[];
   mono: boolean;
   nextHand: number;
+  xpIni?: number; // maestria do rei no começo da run (o fim da run mostra quanto ganhou)
   fxPartida?: string[]; // v23: itens de antes da partida que valem a partida toda (Mealheiro)
   fxProx?: string[]; // v23: os que vão valer na próxima partida
   discTot: number;

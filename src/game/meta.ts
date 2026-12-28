@@ -40,6 +40,14 @@ export const tierPts = (id: string) =>
 // v22: maestria do rei (partidas jogadas com ele) e a que o andar do nó pede
 export const xpRei = (k: number) => (M.xp && M.xp[k]) || 0;
 export const xpPede = (id: string) => (KSK[id] ? XP_REI[NODE(id).tier || 1] || 0 : 0);
+// a maestria em andares: o último andar aberto, quanto ele pediu e quanto pede o próximo
+// (prox = null quando a árvore do rei já está toda aberta)
+export function maestria(xp: number) {
+  let andar = 1;
+  while (andar + 1 < XP_REI.length && xp >= XP_REI[andar + 1]) andar++;
+  const prox = andar + 1 < XP_REI.length ? XP_REI[andar + 1] : null;
+  return { andar, de: XP_REI[andar], prox };
+}
 export const reqOk = (id: string) => {
   const n = NODE(id);
   // árvore de rei: a maestria abre os andares; território e Reino: pontos gastos na árvore
