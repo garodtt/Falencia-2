@@ -5,7 +5,7 @@ import { GobCard } from '../components/cards/GobCard.tsx';
 import { MonsterCard } from '../components/cards/MonsterCard.tsx';
 import { Icon } from '../components/Icon.tsx';
 import { tl } from '../../game/meta.ts';
-import { evalBoth, target } from '../../game/rules.ts';
+import { evalBoth, pw, target } from '../../game/rules.ts';
 import type { SideEval } from '../../game/rules.ts';
 import { R } from '../../game/state.ts';
 import type { Card } from '../../game/types.ts';
@@ -18,12 +18,14 @@ function Score({
   win,
   lose,
   idle,
+  nota,
 }: {
   who: string;
   e?: SideEval;
   win?: boolean;
   lose?: boolean;
   idle?: { big: string; sub: string };
+  nota?: string; // um aviso embaixo da distância (ex.: margem anulada pelo rival)
 }) {
   const eq = e
     ? `${(e.xs || []).join(' + ') || '0'}${e.delta ? ` ${e.delta > 0 ? '+' : '−'} ${Math.abs(e.delta)}` : ''}`
@@ -43,6 +45,11 @@ function Score({
       <em className="text-note text-ink-2 not-italic">
         {e ? `a ${e.dist} do alvo${e.margin ? `, margem ${e.margin}` : ''}` : idle!.sub}
       </em>
+      {nota ? (
+        <em data-nota className="max-w-[16ch] text-note font-bold text-stamp not-italic">
+          {nota}
+        </em>
+      ) : null}
     </div>
   );
 }
@@ -118,7 +125,14 @@ export function Board() {
     <div className="grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-[clamp(6px,2.4vw,32px)] [--cw-board:var(--cw)]">
       <div className="grid justify-items-end gap-2 max-sm:justify-items-center">
         {ev ? (
-          <Score who="Você" e={ev.me} win={w} lose={l} />
+          <Score
+            who="Você"
+            e={ev.me}
+            win={w}
+            lose={l}
+            // as Visagens anulam a sua margem: sem o aviso parece que a Magia não funcionou
+            nota={pw('visagem') ? 'sua margem não vale (Assombração)' : undefined}
+          />
         ) : (
           <Score
             who="Sua seleção"
