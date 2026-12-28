@@ -32,6 +32,28 @@ function Stat({ icon, label, v }: { icon: string; label?: string; v: ReactNode }
 
 const ACTIVE_T = ['a_lupa', 'a_mapa', 'g_brot'];
 
+// o que a habilidade faz no nível que você tem (os níveis de cima só dizem o que muda)
+function NoTip({ id }: { id: string }) {
+  const n = KSK[id] || TSK[id] || UPS[id];
+  const L = Math.max(1, ks(id) || tl(id) || M.up[id] || 1);
+  const lv = n.lv || [];
+  return (
+    <div className="grid max-w-[300px] gap-1 text-small">
+      <b>
+        {n.n}
+        {lv.length > 1 ? ` · nível ${L}` : ''}
+      </b>
+      {/* os nós das árvores novas (v22) têm o texto inteiro de cada nível */}
+      <span>{(n.ef ? lv[L - 1] : lv[0]) || n.t}</span>
+      {!n.ef && L > 1 && lv[L - 1] ? (
+        <span>
+          <b>Nível {L}:</b> {lv[L - 1]}
+        </span>
+      ) : null}
+    </div>
+  );
+}
+
 // habilidades do rei: Gorjeta (Dente-de-Ouro), passivas e ativas com usos
 function Skills() {
   const k = KINGS[M.rei!];
@@ -42,13 +64,13 @@ function Skills() {
     ...Object.keys(TSK).filter((x) => TSK[x].ef && TSK[x].act && !ACTIVE_T.includes(x) && tl(x)),
     ...Object.keys(UPS).filter((x) => UPS[x].act && M.up[x]),
   ];
-  const pas = [
+  const pas: [string, string][] = [
     ...Object.keys(KSK)
       .filter((x) => !KSK[x].act && ks(x))
-      .map((x) => KSK[x].n + (KSK[x].max ? ' Nv' + ks(x) : '')),
+      .map((x): [string, string] => [x, KSK[x].n + (KSK[x].max ? ' Nv' + ks(x) : '')]),
     ...Object.keys(TSK)
-      .filter((x) => tl(x) && !ACTIVE_T.includes(x))
-      .map((x) => TSK[x].n + ' Nv' + tl(x)),
+      .filter((x) => tl(x) && !ACTIVE_T.includes(x) && !TSK[x].act)
+      .map((x): [string, string] => [x, TSK[x].n + ' Nv' + tl(x)]),
   ];
   return (
     <>
@@ -76,7 +98,22 @@ function Skills() {
           <summary className="cursor-pointer">
             <b>{k.hab}</b> + {pas.length} passiva{pas.length > 1 ? 's' : ''}
           </summary>
-          {pas.join(' · ')}
+          {/* passe o mouse (ou toque) para ler o que cada uma faz */}
+          <ul className="m-0 mt-1 flex list-none flex-wrap gap-1 p-0">
+            {pas.map(([id, nome]) => (
+              <li key={id}>
+                <Tooltip content={() => <NoTip id={id} />}>
+                  <span
+                    data-passiva={id}
+                    tabIndex={0}
+                    className="inline-block cursor-help rounded-print border border-line px-1.5 py-0.5"
+                  >
+                    {nome}
+                  </span>
+                </Tooltip>
+              </li>
+            ))}
+          </ul>
         </details>
       ) : (
         <span className="text-small">
@@ -86,16 +123,20 @@ function Skills() {
       {act.length ? (
         <div className="flex flex-wrap gap-1.5">
           {act.map((x) => (
-            <button
-              key={x}
-              type="button"
-              className={chip}
-              disabled={!(R.ph === 'dormindo' && usesLeft(x) > 0)}
-              onClick={() => A.skill(x)}
-            >
-              <Icon name="spark" />
-              {(KSK[x] || TSK[x] || UPS[x]).n} {usesLeft(x)}/{usesMax(x)}
-            </button>
+            <Tooltip key={x} content={() => <NoTip id={x} />}>
+              {/* o span segura o balão mesmo com o botão desligado */}
+              <span data-ativa={x} className="inline-flex">
+                <button
+                  type="button"
+                  className={chip}
+                  disabled={!(R.ph === 'dormindo' && usesLeft(x) > 0)}
+                  onClick={() => A.skill(x)}
+                >
+                  <Icon name="spark" />
+                  {(KSK[x] || TSK[x] || UPS[x]).n} {usesLeft(x)}/{usesMax(x)}
+                </button>
+              </span>
+            </Tooltip>
           ))}
         </div>
       ) : null}
