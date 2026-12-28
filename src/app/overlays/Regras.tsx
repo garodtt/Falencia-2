@@ -129,8 +129,10 @@ export function Regras() {
             chegar o mais perto do valor dele, para cima ou para baixo.
           </li>
           <li>
-            Na partida você tem 10 cartas na mão e o resto do baralho no monte. Antes de jogar, pode
-            descartar até 2 cartas selecionadas (2 descartes por partida).
+            Na partida você começa com as cartas do rival mais 2 na mão (mais 4 nas 4 primeiras
+            partidas) e o resto do baralho no monte. Rival fácil tem mão pequena; chefe complexo,
+            até 12. Antes de jogar, pode descartar até 2 cartas selecionadas (2 descartes por
+            partida).
           </li>
           <li>
             Depois da revelação, use itens de sol e veja a conta ao vivo. Margem ±1 quando um goblin

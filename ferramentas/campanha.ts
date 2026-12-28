@@ -14,7 +14,9 @@ const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const json = process.argv.includes('--json'); // só o resultado em JSON (para o npm run balanco)
 const [K = '0', P = 'medio', N = '20', seed = '1'] = args;
 Math.random = seeded(+seed);
-const t0 = Date.now();
+// o relógio entra nos ids das cartas (e o Dado Viciado sorteia pelo id): fixo, a campanha se repete
+const t0 = performance.now();
+Date.now = () => 0;
 const r = jogar(motorNovo(), {
   K: +K,
   CFG: 'none',
@@ -30,7 +32,7 @@ if (json) {
       perfil: P,
       vitorias: r.campanha!.map((e) => e.vitorias),
       pontos: r.campanha!.map((e) => e.pontos),
-      segundos: (Date.now() - t0) / 1000,
+      segundos: (performance.now() - t0) / 1000,
     }),
   );
   process.exit(0);
@@ -51,4 +53,6 @@ for (let i = 0; i < v.length; i += 5) {
   blocos.push(`${i + 1}-${i + b.length}: ${(b.reduce((a, x) => a + x, 0) / b.length).toFixed(1)}`);
 }
 console.log(`\nmédia de vitórias por bloco de 5 runs → ${blocos.join(' · ')}`);
-console.log(`melhor run: ${Math.max(...v)} partidas (${((Date.now() - t0) / 1000).toFixed(1)}s)`);
+console.log(
+  `melhor run: ${Math.max(...v)} partidas (${((performance.now() - t0) / 1000).toFixed(1)}s)`,
+);

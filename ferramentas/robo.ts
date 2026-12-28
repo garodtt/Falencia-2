@@ -14,7 +14,10 @@ export interface Adaptador {
   R: () => Run | null;
   S: () => Flow;
   M: () => Meta;
-  evalBoth: () => { me: { dist: number; sum: number }; rv: { dist: number } };
+  evalBoth: () => {
+    me: { dist: number; sum: number; raw: number };
+    rv: { dist: number; raw: number };
+  };
   maxPlay: () => number;
   minPlay: () => number;
   // o que os efeitos somam ou tiram da soma destes goblins (rival que mexe na sua soma, equipáveis)
@@ -375,6 +378,8 @@ export function jogar(G: Adaptador, o: Opcoes): Resultado {
                 'berrante',
                 'cartomante',
                 'vassoura',
+                'pomada',
+                'machucado',
               ].includes(b) &&
                 (R.rv.boss || Math.random() < 0.3))
             )
@@ -440,8 +445,12 @@ export function jogar(G: Adaptador, o: Opcoes): Resultado {
             }
             return tot / n;
           };
-          const mn = Math.max(R.chaos === 'menor' ? Math.min(2, h.length) : 1, G.minPlay()),
-            mxp = Math.min(G.maxPlay(), h.length);
+          const mxp = Math.min(G.maxPlay(), h.length),
+            // o mínimo nunca passa do máximo (Menor Vence com o Apito do rival, por exemplo)
+            mn = Math.min(
+              mxp,
+              Math.max(R.chaos === 'menor' ? Math.min(2, h.length) : 1, G.minPlay()),
+            );
           const val = (g: Card) =>
             (R.chaos === 'minmax' ? 21 - g.v : g.v) +
             (R.chaos === 'festa' && g.c === R.festa ? 3 : 0);
@@ -502,8 +511,6 @@ export function jogar(G: Adaptador, o: Opcoes): Resultado {
                   'ajuste',
                   'chapeu',
                   'nariz',
-                  'machucado',
-                  'pomada',
                   'monoculo',
                   'pocao',
                   'grito',
@@ -524,6 +531,9 @@ export function jogar(G: Adaptador, o: Opcoes): Resultado {
                 (() => {
                   const b = G.ib(k);
                   if (b === 'balanca') return e.me.dist === e.rv.dist;
+                  // v24: Monóculo Torto inverte quem vence; Troca-Troca troca as jogadas
+                  if (b === 'monoculo') return e.me.raw > e.rv.raw;
+                  if (b === 'nariz') return e.rv.dist < e.me.dist;
                   if (b === 'pedraima') {
                     if (!G.target) return false;
                     const T = G.target(),
@@ -533,14 +543,9 @@ export function jogar(G: Adaptador, o: Opcoes): Resultado {
                     R.use.grito -= d;
                     return f.me.dist - f.rv.dist < e.me.dist - e.rv.dist;
                   }
-                  if (b === 'porrete' || b === 'pe' || b === 'funda' || b === 'bigorna') {
+                  if (b === 'porrete' || b === 'pe' || b === 'funda') {
                     const l = G.ilv(k);
-                    const d =
-                      b === 'funda'
-                        ? 1
-                        : b === 'bigorna'
-                          ? R.play.length * (l >= 3 ? 2 : 1) + (l === 2 ? 1 : 0)
-                          : (b === 'pe' ? -1 : 1) * (l + 1);
+                    const d = b === 'funda' ? 1 : (b === 'pe' ? -1 : 1) * (l + 1);
                     R.use.delta += d;
                     const x = G.evalBoth().me.dist < e.me.dist;
                     R.use.delta -= d;

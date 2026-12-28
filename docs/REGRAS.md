@@ -15,8 +15,8 @@ Os nomes abaixo valem para todo o documento.
 | Termo        | O que é                                                                                                 |
 | ------------ | ------------------------------------------------------------------------------------------------------- |
 | Baralho      | Os goblins que você leva para a run. Até 20; o limite sobe com habilidade de rei ou território          |
-| Mão          | As cartas que você tem na partida. Começa com 10 sorteadas do baralho                                   |
-| Monte        | O resto do baralho na partida (10 cartas), usado para descartar e comprar                               |
+| Mão          | As cartas que você tem na partida. Começa com as cartas do rival mais uma folga (ver Dificuldade)       |
+| Monte        | O resto do baralho na partida, usado para descartar e comprar                                           |
 | Cemitério    | Onde vão as cartas perdidas, eliminadas e descartadas durante a partida                                 |
 | Mochila      | Depósito de goblins que não cabem no baralho. Começa com 20 vagas e cresce com melhoria geral           |
 | Galeria      | Coleção de todas as Magias que você já conseguiu. Você pode ter mais de uma da mesma                    |
@@ -110,7 +110,7 @@ Você perde a partida quando a mão esvazia, mesmo que ainda haja cartas no mont
 - **Magias:** ficam nos goblins a run inteira e voltam para a Galeria quando a run acaba.
 - **Habilidades do rei e do território:** cada uma é passiva (sempre), ou de uso 1 vez por rodada, ou 1 vez por partida.
 - **Monstros e Caos:** continuam como no original.
-- **Teto da rodada:** ao vencer uma rodada, você tira no máximo **3 cartas do rival se cravou** e **2 se venceu por aproximação** (roubo e eliminação somados, além das cartas que ele jogou e perdeu). Bônus a mais não passam do teto. Assim nenhum combo transforma cada cravada em 4 ou 5 cartas.
+- **Teto da rodada:** ao vencer uma rodada, você tira no máximo **3 cartas do rival se cravou** e **2 se venceu por aproximação** (roubo e eliminação somados, além das cartas que ele jogou e perdeu). Bônus a mais não passam do teto. Assim nenhum combo transforma cada cravada em 4 ou 5 cartas. Da partida 21 em diante (Fronteira), o teto cai 1: 2 cravando e 1 por aproximação.
 - **Espiar o monstro:** só com o item **Luneta**, que **só se compra na loja do caminho** (uma por loja) e no máximo **3 na run toda**. Ela não cai em vitória, baú, chefe nem vai para o Arsenal. É para o momento crítico.
 - **Rival que espia:** ou o rival tem a habilidade de espiar (Cobrador, Mago do Caos, a cabeça de Gelo da Hidra e o poder extra Olheiro, das Terras distantes), ou nunca espia. Quem espia vê o monstro de longe: joga 1 goblin a menos naquela rodada e ainda pode errar a conta por até 2 para cada lado.
 
@@ -136,7 +136,10 @@ Os rivais são sorteados a cada partida, para a run não ficar repetitiva. Imple
 - **Monte:** só chefes e complexos; rivais comuns ficam com a mão.
 - A ordem dos chefes é sorteada a cada run; o da partida 5 é sempre um dos mais leves.
 - Derrotar um chefe dá chance de ganhar um pacote de cartas e libera um item do Arsenal.
-- **Dificuldade (v16):** o rival começa com mais cartas a cada 3 partidas e a cada região; chefes têm 4 a mais. Cada região soma um poder a todos os rivais (a partir das partidas 16, 21, 26, 31, 36 e 41).
+- **Dificuldade (v24):** a mão do rival vem da complexidade dele, não da partida: rivais comuns de nível 0 a 3 têm 5, 7, 8 e 9 cartas, chefes 10 e chefes complexos e o Rei Falido 12 (o ajuste próprio de alguns, como as Lesmas, conta por cima, até 12). A sua mão começa com as cartas do rival mais uma folga que diminui na jornada: +4 nas partidas 1 a 4, +2 até a 10, +1 até a 20, 0 até a 30, −1 até a 40 e −2 até a 50 (mais as melhorias de mão). A run fica longa pela quantidade de rivais, e o que aperta com a partida são as mecânicas:
+  - **Pressão da jornada:** um poder novo para todos os rivais a cada 5 partidas: Escudeiros (6), Bando (11), Assassinos (16), Trolls (21), Saqueadores (26), Feiticeiras (31), Coveiro (36), Olheiro (41) e Dois Caos (46).
+  - **Veterano:** os rivais comuns ganham um poder extra nas partidas 12, 22, 32 e 42 (até 4).
+  - **Teto menor:** da partida 21 em diante, o teto da rodada cai 1.
 
 ## A trilha da run
 
@@ -535,24 +538,24 @@ Melhorias que valem para todos os reis e territórios. "Loja" = comprada na loja
 
 As habilidades do rei são passivas ou de uso limitado. A habilidade base vem com o rei; as outras são compradas na loja do início. Tudo é sugestão, para decidir na tabela. Habilidades que aumentam o limite de 20 goblins do baralho também ficam nas árvores do rei e do território.
 
-| Rei           | Habilidade               | Tipo             | Efeito                                                                                                  | Origem                     |
-| ------------- | ------------------------ | ---------------- | ------------------------------------------------------------------------------------------------------- | -------------------------- |
-| Quebra-Crânio | Atordoar                 | A cada 3 rodadas | O rival fica atordoado na próxima rodada (efeito a definir: não usa itens, ou joga no máximo 2 goblins) | Base                       |
-| Quebra-Crânio | Fúria                    | Passiva          | Ao vencer por aproximação, elimina 2 cartas em vez de 1                                                 | Loja                       |
-| Quebra-Crânio | Crânio Duro              | 1× por partida   | Quando perderia cartas por eliminação, perde 1 a menos                                                  | Loja                       |
-| Quebra-Crânio | Pancada Dupla            | Passiva          | Atordoar acontece a cada 2 rodadas                                                                      | Loja (melhora do Atordoar) |
-| Olho-de-Vidro | Lente de Vidro           | Passiva          | Margem ±1 sempre; ±2 quando o monstro é Azul                                                            | Base                       |
-| Olho-de-Vidro | Previsão                 | 1× por partida   | Vê o valor do monstro antes de jogar                                                                    | Loja                       |
-| Olho-de-Vidro | Olho Clínico             | 1× por partida   | Vê 1 goblin que o rival vai jogar, antes da revelação                                                   | Loja                       |
-| Olho-de-Vidro | Foco                     | Passiva          | Cravar com margem ±2 também rouba 1 item                                                                | Loja                       |
-| Musgo-Podre   | Brotar                   | Passiva          | No início da rodada, se tiver menos cartas que o rival, 1 carta do cemitério volta para a mão           | Base                       |
-| Musgo-Podre   | Raízes                   | 1× por partida   | Escolhe qual carta do cemitério volta, em vez de ser aleatória                                          | Loja                       |
-| Musgo-Podre   | Compostagem              | Passiva          | Ao descartar, 1 das cartas descartadas pode ir para o fundo do monte em vez do cemitério                | Loja                       |
-| Musgo-Podre   | Esporos                  | 1× por partida   | Joga 1 goblin do cemitério como se estivesse na mão                                                     | Loja                       |
-| Dente-de-Ouro | Mercadora                | Passiva          | Sempre que compra um item, compra 2 e fica com o melhor                                                 | Base                       |
-| Dente-de-Ouro | Juros de Ouro            | Passiva          | +1 moeda da run por partida vencida para cada 5 guardadas                                               | Loja                       |
-| Dente-de-Ouro | Suborno                  | 1× por partida   | Paga moedas da run para cancelar o Caos da rodada                                                       | Loja                       |
-| Dente-de-Ouro | Bolsa sem Fundo (trilha) | Passiva          | Trilha de 3 níveis: Bolsa +2 vagas, depois +5, depois itens sem limite                                  | Loja                       |
+| Rei           | Habilidade               | Tipo             | Efeito                                                                                        | Origem                     |
+| ------------- | ------------------------ | ---------------- | --------------------------------------------------------------------------------------------- | -------------------------- |
+| Quebra-Crânio | Atordoar                 | A cada 3 rodadas | O rival fica atordoado na rodada: joga no máximo 2 goblins e não usa itens                    | Base                       |
+| Quebra-Crânio | Fúria                    | Passiva          | Ao vencer por aproximação, elimina 2 cartas em vez de 1                                       | Loja                       |
+| Quebra-Crânio | Crânio Duro              | 1× por partida   | Quando perderia cartas por eliminação, perde 1 a menos                                        | Loja                       |
+| Quebra-Crânio | Pancada Dupla            | Passiva          | Atordoar acontece a cada 2 rodadas                                                            | Loja (melhora do Atordoar) |
+| Olho-de-Vidro | Lente de Vidro           | Passiva          | Margem ±1 sempre; ±3 quando o monstro é Azul                                                  | Base                       |
+| Olho-de-Vidro | Previsão                 | 1× por partida   | Vê o valor do monstro antes de jogar                                                          | Loja                       |
+| Olho-de-Vidro | Olho Clínico             | 1× por partida   | Vê 1 goblin que o rival vai jogar, antes da revelação                                         | Loja                       |
+| Olho-de-Vidro | Foco                     | Passiva          | Cravar com margem ±2 também rouba 1 item                                                      | Loja                       |
+| Musgo-Podre   | Brotar                   | Passiva          | No início da rodada, se tiver menos cartas que o rival, 1 carta do cemitério volta para a mão | Base                       |
+| Musgo-Podre   | Raízes                   | 1× por partida   | Escolhe qual carta do cemitério volta, em vez de ser aleatória                                | Loja                       |
+| Musgo-Podre   | Compostagem              | Passiva          | Ao descartar, 1 das cartas descartadas pode ir para o fundo do monte em vez do cemitério      | Loja                       |
+| Musgo-Podre   | Esporos                  | 1× por partida   | Joga 1 goblin do cemitério como se estivesse na mão                                           | Loja                       |
+| Dente-de-Ouro | Mercadora                | Passiva          | Sempre que compra um item, compra 2 e fica com o melhor                                       | Base                       |
+| Dente-de-Ouro | Juros de Ouro            | Passiva          | +1 moeda da run por partida vencida para cada 5 guardadas                                     | Loja                       |
+| Dente-de-Ouro | Suborno                  | 1× por partida   | Paga moedas da run para cancelar o Caos da rodada                                             | Loja                       |
+| Dente-de-Ouro | Bolsa sem Fundo (trilha) | Passiva          | Trilha de 3 níveis: Bolsa +2 vagas, depois +5, depois itens sem limite                        | Loja                       |
 
 **Em aberto:** quantos pontos ou moedas custa cada habilidade.
 

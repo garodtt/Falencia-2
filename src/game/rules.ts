@@ -1,7 +1,7 @@
 // As contas da rodada: alvo (o monstro com Caos e itens), quanto cada goblin pode valer, margem e
 // a melhor soma de cada lado. Nada aqui sorteia: dá para chamar quantas vezes quiser.
 import { cmbOn } from './combos.ts';
-import { hasM, traits } from './cards.ts';
+import { hasM, mgsDe, traits } from './cards.ts';
 import { calcular } from './efeitos.ts';
 import { fxSum, ks, tl } from './meta.ts';
 import { M, R } from './state.ts';
@@ -76,20 +76,10 @@ export function options(g: Card, ctx: Ctx, anul: Set<Card>) {
   if (hasM(g, 'espelho')) o.push(21 - b);
   if (hasM(g, 'ajust')) o = [...new Set(o.flatMap((x) => [x - 2, x - 1, x, x + 1, x + 2]))];
   if (hasM(g, 'coringa')) o = Array.from({ length: 20 }, (_, i) => i + 1);
-  // v20: Força e Leveza sobem de nível; Faísca e Sombra mudaram (não repetem mais Força e Leveza)
+  // v20: Força e Leveza sobem de nível (v24: a Sombra deixou de mexer no valor)
   const lv = (x: string) => (g.mgLv && g.mgLv[x]) || 1;
-  let m = (g.mg || []).reduce(
-    (s, x) =>
-      s +
-      (x === 'forca'
-        ? 2 * lv(x)
-        : x === 'leveza'
-          ? -2 * lv(x)
-          : x === 'sombra'
-            ? ctx.T > 30
-              ? -3
-              : 0
-            : 0),
+  let m = mgsDe(g).reduce(
+    (s, x) => s + (x === 'forca' ? 2 * lv(x) : x === 'leveza' ? -2 * lv(x) : 0),
     0,
   );
   if (ctx.chaos === 'festa' && g.c === R.festa) m += 3;
@@ -123,7 +113,7 @@ export function marginOf(cards: Card[], ctx: Ctx, side: 'me' | 'rv') {
   const own = side === 'me';
   if (cards.some((g) => ts.includes(g.c) || hasM(g, 'arco'))) m = 1;
   if (own && R.use.band != null && ts.includes(R.use.band)) m = Math.max(m, 1);
-  if (own && M.rei === 2) m = Math.max(m, ts.includes(2) ? 2 : 1);
+  if (own && M.rei === 2) m = Math.max(m, ts.includes(2) ? 3 : 1);
   if (!own && pw('trolls')) m = Math.max(m, 1);
   if (own && tl('a_mare')) m = Math.max(m, 1);
   if (own && R.round === 1 && fxSum('marg1')) m = Math.max(m, 1);
@@ -221,7 +211,6 @@ export function evalSide(
       let x = v;
       const g = cards[i];
       if (hasM(g, 'solit') && cards.length === 1) x *= 2;
-      if (ctx.chaos === 'tropa' && cards.some((h) => h !== g && h.c === g.c)) x += 2;
       xs.push(x);
       s += x;
     });
@@ -256,16 +245,15 @@ export function ctxNow(): Ctx {
   };
 }
 // Peso Morto: −2 na soma do outro lado por goblin com a Magia
-export const pesoOf = (cards: Card[]) => cards.filter((g) => hasM(g, 'peso')).length * 2;
 
 export function evalBoth() {
   const ctx = ctxNow();
-  const me = evalSide(R.play, R.rvPlay, ctx, R.use.delta - pesoOf(R.rvPlay), 'me');
+  const me = evalSide(R.play, R.rvPlay, ctx, R.use.delta, 'me');
   const rv = evalSide(
     R.rvPlay,
     R.play,
     ctx,
-    R.rvUse.delta - pesoOf(R.play) + (pw('xamas') && R.chaos ? R.rvPlay.length : 0),
+    R.rvUse.delta + (pw('xamas') && R.chaos ? R.rvPlay.length : 0),
     'rv',
   );
   if (R.play.some((g) => hasM(g, 'praga'))) rv.dist *= 2;

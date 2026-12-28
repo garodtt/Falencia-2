@@ -1,5 +1,6 @@
 // A régua de balanço: joga a campanha com os 3 jogadores simulados nos 4 reis e confere as metas.
-//   npm run balanco            modo rápido (uns minutos): runs curtas, experiente só com 2 reis
+//   npm run balanco            modo rápido (uns minutos): runs curtas, experiente só com 2 reis,
+//                              6 sementes por jogador (2 no experiente)
 //   npm run balanco -- --completo   30 runs para todos (bem mais demorado; para fechar versão)
 // As metas ficam em METAS, logo abaixo. Mudou um número do jogo? Rode e compare.
 import { spawn } from 'node:child_process';
@@ -18,6 +19,11 @@ interface Res {
 const RUNS: Record<Perfil, number> = completo
   ? { iniciante: 30, medio: 30, experiente: 30 }
   : { iniciante: 10, medio: 10, experiente: 5 };
+// v24: com as partidas curtas, uma semente só sorteia demais: cada jogador joga com várias
+// sementes e a régua usa a média (o experiente, que é lento, com menos)
+const SEMENTES: Record<Perfil, number> = completo
+  ? { iniciante: 3, medio: 3, experiente: 1 }
+  : { iniciante: 6, medio: 6, experiente: 2 };
 const REIS: Record<Perfil, number[]> = {
   iniciante: [0, 1, 2, 3],
   medio: [0, 1, 2, 3],
@@ -94,11 +100,18 @@ const METAS: Meta[] = [
   },
 ];
 
-function rodar(rei: number, perfil: Perfil): Promise<Res> {
+function rodar(rei: number, perfil: Perfil, semente: number): Promise<Res> {
   return new Promise((ok, falha) => {
     const p = spawn(
       process.execPath,
-      ['ferramentas/campanha.ts', String(rei), perfil, String(RUNS[perfil]), '1', '--json'],
+      [
+        'ferramentas/campanha.ts',
+        String(rei),
+        perfil,
+        String(RUNS[perfil]),
+        String(semente),
+        '--json',
+      ],
       { stdio: ['ignore', 'pipe', 'inherit'] },
     );
     let out = '';
@@ -110,19 +123,37 @@ function rodar(rei: number, perfil: Perfil): Promise<Res> {
 }
 
 // dois de cada vez (a máquina costuma ter 2 núcleos); o experiente, que demora, vai primeiro
-const tarefas: [number, Perfil][] = [];
+const tarefas: [number, Perfil, number][] = [];
 for (const p of ['experiente', 'medio', 'iniciante'] as Perfil[])
-  for (const k of REIS[p]) tarefas.push([k, p]);
-const res: Res[] = [];
+  for (const k of REIS[p]) for (let s = 1; s <= SEMENTES[p]; s++) tarefas.push([k, p, s]);
+const brutos: Res[] = [];
 const t0 = Date.now();
 async function trabalhador() {
   for (let t = tarefas.shift(); t; t = tarefas.shift()) {
-    const r = await rodar(t[0], t[1]);
-    res.push(r);
-    process.stderr.write(`  ${KINGS[r.rei].nome}, ${r.perfil}: ${r.segundos.toFixed(0)}s\n`);
+    const r = await rodar(t[0], t[1], t[2]);
+    brutos.push(r);
+    process.stderr.write(
+      `  ${KINGS[r.rei].nome}, ${r.perfil}, semente ${t[2]}: ${r.segundos.toFixed(0)}s\n`,
+    );
   }
 }
 await Promise.all([trabalhador(), trabalhador()]);
+// junta as sementes: a vitória de cada run é a média entre elas
+const res: Res[] = [];
+for (const p of ['iniciante', 'medio', 'experiente'] as Perfil[])
+  for (const k of REIS[p]) {
+    const rs = brutos.filter((r) => r.rei === k && r.perfil === p);
+    const n = Math.min(...rs.map((r) => r.vitorias.length));
+    const col = (f: (r: Res) => number[]) =>
+      Array.from({ length: n }, (_, i) => media(rs.map((r) => f(r)[i])));
+    res.push({
+      rei: k,
+      perfil: p,
+      vitorias: col((r) => r.vitorias),
+      pontos: col((r) => r.pontos),
+      segundos: rs.reduce((a, r) => a + r.segundos, 0),
+    });
+  }
 
 console.log(
   `\nBalanço ${completo ? 'completo' : 'rápido'} (${((Date.now() - t0) / 1000).toFixed(0)}s)\n`,

@@ -1,6 +1,6 @@
 // A partida: começo (mão, monte, efeitos de árvore), cada rodada, a resolução (quem chegou mais
 // perto, cravar, roubar, eliminar) e o fim (recompensa, aposta, roubados, pacote).
-import { COR, PHASE, TRN, CN, TETO_CRAVA, TETO_PERTO } from './data/base.ts';
+import { COR, PHASE, TRN, CN, TETO_CRAVA, TETO_PERTO, folgaMao } from './data/base.ts';
 import { CHAOS } from './data/caos.ts';
 import { IT, ib, ilv } from './data/itens.ts';
 import {
@@ -40,7 +40,9 @@ import type { Card, Outcome, Pack, PackOpt } from './types.ts';
 export function startMatch() {
   R.cmbAct = cmbActive();
   const hsize =
-    (R.nextHand || 10) +
+    R.rv.start +
+    folgaMao(R.n) +
+    (R.nextHand || 0) +
     M.up.mao +
     (M.up.guerr ? 1 : 0) +
     (cmbOn('familia') ? 1 : 0) +
@@ -56,6 +58,7 @@ export function startMatch() {
   R.uses = {};
   R.cocoon = [];
   R.ritualBroken = 0;
+  R.gorjP = 0;
   R.head = null;
   R.lastMySum = 0;
   R.elimRv = 0;
@@ -172,6 +175,16 @@ export function newRound() {
   R.fxRodada = []; // itens usados na rodada anterior deixam de agir
   R.bussola = null;
   R.caosV = {};
+  R.caosTxt = {};
+  if (R.cacaRodada) {
+    R.cacaRodada = false;
+    R.silenced = false;
+  }
+  // v24: carta presa pela Algema que ficou para trás volta para o rival
+  if (R.algema && R.algema.length) {
+    R.rv.hand.push(...R.algema);
+    R.algema = [];
+  }
   R.chaos = R.next;
   R.next = null;
   R.chaos2 = R.next2 || null;
@@ -221,7 +234,7 @@ export function newRound() {
   if (
     M.rei === 1 &&
     R.round % (ks('mp_brotar') ? 2 : 3) === 0 &&
-    R.hand.length <= R.rv.hand.length &&
+    R.hand.length < R.rv.hand.length &&
     R.grave.length
   ) {
     const gi =
@@ -455,8 +468,8 @@ export function apply(win: Outcome['win'], exact: boolean, txt: string) {
   R.teto =
     win === 'me'
       ? exact
-        ? TETO_CRAVA + (tl('a_const') ? 1 : 0)
-        : TETO_PERTO + (ks('qc_carn') ? 1 : 0)
+        ? TETO_CRAVA + (tl('a_const') ? 1 : 0) - (R.n >= 21 ? 1 : 0)
+        : TETO_PERTO + (ks('qc_carn') ? 1 : 0) - (R.n >= 21 ? 1 : 0)
       : null;
   R.tirados = 0;
   R.tetoBateu = false;
@@ -864,21 +877,24 @@ function proximoCaos() {
   R.forceNext = null;
   R.next = forcado || nextChaos();
   const escolhe = efValor('escolheCaos') > 0; // v22: habilidade das árvores
+  // v24: Dono do Caos: quem venceu a rodada escolhe entre 2
+  const dono = R.caosLivre;
+  R.caosLivre = null;
   if (
     !forcado &&
-    R.n >= 4 &&
-    !pw('feiticeiras') &&
-    !pw('magocaos') &&
-    Math.random() < (escolhe ? 0.4 : 0.25)
+    (dono ||
+      (R.n >= 4 && !pw('feiticeiras') && !pw('magocaos') && Math.random() < (escolhe ? 0.4 : 0.25)))
   ) {
     let b = nextChaos();
     for (let i = 0; b === R.next && i < 5; i++) b = nextChaos();
     if (b !== R.next) {
       const op = [R.next, b];
-      if (R.rv.hand.length > R.hand.length && !escolhe) {
+      if (dono === 'rv' || (!dono && R.rv.hand.length > R.hand.length && !escolhe)) {
         R.next = CHAOS[op[1]].tier > CHAOS[op[0]].tier ? op[1] : op[0];
         R.log.unshift(
-          `Saíram 2 Caos e ${R.rv.n}, na frente nas cartas, escolheu: ${CHAOS[R.next].n}.`,
+          dono === 'rv'
+            ? `Dono do Caos: ${R.rv.n} venceu a rodada e escolheu o próximo: ${CHAOS[R.next].n}.`
+            : `Saíram 2 Caos e ${R.rv.n}, na frente nas cartas, escolheu: ${CHAOS[R.next].n}.`,
         );
       } else {
         S.modal = {
@@ -891,7 +907,10 @@ function proximoCaos() {
             sub: CHAOS[c].t,
             tone: 'ghost' as const,
           })),
-          note: 'Você não está atrás nas cartas, então a escolha é sua.',
+          note:
+            dono === 'me'
+              ? 'Dono do Caos: você venceu a rodada, então a escolha é sua.'
+              : 'Você não está atrás nas cartas, então a escolha é sua.',
         };
         novo('escolhacaos');
       }
@@ -1027,9 +1046,14 @@ function chExtra(k: string): string {
   const v = (R.caosV || {})[k];
   if (k === 'festa' && R.festa != null) return ` Cor: ${COR[R.festa]}.`;
   if (k === 'corproibida' && R.caosCor != null) return ` Cor: ${COR[R.caosCor]}.`;
+  const tx = (R.caosTxt || {})[k];
+  if (k === 'antecipa' && tx) return ` O rival vai jogar: ${tx}.`;
+  if (k === 'cartasmesa' && tx) return ` Mão do rival: ${tx}.`;
   if (v == null) return '';
   if (k === 'hasteada') return ` Cor: ${COR[v]}.`;
-  if (k === 'finalsorte') return ` Algarismo: ${v}.`;
+  if (k === 'ordem') return ` Nesta rodada: ${v} goblin(s).`;
+  if (k === 'mongob') return ` Alvo: ${v}.`;
+  if (k === 'amanha') return ` Próximo monstro: ${v}.`;
   if (k === 'meialuz') return ` O monstro está entre ${v} e ${v + 9}.`;
   return '';
 }

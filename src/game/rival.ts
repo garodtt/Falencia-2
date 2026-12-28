@@ -118,31 +118,52 @@ export function itemRival(n: number, own?: string[]): string {
   return ITEMS[k].lv && lv > 1 ? `${k}:${lv}` : k;
 }
 
+// v24: cartas do rival pela complexidade: comuns de nível 0 a 3, chefe, chefe complexo e final
+export const MAO_RIVAL = { comum: [5, 7, 8, 9], chefe: 10, complexo: 12 };
+export function maoRival(t: RivalDef): number {
+  const b =
+    t.final || t.boss === 2
+      ? MAO_RIVAL.complexo
+      : t.boss
+        ? MAO_RIVAL.chefe
+        : MAO_RIVAL.comum[t.tier || 0];
+  return Math.max(3, Math.min(12, b + (t.size || 0)));
+}
+
+// v24: poderes que todo rival comum e chefe ganha pela partida (a dificuldade da jornada)
+export const PRESSAO: [number, string, string][] = [
+  [6, 'escudeiros', 'a 1ª eliminação da partida é ignorada'],
+  [11, 'bando', 'elimina 2 ao vencer por aproximação'],
+  [16, 'assassinos', 'rouba 3 ao cravar'],
+  [21, 'trolls', 'margem ±1 sempre'],
+  [26, 'saqueadores', 'rouba em vez de eliminar'],
+  [31, 'feiticeiras', 'o próximo Caos é sempre Pesado'],
+  [36, 'coveiro', 'recupera cartas do cemitério quando tem menos que você'],
+  [41, 'olheiro', 'espia o monstro em 1 de cada 4 rodadas'],
+  [46, 'doisCaos', 'valem 2 Caos em cada rodada'],
+];
+// partidas em que o rival comum ganha um poder de Veterano a mais
+export const VETERANO = [12, 22, 32, 42];
+
 export function buildRival(n: number): Rival {
   const t0 = rivalFor(n);
   const dv = t0.decks ? pick(t0.decks) : null;
   const t: RivalDef & { deckName?: string; cw?: number[] } = dv
     ? { ...t0, lo: dv.lo, hi: dv.hi, deckName: dv.d, cw: dv.cw }
     : t0;
-  // v16: rivais com mais cartas (eram 5 no começo e 12 antes da partida 20)
-  const size =
-    n <= 3
-      ? 7
-      : n <= 5 && !t.boss
-        ? 9
-        : Math.max(
-            7,
-            (n >= 20
-              ? Math.min(32, 18 + Math.floor((n - 20) / 2))
-              : Math.min(16, 10 + Math.floor(n / 3))) +
-              (t.boss ? 4 : 0) +
-              (t.size || 0),
-          );
+  // v24: a mão do rival depende da complexidade dele, não da partida: comuns fáceis têm mãos
+  // pequenas e o chefe complexo chega a 12. A run fica longa pela quantidade de rivais, não pelo
+  // tempo de cada partida; o que aperta com a partida são os poderes (regiões e Veterano).
+  const size = maoRival(t);
   const pows = t.pows.slice();
   let extra = '';
-  if (n >= 25 && !t.boss) {
-    for (let v = 0; v < (n >= 31 ? 2 : 1); v++) {
-      const ek = pick(Object.keys(EXTRA).filter((k) => !pows.includes(k)));
+  // v24: o Veterano chega mais cedo e se repete (12, 22, 32 e 42): com mãos menores, a dificuldade
+  // vem dos poderes
+  if (n >= VETERANO[0] && !t.boss) {
+    for (let v = 0; v < VETERANO.filter((x) => n >= x).length; v++) {
+      const livres = Object.keys(EXTRA).filter((k) => !pows.includes(k));
+      if (!livres.length) break;
+      const ek = pick(livres);
       pows.push(ek);
       extra += ` Veterano: ${EXTRA[ek]}.`;
     }
@@ -154,14 +175,8 @@ export function buildRival(n: number): Rival {
         extra += ` ${regiao(n)[1]}: ${txt}.`;
       }
     };
-    // v16: as regiões apertam mais cedo
-    if (n >= 16) add('escudeiros', 'a 1ª eliminação da partida é ignorada');
-    if (n >= 21) add('trolls', 'margem ±1 sempre');
-    if (n >= 26) add('bando', 'elimina 2 ao vencer por aproximação');
-    if (n >= 31) add('assassinos', 'rouba 3 ao cravar');
-    if (n >= 36) add('feiticeiras', 'o próximo Caos é sempre Pesado');
-    if (n >= 41) add('olheiro', 'espia o monstro em 1 de cada 4 rodadas');
-    if (n >= 46) add('doisCaos', 'valem 2 Caos em cada rodada');
+    // v24: a pressão da jornada: um poder novo a cada 5 partidas, desde a 6ª
+    for (const [m, k, txt] of PRESSAO) if (n >= m) add(k, txt);
   }
   // v18: dupla de rivais (da partida 6 em diante, 1 em cada 5 partidas comuns)
   const dupla = !t.boss && n >= 6 && Math.random() < 0.2;
@@ -179,7 +194,7 @@ export function buildRival(n: number): Rival {
   // v18: chefes têm monte: começam com parte das cartas na mão e compram durante a partida
   let pile: Card[] | undefined;
   if (t.boss) {
-    const mao = Math.min(cards.length, 8 + (t.boss === 2 ? 2 : 0) + Math.floor(n / 10));
+    const mao = Math.max(1, cards.length - 2);
     pile = cards.splice(mao);
   }
   let par: Parceiro | null = null;
@@ -235,8 +250,8 @@ export const rivalEspia = () =>
     (k) => pw(k),
   ) ||
   !!R.rv.fx.espiaItem ||
-  (R.play || []).some((g) => (g.mg || []).includes('barulhento')) ||
   R.rv.items.some((k) => ['fumo', 'chocalho'].includes(ib(k))) ||
+  R.rv.fx.tributo === R.round ||
   [R.chaos, R.chaos2].some((k) => !!k && CHAOS[k] && CHAOS[k].p === 'espia');
 
 // ---------- chefes ----------
@@ -356,7 +371,7 @@ interface Jogador {
 
 // quantos goblins o rival pode e tem que jogar nesta rodada
 function limites(n: number) {
-  let lim = R.use.pancada || R.chaos === 'solitario' || R.stun ? 1 : R.chaos === 'horda' ? 4 : 3;
+  let lim = R.use.pancada || R.chaos === 'solitario' ? 1 : R.stun ? 2 : R.chaos === 'horda' ? 4 : 3;
   if (R.use.rugido) lim = Math.min(lim, 2);
   lim = Math.max(1, calcular('rvMaxJogar', { lado: 'rv' }, lim));
   const maxN = Math.min(Math.max(1, lim - (R.rvUse.peek && R.chaos !== 'lua' ? 1 : 0)), n),

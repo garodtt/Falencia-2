@@ -58,6 +58,23 @@ export const TETO_PERTO = 2;
 // no fim da run, cada 4 cobres que sobram viram 1 de ouro, até este máximo
 export const OURO_COBRE_MAX = 100;
 // v23.1: e no máximo 3 de ouro de cobre por partida vencida (perder cedo rende pouco ouro)
+// v24: a sua mão no começo da partida acompanha a do rival: as cartas dele mais uma folga, que
+// diminui ao longo da jornada ([até a partida, folga]). Contra rival fácil a partida é curta;
+// contra chefe complexo, longa
+export const MAO_FOLGA: [number, number][] = [
+  [4, 4],
+  [10, 2],
+  [20, 1],
+  [30, 0],
+  [40, -1],
+  [50, -2],
+];
+export const folgaMao = (n: number) => (MAO_FOLGA.find(([m]) => n <= m) || [0, 0])[1];
+// quanto custa a Gorjeta da Dente-de-Ouro
+export const GORJ_CUSTO = 1;
+// v24: e quantas Gorjetas dá para pagar por partida (com partidas curtas, uma por rodada cravava
+// quase sempre)
+export const GORJ_PARTIDA = 3;
 export const OURO_COBRE_VITORIA = 3;
 export const LUNETAS = 3; // Lunetas (o item de espiar) que dá para comprar na run toda
 export const BOLSA = [2, 4, 6, 8, 10]; // vagas de item por nível da Bolsa

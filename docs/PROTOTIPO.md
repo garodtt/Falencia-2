@@ -59,7 +59,7 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 
 ### Começo
 
-- O baralho da run é embaralhado: **10 cartas na mão** (+1 por nível de "Mão maior"; 15 com o item Reforços) e o resto no monte.
+- O baralho da run é embaralhado: na mão vão **as cartas do rival mais a folga da jornada** (+4 nas partidas 1–4, +2 até a 10, +1 até a 20, 0 até a 30, −1 até a 40, −2 até a 50; `MAO_FOLGA` em `data/base.ts`), mais 1 por nível de "Mão maior" e os outros bônus de mão (Reforços: +5/+7/+10; Farnel: +2/+3/+4). O resto vai para o monte.
 - **Descartes:** 2 por partida, +1 por "Descarte extra", +1 se o baralho tiver 14 ou mais goblins da mesma cor, +2 com o item Saco Furado.
 - Cada descarte troca 1 ou 2 cartas selecionadas por cartas do monte. As descartadas vão para o cemitério (com a Magia Raiz, vão para o fundo do monte).
 - A primeira rodada não tem Caos.
@@ -99,12 +99,35 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 
 ## Reis
 
-| Rei                  | Cor      | Habilidade                                                                                                                                                                    |
-| -------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rei Quebra-Crânio    | Vermelho | **Atordoar:** nas rodadas 3, 6, 9… o rival joga no máximo 2 goblins e não usa itens                                                                                           |
-| Rainha Musgo-Podre   | Verde    | **Brotar:** a cada 2 rodadas, se você tem menos cartas que o rival, 1 carta aleatória do seu cemitério volta                                                                  |
-| Rei Olho-de-Vidro    | Azul     | **Lente de Vidro:** margem ±1 sempre; ±2 com monstro Azul                                                                                                                     |
-| Rainha Dente-de-Ouro | Amarelo  | **Mercadora:** +2 moedas por partida vencida, 20% de desconto na loja do caminho e Gorjeta: depois da revelação, paga 2 moedas da run para mudar a soma em ±1 (1× por rodada) |
+| Rei                  | Cor      | Habilidade                                                                                                                                                                                       |
+| -------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Rei Quebra-Crânio    | Vermelho | **Atordoar:** nas rodadas 3, 6, 9… o rival joga no máximo 2 goblins e não usa itens (v24; antes jogava só 1)                                                                                     |
+| Rainha Musgo-Podre   | Verde    | **Brotar:** a cada 3 rodadas (2 com Raiz Mestra), se você tem menos cartas que o rival, 1 carta aleatória do seu cemitério volta                                                                 |
+| Rei Olho-de-Vidro    | Azul     | **Lente de Vidro:** margem ±1 sempre; ±3 com monstro Azul (v24; era ±2)                                                                                                                          |
+| Rainha Dente-de-Ouro | Amarelo  | **Mercadora:** +2 moedas por partida vencida, 20% de desconto na loja do caminho e Gorjeta: depois da revelação, paga 1 moeda da run para mudar a soma em ±1 (1× por rodada, até 3× por partida) |
+
+## Mudanças da versão 24 (rivais pela complexidade e conteúdo mais caótico)
+
+**A run longa pela quantidade de rivais, não pelo tamanho da mão.**
+
+- **Mão do rival pela complexidade** (`maoRival` em `rival.ts`): comuns de nível 0 a 3 têm 5, 7, 8 e 9 cartas, chefes 10 e chefes complexos e o Rei Falido 12 (o ajuste próprio de cada rival conta por cima, até 12). Antes a mão crescia com a partida e passava de 30 cartas no fim. O monte do chefe é só as 2 últimas cartas.
+- **A sua mão acompanha a do rival:** as cartas dele mais uma folga que diminui na jornada (+4, +2, +1, 0, −1, −2). Reforços e Farnel passam a dar cartas a mais em vez de um total.
+- **Pressão da jornada** (`PRESSAO`): um poder novo para todos os rivais a cada 5 partidas, desde a 6ª: Escudeiros, Bando, Assassinos, Trolls, Saqueadores, Feiticeiras, Coveiro, Olheiro e Dois Caos. **Veterano** (`VETERANO`) nas partidas 12, 22, 32 e 42.
+- **Teto menor da partida 21 em diante:** 2 cartas cravando e 1 por aproximação.
+- **Reis:** Atordoar passa a deixar o rival com no máximo 2 goblins (com mãos de 5 cartas, jogar 1 era vitória certa); Brotar só com menos cartas que o rival (antes valia no empate, que agora é o normal); Lente de Vidro ±3 com monstro Azul; a Gorjeta vale até 3 vezes por partida (`GORJ_PARTIDA`).
+
+**Menos ±N, mais regra quebrada** (meta: cerca de 15% de cada tipo de conteúdo mexendo só na soma; a margem continua, porque o jogo ainda é cravar):
+
+- **Caos:** saíram 17 Caos de bônus de soma (Tropa Unida, Bandeira Única, Pés no Chão, Gigantes da Mesa, Dia dos Pares, Noite dos Ímpares, Primeira Fila, Goblin Chefe, Gigante Cansado, Vizinhos de Porta, Leque de Cores, Força do Bando, Dois é Bom, Final da Sorte, Contrapeso, Monstro Minguante, Monstro Murcho) e entraram 17 que mexem na regra: Jogada Antecipada, Mão Boba, Cartas na Mesa, Vez do Azarão, Noite Sem Feitiço, Ventania, Rodada Fantasma, Ordem do Rival, Três Monstros, Tributo, Monstro de Goblins, Agouro do Amanhã, Margem Torta, Cara ou Coroa, Dono do Caos, Tudo ou Nada e Revanche. Ficam 15 de soma em 100.
+- **Itens** (as chaves continuam, para missões e saves): Monóculo Torto (vence quem ficar mais longe), Dedo-Duro (o rival troca o maior goblin por um sorteado da mão), Algema (o rival não joga o maior goblin da mão), Olho na Fresta (o rival escolhe agora e você vê os números) e Bigorna de Bolso (o maior goblin do rival vale 0). Ficam cerca de 13 de soma em 100.
+- **Magias:** 26 Magias de ±N viraram regra, informação ou golpe no rival: Sombra (o rival não espia), Fome de Monstro (cravando, o rival perde item e carta), Almas Gêmeas (o par volta para a mão), Trinca (3 da mesma cor tiram 2 cartas do rival), Passo Marcado (o rival joga o mesmo tanto que você), Contraste (cores diferentes compram 2), Mascote (diz o primeiro monstro), Pedra no Sapato (o rival joga pelo menos 2), Tempestade (as duas mãos são embaralhadas de novo), Pé Firme (perdendo, os jogados vão para o fundo do monte), Sangue Frio (o rival não elimina), Quebra-Feitiço (as Magias do rival não valem), Olho de Coruja (o maior da mão do rival), Galo (longe do monstro, ele é trocado pelo próximo), Caçula (5 ou menos volta para a mão), Barrigudo (o menor do rival vale 0), Batedor de Bolsa (vencendo por perto, rouba 1 item), Nômade (o monstro fica da cor dele), Caça-Chefe (cala o chefe na rodada), Duelista (empate vira vitória), Contador (equilibra as mãos), Ganância (vencendo o rival perde 1 a mais; perdendo, você), Barulhento (o rival joga goblins sorteados), Frágil (perdendo, leva 1 carta do rival e sai da run), Peso Morto (o maior do rival volta para a mão dele) e Pacto de Sangue (cancela o Caos; o próximo é Pesado). Ficam 16 de soma em 100.
+- **Árvores:** 12 passivas de ±N dos territórios viraram ativas novas (modelo `ativa`): Cambalhota, Vira-Bicho, Rabo de Arraia e Pulo do Gato (o monstro vai para o fundo do monte e vem o próximo, que você vê), Figa, Benzedura, Reza Brava e Arruda (as Magias do rival não valem na rodada), Fila Indiana, Passo de Quadrilha, Mão de Pilão e Roda de Coco (o rival joga o mesmo número de goblins que você). Ficam cerca de 9% de nós de soma.
+
+**Ferramentas:**
+
+- `npm run balanco` joga cada jogador com 6 sementes (2 no experiente) e usa a média: com partidas curtas, uma semente só sorteava demais. A campanha fixa o relógio (os ids das cartas, e o Dado Viciado, dependiam dele) e se repete igual.
+- O robô não trava quando o mínimo de goblins passa do máximo (Menor Vence com o Apito do rival).
+- Balanço rápido (6 sementes): iniciante 3.5 / 3.0 / 3.6 / 3.1 nas runs 1–5; médio 9.4 / 7.9 / 7.5 / 9.1 nas runs 1–10 (1.26×); experiente 8.2 > médio 6.1 > iniciante 3.5. Progressão (médio, runs 26–30, 2 sementes): Quebra-Crânio 24, Musgo-Podre 30, Olho-de-Vidro 21, Dente-de-Ouro 21 (a Musgo-Podre passa um pouco da meta de 25).
 
 ## Mudanças da versão 23.3 (auditoria geral)
 
@@ -141,7 +164,7 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 
 | Item                   | Família     | Quando | Nv1                                                                                              | Nv2                                            | Nv3                                            | Preço | Tipo                          |
 | ---------------------- | ----------- | ------ | ------------------------------------------------------------------------------------------------ | ---------------------------------------------- | ---------------------------------------------- | ----- | ----------------------------- |
-| Bigorna de Bolso       | Soma        | ☀      | +1 por goblin que você jogou.                                                                    | +1 por goblin e +1 a mais.                     | +2 por goblin.                                 | 4     | Consumível, Comum             |
+| Bigorna de Bolso       | Rival       | ☀      | O maior goblin que o rival jogou vale 0 nesta rodada. (v24)                                      | —                                              | —                                              | 5     | Comum                         |
 | Dado Viciado           | Soma        | ☀      | Sorteia 2 números de −3 a +3: você escolhe qual entra na sua soma.                               | Sorteia 3 números.                             | Sorteia 4 números.                             | 3     | Consumível, Comum             |
 | Régua de Carpinteiro   | Soma        | ☀      | Nesta rodada, errar o alvo por até 2 ainda conta como cravada.                                   | —                                              | —                                              | 6     | Consumível, Comum             |
 | Balança Torta          | Proteção    | ☀      | Se esta rodada empatar, você vence.                                                              | —                                              | —                                              | 3     | Consumível, Comum             |
@@ -1212,7 +1235,7 @@ O rival de cada partida é sorteado pela faixa: partidas 1–4 só nível 0; 5�
 - **Força** (Básica, sobe de nível): Sempre: este goblin vale +2 (soma com outras Magias e bônus). Nível II: +4; III: +6.
 - **Leveza** (Básica, sobe de nível): Sempre: este goblin vale −2 (pode ficar negativo). Nível II: −4; III: −6.
 - **Faísca** (Básica): Quando jogado na 1ª rodada da partida: vale +3.
-- **Sombra** (Básica): Quando jogado: vale −3 se o alvo estiver acima de 30.
+- **Sombra** (Básica; v24): Quando jogado: o rival não consegue espiar o monstro nesta rodada.
 - **Faro** (Escassa): Quando jogado: sua margem fica ±1 contra qualquer monstro, de qualquer cor.
 - **Casca Grossa** (Escassa): Na mão: não pode ser escolhido quando você perde cartas por eliminação (pode ser roubado).
 - **Bolso Fundo** (Escassa): Na mão: não pode ser roubado quando o rival crava (pode ser eliminado).
@@ -1225,7 +1248,7 @@ O rival de cada partida é sorteado pela faixa: partidas 1–4 só nível 0; 5�
 - **Solitário** (Rara): Quando jogado sozinho (só ele na rodada): vale o dobro, depois das outras Magias.
 - **Bando** (Rara): Quando jogado: +1 para cada outro goblin da mesma cor jogado junto.
 - **Guarda-costas** (Rara): Na mão: a 1ª eliminação de carta sua na partida é ignorada (uma vez por partida).
-- **Peso Morto** (Rara): Quando jogado: a soma do rival nesta rodada ganha −2.
+- **Peso Morto** (Rara; v24): Quando jogado: o maior goblin que o rival jogou volta para a mão dele e não conta (se ele jogou 2 ou mais).
 - **Ladino** (Rara): Quando você crava com ele jogado: rouba também 1 item do rival, se houver vaga na Bolsa.
 - **Espinho** (Rara): Se for roubado pelo rival: o rival perde 1 carta aleatória da mão.
 - **Sortudo** (Rara): Quando você vence a rodada com ele jogado: 25% de chance de ganhar 1 item descartável.
@@ -1253,18 +1276,18 @@ O rival de cada partida é sorteado pela faixa: partidas 1–4 só nível 0; 5�
 
 **Simples** (12):
 
-- **Pé Firme** (Básica, sobe de nível): Quando jogado: +2 se for o maior número da sua jogada.
-- **Sangue Frio** (Básica, sobe de nível): Quando jogado: +2 se você tem mais cartas na mão que o rival.
-- **Cabeçudo** (Básica, sobe de nível): Quando jogado: +2 se você tem menos cartas na mão que o rival.
-- **Noturno** (Básica, sobe de nível): Quando jogado: +2 com Caos na mesa.
-- **Diurno** (Básica, sobe de nível): Quando jogado: +2 sem Caos na mesa.
-- **Caçula** (Básica, sobe de nível): Quando jogado: se o número for 5 ou menos, vale +3.
-- **Barrigudo** (Escassa): Quando jogado: +1 para cada 10 cobres que você tem (até +4).
-- **Tesoureiro** (Escassa): Quando jogado: +3 se você tem 3 itens ou mais na Bolsa.
-- **Nômade** (Escassa, sobe de nível): Quando jogado: +2 se o monstro não tem a cor deste goblin.
-- **Caça-Chefe** (Rara, sobe de nível): Quando jogado contra chefe: +3.
-- **Duelista** (Escassa): Quando o rival jogou o mesmo número de goblins que você: +3.
-- **Contador** (Escassa): Quando jogado: +1 para cada rodada já jogada na partida (até +4).
+- **Pé Firme** (Básica; v24): Quando você perde a rodada com ele jogado: os goblins que você jogou voltam para o fundo do monte em vez do cemitério.
+- **Sangue Frio** (Escassa; v24): Quando o rival vence por aproximação com este goblin na sua jogada: ele não elimina cartas da sua mão.
+- **Quebra-Feitiço** (Rara; v24): Quando jogado: as Magias dos goblins do rival não valem nesta rodada.
+- **Olho de Coruja** (Escassa; v24): Na mão: no começo da rodada, o histórico diz o maior goblin da mão do rival.
+- **Galo** (Rara; v24): Quando jogado: se na revelação você ficar a mais de 5 do monstro, ele é trocado pelo próximo do monte (uma vez por partida).
+- **Caçula** (Básica; v24): Quando jogado com número 5 ou menos: volta para a mão no fim da rodada.
+- **Barrigudo** (Escassa; v24): Quando jogado: engole o menor goblin que o rival jogou, que vale 0 nesta rodada.
+- **Batedor de Bolsa** (Escassa; v24): Quando você vence por aproximação com ele jogado: rouba 1 item do rival, se houver vaga na Bolsa.
+- **Nômade** (Escassa; v24): Quando jogado: o monstro desta rodada passa a ter só a cor deste goblin.
+- **Caça-Chefe** (Rara; v24): Quando jogado contra chefe: os poderes do chefe não valem nesta rodada.
+- **Duelista** (Escassa; v24): Quando jogado: se a rodada empatar, você vence (sem cravar).
+- **Contador** (Escassa; v24): Quando jogado: no fim da rodada, se você tiver mais cartas na mão que o rival, ele perde 1 carta aleatória; se tiver menos, você compra 1.
 
 **Gatilho** (6):
 
@@ -1278,7 +1301,7 @@ O rival de cada partida é sorteado pela faixa: partidas 1–4 só nível 0; 5�
 **Crescimento** (4):
 
 - **Crescente** (Escassa): Cresce +1 cada vez que você vence a rodada com ele jogado (até +5).
-- **Fome de Monstro** (Rara): Cresce +2 cada vez que você crava com ele jogado (até +6).
+- **Fome de Monstro** (Rara; v24): Quando você crava com ele jogado: o rival perde também 1 item e 1 carta aleatória da mão.
 - **Veterano** (Rara): Cresce +1 a cada partida vencida com ele no baralho (até +4).
 - **Semente** (Básica): Começa valendo −2 e cresce +1 a cada rodada em que é jogado (até +3).
 
@@ -1291,10 +1314,10 @@ O rival de cada partida é sorteado pela faixa: partidas 1–4 só nível 0; 5�
 
 **Pares e grupos** (5):
 
-- **Almas Gêmeas** (Escassa, sobe de nível): Quando jogado com outro goblin que também tenha Almas Gêmeas: +3.
-- **Trinca** (Rara): Quando você joga 3 goblins da mesma cor com ele: +4.
-- **Escadinha** (Rara): Quando os goblins jogados formam uma sequência de números (ex.: 4, 5, 6): +3.
-- **Contraste** (Escassa): Quando jogado com goblins todos de cores diferentes (2 ou mais): +3.
+- **Almas Gêmeas** (Escassa; v24): Quando jogado com outro goblin que também tenha Almas Gêmeas: os dois voltam para a mão no fim da rodada.
+- **Trinca** (Rara; v24): Quando você joga 3 goblins da mesma cor com ele: no fim da rodada, o rival perde 2 cartas aleatórias da mão.
+- **Passo Marcado** (Rara; v24): Quando jogado: o rival tem que jogar o mesmo número de goblins que você.
+- **Contraste** (Escassa; v24): Quando jogado com goblins todos de cores diferentes (2 ou mais): no fim da rodada você compra 2 cartas do monte.
 - **Dobradinha** (Rara): Quando jogado com outro goblin do mesmo número: os dois valem o dobro.
 
 **Mão e monte** (5):
@@ -1302,7 +1325,7 @@ O rival de cada partida é sorteado pela faixa: partidas 1–4 só nível 0; 5�
 - **Chamariz** (Rara): Quando jogado: no fim da rodada você compra 1 carta do monte.
 - **Garimpo** (Escassa): Ao ser descartado: +2 cobres.
 - **Reserva** (Escassa): No baralho: você começa cada partida com 1 carta a mais na mão (até +2 no total).
-- **Mascote** (Escassa): Na mão: toda jogada sua ganha +1 (até +2 no total).
+- **Mascote** (Rara; v24): Na mão no começo da partida: o histórico diz o número do primeiro monstro.
 - **Muralha** (Rara, 2 slots): Na mão: as 2 primeiras eliminações de cartas suas na partida são ignoradas. Ocupa 2 slots.
 
 **Contra o rival** (8):
@@ -1312,8 +1335,8 @@ O rival de cada partida é sorteado pela faixa: partidas 1–4 só nível 0; 5�
 - **Confusão** (Rara): Quando jogado: a margem do rival vira 0.
 - **Intimidação** (Escassa): Quando jogado: o rival joga no máximo 2 goblins nesta rodada.
 - **Tropeço** (Rara): Quando jogado: o maior goblin do rival vale metade.
-- **Pedra no Sapato** (Básica, sobe de nível): Quando jogado: a soma do rival ganha −1 por goblin que ele jogou.
-- **Tempestade** (Rara, 2 slots): Quando jogado: vale +4 e a soma do rival ganha −2. Ocupa 2 slots.
+- **Pedra no Sapato** (Básica; v24): Quando jogado: o rival tem que jogar pelo menos 2 goblins nesta rodada.
+- **Tempestade** (Rara, 2 slots; v24): Quando jogado: no fim da rodada, você devolve a mão ao monte e compra de novo o mesmo tanto; o rival embaralha a mão com o cemitério dele e faz o mesmo. Ocupa 2 slots.
 - **Bicho-Papão** (Rara): Quando jogado: o rival não crava nesta rodada (acertar vale aproximação).
 
 **Informação** (5):
@@ -1326,11 +1349,11 @@ O rival de cada partida é sorteado pela faixa: partidas 1–4 só nível 0; 5�
 
 **Amaldiçoada** (5):
 
-- **Pacto de Sangue** (Escassa): Quando jogado: +5. Custo: se você perder a rodada com ele, perde 1 carta a mais.
-- **Ganância** (Escassa): Quando jogado: +4. Custo: cada rodada em que é jogado custa 1 cobre.
-- **Frágil** (Básica): Quando jogado: +4. Custo: se perder a rodada com ele, ele sai da run.
+- **Pacto de Sangue** (Escassa, amaldiçoada; v24): Quando jogado: cancela o Caos desta rodada. Custo: o próximo Caos sai entre os Pesados.
+- **Ganância** (Escassa, amaldiçoada; v24): Quando jogado: se você vencer a rodada, o rival perde 1 carta a mais da mão. Custo: se perder, você perde 1 carta a mais.
+- **Frágil** (Básica, amaldiçoada; v24): Quando você perde a rodada com ele jogado: o rival também perde 1 carta aleatória da mão. Custo: Frágil sai da run.
 - **Egoísta** (Rara): Quando jogado: vale o dobro. Custo: os outros goblins jogados junto valem 0.
-- **Barulhento** (Escassa): Quando jogado: +3. Custo: o rival espia o monstro nesta rodada.
+- **Barulhento** (Escassa; v24): Quando jogado: o rival se atrapalha e joga goblins sorteados da mão (o mesmo tanto que ia jogar).
 
 **Lendária** (5):
 
@@ -1344,39 +1367,39 @@ O rival de cada partida é sorteado pela faixa: partidas 1–4 só nível 0; 5�
 
 Esta tabela traz os itens até a versão 16; os da [versão 23](#itens-novos-da-v23) estão na seção dela e os da versão 17 (equipáveis, cargas, amaldiçoados e lendários) estão em [Mudanças da versão 17](#mudanças-da-versão-17-itens-arsenal-como-coleção-equipáveis-cargas-malditos-e-lendários). Bolsa: 5 vagas (6 / 8 / 10 com "Bolsa maior"). Equipáveis: 1 vaga (até 4 com "Cinto de Ferramentas"). Itens com níveis aparecem como **II** e **III**: Nv2 é raro antes da partida 10; entre 10 e 19 metade sai Nv2 e 15% Nv3; depois da 20 quase todos são Nv2 ou Nv3. Cada nível acima do 1 custa +50% na loja. ☾ = monstro dormindo, ☀ = monstro acordado, ⚠ = reação (age sozinho), P = antes da partida.
 
-| Item              | Família        | Quando | Nv1                                                                                  | Nv2                   | Nv3                                          | Preço | Tipo                          |
-| ----------------- | -------------- | ------ | ------------------------------------------------------------------------------------ | --------------------- | -------------------------------------------- | ----- | ----------------------------- |
-| Porrete           | Soma           | ☀      | +2 na sua soma.                                                                      | +3 na sua soma.       | +4 na sua soma.                              | 3     | Comum                         |
-| Pé de Cabra       | Soma           | ☀      | −2 na sua soma.                                                                      | −3 na sua soma.       | −4 na sua soma.                              | 3     | Comum                         |
-| Ajuste Fino       | Soma           | ☀      | De −3 a +3 na sua soma.                                                              | De −4 a +4.           | De −5 a +5.                                  | 5     | Comum                         |
-| Chapéu Pontudo    | Característica | ☀      | Jogou goblin de Chapéu: até +2.                                                      | Até +3.               | Até +4.                                      | 3     | Comum                         |
-| Monóculo Polido   | Característica | ☀      | +1 por goblin de Monóculo jogado.                                                    | +2 por goblin.        | ±2 por goblin.                               | 3     | Comum                         |
-| Nariz de Ferro    | Característica | ☀      | Jogou goblin Fedorento: até +3.                                                      | Até +4.               | Até +5.                                      | 3     | Comum                         |
-| Pomada de Pereba  | Característica | ☀      | Jogou goblin com Pereba: até −2.                                                     | Até −3.               | De −3 a +3.                                  | 3     | Comum                         |
-| Poção Maluca      | Característica | ☀      | −1 por goblin Maluco jogado.                                                         | −2 por goblin.        | ±2 por goblin.                               | 3     | Comum                         |
-| Machucado         | Característica | ☀      | Jogou goblin com Cicatriz: até −3.                                                   | Até −4.               | Até −5.                                      | 3     | Comum                         |
-| Grito de Guerra   | Monstro        | ☀      | O monstro vale +2 ou −2.                                                             | ±3.                   | ±4.                                          | 3     | Comum, some no fim da partida |
-| Isca de Monstro   | Monstro        | ☀      | Troca o monstro acordado pelo próximo do monte.                                      | —                     | —                                            | 5     | Comum                         |
-| Escudo de Panela  | Proteção       | ☀      | Nesta rodada ninguém rouba nem elimina cartas suas.                                  | —                     | —                                            | 4     | Comum, some no fim da partida |
-| Amuleto           | Proteção       | ☀      | Se perder nesta rodada, as cartas jogadas voltam para a mão.                         | —                     | —                                            | 4     | Comum, some no fim da partida |
-| Fuga Fedorenta    | Proteção       | ☀      | Se perder, 1 goblin Fedorento jogado volta para a mão.                               | Voltam 2.             | Voltam todos os Fedorentos jogados.          | 3     | Comum                         |
-| Armadilha         | Proteção       | ⚠      | Reação: quando o rival rouba ou elimina cartas suas, ele perde 1 carta.              | Ele perde 2.          | Ele perde 2 e você recupera 1 carta perdida. | 6     | Comum                         |
-| Sino de Alarme    | Informação     | ⚠      | Reação: quando o rival espiar o monstro, você vê também.                             | —                     | —                                            | 4     | Comum                         |
-| Selo Real         | Caos           | ☾      | Cancela o Caos desta rodada.                                                         | —                     | —                                            | 5     | Comum                         |
-| Rasteira          | Proteção       | ⚠      | Reação: derruba o próximo item que o rival tentar usar.                              | —                     | —                                            | 6     | Raro                          |
-| Bandeira          | Monstro        | ☾      | Escolha uma cor: o monstro também é dela para você nesta rodada.                     | —                     | —                                            | 3     | Comum                         |
-| Disfarce          | Característica | ☾      | Seus goblins desta rodada ganham a característica escolhida.                         | —                     | —                                            | 4     | Comum                         |
-| Pá de Coveiro     | Cartas         | ☾      | Pega 1 carta à sua escolha do seu cemitério.                                         | —                     | —                                            | 4     | Comum                         |
-| Ladrão de Túmulos | Cartas         | ☾      | Puxa 1 carta aleatória do cemitério do rival.                                        | Puxa 2.               | Puxa 3.                                      | 5     | Comum                         |
-| Mão Leve          | Rival          | ☾      | Rouba 1 item aleatório do rival.                                                     | —                     | —                                            | 4     | Comum                         |
-| Saco de Moedas    | Run            | P      | Antes da partida: +5 moedas da run.                                                  | +8 moedas.            | +12 moedas.                                  | 2     | Comum                         |
-| Luneta            | Informação     | ☾      | Espiar: mostra o valor e a passiva do monstro. Só na loja do caminho, até 3 por run. | —                     | —                                            | 9     | Raro                          |
-| Bola de Cristal   | Informação     | ☾      | Escolhe o Caos da próxima rodada.                                                    | —                     | —                                            | 7     | Raro                          |
-| Tambor de Guerra  | Cartas         | ☾      | Pode jogar até 4 goblins nesta rodada.                                               | Até 5 goblins.        | Até 5, e 50% de chance de não sumir.         | 7     | Raro                          |
-| Saco Furado       | Cartas         | ☾      | +2 descartes nesta partida.                                                          | +3 descartes.         | +4 descartes.                                | 7     | Raro                          |
-| Pancada           | Rival          | ☾      | Nesta rodada o rival joga só 1 goblin.                                               | —                     | —                                            | 8     | Raro                          |
-| Mordaça           | Rival          | ☾      | Tira o poder do rival até o fim da partida.                                          | —                     | —                                            | 8     | Raro                          |
-| Reforços          | Run            | P      | Use antes da partida: ela começa com 15 cartas na mão em vez de 10.                  | Começa com 17 cartas. | Começa com 20 cartas.                        | 8     | Raro                          |
+| Item              | Família        | Quando | Nv1                                                                                      | Nv2                   | Nv3                                          | Preço | Tipo                          |
+| ----------------- | -------------- | ------ | ---------------------------------------------------------------------------------------- | --------------------- | -------------------------------------------- | ----- | ----------------------------- |
+| Porrete           | Soma           | ☀      | +2 na sua soma.                                                                          | +3 na sua soma.       | +4 na sua soma.                              | 3     | Comum                         |
+| Pé de Cabra       | Soma           | ☀      | −2 na sua soma.                                                                          | −3 na sua soma.       | −4 na sua soma.                              | 3     | Comum                         |
+| Ajuste Fino       | Soma           | ☀      | De −3 a +3 na sua soma.                                                                  | De −4 a +4.           | De −5 a +5.                                  | 5     | Comum                         |
+| Chapéu Pontudo    | Característica | ☀      | Jogou goblin de Chapéu: até +2.                                                          | Até +3.               | Até +4.                                      | 3     | Comum                         |
+| Monóculo Torto    | Regra          | ☀      | Nesta rodada vence quem ficar mais longe do monstro (ninguém crava). (v24)               | —                     | —                                            | 6     | Comum                         |
+| Dedo-Duro         | Regra          | ☀      | O rival troca o maior goblin que jogou por um sorteado da mão dele. (v24)                | —                     | —                                            | 7     | Comum                         |
+| Algema            | Rival          | ☾      | O rival não pode jogar o maior goblin da mão dele nesta rodada. (v24)                    | —                     | —                                            | 4     | Comum                         |
+| Poção Maluca      | Característica | ☀      | −1 por goblin Maluco jogado.                                                             | −2 por goblin.        | ±2 por goblin.                               | 3     | Comum                         |
+| Olho na Fresta    | Informação     | ☾      | O rival escolhe a jogada agora, e você vê os números dela antes de escolher a sua. (v24) | —                     | —                                            | 5     | Comum                         |
+| Grito de Guerra   | Monstro        | ☀      | O monstro vale +2 ou −2.                                                                 | ±3.                   | ±4.                                          | 3     | Comum, some no fim da partida |
+| Isca de Monstro   | Monstro        | ☀      | Troca o monstro acordado pelo próximo do monte.                                          | —                     | —                                            | 5     | Comum                         |
+| Escudo de Panela  | Proteção       | ☀      | Nesta rodada ninguém rouba nem elimina cartas suas.                                      | —                     | —                                            | 4     | Comum, some no fim da partida |
+| Amuleto           | Proteção       | ☀      | Se perder nesta rodada, as cartas jogadas voltam para a mão.                             | —                     | —                                            | 4     | Comum, some no fim da partida |
+| Fuga Fedorenta    | Proteção       | ☀      | Se perder, 1 goblin Fedorento jogado volta para a mão.                                   | Voltam 2.             | Voltam todos os Fedorentos jogados.          | 3     | Comum                         |
+| Armadilha         | Proteção       | ⚠      | Reação: quando o rival rouba ou elimina cartas suas, ele perde 1 carta.                  | Ele perde 2.          | Ele perde 2 e você recupera 1 carta perdida. | 6     | Comum                         |
+| Sino de Alarme    | Informação     | ⚠      | Reação: quando o rival espiar o monstro, você vê também.                                 | —                     | —                                            | 4     | Comum                         |
+| Selo Real         | Caos           | ☾      | Cancela o Caos desta rodada.                                                             | —                     | —                                            | 5     | Comum                         |
+| Rasteira          | Proteção       | ⚠      | Reação: derruba o próximo item que o rival tentar usar.                                  | —                     | —                                            | 6     | Raro                          |
+| Bandeira          | Monstro        | ☾      | Escolha uma cor: o monstro também é dela para você nesta rodada.                         | —                     | —                                            | 3     | Comum                         |
+| Disfarce          | Característica | ☾      | Seus goblins desta rodada ganham a característica escolhida.                             | —                     | —                                            | 4     | Comum                         |
+| Pá de Coveiro     | Cartas         | ☾      | Pega 1 carta à sua escolha do seu cemitério.                                             | —                     | —                                            | 4     | Comum                         |
+| Ladrão de Túmulos | Cartas         | ☾      | Puxa 1 carta aleatória do cemitério do rival.                                            | Puxa 2.               | Puxa 3.                                      | 5     | Comum                         |
+| Mão Leve          | Rival          | ☾      | Rouba 1 item aleatório do rival.                                                         | —                     | —                                            | 4     | Comum                         |
+| Saco de Moedas    | Run            | P      | Antes da partida: +5 moedas da run.                                                      | +8 moedas.            | +12 moedas.                                  | 2     | Comum                         |
+| Luneta            | Informação     | ☾      | Espiar: mostra o valor e a passiva do monstro. Só na loja do caminho, até 3 por run.     | —                     | —                                            | 9     | Raro                          |
+| Bola de Cristal   | Informação     | ☾      | Escolhe o Caos da próxima rodada.                                                        | —                     | —                                            | 7     | Raro                          |
+| Tambor de Guerra  | Cartas         | ☾      | Pode jogar até 4 goblins nesta rodada.                                                   | Até 5 goblins.        | Até 5, e 50% de chance de não sumir.         | 7     | Raro                          |
+| Saco Furado       | Cartas         | ☾      | +2 descartes nesta partida.                                                              | +3 descartes.         | +4 descartes.                                | 7     | Raro                          |
+| Pancada           | Rival          | ☾      | Nesta rodada o rival joga só 1 goblin.                                                   | —                     | —                                            | 8     | Raro                          |
+| Mordaça           | Rival          | ☾      | Tira o poder do rival até o fim da partida.                                              | —                     | —                                            | 8     | Raro                          |
+| Reforços          | Run            | P      | Use antes da partida: ela começa com 15 cartas na mão em vez de 10.                      | Começa com 17 cartas. | Começa com 20 cartas.                        | 8     | Raro                          |
 
 ## Caos
 

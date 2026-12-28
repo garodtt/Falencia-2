@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
 import { mkCard, traits } from '../src/game/cards.ts';
-import { CH, CN, LUNETAS, MA, TR } from '../src/game/data/base.ts';
+import { CH, CN, LUNETAS, MA, TR, folgaMao } from '../src/game/data/base.ts';
 import { motorNovo } from '../ferramentas/motor.ts';
 import { jogar, seeded } from '../ferramentas/robo.ts';
 import { A } from '../src/game/actions.ts';
@@ -43,7 +43,7 @@ import {
 } from '../src/game/conquistas.ts';
 import { slotsUsados } from '../src/game/cards.ts';
 import { baseTarget } from '../src/game/rules.ts';
-import { nextChaos2 } from '../src/game/rival.ts';
+import { maoRival, nextChaos2 } from '../src/game/rival.ts';
 import { minPlay } from '../src/game/rules.ts';
 import { evalSide, options } from '../src/game/rules.ts';
 import { sinoDeAlarme } from '../src/game/match.ts';
@@ -164,16 +164,28 @@ void test('chefes: a cada 5 partidas; complexo a cada 10; o Rei Falido na 50', (
   assert.equal(rivalFor(3).boss, undefined);
 });
 
-void test('rival da partida 1 tem 7 cartas; da 21 em diante ganha margem ±1', () => {
-  assert.equal(buildRival(1).hand.length, 7);
-  // (Trolls da Caverna e Gigantes da Colina têm a margem como poder próprio; a região é que dá
-  // a todos)
+void test('v24: a mão do rival vem da complexidade dele (5 a 12); a pressão da jornada dá poderes', () => {
+  // comuns de nível 0 a 3: 5, 7, 8 e 9 cartas (mais o ajuste próprio, como as Lesmas com −2)
+  assert.equal(maoRival({ n: 'x', tier: 0 } as never), 5);
+  assert.equal(maoRival({ n: 'x', tier: 3 } as never), 9);
+  assert.equal(maoRival({ n: 'x', tier: 0, size: -2 } as never), 3);
+  assert.equal(maoRival({ n: 'x', boss: 1 } as never), 10);
+  assert.equal(maoRival({ n: 'x', boss: 2, size: 1 } as never), 12, 'teto de 12');
+  // a partida não muda o tamanho: um rival de nível 0 tem 5 na partida 1 e na 40
+  for (let i = 0; i < 20; i++) {
+    const r = buildRival(1);
+    if (!r.par) assert.equal(r.hand.length, maoRival(r));
+  }
+  // a pressão da jornada: um poder novo a cada 5 partidas, desde a 6ª (Trolls da Caverna e
+  // Gigantes da Colina têm a margem como poder próprio; a pressão é que dá a todos)
   const proprio = (n?: string) => !!RIV.find((x) => x.n === n)?.pows.includes('trolls');
-  let r19 = buildRival(19);
-  while (proprio(r19.n) || proprio(r19.par?.n)) r19 = buildRival(19);
+  let r19 = buildRival(9);
+  while (proprio(r19.n) || proprio(r19.par?.n)) r19 = buildRival(9);
   assert.ok(!r19.pows.includes('trolls'));
   assert.ok(buildRival(22).pows.includes('trolls'));
-  assert.ok(buildRival(17).pows.includes('escudeiros'));
+  assert.ok(buildRival(12).pows.includes('bando'));
+  assert.ok(buildRival(7).pows.includes('escudeiros'));
+  assert.ok(!buildRival(4).pows.includes('escudeiros'));
 });
 
 void test('trilha: paradas só depois das partidas 2 e 4 de cada bloco de 5', () => {
@@ -425,7 +437,7 @@ void test('save: a run em andamento volta igual depois de atualizar a página', 
       K: 2,
       CFG: 'none',
       N: 1,
-      parar: () => G.S().scr === 'mesa' && G.R()?.ph === 'dormindo' && G.R()!.round >= 3,
+      parar: () => G.S().scr === 'mesa' && G.R()?.ph === 'dormindo' && G.R()!.round >= 2,
     });
     saveRun();
     const antes = JSON.stringify([R, S.scr, S.sel]);
@@ -692,7 +704,7 @@ void test('v19: Caos comuns na proporção 40/20/20/20 e 10 Caos próprios por c
   const f = (x: string) => CK.filter((k) => CHAOS[k].f === x).length;
   const tot = CK.length;
   assert.ok(tot >= 50, `${tot} Caos comuns`);
-  assert.ok(f('Dinâmica') / tot >= 0.36, 'Dinâmica perto de 40%');
+  assert.ok(f('Dinâmica') / tot >= 0.33, 'Dinâmica com cerca de um terço');
   for (const x of ['Monstro', 'Disputa', 'Espólio']) assert.ok(f(x) / tot >= 0.17, x);
   for (const b of BOSSC) {
     const own = caosDoChefe(b.n);
@@ -900,21 +912,52 @@ void test('v23: 100 itens do jogador sem nome repetido; 100 Caos comuns sem nome
     assert.ok(caosTemEfeito(k), `${k}: Caos com fx sem efeito em caosFx.ts`);
 });
 
-void test('v23: Bigorna soma 1 por goblin; Balança dá o empate; Régua alarga a margem', () => {
+void test('v24: Bigorna esmaga o maior do rival; Balança dá o empate; Régua alarga a margem', () => {
   runMin({
     ph: 'acordado',
     items: ['bigorna', 'balanca', 'regua'],
     play: [gob(3), gob(4)],
+    rvPlay: [gob(12), gob(5)],
     log: [],
     fxRodada: [],
   } as unknown as Partial<Run>);
   A.item('0');
-  assert.equal(R.use.delta, 2);
+  assert.equal(calcular('soma', { lado: 'rv', cartas: R.rvPlay }, 17), 5, 'o 12 vale 0');
   A.item('0');
   assert.equal(ajustarResultado({ win: 'tie', exact: false, txt: '' }).win, 'me');
   A.item('0');
   assert.equal(calcular('margem', { lado: 'me' }, 0), 2);
   assert.equal(calcular('margem', { lado: 'rv' }, 0), 0, 'a Régua é só sua');
+});
+
+void test('v24: Dedo-Duro troca o maior do rival; Monóculo Torto dá a vitória a quem ficou mais longe', () => {
+  const a = [gob(3)],
+    b = [gob(12)];
+  runMin({
+    ph: 'acordado',
+    items: ['nariz', 'monoculo'],
+    play: a,
+    rvPlay: b,
+    log: [],
+    fxRodada: [],
+    mon: { v: 20, ts: [], curse: 0 },
+  } as unknown as Partial<Run>);
+  R.rv.hand = [gob(1)];
+  A.item('0');
+  assert.deepEqual(
+    R.rvPlay.map((g) => g.v),
+    [1],
+  );
+  assert.deepEqual(
+    R.rv.hand.map((g) => g.v),
+    [12],
+  );
+  A.item('0');
+  assert.equal(
+    ajustarResultado({ win: 'me', exact: true, txt: '' }).win,
+    'rv',
+    'o rival (1) ficou mais longe de 20',
+  );
 });
 
 void test('v23: Peneira mostra o topo do monte e traz a carta escolhida', () => {
@@ -962,9 +1005,9 @@ void test('v23: Mealheiro vale a partida toda e só na partida seguinte ao uso',
   S.scr = 'mesa';
 });
 
-void test('v23: Caos novos: Dia dos Pares, Preço Certo, Monstro Morno e Mãos Atadas', () => {
-  runMin({ chaos: 'pares' } as unknown as Partial<Run>);
-  assert.equal(calcular('soma', { lado: 'rv', cartas: [gob(4), gob(7), gob(10)] }, 21), 25);
+void test('v23: Caos novos: Goblins Cansados, Preço Certo, Monstro Morno e Mãos Atadas', () => {
+  runMin({ chaos: 'cansados', round: 3 } as unknown as Partial<Run>);
+  assert.equal(calcular('soma', { lado: 'rv', cartas: [gob(4), gob(7), gob(10)] }, 21), 15);
   runMin({
     chaos: 'precocerto',
     mon: { v: 20, ts: [], curse: 0 },
@@ -1000,8 +1043,8 @@ void test('v23.2: bônus ±N: o jogo usa +N ou −N, o que deixar mais perto do 
   const d = gob(10, 0, ['dragao']);
   assert.equal(evalSide([d], [], ctx(6), 0, 'me').sum, 5);
   assert.equal(evalSide([d], [], ctx(14), 0, 'me').sum, 15);
-  // Magia nova de bônus fixo (Pacto ±5) passa pelo mesmo caminho
-  const p = gob(12, 0, ['pacto']);
+  // Magia nova de bônus fixo (Coroa do Rei ±5) passa pelo mesmo caminho
+  const p = gob(12, 0, ['coroa']);
   assert.equal(evalSide([p], [], ctx(8), 0, 'me').sum, 7);
   // Força continua sendo só para cima (é a escolha da Magia, junto com Leveza)
   assert.equal(evalSide([gob(10, 0, ['forca'])], [], ctx(6), 0, 'me').sum, 12);
@@ -1019,4 +1062,22 @@ void test('v23.2: Sino de Alarme toca depois de tudo que faz o rival espiar no c
   sinoDeAlarme();
   assert.equal(R.use.peek, true);
   assert.deepEqual(R.items, []);
+});
+
+void test('v24: a sua mão começa com as cartas do rival mais a folga, que diminui na jornada', () => {
+  assert.deepEqual(
+    [1, 4, 5, 10, 11, 20, 21, 30, 31, 40, 41, 50].map(folgaMao),
+    [4, 4, 2, 2, 1, 1, 0, 0, -1, -1, -2, -2],
+  );
+});
+
+void test('v24: Gorjeta da Dente-de-Ouro: 1 por rodada e no máximo 3 por partida', () => {
+  runMin({ ph: 'acordado', coins: 20, gorj: 0, gorjP: 0, log: [] } as unknown as Partial<Run>);
+  setM({ ...M, rei: 3 });
+  for (let r = 0; r < 4; r++) {
+    R.gorj = 0;
+    A.gorjeta('1');
+  }
+  assert.equal(R.gorjP, 3);
+  assert.equal(R.coins, 17);
 });

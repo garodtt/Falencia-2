@@ -28,7 +28,7 @@ export const GLOSS: [string, string][] = [
   ['Cofrinho', 'Melhoria do Reino: começa cada run com +5 cobres por nível.'],
   [
     'Mão',
-    'As cartas que você pode jogar. Começa a partida com 10 e não tem limite durante a partida.',
+    'As cartas que você pode jogar. Começa a partida com as cartas do rival mais 2 (mais 4 nas 4 primeiras partidas) e não tem limite durante a partida.',
   ],
   ['Monte', 'As cartas do baralho que ainda não foram compradas.'],
   [
