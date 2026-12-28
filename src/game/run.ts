@@ -267,9 +267,6 @@ export function finishRun() {
   R.won = [];
   placeNew();
   R.verso = versos();
-  M.cordeis = (M.cordeis || [])
-    .concat([{ t: R.verso.t, v: R.verso.v, c: KINGS[M.rei!].cor }])
-    .slice(-24);
   S.scr = 'fim';
   S.pack = null;
   save();

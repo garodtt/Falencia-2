@@ -11,8 +11,6 @@ import { MagicCard } from '../components/cards/TextCard.tsx';
 import { paperOf } from '../components/cards/cardBase.ts';
 import { DIALOG, INK, MAGIC, PAPER, SCRIM } from '../components/variants.ts';
 import { useTick } from '../store.ts';
-import { Estante } from './Estante.tsx';
-import { Glossario } from './Glossario.tsx';
 import { Regras } from './Regras.tsx';
 
 const run = (c: Choice) => A[c.a](c.v);
@@ -189,15 +187,13 @@ export function Modal() {
   let body: ReactNode = null;
   if (m) {
     if (m.kind === 'regras') body = <Regras />;
-    else if (m.kind === 'glossario') body = <Glossario />;
-    else if (m.kind === 'estante') body = <Estante />;
     else if (m.kind === 'carta') body = <CardInfo id={m.cardId!} />;
     else if (m.kind === 'equipar') body = <Equip m={m} />;
   }
   const close = m
     ? m.choices.filter((c) => c.a === 'close' && c.label && m.kind !== 'escolha')
     : [];
-  const wide = m && ['regras', 'estante', 'equipar', 'carta'].includes(m.kind);
+  const wide = m && ['regras', 'equipar', 'carta'].includes(m.kind);
   return (
     <Dialog.Root open={!!m} onOpenChange={(o) => (o ? null : A.close())}>
       <Dialog.Portal>

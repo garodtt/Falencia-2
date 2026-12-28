@@ -175,11 +175,6 @@ export type NodeFx = Partial<Record<FxKey, number[]>>;
 
 // ---------- meta (fica entre as runs) ----------
 
-export interface Cordel {
-  t: string;
-  v: string[];
-  c: number; // cor do papel (território do rei)
-}
 export interface Preset {
   name: string;
   equip: Record<string, string[]>;
@@ -221,7 +216,6 @@ export interface Meta {
   xp?: Record<number, number>; // v22: maestria (partidas jogadas com cada rei)
   xpV?: number;
   som?: boolean;
-  cordeis?: Cordel[];
 }
 
 // v21: o que o bestiário sabe de um rival
@@ -442,8 +436,8 @@ export interface Choice {
   off?: boolean; // desabilitado
 }
 // Janela aberta. As janelas comuns são só título + texto + escolhas; as especiais têm `kind` e
-// a tela monta um componente próprio (regras, glossário, estante, detalhe de carta...).
-export type ModalKind = 'escolha' | 'regras' | 'glossario' | 'estante' | 'carta' | 'equipar';
+// a tela monta um componente próprio (regras, detalhe de carta...).
+export type ModalKind = 'escolha' | 'regras' | 'carta' | 'equipar';
 export interface Modal {
   kind: ModalKind;
   t: string;

@@ -108,12 +108,6 @@ export function Home() {
           ))}
         </ul>
         <p className="m-0 flex flex-wrap gap-x-5 gap-y-1.5 text-body font-bold text-page-ink-2">
-          <button type="button" className={LINK} onClick={() => A.estante()}>
-            Estante de cordéis{(M.cordeis || []).length ? ` (${M.cordeis!.length})` : ''}
-          </button>
-          <button type="button" className={LINK} onClick={() => A.glossario()}>
-            Glossário
-          </button>
           <button type="button" className={LINK} onClick={() => A.reset()}>
             Apagar progresso
           </button>

@@ -72,8 +72,7 @@ export function End() {
           </p>
         ) : null}
         <p className="m-0 text-small">
-          Este folheto foi guardado na estante. As Magias voltaram para o Livro e os itens usados,
-          para o Arsenal.
+          As Magias voltaram para o Livro e os itens usados, para o Arsenal.
         </p>
         {R.victory ? null : (
           <div className="absolute top-[40%] right-4 -rotate-[14deg] border-[5px] border-double border-stamp px-4 py-1 font-display text-4xl font-black tracking-widest text-stamp uppercase">

@@ -4,6 +4,7 @@ import type { Card } from '../../game/types.ts';
 import { Icon, TRAIT_ICON } from '../components/Icon.tsx';
 import { GobCard } from '../components/cards/GobCard.tsx';
 import { MonsterCard } from '../components/cards/MonsterCard.tsx';
+import { Glossario } from './Glossario.tsx';
 
 // cartas de exemplo (fixas: não sorteiam nada)
 const ex = (id: string, v: number, c: number, r = 0, mg: string[] = []): Card => ({
@@ -147,6 +148,10 @@ export function Regras() {
             Antes da run, equipe Magias em Preparar run. Na Mochila, funda ou sacrifique goblins.
           </li>
         </ol>
+      </details>
+      <details className="text-small">
+        <summary className="cursor-pointer font-bold">Glossário</summary>
+        <Glossario />
       </details>
     </div>
   );

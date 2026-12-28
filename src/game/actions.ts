@@ -1561,22 +1561,6 @@ export const A = {
     };
     render();
   },
-  glossario(): void {
-    S.modal = {
-      kind: 'glossario',
-      t: 'Glossário',
-      choices: [{ a: 'close', v: '', label: 'Fechar', tone: 'ghost' }],
-    };
-    render();
-  },
-  estante(): void {
-    S.modal = {
-      kind: 'estante',
-      t: 'Estante de cordéis',
-      choices: [{ a: 'close', v: '', label: 'Fechar' }],
-    };
-    render();
-  },
   som(): void {
     M.som = M.som === false;
     save();

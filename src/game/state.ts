@@ -201,9 +201,6 @@ export function importar(txt: string): boolean {
   }
 }
 
-// cores de papel do v13 (os folhetos antigos guardavam a cor em hex)
-const OLD_PAPER = ['#e8957f', '#a9c97f', '#8fb3d6', '#ecc75a'];
-
 // lê o que estiver salvo e completa o que faltar (saves de versões antigas)
 export function load(raw: string | null = store()?.getItem(STORAGE_KEY) ?? null): Meta {
   let m: Meta;
@@ -269,10 +266,7 @@ export function load(raw: string | null = store()?.getItem(STORAGE_KEY) ?? null)
   const semLuneta = (k: string) => (k.split(':')[0] === 'luneta' ? 'armadilha' : k);
   m.ars = m.ars.map(semLuneta);
   m.kit = (m.kit || []).map(semLuneta);
-  if (m.cordeis)
-    m.cordeis = m.cordeis.map((c) => {
-      const old = c as typeof c & { p?: string };
-      return old.c == null ? { t: c.t, v: c.v, c: Math.max(0, OLD_PAPER.indexOf(old.p || '')) } : c;
-    });
+  // a Estante de cordéis saiu (v23.1): os folhetos guardados deixam de ocupar o save
+  delete (m as typeof m & { cordeis?: unknown }).cordeis;
   return m;
 }
