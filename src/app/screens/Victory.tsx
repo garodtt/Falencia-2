@@ -46,7 +46,7 @@ export function Victory() {
                   className={`${INK} min-h-8 text-small`}
                   onClick={() => A.stealSwap(String(i))}
                 >
-                  Trocar
+                  Trocar (só nesta run)
                 </button>
                 <button
                   type="button"

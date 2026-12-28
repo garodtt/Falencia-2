@@ -28,6 +28,11 @@ export function GobTip({ g, mg }: { g: Card; mg: string[] }) {
           <span>sem características</span>
         )}
       </div>
+      {g.tmp ? (
+        <b className="text-small text-stamp">
+          Roubado do rival: fica no seu baralho só até o fim desta run.
+        </b>
+      ) : null}
       <small className="text-muted">
         Se o monstro amaldiçoar uma característica (ex.: “Chapéu = 0”), quem a tem vale 0 nessa
         rodada.

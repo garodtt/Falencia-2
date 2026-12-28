@@ -98,6 +98,19 @@ export function GobCard({
               </span>
             ))}
           </span>
+          {g.tmp ? (
+            <>
+              {/* roubado do rival: filete vermelho na borda esquerda (aparece na mão em leque) e o
+                  carimbo no canto */}
+              <span
+                data-roubado
+                className="absolute inset-y-0 left-0 z-3 w-[max(3px,calc(var(--cw)*0.05))] bg-stamp"
+              />
+              <span className="absolute top-[4%] right-[4%] z-3 rotate-6 bg-stamp px-[3px] text-[max(7px,calc(var(--cw)*0.085))] leading-tight font-black text-on-stamp uppercase">
+                roubado
+              </span>
+            </>
+          ) : null}
           {eff != null && eff !== g.v ? (
             <span className="absolute right-[5%] bottom-[26%] z-3 min-w-[42%] -rotate-6 bg-ink px-1 text-center text-[calc(var(--cw)*0.2)] leading-[1.1] font-black text-paper">
               {eff}
