@@ -78,6 +78,11 @@ export interface Efeito {
 type Fonte = () => Efeito[];
 const fontes: Fonte[] = [];
 
+// só para a auditoria (ferramentas/auditoria.ts): conta quantas vezes cada efeito agiu
+// (gatilho chamado, cálculo que mudou o valor, resultado mudado). Desligado, custa um `if`.
+export const espiao: { on: boolean; agiu: Record<string, number> } = { on: false, agiu: {} };
+const conta = (k: string) => (espiao.agiu[k] = (espiao.agiu[k] || 0) + 1);
+
 // quem tem efeitos (equipáveis, Caos, rival...) registra aqui uma vez, ao carregar o módulo
 export function registrarFonte(f: Fonte) {
   fontes.push(f);
@@ -97,13 +102,23 @@ export function ativos(): Efeito[] {
 // avisa todos os efeitos que valem agora que um momento chegou
 export function disparar(g: Gancho, c: Contexto) {
   if (!fontes.length) return;
-  for (const e of ativos()) e.quando?.[g]?.(c);
+  for (const e of ativos()) {
+    const f = e.quando?.[g];
+    if (!f) continue;
+    if (espiao.on) conta(e.id + ':' + g);
+    f(c);
+  }
 }
 
 // passa o resultado da rodada pelos efeitos que podem mudá-lo
 export function ajustarResultado(r: Resultado): Resultado {
   if (!fontes.length) return r;
-  for (const e of ativos()) if (e.resultado) r = e.resultado(r);
+  for (const e of ativos())
+    if (e.resultado) {
+      const n = e.resultado(r);
+      if (espiao.on && (n.win !== r.win || n.exact !== r.exact)) conta(e.id + ':resultado');
+      r = n;
+    }
   return r;
 }
 
@@ -115,7 +130,12 @@ export function calcular(k: Calculo, c: Contexto, base: number): number {
   for (const fonte of fontes)
     for (const e of fonte()) {
       const f = e.calc && e.calc[k];
-      if (f) v = f(c, v);
+      if (!f) continue;
+      if (espiao.on) {
+        const n = f(c, v);
+        if (n !== v) conta(e.id + ':' + k);
+        v = n;
+      } else v = f(c, v);
     }
   return v;
 }
