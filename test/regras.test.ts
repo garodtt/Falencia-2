@@ -337,14 +337,24 @@ void test('Bolsa: dá para descartar item fora da mesa, não durante a partida',
   assert.deepEqual(R.items, ['pe']);
 });
 
-void test('ouro do fim da run: cada 4 cobres que sobram viram 1 de ouro, até 100', () => {
+void test('ouro do fim da run: cada 4 cobres que sobram viram 1 de ouro, até 3 por vitória e 100', () => {
   M.rei = 0;
   runMin({ coins: 37, wins: 3, bosses: 0, victory: false } as Partial<Run>);
   assert.equal(goldOf().gain, 9 + 18);
+  // perdeu na 2ª partida com a bolsa cheia de cobre: só 3 de ouro pelos cobres
+  R.coins = 400;
+  R.wins = 1;
+  assert.equal(goldOf().parts.c, 3);
   R.coins = 5000;
+  R.wins = 40;
   R.bosses = 1;
   assert.equal(goldOf().parts.c, 100);
-  assert.equal(goldOf().gain, 100 + 18 + 20);
+  assert.equal(goldOf().gain, 100 + 240 + 20);
+});
+
+void test('v23.1: no começo (partidas 1 a 5) o único Caos que dá cobre é o Tesouro no Covil', () => {
+  const cobre = CK.filter((k) => CHAOS[k].tier === 1 && /cobre/.test(CHAOS[k].t));
+  assert.deepEqual(cobre, ['tesouro']);
 });
 
 void test('a cor do monstro não entrega o número dele', () => {

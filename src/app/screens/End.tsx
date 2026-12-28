@@ -3,6 +3,8 @@ import { MAG } from '../../game/data/magias.ts';
 import { KINGS, isQueen } from '../../game/data/reis.ts';
 import { M, R } from '../../game/state.ts';
 import { Folheto } from '../components/Folheto.tsx';
+import { Maestria } from '../components/Maestria.tsx';
+import { xpRei } from '../../game/meta.ts';
 import { Xilo } from '../components/Xilo.tsx';
 import { GobCard } from '../components/cards/GobCard.tsx';
 import { BOX, KICKER, PAPER, STAMP, WRAP } from '../components/variants.ts';
@@ -18,7 +20,7 @@ export function End() {
     ? (
         [
           [gp.v, 'Conquista do Trono'],
-          [gp.c, `Cobres que sobraram (${R.coins} ÷ 4, até 100)`],
+          [gp.c, `Cobres que sobraram (${R.coins} ÷ 4, até 3 por vitória)`],
           [gp.d, 'Bônus da Dente-de-Ouro'],
           [gp.w, `Vitórias (${R.wins} × 6)`],
           [gp.b, `Chefes (${R.bosses} × 20)`],
@@ -27,7 +29,12 @@ export function End() {
       ).filter((x) => x[0])
     : [];
   return (
-    <div data-screen className={`${WRAP} grid justify-items-center gap-5`}>
+    // na tela larga, o folheto à esquerda e, ao lado, a maestria (à vista sem rolar) e o que vem
+    // depois; no celular, um embaixo do outro, com a maestria em cima do folheto
+    <div
+      data-screen
+      className={`${WRAP} grid items-start justify-center gap-5 [grid-template-columns:minmax(0,520px)_minmax(0,420px)] narrow:grid-cols-1 narrow:justify-items-center`}
+    >
       <Folheto cor={kg.cor} tilt className="grid w-full max-w-[520px] gap-1 px-7 py-6">
         <p className={KICKER}>{R.victory ? 'Jornada concluída' : 'Fim da run'}</p>
         <h2 className="mt-1 mb-2 font-display text-[clamp(26px,4vw,36px)] leading-[1.05] font-black text-balance">
@@ -74,38 +81,48 @@ export function End() {
           </div>
         )}
       </Folheto>
-      {pn.length ? (
-        <div className={`${BOX} grid w-full gap-3 p-4`}>
-          <h3 className="m-0 text-xl font-black">
-            Mochila cheia: {pn.length} goblin(s) novo(s) esperando
-          </h3>
-          <div className="flex flex-wrap items-start gap-4 [--cw:100px]">
-            <GobCard g={pn[0]} />
-            <div className="grid flex-1 gap-2">
-              <p className="m-0 text-small">
-                Para ficar com ele, sacrifique um goblin da Mochila (clique abaixo), ou descarte o
-                novo.
-              </p>
-              <button
-                type="button"
-                className={`${PAPER} justify-self-start`}
-                onClick={() => A.newDrop()}
-              >
-                Descartar o novo
-              </button>
+      <div className="sticky top-4 grid w-full max-w-[520px] gap-4 narrow:contents">
+        {/* no celular a barra vem antes do folheto, para encher à vista */}
+        <div className="w-full max-w-[520px] narrow:order-first">
+          <Maestria rei={M.rei!} xp={xpRei(M.rei!)} antes={R.xpIni} />
+        </div>
+        {pn.length ? (
+          <div className={`${BOX} grid w-full gap-3 p-4`}>
+            <h3 className="m-0 text-xl font-black">
+              Mochila cheia: {pn.length} goblin(s) novo(s) esperando
+            </h3>
+            <div className="flex flex-wrap items-start gap-4 [--cw:100px]">
+              <GobCard g={pn[0]} />
+              <div className="grid flex-1 gap-2">
+                <p className="m-0 text-small">
+                  Para ficar com ele, sacrifique um goblin da Mochila (clique abaixo), ou descarte o
+                  novo.
+                </p>
+                <button
+                  type="button"
+                  className={`${PAPER} justify-self-start`}
+                  onClick={() => A.newDrop()}
+                >
+                  Descartar o novo
+                </button>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2 [--cw:64px]">
+              {moch.map((g) => (
+                <GobCard key={g.id} g={g} onClick={() => A.newSac(g.id)} />
+              ))}
             </div>
           </div>
-          <div className="flex flex-wrap gap-2 [--cw:64px]">
-            {moch.map((g) => (
-              <GobCard key={g.id} g={g} onClick={() => A.newSac(g.id)} />
-            ))}
-          </div>
-        </div>
-      ) : (
-        <button type="button" className={`${STAMP} px-8 text-xl`} onClick={() => A.home()}>
-          Voltar ao balcão
-        </button>
-      )}
+        ) : (
+          <button
+            type="button"
+            className={`${STAMP} justify-self-center px-8 text-xl`}
+            onClick={() => A.home()}
+          >
+            Voltar ao balcão
+          </button>
+        )}
+      </div>
     </div>
   );
 }

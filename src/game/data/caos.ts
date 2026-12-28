@@ -287,7 +287,7 @@ export const CHAOS: Record<string, Chaos> = {
   gorjeta: {
     n: 'Gorjeta do Covil',
     f: 'Espólio',
-    tier: 1,
+    tier: 2,
     t: 'Cravar dá 5 cobres; vencer por aproximação dá 1.',
     fx: 1,
   },
@@ -582,7 +582,7 @@ export const CHAOS: Record<string, Chaos> = {
   cabeca: {
     n: 'Paga por Cabeça',
     f: 'Espólio',
-    tier: 1,
+    tier: 2,
     t: 'Se você vencer a rodada, ganha 1 cobre por goblin que jogou.',
     fx: 1,
   },

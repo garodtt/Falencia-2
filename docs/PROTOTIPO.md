@@ -111,6 +111,9 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 - **24 itens novos** (o jogador chega a 100; os 15 itens só de chefe ficam de fora da conta): 12 de usar, 6 equipáveis, 3 amaldiçoados e 3 lendários. Entram no Arsenal como os outros (espólio de chefe; a conquista Colecionador agora pede 25, 50, 75 e 100).
 - **49 Caos comuns novos** (100 sem contar os 100 dos chefes complexos): 20 de Dinâmica, 9 de Monstro, 10 de Disputa e 10 de Espólio, todos efeitos com gatilho (podem ser o segundo Caos). A lista completa está em [Caos](#caos), marcados com "v23".
 - **Motor:** itens de antes da partida que valem a partida toda (Mealheiro) usam `R.fxProx` → `R.fxPartida`; a janela de escolha dos itens novos (Peneira) usa a ação `itemEsc`; Caos que sorteiam um número na rodada (Final da Sorte, Bandeira Hasteada) guardam em `R.caosV`.
+- **Bolsa na mesa:** com até 4 itens a barra mostra todos, como antes; com mais, mostra só até 3 atalhos do que dá para usar agora e um "+N na Bolsa" (no celular, nenhum atalho). O botão da Bolsa (com o selo "N agora") abre a Bolsa inteira, com o texto de cada item à vista, separada pelo momento de usar. Os equipados saíram da barra e foram para o quadro "Você" na lateral; a Bússola aparece no recado da mesa.
+- **Maestria no fim da run:** a barra da maestria do rei fica ao lado do folheto (no celular, em cima dele) e enche do que você tinha até o que ficou, com o ganho da run e quanto falta para o próximo andar; se a run abriu andar, ela carimba o andar novo e recomeça. A mesma barra (parada) aparece na árvore do rei, no balcão.
+- **Ouro (v23.1):** os cobres que sobram viram ouro só até 3 por partida vencida (e até 100), para quem perde cedo não sair com muito ouro. Gorjeta do Covil e Paga por Cabeça viraram Caos médios: nas partidas 1 a 5, o único Caos que dá cobre é o Tesouro no Covil. No balanço rápido, o começo ficou mais lento (médio, runs 1–5 / 6–10: Quebra-Crânio 3,0 / 7,8; Musgo-Podre 3,2 / 4,6; Olho-de-Vidro 4,2 / 4,2; Dente-de-Ouro 3,2 / 5,6); reis equilibrados (1,38×) e experiente > médio > iniciante continuam valendo. Falta conferir a progressão longa no `--completo`.
 - **Robô:** usa os itens novos (os de monstro acordado quando estão perdendo, testando Bigorna e Pedra-Ímã na soma; Balança só no empate) e leva os equipáveis novos (Viola e Estrela entre os primeiros; Sanfona e Cinto no fim da lista, porque um goblin a mais deixa a busca de jogadas bem mais lenta; os amaldiçoados, não).
 - **Balanço** (`npm run balanco`, runs 1–5 / 6–10 no médio): Quebra-Crânio 3,4 / 5,8; Musgo-Podre 4,6 / 7,4; Olho-de-Vidro 6,0 / 7,4; Dente-de-Ouro 5,8 / 5,4. Reis equilibrados passou a valer (1,46×; era 1,77×); experiente > médio > iniciante ✓; o iniciante continua empacando com Musgo-Podre e Dente-de-Ouro (1,2 e 0,8).
 
@@ -1466,10 +1469,10 @@ Esta tabela traz os itens até a versão 16; os da [versão 23](#itens-novos-da-
 - **Peste Goblin** (pesado): Quem perder a rodada perde 1 carta a mais da mão.
 - **Aposta Dobrada** (pesado, novo): Quem vencer a rodada elimina ou rouba o dobro.
 - **Cemitério Agitado** (leve, novo): Quem perder a rodada recupera 1 carta do próprio cemitério.
-- **Gorjeta do Covil** (leve, novo): Cravar dá 5 cobres; vencer por aproximação dá 1.
+- **Gorjeta do Covil** (médio, novo): Cravar dá 5 cobres; vencer por aproximação dá 1.
 - **Bolsa Furada** (médio, novo, v23): Quem perder a rodada perde 1 item aleatório.
 - **Achado no Chão** (leve, novo, v23): Se você cravar, ganha 1 item (se tiver vaga na Bolsa).
-- **Paga por Cabeça** (leve, novo, v23): Se você vencer a rodada, ganha 1 cobre por goblin que jogou.
+- **Paga por Cabeça** (médio, novo, v23): Se você vencer a rodada, ganha 1 cobre por goblin que jogou.
 - **Resgate** (médio, novo, v23): Quem vencer a rodada recupera 1 carta do próprio cemitério.
 - **Pilhagem** (pesado, novo, v23): Vencer por aproximação também rouba 1 carta aleatória da mão do perdedor.
 - **Misericórdia** (leve, novo, v23): Vencer por aproximação não elimina cartas.
@@ -1508,7 +1511,7 @@ Não vende goblins, Magias nem pacotes. Vende reis novos (60 ouro cada) e as tr�
 ## Moedas
 
 - **Moeda da run:** partidas, apostas, eventos, Mercenário; gasta na loja do caminho e nos dados.
-- **Ouro:** fim da run (cobres que sobraram ÷ 4, até 100, + 6 por vitória + 20 por chefe) e sacrifícios.
+- **Ouro:** fim da run (cobres que sobraram ÷ 4, até 3 por vitória e até 100, + 6 por vitória + 20 por chefe) e sacrifícios.
 
 ## Improvisos e diferenças das regras
 

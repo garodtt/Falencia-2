@@ -1,13 +1,13 @@
 // A run: começo, aposta antes de cada partida, trilha entre partidas (loja, evento,
 // acampamento), troca de cartas ganhas e o fim (ouro, folheto de cordel).
-import { COR, LUNETAS, OURO_COBRE_MAX, RAR } from './data/base.ts';
+import { COR, LUNETAS, OURO_COBRE_MAX, OURO_COBRE_VITORIA, RAR } from './data/base.ts';
 import { IT, ITEMS, ehEquip, ib, ilv, itemTxt } from './data/itens.ts';
 import { MAG } from './data/magias.ts';
 import { KINGS, isQueen } from './data/reis.ts';
 import { deckOf, newMonsters, rollItem, rollMagia, slotsOf } from './cards.ts';
 import { mkPack } from './match.ts';
 import { KSK, TSK, UPS } from './data/arvores.ts';
-import { bolsaCap, equipSlots, fxSum, ks, lvOf, mochCap, mochUsed, tl } from './meta.ts';
+import { bolsaCap, equipSlots, fxSum, ks, lvOf, mochCap, mochUsed, tl, xpRei } from './meta.ts';
 import { cleanKit, misCheck } from './missoes.ts';
 import { pick, rnd, uid } from './rng.ts';
 import { buildRival, rivalFor, sortearChefes } from './rival.ts';
@@ -89,6 +89,7 @@ export function startRun() {
     equip,
     fxRodada: [],
     ordemChefes: sortearChefes(),
+    xpIni: xpRei(M.rei!),
   };
   setR(run as Run);
   S.scr = 'aposta';
@@ -212,7 +213,8 @@ export function doEvent() {
 export function goldOf(): { parts: GoldParts; gain: number } {
   // v16.1: cobres que sobram valem 1 de ouro a cada 4, até 100 (antes era 1 por 1, sem teto, e
   // uma run longa rendia milhares de ouro)
-  const c = Math.min(OURO_COBRE_MAX, Math.floor(R.coins / 4));
+  // v23.1: e até 3 por partida vencida, para quem perde cedo não sair com muito ouro
+  const c = Math.min(OURO_COBRE_MAX, OURO_COBRE_VITORIA * R.wins, Math.floor(R.coins / 4));
   const parts: GoldParts = {
     v: R.victory ? 150 : 0,
     c,
