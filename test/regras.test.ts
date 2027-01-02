@@ -28,6 +28,7 @@ import {
   valeDupla,
 } from '../src/game/rival.ts';
 import { BOSSB, BOSSC, RIV } from '../src/game/data/rivais.ts';
+import { ESPOLIO_CHANCE } from '../src/game/data/baralho.ts';
 import { CHAOS, CK, caosDoChefe } from '../src/game/data/caos.ts';
 import { MAG, MK } from '../src/game/data/magias.ts';
 import { CONQ } from '../src/game/data/conquistas.ts';
@@ -1085,4 +1086,32 @@ void test('v24: Gorjeta da Dente-de-Ouro: 1 por rodada e no máximo 3 por partid
   }
   assert.equal(R.gorjP, 3);
   assert.equal(R.coins, 17);
+});
+
+void test('v26: o Espólio só vem depois de vencer um chefe (10%) ou um complexo (25%)', () => {
+  assert.deepEqual(ESPOLIO_CHANCE, [0, 0.1, 0.25]);
+  const [r0, d0] = [Math.random, Date.now];
+  Date.now = () => 0;
+  Math.random = seeded(11);
+  const [levar, deixar] = [A.espolio.bind(A), A.espolioDeixar.bind(A)];
+  const vistos: number[] = [];
+  A.espolio = (v: string) => {
+    vistos.push(R.rv.boss || 0);
+    levar(v);
+  };
+  A.espolioDeixar = () => {
+    vistos.push(R.rv.boss || 0);
+    deixar();
+  };
+  try {
+    for (const K of [0, 1, 2, 3]) jogar(motorNovo(), { K, CFG: 'rei', N: 2, MAXN: 50 });
+  } finally {
+    A.espolio = levar;
+    A.espolioDeixar = deixar;
+    [Math.random, Date.now] = [r0, d0];
+  }
+  assert.ok(
+    vistos.every((b) => b >= 1),
+    'rival comum não dá Espólio',
+  );
 });

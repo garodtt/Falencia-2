@@ -304,12 +304,12 @@ No futuro, reis novos serão liberados por missões e conquistas, e só depois e
 
 ## Cartas, Magias e pacotes
 
-Magias só são ganhas jogando, nos pacotes que caem durante a run. Goblins também vêm da Feira (loja do início) e do Espólio dos rivais. Cartas não sobem de nível por cópias: você pode ter várias cartas iguais (cinco goblins 1, por exemplo).
+Magias só são ganhas jogando, nos pacotes que caem durante a run. Goblins também vêm da Feira (loja do início) e, às vezes, do Espólio dos chefes. Cartas não sobem de nível por cópias: você pode ter várias cartas iguais (cinco goblins 1, por exemplo).
 
 ### O baralho como ponto forte (v25)
 
 - **Feira (loja do início, ouro):** cada pacote traz 5 goblins e você fica com 2, que vão para a Mochila. Pacote da Feira (20), do Território (35, só a cor que você escolher), de Característica (35, só goblins com a característica escolhida), Raro (60) e Épico (110).
-- **Espólio do rival:** depois de vencer uma partida, você pode levar 1 de 3 cartas do baralho do rival, sem as Magias dele. A de rival comum fica só até o fim da run; a de chefe fica para sempre. Com o baralho cheio, é preciso trocar por uma carta sua.
+- **Espólio do chefe (v26):** às vezes, depois de vencer um chefe (10% de chance no chefe comum, 25% no chefe complexo), você pode levar 1 de 3 cartas do baralho dele, sem as Magias dele. A carta fica com você para sempre (vai para a Mochila no fim da run). Com o baralho cheio, é preciso trocar por uma carta sua. Rival comum e o Rei Falido não dão Espólio.
 - **Forja de goblins (Baú, ouro):** além de fundir e sacrificar, o **Ferreiro** muda o número em +1 ou −1 (as características impressas passam a ser as do número novo), a **Tinturaria** troca a cor, o **Talhador** parte um goblin em dois (o 12 vira 5 e 7, cada metade uma raridade abaixo) ou cola dois num só (a soma, até 20), e os **Carimbos** marcam a carta para sempre (um por goblin): Couro (não pode ser roubado), Ouro (+1 cobre quando crava com ele), Ferro (perdendo, volta para o fundo do monte) e Vidro (vale o dobro; quebra 1 vez em 4 e sai da run, perdendo o carimbo).
 - **Capas do baralho:** uma regra para a run inteira, escolhida antes da run e liberada por façanhas: Feirante (+3 cobres por partida, 1 descarte a menos), Escadinha (sem números repetidos: jogada em sequência tem margem ±1), Enxuta (até 15 goblins: +1 carta na mão) e Tropa (12+ de uma cor: perdendo só com ela, 1 goblin volta para a mão).
 - **Baralho enxuto:** com 12 goblins ou menos no baralho, +1 descarte por partida.

@@ -1367,9 +1367,7 @@ export const A = {
     if (r === 'troca') {
       S.pending = { kind: 'g', g };
       S.modal = swapModal(g);
-    } else if (r === 'espera')
-      toast('O baralho está cheio: troque a carta do Espólio por uma sua logo abaixo.');
-    else toast(`O ${g.v} ${COR[g.c]} entrou no baralho da run.`);
+    } else toast(`O ${g.v} ${COR[g.c]} entrou no baralho e fica com você para sempre.`);
     render();
   },
   espolioDeixar(): void {

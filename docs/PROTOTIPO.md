@@ -106,6 +106,12 @@ Sumário: [Técnico](#técnico) · [Telas](#telas) · [Novo jogo](#novo-jogo) ·
 | Rei Olho-de-Vidro    | Azul     | **Lente de Vidro:** margem ±1 sempre; ±3 com monstro Azul (v24; era ±2)                                                                                                                          |
 | Rainha Dente-de-Ouro | Amarelo  | **Mercadora:** +2 moedas por partida vencida, 20% de desconto na loja do caminho e Gorjeta: depois da revelação, paga 1 moeda da run para mudar a soma em ±1 (1× por rodada, até 3× por partida) |
 
+## Mudanças da versão 26 (Espólio raro e só de chefe)
+
+- **Espólio do chefe:** deixou de aparecer em toda vitória. Agora só vem depois de vencer um chefe, com 10% de chance no chefe comum e 25% no complexo (`ESPOLIO_CHANCE` em `data/baralho.ts`). Rival comum e o Rei Falido não dão Espólio. A carta levada sempre fica para sempre: entra no baralho da run e vai para a Mochila no fim; com o baralho cheio, abre a troca. A carta temporária de rival comum saiu.
+- **Robô:** quando aparece o Espólio, leva a carta de maior raridade.
+- Balanço rápido (6 sementes): todas as metas passam. Médio 10.3 / 8.5 / 8.0 / 8.5 nas runs 1–10 (1.29×); experiente 9.1 > médio 7.3 > iniciante 3.8; o iniciante com a Musgo-Podre subiu para 2.8 (antes 2.0), porque o robô deixa de encher o baralho com cartas temporárias de rival comum.
+
 ## Mudanças da versão 25 (o baralho como ponto forte)
 
 O baralho passa a ser o que mais se customiza e o que mais muda o jogo. Tudo em `game/baralho.ts` (tabelas em `data/baralho.ts`); as regras na mesa entram como efeitos com gatilho.

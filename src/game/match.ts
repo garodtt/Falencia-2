@@ -1,6 +1,7 @@
 // A partida: começo (mão, monte, efeitos de árvore), cada rodada, a resolução (quem chegou mais
 // perto, cravar, roubar, eliminar) e o fim (recompensa, aposta, roubados, pacote).
 import { mkEspolio } from './baralho.ts';
+import { ESPOLIO_CHANCE } from './data/baralho.ts';
 import { COR, PHASE, TRN, CN, TETO_CRAVA, TETO_PERTO, folgaMao } from './data/base.ts';
 import { CHAOS } from './data/caos.ts';
 import { IT, ib, ilv } from './data/itens.ts';
@@ -996,8 +997,9 @@ export function endMatch(won: boolean) {
   if (R.bosses >= 3) unlock('dragao');
   const chance = R.rv.boss ? 1 : [0, 0.05, 0.1, 0.15][M.up.pacote];
   S.pack = Math.random() < chance ? mkPack(R.n, R.rv.boss) : null;
-  // v25: Espólio do rival: 1 de 3 cartas do baralho dele
-  S.espolio = R.rv.final ? null : mkEspolio();
+  // Espólio do chefe (v26): só contra chefe (10%) ou complexo (25%), nunca na final
+  const ce = R.rv.final ? 0 : ESPOLIO_CHANCE[R.rv.boss || 0] || 0;
+  S.espolio = ce && Math.random() < ce ? mkEspolio() : null;
   if (M.rei === 3) giveItem('me', 'Mercadora');
   if (ks('do_pech') >= 2) giveItem('me', 'Caixinha');
   {

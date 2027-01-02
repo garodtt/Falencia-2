@@ -5,20 +5,18 @@ import { Icon } from './Icon.tsx';
 import { GobCard } from './cards/GobCard.tsx';
 import { BOX, PAPER } from './variants.ts';
 
-// v25: Espólio do rival: depois de vencer, leve 1 de 3 cartas do baralho dele
+// Espólio do chefe: às vezes, depois de vencer um chefe, leve 1 de 3 cartas do baralho dele
 export function EspolioView() {
   const e = S.espolio;
   if (!e) return null;
   return (
     <div data-espolio className={`${BOX} grid gap-3 p-4`}>
       <h3 className="m-0 flex items-center gap-2 text-xl font-black">
-        <Icon name="cards" /> Espólio: leve 1 carta do baralho do rival
+        <Icon name="cards" /> Espólio: leve 1 carta do baralho do chefe
       </h3>
       <span className="text-small text-muted">
-        {e.boss
-          ? 'Carta de chefe: entra no baralho da run e, no fim, fica com você para sempre (vai para a Mochila).'
-          : 'Carta de rival comum: fica no seu baralho só até o fim desta run.'}{' '}
-        Ela vem sem as Magias do rival.
+        Entra no baralho da run e, no fim, fica com você para sempre (vai para a Mochila). Ela vem
+        sem as Magias do chefe.
       </span>
       <div className="flex flex-wrap justify-center gap-4 [--cw:108px]">
         {e.opts.map((g) => (

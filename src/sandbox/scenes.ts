@@ -19,7 +19,7 @@ const naMesa = () => !!R && S.scr === 'mesa' && !S.modal;
 export const CENAS: Cena[] = [
   {
     id: 'espolio',
-    nome: 'Partida vencida, com o Espólio do rival',
+    nome: 'Chefe vencido, com o Espólio',
     chegou: () => !!R && S.scr === 'vitoria' && !!S.espolio && !S.modal,
   },
   {

@@ -597,12 +597,10 @@ export function jogar(G: Adaptador, o: Opcoes): Resultado {
         }
       }
       if (S.scr === 'vitoria') {
-        // v25: Espólio do rival: leva a carta de maior raridade (as Básicas de rival comum, não)
+        // Espólio do chefe (v26: só de chefe, e fica para sempre): leva a de maior raridade
         if (S.espolio) {
-          const e = S.espolio;
-          const b = e.opts.reduce((a, g) => (g.r > a.r ? g : a));
-          if (b.r >= 1 || e.boss) A.espolio(b.id);
-          else A.espolioDeixar();
+          const b = S.espolio.opts.reduce((a, g) => (g.r > a.r ? g : a));
+          A.espolio(b.id);
           continue;
         }
         if (S.pack) {

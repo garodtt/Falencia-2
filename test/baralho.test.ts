@@ -151,9 +151,9 @@ void test('Talhador parte (metades uma raridade abaixo) e cola (soma até 20)', 
 });
 
 // ----- Espólio -----
-void test('Espólio: 3 cartas do rival; de comum fica só na run, de chefe fica para sempre', () => {
+void test('Espólio do chefe: 3 cartas do baralho dele, e a levada fica para sempre', () => {
   mesa([], 20, {
-    rv: { pows: [], hand: [g(7), g(8), g(9), g(10)], grave: [], items: [], fx: {} },
+    rv: { boss: 1, pows: [], hand: [g(7), g(8), g(9), g(10)], grave: [], items: [], fx: {} },
   } as unknown as Partial<Run>);
   const e = mkEspolio()!;
   assert.equal(e.opts.length, 3);
@@ -161,21 +161,19 @@ void test('Espólio: 3 cartas do rival; de comum fica só na run, de chefe fica 
   S.espolio = e;
   assert.equal(espolioLevar(e.opts[0].id), 'deck');
   const n = R.deck[R.deck.length - 1];
-  assert.equal(n.tmp, 1);
-  S.espolio = { ...e, boss: 1 };
-  espolioLevar(e.opts[1].id);
-  assert.equal(R.deck[R.deck.length - 1].fresh, 1);
-  assert.equal(R.won.length, 1, 'a de chefe vai para a Mochila no fim');
+  assert.equal(n.fresh, 1);
+  assert.ok(!n.tmp, 'não some no fim da run');
+  assert.equal(R.won.length, 1, 'vai para a Mochila no fim');
 });
 
-void test('Espólio com o baralho cheio: a de comum espera a troca como um roubado', () => {
+void test('Espólio com o baralho cheio: abre a troca', () => {
   mesa(
     Array.from({ length: 20 }, () => g(5)),
     20,
   );
-  S.espolio = { opts: [g(9)], boss: 0 };
-  assert.equal(espolioLevar(S.espolio.opts[0].id), 'espera');
-  assert.equal(R.stolenWait!.length, 1);
+  S.espolio = { opts: [g(9)], boss: 1 };
+  assert.equal(espolioLevar(S.espolio.opts[0].id), 'troca');
+  assert.equal(R.won.length, 0);
 });
 
 // ----- carimbos -----

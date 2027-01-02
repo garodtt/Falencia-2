@@ -6,6 +6,7 @@ import {
   CAPAS,
   CARIMBOS,
   ENXUTO,
+  ESPOLIO_CHANCE,
   FEIRA,
   FEIRA_CARTAS,
   FEIRA_FICA,
@@ -343,7 +344,7 @@ table(
 );
 ul([
   'As Magias voltam para a Galeria. Goblins novos (pacotes de chefe, Espólio de chefe) vão para a Mochila; com a Mochila cheia, você sacrifica um ou descarta o novo.',
-  'Goblins roubados e cartas de Espólio de rival comum somem.',
+  'Goblins roubados somem.',
   'As conquistas feitas na run ficam esperando o resgate na Galeria de Conquistas.',
 ]);
 
@@ -388,11 +389,11 @@ table(
   ['Pacote', 'Preço (ouro)', 'O que traz', ...RAR],
   Object.values(FEIRA).map((f) => [f.n, f.p, f.t, ...f.rar.map((x) => `${x}%`)]),
 );
-h2('Espólio do rival');
+h2('Espólio do chefe');
 ul([
-  'Depois de cada partida vencida (menos a final), você pode levar 1 de 3 cartas do baralho do rival (mão, cemitério e monte, sem repetir). As cartas vêm sem as Magias do rival.',
-  'Carta de rival comum: fica no seu baralho só até o fim da run. Com o baralho cheio, espera a troca na tela de vitória, como um goblin roubado.',
-  'Carta de chefe: entra no baralho da run e, no fim, vai para a Mochila para sempre. Com o baralho cheio, abre a troca.',
+  `Só depois de vencer um chefe, e nem sempre: ${ESPOLIO_CHANCE[1] * 100}% de chance no chefe comum e ${ESPOLIO_CHANCE[2] * 100}% no chefe complexo. Rival comum e o Rei Falido não dão Espólio.`,
+  'Você pode levar 1 de 3 cartas do baralho do chefe (mão, cemitério e monte, sem repetir). As cartas vêm sem as Magias nem os carimbos dele.',
+  'A carta entra no baralho da run e, no fim, vai para a Mochila para sempre. Com o baralho cheio, abre a troca.',
 ]);
 h2('Forja de goblins (Baú)');
 table(

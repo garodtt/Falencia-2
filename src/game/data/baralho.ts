@@ -71,6 +71,10 @@ export const CARIMBOS: Record<string, Carimbo> = {
 export const CBK = Object.keys(CARIMBOS);
 export const VIDRO_QUEBRA = 0.25;
 
+// v26: Espólio só depois de vencer um chefe, com chance, e a carta fica para sempre (Mochila).
+// Índice = R.rv.boss: 0 rival comum (nunca), 1 chefe, 2 chefe complexo.
+export const ESPOLIO_CHANCE = [0, 0.1, 0.25];
+
 // ----- Capas do baralho: escolhidas antes da run, liberadas por conquista -----
 export interface Capa {
   n: string;

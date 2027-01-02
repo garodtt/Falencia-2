@@ -187,26 +187,16 @@ export function mkEspolio() {
     .map((g): Card => ({ id: uid(), v: g.v, c: g.c, r: g.r, xt: g.xt || 0 }));
   return { opts, boss: rv.boss ? 1 : 0 };
 }
-// leva a carta do Espólio: de rival comum fica só na run; de chefe fica para sempre (vai para a
-// Mochila no fim). Baralho cheio: comum espera a troca como um roubado; de chefe abre a troca
-export function espolioLevar(id: string): 'deck' | 'espera' | 'troca' | null {
+// leva a carta do Espólio (v26: só vem de chefe): entra no baralho da run e fica para sempre
+// (vai para a Mochila no fim). Baralho cheio: abre a troca
+export function espolioLevar(id: string): 'deck' | 'troca' | null {
   const e = S.espolio;
   const g = e && e.opts.find((x) => x.id === id);
   if (!e || !g) return null;
   S.espolio = null;
-  const cheio = R.deck.filter((x) => !x.out).length >= deckLimit();
-  if (e.boss) {
-    if (cheio) return 'troca';
-    R.deck.push({ ...g, uid: uid(), own: 1, mg: [], fresh: 1 });
-    R.won.push(g);
-    return 'deck';
-  }
-  const n: Card = { ...g, uid: uid(), own: 1, mg: [], tmp: 1 };
-  if (cheio) {
-    R.stolenWait = (R.stolenWait || []).concat(n);
-    return 'espera';
-  }
-  R.deck.push(n);
+  if (R.deck.filter((x) => !x.out).length >= deckLimit()) return 'troca';
+  R.deck.push({ ...g, uid: uid(), own: 1, mg: [], fresh: 1 });
+  R.won.push(g);
   return 'deck';
 }
 
